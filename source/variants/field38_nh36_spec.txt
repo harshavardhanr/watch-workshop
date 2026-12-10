@@ -1,0 +1,72 @@
+FIELD 38 / SEIKO NH36 — DESIGN SPEC (REV A, SUPERSEDED)
+Rev A · 9 December 2026
+
+This was the first version. It was replaced by the Miyota 9039 version (Rev B) because it came out
+11.8 mm thick. It's kept here for reference. The case, caseback and drawings are complete and buildable.
+
+
+1. DESIGN INTENT
+
+A 38 mm field watch around the Seiko/TMI NH36A: automatic, day-date at 3, hacking, hand-winding.
+Plain cylindrical midcase with a slim stepped bezel, flat sapphire standing 0.2 mm proud, drilled
+straight lugs, 6 mm push-pull crown at 3. Big Arabic hours (3 replaced by the day-date window),
+13-24 inner ring, railroad minute track, lumed pencil hands.
+
+Headline numbers
+  Case diameter          38.0 mm (bezel ring 36.4 mm)
+  Lug to lug             46.0 mm
+  Lug width              20 mm, drilled through
+  Thickness              11.8 mm, crystal to caseback
+  Crystal                flat sapphire, 31.0 x 2.0 mm
+  Caseback               solid, 4 x M1.4 screws, radial O-ring
+  Mass (316L, estimate)  case about 39 g + caseback about 10 g, head only
+
+
+2. MOVEMENT INTERFACE (TMI spec data)
+
+  Outside diameter       27.40 mm
+  With dial spacer       29.36 mm   -> case bore 29.50 mm
+  Height                 5.32 mm
+  Height incl. posts     7.55 mm    -> posts 2.23 mm above the dial-side face
+  Stem axis              1.92 mm below the dial-side face
+  Hand holes H/M/S       1.50 / 0.90 / 0.20 mm
+  Dial                   28.5 mm, 0.40 mm thick (Type M hand height)
+  Caseback               TMI calls for a screwed caseback; this design meets that.
+
+
+3. CASE ARCHITECTURE
+
+Back-loading. The dial is clamped on a 0.30 mm rim under the rehaut at Z +0.40. The caseback pushes
+a printed retaining ring up against the stock grey dial spacer, clamping dial, spacer and movement.
+The crystal is pressed into a 31.50 bore on a 0.30 mm I-type gasket. The crown tube bore is 2.48 mm
+at Z -1.92. The caseback has a 31.0 spigot with a 0.7 mm O-ring and 4 x M1.4 screws.
+
+Vertical stack (Z, mm)
+  Crystal top               +4.85
+  Bezel top                 +4.65
+  Crystal underside         +2.85
+  Seconds hand top          about +2.35
+  Dial face / rehaut seat   +0.40
+  Movement dial-side face    0.00
+  Stem axis                 -1.92
+  Spacer bottom             -3.00   VERIFY
+  Caseback spigot top       -4.50
+  Movement back             -5.32
+  Caseback inner floor      -5.75
+  Case bottom face          -6.00
+  Caseback outside          -6.95
+
+
+4. WHY IT WAS SUPERSEDED
+
+The NH36 is 5.32 mm tall, with hand posts reaching 2.23 mm above the plate. With a sensible crystal and
+caseback, the thinnest case it allows is about 10.6 mm. The Miyota 9039 (3.90 mm, low hand stack) gets
+the same design to 8.7 mm. Dropping the day-date also gives a cleaner dial.
+
+
+5. VERIFY (if you build this version)
+
+  [ ] Height of the grey dial spacer: retaining ring height = 4.50 - spacer height (print set 1.0-2.0 mm).
+  [ ] Stem height 1.92 mm on your movement.
+  [ ] Crown tube OD.
+  [ ] Day-date aperture position: print the dial on paper and check it on the movement.

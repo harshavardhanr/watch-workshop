@@ -1,0 +1,197 @@
+FIELD 38 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
+Rev B · 10 December 2026 (replaces Rev A, NH36)
+
+"FIELD 38" is a working name. Rename it freely; it also appears as a placeholder wordmark on the dial.
+
+
+1. DESIGN INTENT
+
+A simple 38 mm field watch: time only, no date. Plain cylindrical midcase with a slim stepped bezel,
+flat sapphire flush with the bezel, drilled straight lugs, a 5 mm push-pull crown at 3. Legible dial:
+all 12 Arabic hours, a 13-24 inner ring, a railroad minute track, lumed pencil hands.
+
+Switching from the Seiko NH36 to the Miyota 9039 took the watch from 11.8 mm to 8.7 mm. The movement is
+1.4 mm thinner, and its hands sit about 0.5 mm closer to the dial.
+
+Headline numbers
+  Case diameter          38.0 mm (bezel ring 36.4 mm)
+  Lug to lug             46.0 mm
+  Lug width              20 mm, drilled through
+  Thickness              8.7 mm, crystal to caseback
+  Case side height       7.7 mm (the caseback steps in below this)
+  Crystal                flat sapphire, 31.0 x 1.5 mm
+  Caseback               solid, 4 x M1.4 screws, radial O-ring
+  Mass (316L, estimate)  case about 28 g + caseback about 9 g, head only
+
+
+2. MOVEMENT: MIYOTA 9039
+
+  Automatic, hand-winding, hacking, 28,800 vph, about 42 h power reserve, 24 jewels, no date.
+  Diameter               26.00 mm overall (case fitting 25.6 mm)
+  Height                 3.90 mm
+  Total height           5.64 mm incl. hand posts -> posts 1.74 mm above the dial-side face
+  Hand holes H/M/S       1.52 / 1.00 / 0.17 mm
+  Hand stack             450 / 400 / 900 micron (low-height version of the 9015)
+  Clearance              0.40 mm min. hand to crystal (Miyota)
+  Stem                   065-A05, tap 10
+  Stem axis              1.53 mm below the dial-side face   VERIFY
+
+Datum: Z = 0 is the dial-side face of the main plate. Every height in the model and drawings is measured
+from there.
+
+
+3. CASE ARCHITECTURE
+
+Back-loading, with our own movement ring:
+
+  - The movement sits in a printed or machined movement ring (ID 26.05, OD 29.40, 2.58 tall). The ring
+    locates the movement in the 29.50 case bore and carries the dial rim. A 1.6 mm hole lets the stem through.
+  - The dial is clamped on a 0.30 mm rim under the rehaut at Z +0.40. The caseback spigot pushes the
+    ring up, so the dial, ring and movement are held by tightening the caseback.
+  - A conical rehaut runs from the 27.9 mm dial opening to the 30.2 mm crystal ledge.
+  - The crystal is pressed into a 31.50 bore on a 0.30 mm I-type glass gasket, flush with the bezel top.
+  - The crown tube bore is 2.48 mm (press fit for a 2.50 smooth tube), on the stem axis at Z -1.53.
+  - The caseback has a 31.0 spigot with a 0.7 mm cross-section O-ring (radial seal, about 21% squeeze).
+    Its flange is held by 4 x M1.4 screws in the lug roots.
+
+Note on retention: here the movement is held through its dial (dial feet/dots + dial screws) and
+the ring. That's fine for a prototype. For the production case, get Miyota's case-fitting drawing and
+add seats for the 9039 case clamps (082-060 with screws 924-752) in the movement ring. Only the ring changes.
+
+Vertical stack (Z, mm)
+  Crystal / bezel top       +3.72
+  Crystal underside         +2.22
+  Seconds hand top          about +1.82   (0.40 clearance)
+  Hand posts top            +1.74
+  Dial face / rehaut seat   +0.40
+  Movement dial-side face    0.00
+  Stem axis                 -1.53   VERIFY
+  Spigot top / ring bottom  -2.58
+  Movement back             -3.90
+  Caseback inner floor      -4.15   (0.25 rotor clearance)
+  Case bottom face          -3.98
+  Caseback outside          -4.95
+  Total                      8.67
+
+
+4. VERIFY BEFORE THE FIRST PRINT
+(Values live in params.py; edit and re-run build.py / drawings.py.)
+
+  [ ] STEM_Z: measure the stem centre below the dial-side face. 1.53 is a community figure for the
+      9015 family, not from Miyota's drawing. This is the most important one: it places the crown tube.
+  [ ] Crown tube OD of the crown you buy -> TUBE_BORE_D.
+  [ ] Dial centre hole (2.60 assumed) against the hour-wheel pipe.
+  [ ] Rotor clearance: with the movement in the ring, check 0.25 mm under the caseback floor.
+  [ ] Hand heights: after first assembly, check crystal clearance with a depth gauge or putty.
+  The pack has movement rings in 2.48 / 2.58 / 2.68 mm. Use the one where the caseback closes with
+  light resistance and nothing rattles.
+
+
+5. PARTS LIST
+
+Make
+  Case                     SLA resin (proto) -> 316L CNC          case.step / .stl
+  Caseback                 SLA resin (proto) -> 316L CNC          caseback.step / .stl
+  Movement ring            SLA resin -> POM (Delrin) or brass     movement_ring*.stl
+  Dial                     28.5 x 0.4 printed brass (section 8)   dial SVGs + dial_blank.step
+  Hands                    off-the-shelf or custom (section 9)    hands_profiles.dxf / .svg
+
+Buy
+  Miyota 9039 movement (supplied with stem)
+  Push-pull crown + tube for the Miyota 9015/9039 stem (tap 10): 5.0 mm crown, smooth 2.50 mm tube
+  Flat sapphire crystal 31.0 x 1.5 mm, inner AR
+  I-type glass gasket for a 31.0 mm crystal, 0.30 mm wall
+  O-ring 0.7 mm cross-section, ID about 29.5 mm (NBR or FKM)
+  4 x M1.4 x 3 mm screws, stainless (resin proto: hand-tapped M1.4)
+  2 x 20 mm spring bars, 1.78 mm, with 0.8-1.1 mm tips
+  Dial dots (adhesive dial pads)
+  20 mm strap: canvas, leather or NATO
+
+Tools: hand presser with nylon dies, movement holder, case knife, hand levers, Rodico, M1.4 tap,
+2.48/2.50 reamer, calipers, depth gauge.
+
+
+6. PROTOTYPE (3D PRINT)
+
+Process: resin SLA/MSLA at 25-50 micron, tough/ABS-like resin, or an SLA service (JLC3DP, PCBWay,
+Protolabs). FDM won't hold the bores, tube hole or M1.4 threads.
+
+Orientation: case bezel down; caseback outside face down; movement ring flat. No supports in the bores.
+
+After printing: ream the tube bore and glue the tube; check the movement ring in the case bore and the
+movement in the ring (open values in params and reprint rather than sanding); hand-tap the M1.4 holes.
+
+The prototype is mainly there to prove the stem position and the crystal clearance. Order steel only
+after both pass.
+
+
+7. PRODUCTION (CNC, 316L)
+
+Send: case.step, caseback.step, FIELD38_drawings.pdf (sheets 1-3) and finish notes.
+  - Case: turned (bores, bezel, rehaut cone, crystal seat, caseback bore), then milled lugs on a
+    4/5-axis machine. Drill the spring-bar holes Ø1.10 through and the tube bore Ø2.48 on axis.
+  - Critical: concentric movement bore and crystal bore (0.02), stem-axis height (±0.03), and a crystal
+    bore finish of Ra 0.4 or better.
+  - A 0.8 mm caseback plate is fine in steel. Don't engrave deeper than 0.1 mm.
+  - Option: screw-down caseback (M33 x 0.5 on the spigot) instead of 4 screws. Only the caseback and the
+    bore below Z -2.5 change.
+Finish: brushed bezel top and flanks, polished chamfers; or bead-blast for a tool look.
+Small runs: PCBWay / Xometry for 1-10 pieces; a Shenzhen/Dongguan watch-case maker for 50-100+.
+
+
+8. DIAL
+
+No date now: clean dial with all 12 numerals and the full 24 h ring. Files: three colourway previews
+(black, olive, khaki) and two 1:1 print layers with outlined text (Fira Sans, SIL Open Font Licence).
+  Prototype: a 28.5 mm Seiko-size blank works on the 9039 with its feet cut off and dial dots.
+    Print the artwork as a waterslide decal on a painted 0.4 mm brass disc.
+  Production: a dial maker pad-prints a 28.5 x 0.4 brass blank with Miyota 9015/9039 dial feet (same
+    on both movements) and BGW9 or C3 lume on the 5-minute markers.
+
+
+9. HANDS
+
+Pencil hour and minute hands with lume channels; orange lollipop seconds with counterweight.
+Lengths: hour 8.40, minute 12.60, seconds 13.00 (3.60 tail). Holes 1.52 / 1.00 / 0.17 (Miyota 9015/9039 fit).
+  Prototype: buy an off-the-shelf Miyota 9015-fit set in pencil or syringe style.
+  Production: send hands_profiles.dxf (layers CUT / LUME / HOLE) to a custom hand maker.
+
+
+10. ASSEMBLY SEQUENCE
+
+  1. Press the crown tube into the case (glue it in resin).
+  2. Press the crystal and glass gasket in from the front.
+  3. Fit the dial to the movement with dial dots (or feet + dial screws). Fit hour, minute and seconds
+     hands aligned at 12; check they clear each other and the dial.
+  4. Pull the stem out (release lever). Fit the movement into the movement ring, stem hole at 3.
+  5. Drop movement + ring, dial down, into the case from the back. Insert the stem through tube and ring.
+     Cut it so the crown sits 0.4 mm off the case when pushed in, then thread on the crown.
+  6. Grease the O-ring lightly and fit it to the caseback. Screw down evenly in a cross pattern.
+  7. Check: no rattle, the crown winds and sets cleanly, nothing touches the crystal. Lift angle 51°.
+
+Water resistance: everyday splash resistance with a push crown. Don't claim a rating until pressure tested.
+
+
+11. FILES
+
+  out/case.step / .stl                     midcase with integrated bezel and lugs
+  out/caseback.step / .stl                 4-screw caseback with O-ring groove
+  out/movement_ring.step / .stl            2.58 mm nominal, plus 2.48 and 2.68 variants
+  out/dial_blank.step / .stl               28.5 x 0.4, no aperture
+  out/hand_hour / minute / seconds         3D hands (visual and print reference)
+  out/crown_ref, crystal_ref               reference geometry for bought parts
+  out/movement_miyota9039_dummy            9039 envelope with stem and hand posts
+  out/assembly_FIELD38.step / .glb         full coloured assembly
+  out/FIELD38_drawings.pdf                 5 A3 sheets
+  out/dial/*.svg, out/hands/*              artwork and hand profiles
+  src/params.py + build/drawings scripts   regenerate everything
+                                           (pip install cadquery shapely trimesh matplotlib ezdxf)
+
+
+12. OPEN DECISIONS
+
+  - Dial colourway and whether the numerals are lumed.
+  - Wordmark at 12, or a sterile dial.
+  - Brushed/polished vs. bead-blasted.
+  - Production movement retention: case clamps (recommended) vs. ring only.
+  - Display caseback: possible, but it adds about 0.5-0.8 mm (sapphire window + bezel).

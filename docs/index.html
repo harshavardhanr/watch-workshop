@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch Workshop</title>
+<meta name="claude:search" content="A small website cataloguing watch designs: each design has an interactive 3D model you can orbit, explode and section, dimensioned drawing sheets, dial and hand artwork, a build plan and downloadable STL and STEP files. Looks like a workshop catalogue on an olive-black ground with khaki type and an orange accent. Also a design portfolio or project log for watchmaking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a watchmaker's workshop catalogue — calm, exact, practical
+   IDEA: equipment tags and drawing sheets pinned beside each piece on the bench
+   PICTURE: the watch itself — rendered on the cards, live 3D on each detail page
+   COLOUR and TYPE: olive-black ground, khaki ink, one orange accent (the seconds hand); Barlow Condensed + Barlow
+   LAYOUT: catalogue grid + comparison; detail = viewer, figure strip, then specs, drawings, dial, plan, downloads */
+:root{color-scheme:light dark;--bg:light-dark(#ece7da,#141712);--panel:light-dark(#dfd8c5,#1c2018);--ink:light-dark(#1c1f17,#e7e0cb);--mute:light-dark(#5d5e4f,#a29d89);--rule:light-dark(#c8bfa7,#2d3226);--acc:#d9622b;--chip:light-dark(#d2caB3,#262b21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.scroll{overflow-x:auto}
+button,.btn{font:500 15px Barlow,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{font:700 24px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{font-weight:500;text-decoration:none;padding:10px 12px;border-radius:8px}
+.top nav a[aria-current=page]{background:var(--chip)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 6v7l5 3" fill="none" stroke="#d9622b" stroke-width="2" stroke-linecap="round"/></svg><span id="siteTitle">Watch Workshop</span></a>
+  <nav id="topnav"></nav>
+</div></header>
+
+<main id="app"><div class="wrap" style="padding-block:48px;color:var(--mute)">Loading…</div></main>
+
+<style>
+.hero{padding-block:clamp(28px,4vw,56px) 12px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{color:var(--mute);max-width:62ch;margin:12px 0 0;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:22px;padding-block:20px 8px}
+.card{background:var(--panel);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;border:1px solid transparent;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--rule);transform:translateY(-2px)}
+.card .img{aspect-ratio:4/3;background:radial-gradient(ellipse at 50% 45%,light-dark(#f4f0e6,#262b21),var(--panel) 72%);display:grid;place-items:center}
+.card img{width:100%;height:100%;object-fit:contain}
+.card .body{padding:16px 18px 20px;display:grid;gap:6px}
+.card h2{font-size:28px}
+.card .line{color:var(--mute);font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--chip);white-space:nowrap}
+.chip.cur{background:var(--acc);color:#fff}
+.nums{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-variant-numeric:tabular-nums}
+.nums b{font:700 22px "Barlow Condensed",sans-serif}.nums span{color:var(--mute);font-size:13px;display:block}
+.cmp{padding-block:36px 56px}
+.cmp h2{font-size:30px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.cmp td:first-child{color:var(--mute);white-space:nowrap}
+.cmp td{min-width:150px}
+</style>
+
+<style>
+.dhead{padding-block:26px 14px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+.dhead h1{font-size:clamp(34px,5vw,50px)}
+.dhead h1 span{color:var(--acc)}
+.dhead p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.back{font-weight:500;text-decoration:none;color:var(--mute);display:inline-block;margin-top:18px}
+.view{position:relative;height:min(64vh,620px);min-height:320px;background:radial-gradient(ellipse at 50% 42%,var(--panel),var(--bg) 76%);border-radius:16px;overflow:hidden}
+.view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
+.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 0}
+.bar label{display:flex;align-items:center;gap:10px;font-weight:500}
+.bar input[type=range]{width:min(240px,50vw);accent-color:var(--acc);height:44px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border-block:1px solid var(--rule);margin:8px 0 0}
+.figs div{background:var(--bg);padding:14px 4px 14px 0}
+.figs b{font:700 clamp(30px,4vw,44px)/1 "Barlow Condensed",sans-serif}
+.figs small{font-size:15px;color:var(--mute);margin-left:3px}
+.figs span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.secnav{display:flex;gap:4px;padding-block:18px 0;white-space:nowrap}
+.secnav a{text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px;flex:none}
+.secnav a:hover{background:var(--chip)}
+@media(min-width:900px){.secnav{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--rule)}}
+.sec{padding-block:34px 10px}
+.sec>h2{font-size:32px;margin-bottom:14px}
+.note{color:var(--mute);font-size:15px;max-width:70ch}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.tables h3{font-size:22px;margin-bottom:6px}
+.tables td+td{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+.tables td:first-child{color:var(--mute)}
+</style>
+
+<style>
+.sheets{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.sheets figure{margin:0;flex:0 0 min(78%,520px);scroll-snap-align:start}
+.sheets button{padding:0;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--rule);display:block;width:100%;min-height:0}
+.sheets img{width:100%;display:block;aspect-ratio:420/297;object-fit:contain}
+.sheets figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.dial{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.dial{grid-template-columns:1fr}}
+.dialbox{background:var(--panel);border-radius:16px;padding:clamp(16px,4vw,40px);display:grid;place-items:center}
+.dialbox img{width:min(100%,440px);aspect-ratio:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.handsbox{background:#f4f2ec;border-radius:16px;padding:16px;display:grid;place-items:center}
+.handsbox img{width:min(100%,360px)}
+.plan{background:var(--panel);border-radius:16px;padding:clamp(16px,3vw,32px);max-height:none}
+.plan h3{font-size:22px;margin:22px 0 8px}.plan h3:first-child{margin-top:0}
+.plan pre{margin:0;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.dl h3{font-size:20px;margin-bottom:6px}
+.dl ul{list-style:none;margin:0;padding:0}
+.dl li{border-bottom:1px solid var(--rule)}
+.dl a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;text-decoration:none;min-height:44px;align-items:center}
+.dl a span:first-child{overflow-wrap:anywhere}
+.dl a span:last-child{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dl a:hover span:first-child{text-decoration:underline}
+dialog{border:0;padding:0;background:#fff;max-width:96vw;max-height:94vh;border-radius:10px}
+dialog::backdrop{background:rgba(10,12,8,.8)}
+dialog img{display:block;max-width:96vw;max-height:86vh}
+dialog .dbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;background:#1c2018;color:#e7e0cb}
+dialog .dbar button{color:#e7e0cb;border-color:#3a4032}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding-block:24px 40px;color:var(--mute);font-size:14px}
+</style>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<dialog id="lb"><div class="dbar"><span id="lbt"></span><span class="row" style="margin:0"><button id="lbp" aria-label="Previous sheet">‹</button><button id="lbn" aria-label="Next sheet">›</button><button id="lbx">Close</button></span></div><img id="lbi" alt=""></dialog>
+
+<script src="data/watches.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+{
+const D = window.WORKSHOP || {site:{title:'Watch Workshop'},watches:[]};
+const W = D.watches;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app = $('#app');
+document.title = D.site.title;
+$('#siteTitle').textContent = D.site.title;
+$('#foot').innerHTML = `${esc(D.site.title)} · ${esc(D.site.owner||'')} · ${W.length} design${W.length===1?'':'s'}. Models are parametric — every file here is regenerated from the source in each package.`;
+
+const chip = w => `<span class="chip${w.status==='Current'?' cur':''}">${esc(w.status)}</span><span class="chip">${esc(w.rev)} · ${esc(w.date)}</span>`;
+
+function home(){
+  $('#topnav').innerHTML = `<a href="#" aria-current="page">Designs</a><a href="#compare">Compare</a>`;
+  const keys = W.length ? Object.keys(W[0].compare) : [];
+  app.innerHTML = `
+  <section class="wrap hero"><h1>${esc(D.site.title)}</h1><p>${esc(D.site.intro||'')}</p></section>
+  <section class="wrap grid">${W.map(w=>`
+    <a class="card" href="#${esc(w.id)}">
+      <div class="img">${w.thumb?`<img src="${esc(w.thumb)}" alt="Render of ${esc(w.name)} ${esc(w.variant)}" loading="lazy">`:''}</div>
+      <div class="body"><div class="chips">${chip(w)}</div>
+        <h2>${esc(w.name)} · ${esc(w.variant)}</h2>
+        <div class="line">${esc(w.tagline)}</div>
+        <div class="nums">${w.figures.map(f=>`<div><b>${esc(f[1])}</b> <small>${esc(f[2])}</small><span>${esc(f[0])}</span></div>`).join('')}</div>
+      </div></a>`).join('')}
+  </section>
+  <section class="wrap cmp" id="cmp"><h2>Compare designs</h2>
+    <div class="scroll"><table><thead><tr><th></th>${W.map(w=>`<th>${esc(w.name)} · ${esc(w.variant)}</th>`).join('')}</tr></thead>
+    <tbody>${keys.map(k=>`<tr><td>${esc(k)}</td>${W.map(w=>`<td>${esc(w.compare[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  </section>`;
+}
+
+const KEEP=new Set(['CNC','STL','STEP','SLA','TMI','NH36','NH35','NH36A','316L','UK','PDF','DXF','SVG','GLB','O-RING']);
+const PROPER={MIYOTA:'Miyota',SEIKO:'Seiko',SELLITA:'Sellita'};
+function headCase(t){
+  return t.split(/(\s+|[(),/])/).map((w,i)=>{const u=w.toUpperCase();
+    if(KEEP.has(u)||/\d/.test(w))return w; if(PROPER[u])return PROPER[u]; return w.toLowerCase();}).join('').replace(/^\s*\w/,c=>c.toUpperCase());
+}
+function planHTML(txt){
+  const blocks = txt.replace(/\r/g,'').split(/\n(?=\d{1,2}\. [A-Z])/);
+  return blocks.map((b,i)=>{
+    const lines = b.split('\n');
+    if(i===0) return `<pre>${esc(b.trim())}</pre>`;
+    const h = lines.shift();
+    return `<h3>${esc(headCase(h.replace(/^\d+\.\s*/,'')))}</h3><pre>${esc(lines.join('\n').replace(/^\n+|\n+$/g,''))}</pre>`;
+  }).join('');
+}
+
+let viewer = null;
+function detail(w){
+  $('#topnav').innerHTML = `<a href="#">Designs</a><a href="#${esc(w.id)}" aria-current="page">${esc(w.name)} · ${esc(w.variant)}</a>`;
+  app.innerHTML = `
+  <div class="wrap"><a class="back" href="#">← All designs</a>
+  <div class="dhead"><div><div class="chips">${chip(w)}</div><h1 style="margin-top:8px">${esc(w.name)} <span>/</span> ${esc(w.variant)}</h1><p>${esc(w.tagline)}</p></div></div>
+  <div class="view" id="view"><div class="vmsg" id="vmsg">Loading 3D model…</div><div class="hint">Drag to orbit · scroll or pinch to zoom</div></div>
+  <div class="bar">
+    <label for="ex">Explode <input id="ex" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <button id="sec" aria-pressed="false">Section through crown</button>
+    <button id="hideCase" aria-pressed="false">Hide case</button>
+    <button id="hideCrystal" aria-pressed="false">Hide crystal</button>
+    <button id="reset">Reset view</button>
+  </div>
+  <div class="figs">${w.figures.map(f=>`<div><b>${esc(f[1])}</b><small>${esc(f[2])}</small><span>${esc(f[0])}</span></div>`).join('')}</div>
+  <nav class="secnav scroll" aria-label="Sections"><a href="#${esc(w.id)}" data-s="specs">Specs</a><a href="#${esc(w.id)}" data-s="drawings">Drawings</a><a href="#${esc(w.id)}" data-s="dial">Dial &amp; hands</a><a href="#${esc(w.id)}" data-s="plan">Build plan</a><a href="#${esc(w.id)}" data-s="downloads">Downloads</a></nav>
+
+  <section class="sec" id="specs"><h2>Specs</h2>
+    <p class="note">${esc(w.movement_line)}. ${esc(w.changes)}</p>
+    <div class="tables" style="margin-top:18px">${Object.entries(w.tables).map(([t,rows])=>`<div><h3>${esc(t)}</h3><table><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
+  </section>
+
+  <section class="sec" id="drawings"><h2>Drawings</h2>
+    <div class="sheets" id="sheets">${w.sheets.map((s,i)=>`<figure><button data-i="${i}" aria-label="Open sheet ${i+1}: ${esc(s.title)}"><img src="${esc(s.src)}" alt="Sheet ${i+1}: ${esc(s.title)}"></button><figcaption>Sheet ${i+1} · ${esc(s.title)}</figcaption></figure>`).join('')}</div>
+    <div class="row"><button id="shPrev" aria-label="Previous sheets">‹ Previous</button><button id="shNext" aria-label="Next sheets">Next ›</button><a class="btn" href="${esc(w.base)}drawings.pdf">Open PDF (5 × A3)</a></div>
+  </section>
+
+  <section class="sec" id="dial"><h2>Dial &amp; hands</h2>
+    <div class="dial">
+      <div><div class="dialbox"><img id="dialImg" src="${esc(w.dials[0].src)}" alt="${esc(w.dials[0].name)} dial artwork"></div>
+        <div class="row" role="group" aria-label="Dial colourway">${w.dials.map((d,i)=>`<button data-dial="${i}" aria-pressed="${i===0}">${esc(d.name)}</button>`).join('')}</div></div>
+      <div><h3 style="font-size:22px;margin-bottom:8px">Hands</h3><div class="handsbox"><img src="${esc(w.hands)}" alt="Hour, minute and seconds hand profiles"></div>
+        <p class="note">Hand and dial print layers are in Downloads as true-scale SVG and DXF, ready for a dial printer or hand maker.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="plan"><h2>Build plan</h2><div class="plan">${planHTML(w.spec)}</div></section>
+
+  <section class="sec" id="downloads"><h2>Downloads</h2>
+    <div class="dl">${w.downloads.map(g=>`<div><h3>${esc(g.group)}</h3><ul>${g.items.map(it=>`<li><a href="${esc(it.href)}" download><span>${esc(it.label)}</span><span>${esc(it.size)}</span></a></li>`).join('')}</ul></div>`).join('')}</div>
+  </section></div>`;
+
+  document.querySelectorAll('.secnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.s).scrollIntoView({behavior:'smooth'})}));
+  document.querySelectorAll('[data-dial]').forEach(b=>b.addEventListener('click',()=>{
+    const d=w.dials[+b.dataset.dial];$('#dialImg').src=d.src;$('#dialImg').alt=d.name+' dial artwork';
+    document.querySelectorAll('[data-dial]').forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+  const sh=$('#sheets'),step=()=>sh.firstElementChild?sh.firstElementChild.getBoundingClientRect().width+16:300;
+  $('#shPrev').onclick=()=>sh.scrollBy({left:-step(),behavior:'smooth'});
+  $('#shNext').onclick=()=>sh.scrollBy({left:step(),behavior:'smooth'});
+  let li=0; const lb=$('#lb');
+  const show=i=>{li=(i+w.sheets.length)%w.sheets.length;$('#lbi').src=w.sheets[li].src;$('#lbi').alt=w.sheets[li].title;$('#lbt').textContent=`Sheet ${li+1} · ${w.sheets[li].title}`};
+  sh.querySelectorAll('button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);try{lb.showModal()}catch(e){lb.setAttribute('open','')}});
+  $('#lbx').onclick=()=>lb.close();$('#lbp').onclick=()=>show(li-1);$('#lbn').onclick=()=>show(li+1);
+  lb.onkeydown=e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)};
+  lb.onclick=e=>{if(e.target===lb)lb.close()};
+  startViewer(w);
+}
+
+// ---------------------------------------------------------------- 3D viewer
+const OFF={crystal:[0,12],crystal_gasket:[0,10],hand_seconds:[0,7.6],lume_seconds:[0,7.6],hand_minute:[0,6.5],lume_minute:[0,6.5],hand_hour:[0,5.4],lume_hour:[0,5.4],dial:[0,3.8],dial_print_primary:[0,3.8],dial_print_secondary:[0,3.8],movement:[0,-7],dial_spacer:[0,-7],posts_stem:[0,-7],movement_ring:[0,-11],caseback_oring:[0,-14],caseback:[0,-16.5],crown:[8,0]};
+let T=null;
+async function three(){
+  if(T) return T;
+  const THREE=await import('three');
+  const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  return T={THREE,OrbitControls,GLTFLoader,RoomEnvironment};
+}
+function loadModelJS(w){
+  return new Promise((res,rej)=>{
+    if(window.__GLB&&window.__GLB[w.id]) return res(window.__GLB[w.id]);
+    const s=document.createElement('script');s.src=w.model_js;
+    s.onload=()=>window.__GLB&&window.__GLB[w.id]?res(window.__GLB[w.id]):rej(new Error('model missing'));
+    s.onerror=()=>rej(new Error('could not load '+w.model_js));document.head.appendChild(s);
+  });
+}
+async function startViewer(w){
+  if(viewer){viewer.dispose();viewer=null}
+  const view=$('#view'),msg=$('#vmsg');
+  try{
+    const [{THREE,OrbitControls,GLTFLoader,RoomEnvironment},b64]=await Promise.all([three(),loadModelJS(w)]);
+    if(!document.body.contains(view)) return;
+    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.85;
+    view.appendChild(renderer.domElement);
+    const scene=new THREE.Scene();
+    scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+    const key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(40,80,60);scene.add(key);
+    const cam=new THREE.PerspectiveCamera(30,1,1,2000);
+    const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
+    const home=()=>{cam.position.set(40,44,64);ctl.target.set(0,-1,0);ctl.update()};home();
+    const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
+    const parts={};
+    const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+    new GLTFLoader().parse(bin.buffer,'',g=>{
+      g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();o.material.side=THREE.DoubleSide;
+        if(o.name==='crystal'){o.material.transparent=true;o.material.opacity=0.18;o.material.depthWrite=false}}});
+      scene.add(g.scene);msg.remove();
+    },e=>{msg.textContent='Model failed to load: '+e.message});
+    const ex=$('#ex');
+    const place=()=>{const t=+ex.value;for(const n in parts){const o=parts[n],d=OFF[n]||[0,0];o.position.set(o.userData.base.x+d[0]*t,o.userData.base.y+d[1]*t,o.userData.base.z)}};
+    ex.oninput=place;
+    const tog=(id,fn)=>{const bt=$('#'+id);bt.onclick=()=>{const on=bt.getAttribute('aria-pressed')!=='true';bt.setAttribute('aria-pressed',on);fn(on)}};
+    tog('sec',on=>{for(const n in parts)parts[n].material.clippingPlanes=on?[clip]:[];if(on){cam.position.set(0,3,60);ctl.target.set(0,-1,0);ctl.update()}});
+    tog('hideCase',on=>{for(const n of ['case','crystal_gasket'])if(parts[n])parts[n].visible=!on});
+    tog('hideCrystal',on=>{if(parts.crystal)parts.crystal.visible=!on});
+    $('#reset').onclick=()=>{ex.value=0;place();home()};
+    const size=()=>{const W_=view.clientWidth,H_=view.clientHeight;if(!W_)return;renderer.setSize(W_,H_,false);cam.aspect=W_/H_;cam.zoom=Math.min(1,cam.aspect/1.35);cam.updateProjectionMatrix()};
+    const ro=new ResizeObserver(size);ro.observe(view);size();
+    renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam)});
+    viewer={dispose(){renderer.setAnimationLoop(null);ro.disconnect();renderer.dispose()}};
+    window.__ready=()=>Object.keys(parts).length;
+  }catch(e){msg.textContent='3D view unavailable: '+e.message}
+}
+
+// ---------------------------------------------------------------- routing
+function route(){
+  const id=location.hash.slice(1);
+  if(viewer){viewer.dispose();viewer=null}
+  const w=W.find(x=>x.id===id);
+  if(w){detail(w);window.scrollTo(0,0)}
+  else{home();if(id==='compare')$('#cmp').scrollIntoView();else window.scrollTo(0,0)}
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

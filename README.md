@@ -1,0 +1,49 @@
+# Watch Workshop
+
+Watch designs, drawings and build files. Each design is a parametric CAD model: 3D-print the prototype, then CNC the case in steel.
+
+**Site:** https://harshavardhanr.github.io/watch-workshop/ (once GitHub Pages is on, see below)
+
+| Design | Movement | Thickness | Status |
+|---|---|---|---|
+| FIELD 38 · Miyota 9039 | Miyota 9039, automatic, no date | 8.7 mm | Current (Rev B) |
+| FIELD 38 · Seiko NH36 | Seiko NH36A, automatic, day-date | 11.8 mm | Superseded (Rev A) |
+
+## Layout
+
+```
+docs/      the website (GitHub Pages serves this folder)
+  index.html            catalogue, comparison, detail pages, 3D viewer
+  data/watches.js       every design's data
+  watches/<id>/         model, drawings (PDF + PNG), artwork, STL, STEP, spec, package zip
+source/    the CAD pipeline that generates everything in docs/
+  variants/             one config file per design
+  build.py              case, caseback, ring, dial, hands -> STEP / STL / GLB
+  drawings.py           5-sheet A3 drawing set
+  dial_art.py, hand_art.py   dial print layers and hand profiles (SVG, DXF)
+  make_all.sh           regenerate every variant
+  make_site.py          copy outputs into docs/ and rewrite data/watches.js
+```
+
+## Turning on the site
+
+Settings → Pages → Build and deployment → Source: **Deploy from a branch** → Branch: **main**, folder **/docs** → Save. The site appears at the address above a minute or two later.
+
+You can also open `docs/index.html` straight from disk. Everything works offline except the fonts and three.js, which load from a CDN.
+
+## Adding or changing a design
+
+1. Copy the closest config in `source/variants/` (e.g. `field38_9039.py` → `diver40.py`).
+2. Change `VARIANT_ID` (used in the link), `TITLE`, `META` (name, variant, rev, date, status, tagline, movement line, changes) and the dimensions. Write a spec text file and point `SPEC_FILE` at it.
+3. Rebuild:
+
+```
+cd source
+pip install cadquery shapely trimesh matplotlib ezdxf playwright   # plus poppler for pdftoppm
+./make_all.sh          # models, art and drawings for every variant -> source/out/
+python make_site.py    # copies into ../docs and rewrites docs/data/watches.js
+```
+
+One variant only: `WATCH_VARIANT=field38_9039 python build.py && WATCH_VARIANT=field38_9039 python drawings.py`.
+
+Catalogue thumbnails come from `tools/thumb.py`, which renders each GLB to `thumbs/<id>.png`. It needs a local web server and a copy of three.js; see `tools/thumb.html`.

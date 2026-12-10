@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIELD 38 — Miyota 9039</title>
+<meta name="claude:search" content="Interactive 3D viewer of a 38 mm field watch designed around the Miyota 9039 automatic movement, 8.7 mm thick. Orbit the model, explode it into its parts, cut a section through the crown axis and read the key case dimensions. Looks like a CAD model review on an olive-black ground with khaki type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: workshop design review, calm and exact
+   IDEA: a field-kit equipment tag next to a turntable
+   PICTURE: the watch itself, orbitable, explodable, sectioned
+   COLOUR and TYPE: olive-black ground, khaki ink, one orange accent; Barlow Condensed + Barlow
+   LAYOUT: title row, big viewer, control bar, spec ledger */
+:root{color-scheme:light dark;--bg:light-dark(#e9e4d6,#151812);--panel:light-dark(#dcd5c2,#1d2119);--ink:light-dark(#1d2018,#e6dfca);--mute:light-dark(#5e5f50,#a19c88);--rule:light-dark(#c4bba3,#2e3327);--acc:#d9622b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:24px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;max-width:1320px;margin:auto}
+h1{font-size:clamp(32px,5vw,48px)}h1 span{color:var(--acc)}
+.sub{color:var(--mute);margin:0}
+</style>
+<header class="top">
+  <h1>FIELD 38 <span>/</span> 9039</h1>
+  <p class="sub">38 mm field watch · 46 mm lug to lug · 8.7 mm thick · 20 mm strap</p>
+</header>
+
+<style>
+.stage{position:relative;max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+.view{position:relative;height:min(68vh,640px);min-height:340px;background:radial-gradient(ellipse at 50% 40%,var(--panel),var(--bg) 75%);border-radius:14px;overflow:hidden}
+.view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.hint{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 0}
+.bar label{display:flex;align-items:center;gap:10px;font-weight:500}
+.bar input[type=range]{width:min(260px,50vw);accent-color:var(--acc);height:44px}
+.tg{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tg:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<section class="stage">
+  <div class="view" id="view"><div id="load">Loading model…</div><div class="hint">Drag to orbit · scroll or pinch to zoom</div></div>
+  <div class="bar">
+    <label for="ex">Explode <input id="ex" type="range" min="0" max="1" step="0.01" value="0"></label>
+    <button class="tg" id="sec" aria-pressed="false">Section through crown</button>
+    <button class="tg" id="hideCase" aria-pressed="false">Hide case</button>
+    <button class="tg" id="hideCrystal" aria-pressed="false">Hide crystal</button>
+    <button class="tg" id="reset">Reset view</button>
+  </div>
+</section>
+
+<style>
+.ledger{max-width:1320px;margin:0 auto;padding:8px max(4vw,16px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+h2{font-size:24px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td+td{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+</style>
+<section class="ledger">
+  <div><h2>Case</h2><table id="t1"></table></div>
+  <div><h2>Movement interface</h2><table id="t2"></table></div>
+  <div><h2>Stack-up from the dial-side datum</h2><table id="t3"></table>
+  <p class="note">Z = 0 is the movement's dial-side face. Hand seat heights are approximate. Stem height is to be confirmed on the movement.</p></div>
+</section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="module">
+{
+const rows=(id,a)=>{document.getElementById(id).innerHTML=a.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')};
+rows('t1',[['Diameter','38.0 mm'],['Bezel ring','36.4 mm, stepped'],['Lug to lug','46.0 mm'],['Lug width','20 mm, drilled'],['Total thickness','8.7 mm'],['Crystal','Flat sapphire 31.0 × 1.5 mm'],['Caseback','4 × M1.4 screws, radial O-ring'],['Crown','5.0 mm push-pull at 3']]);
+rows('t2',[['Movement','Miyota 9039, no date'],['Movement Ø','26.00 mm'],['Movement ring','26.05 / 29.40 mm'],['Movement height','3.90 mm'],['Stem axis','1.53 mm below dial face (verify)'],['Dial','28.5 × 0.40 mm'],['Hand holes H/M/S','1.52 / 1.00 / 0.17 mm']]);
+rows('t3',[['Crystal / bezel top','+3.72'],['Crystal underside','+2.22'],['Seconds hand top','≈ +1.82'],['Dial face','+0.40'],['Stem axis','−1.53'],['Movement back','−3.90'],['Caseback floor','−4.15'],['Caseback outside','−4.95']]);
+
+const THREE=await import('three');
+const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.localClippingEnabled=true;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+view.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,1,2000);
+const home=()=>{cam.position.set(40,44,64);ctl.target.set(0,-1,0);ctl.update()};
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
+home();
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(40,80,60);scene.add(key);
+
+const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),0); // keeps z<=0 half: section on the X (crown) axis
+const OFF={crystal:[0,13],crystal_gasket:[0,10.5],hand_seconds:[0,8],lume_seconds:[0,8],hand_minute:[0,6.8],lume_minute:[0,6.8],hand_hour:[0,5.6],lume_hour:[0,5.6],dial:[0,4],dial_print_primary:[0,4],dial_print_secondary:[0,4],movement:[0,-8],posts_stem:[0,-8],movement_ring:[0,-11],caseback_oring:[0,-15.5],caseback:[0,-18],crown:[9,0]};
+const parts={};
+const bin=Uint8Array.from(atob(GLB_B64),c=>c.charCodeAt(0));
+new GLTFLoader().parse(bin.buffer,'',g=>{
+  g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();
+    o.material.side=THREE.DoubleSide;o.material.clipShadows=true;
+    if(o.name==='crystal'){o.material.transparent=true;o.material.opacity=0.18;o.material.depthWrite=false}}});
+  scene.add(g.scene);document.getElementById('load').remove();
+},e=>{document.getElementById('load').textContent='Model failed to load: '+e.message});
+
+const ex=document.getElementById('ex');
+const place=()=>{const t=ex.value;for(const n in parts){const o=parts[n],d=OFF[n]||[0,0];o.position.set(o.userData.base.x+d[0]*t,o.userData.base.y+d[1]*t,o.userData.base.z)}};
+ex.addEventListener('input',place);
+const tog=(id,fn)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on)})};
+tog('sec',on=>{for(const n in parts)parts[n].material.clippingPlanes=on?[clip]:[];if(on){cam.position.set(0,3,62);ctl.target.set(0,-1,0);ctl.update()}});
+tog('hideCase',on=>{for(const n of ['case','crystal_gasket'])if(parts[n])parts[n].visible=!on});
+tog('hideCrystal',on=>{if(parts.crystal)parts.crystal.visible=!on});
+document.getElementById('reset').addEventListener('click',()=>{ex.value=0;place();home()});
+
+const size=()=>{const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(size);ro.observe(view);size();
+renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam)});
+window.__ready=()=>Object.keys(parts).length;
+}
+</script>
+</body>
+</html>
