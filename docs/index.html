@@ -174,8 +174,8 @@ function home(){
   </section>`;
 }
 
-const KEEP=new Set(['CNC','STL','STEP','SLA','TMI','NH36','NH35','NH36A','316L','UK','PDF','DXF','SVG','GLB','O-RING']);
-const PROPER={MIYOTA:'Miyota',SEIKO:'Seiko',SELLITA:'Sellita'};
+const KEEP=new Set(['CNC','STL','STEP','SLA','TMI','NH36','NH35','NH36A','316L','UK','PDF','DXF','SVG','GLB','O-RING','ETA']);
+const PROPER={MIYOTA:'Miyota',SEIKO:'Seiko',SELLITA:'Sellita',PESEUX:'Peseux',CARTIER:'Cartier',TANK:'Tank'};
 function headCase(t){
   return t.split(/(\s+|[(),/])/).map((w,i)=>{const u=w.toUpperCase();
     if(KEEP.has(u)||/\d/.test(w))return w; if(PROPER[u])return PROPER[u]; return w.toLowerCase();}).join('').replace(/^\s*\w/,c=>c.toUpperCase());
@@ -249,7 +249,7 @@ function detail(w){
 }
 
 // ---------------------------------------------------------------- 3D viewer
-const OFF={crystal:[0,12],crystal_gasket:[0,10],hand_seconds:[0,7.6],lume_seconds:[0,7.6],hand_minute:[0,6.5],lume_minute:[0,6.5],hand_hour:[0,5.4],lume_hour:[0,5.4],dial:[0,3.8],dial_print_primary:[0,3.8],dial_print_secondary:[0,3.8],movement:[0,-7],dial_spacer:[0,-7],posts_stem:[0,-7],movement_ring:[0,-11],caseback_oring:[0,-14],caseback:[0,-16.5],crown:[8,0]};
+const OFF={crystal:[0,12],crystal_gasket:[0,10],hand_seconds:[0,7.6],lume_seconds:[0,7.6],hand_minute:[0,6.5],lume_minute:[0,6.5],hand_hour:[0,5.4],lume_hour:[0,5.4],dial:[0,3.8],dial_print_primary:[0,3.8],dial_print_secondary:[0,3.8],movement:[0,-7],dial_spacer:[0,-7],posts_stem:[0,-7],movement_ring:[0,-11],caseback_oring:[0,-14],caseback:[0,-16.5],crown:[8,0],cabochon:[8,0]};
 let T=null;
 async function three(){
   if(T) return T;

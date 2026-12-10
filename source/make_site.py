@@ -1,20 +1,21 @@
 """
 Build the static site from every variant in variants/.
   1. ./make_all.sh            (models, art, drawings for every variant)
-  2. python make_site.py      (copies outputs into ../docs and writes docs/data/watches.js)
-Then host the docs/ folder anywhere static (GitHub Pages, Netlify, Cloudflare Pages, S3…).
+  2. python make_site.py      (copies outputs into site/ and writes site/data/watches.js)
+Then host the site/ folder anywhere static (GitHub Pages, Netlify, Cloudflare Pages, S3…).
 """
 import os, sys, json, shutil, base64, zipfile, importlib, subprocess, glob
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SITE = os.path.join(os.path.dirname(ROOT), "docs")   # GitHub Pages serves /docs
+SITE = os.environ.get("SITE_DIR") or (os.path.join(os.path.dirname(ROOT), "docs")
+        if os.path.isdir(os.path.join(os.path.dirname(ROOT), "docs")) else os.path.join(ROOT, "site"))
 SITE_META = {
     "title": "Watch Workshop",
     "owner": "Harsha Vardhan",
     "intro": "Watch designs, drawings and build files. Each design is a parametric CAD model: "
              "3D-print the prototype, then CNC the case in steel.",
 }
-ORDER = ["field38_9039", "field38_nh36"]   # catalogue order; new variants not listed go first
+ORDER = ["forme36_7001", "field38_9039", "field38_nh36"]   # catalogue order; new variants not listed go first
 
 
 def size(p):
@@ -34,6 +35,72 @@ def variant_names():
     names = [os.path.basename(p)[:-3] for p in glob.glob(os.path.join(ROOT, "variants", "*.py"))
              if not p.endswith("__init__.py")]
     return sorted(names, key=lambda n: (ORDER.index(n) if n in ORDER else -1, n))
+
+
+def info(V):
+    """Headline figures, spec tables and comparison row for one variant."""
+    hands = f"{V.HAND_HOLE_H:.2f} / {V.HAND_HOLE_M:.2f} / {V.HAND_HOLE_S:.2f} mm"
+    if getattr(V, "STYLE", "round") == "rect":
+        thick = V.BRANC_TOP_Z - V.CB_BOT_Z
+        figures = [["Length", mm(V.CASE_L, 1), "mm"], ["Width", mm(V.CASE_W, 1), "mm"],
+                   ["Thickness", mm(thick, 1), "mm"], ["Strap", mm(V.LUG_W, 0), "mm"]]
+        tables = {
+            "Case": [["Length × width", f"{V.CASE_L:.1f} × {V.CASE_W:.1f} mm"], ["Side bars (brancards)", f"{V.BRANC_W:.1f} mm, full length"],
+                     ["Strap width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}"], ["Total thickness", f"{thick:.2f} mm"],
+                     ["Crystal", f"Flat sapphire {V.CRYSTAL_W:.1f} × {V.CRYSTAL_L:.1f} × {V.CRYSTAL_T:.1f} mm, glued"],
+                     ["Dial opening", f"{V.OPEN_W:.1f} × {V.OPEN_L:.1f} mm"],
+                     ["Caseback", "4 × M1.2 screws, flat gasket"],
+                     ["Crown", f"{V.CROWN_D:.1f} mm beaded, cabochon"]],
+            "Movement interface": [["Movement", V.MOVEMENT], ["Movement Ø", f"{V.MOV_D:.2f} mm"],
+                     ["Movement height", f"{V.MOV_H:.2f} mm"], ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
+                     ["Stem axis", f"{abs(V.STEM_Z):.2f} mm below dial face (verify)"],
+                     ["Small seconds", f"at 6, {V.SEC_OFF:.2f} mm from centre (verify)"],
+                     ["Case bore", f"{V.MOV_BORE_D:.2f} mm"],
+                     ["Dial", f"{V.DIAL_W:.1f} × {V.DIAL_L:.1f} × {V.DIAL_T:.2f} mm"],
+                     ["Hand holes H / M / S", hands]],
+            "Stack-up (Z from dial-side face)": [
+                     ["Brancard top", zf(V.BRANC_TOP_Z)], ["Crystal / bezel top", zf(V.BEZEL_TOP_Z)],
+                     ["Crystal underside", zf(V.CRYSTAL_Z)], ["Hand posts top", zf(V.POST_TOP_Z)],
+                     ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)], ["Movement back", zf(-V.MOV_H)],
+                     ["Case bottom / shim", zf(V.CASE_BOT_Z)], ["Caseback outside", zf(V.CB_BOT_Z)]],
+        }
+        compare = {"Movement": V.MOVEMENT, "Date": "None", "Case size": f"{V.CASE_L:.1f} × {V.CASE_W:.1f} mm",
+                   "Thickness": f"{thick:.1f} mm", "Lug to lug": f"{V.CASE_L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",
+                   "Crystal": f"{V.CRYSTAL_W:.1f} × {V.CRYSTAL_L:.1f} × {V.CRYSTAL_T:.1f} mm sapphire",
+                   "Crown": f"{V.CROWN_D:.1f} mm", "Hand holes": hands.replace(" mm", "")}
+        return figures, tables, compare, thick
+    top = max(V.CRYSTAL_Z + V.CRYSTAL_T, V.BEZEL_TOP_Z)
+    thick = top - V.CB_BOT_Z
+    figures = [["Diameter", mm(V.CASE_D, 1), "mm"], ["Thickness", mm(thick, 1), "mm"],
+               ["Lug to lug", mm(V.L2L, 1), "mm"], ["Strap", mm(V.LUG_W, 0), "mm"]]
+    tables = {
+        "Case": [["Diameter", f"{V.CASE_D:.1f} mm"], ["Bezel ring", f"{2*V.BEZEL_R:.1f} mm, stepped"],
+                 ["Lug to lug", f"{V.L2L:.1f} mm"], ["Lug width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}"],
+                 ["Total thickness", f"{thick:.2f} mm"],
+                 ["Crystal", f"Flat sapphire {V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm"],
+                 ["Caseback", "4 × M1.4 screws, radial O-ring"],
+                 ["Crown", f"{V.CROWN_D:.1f} mm push-pull at 3"]],
+        "Movement interface": [["Movement", V.MOVEMENT], ["Movement Ø", f"{V.MOV_D:.2f} mm"],
+                 ["Movement height", f"{V.MOV_H:.2f} mm"],
+                 ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
+                 ["Stem axis", f"{abs(V.STEM_Z):.2f} mm below dial face"],
+                 ["Case bore", f"{V.MOV_BORE_D:.2f} mm"],
+                 [V.RING_NAME.capitalize(), f"Ø{V.MRING_ID:.2f} / Ø{V.MRING_OD:.2f} × {V.MRING_H:.2f} mm"],
+                 ["Dial", f"{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm" + (", day-date window" if V.HAS_DATE else ", no date")],
+                 ["Hand holes H / M / S", hands]],
+        "Stack-up (Z from dial-side face)": [
+                 ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)], ["Bezel top", zf(V.BEZEL_TOP_Z)],
+                 ["Crystal underside", zf(V.CRYSTAL_Z)], ["Seconds hand top ≈", zf(V.SEC_Z + V.HAND_T)],
+                 ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)],
+                 ["Movement back", zf(-V.MOV_H)], ["Caseback floor", zf(V.CB_FLOOR_Z)],
+                 ["Case bottom", zf(V.CASE_BOT_Z)], ["Caseback outside", zf(V.CB_BOT_Z)]],
+    }
+    compare = {"Movement": V.MOVEMENT, "Date": "Day-date at 3" if V.HAS_DATE else "None",
+               "Case size": f"Ø{V.CASE_D:.1f} mm", "Thickness": f"{thick:.1f} mm",
+               "Lug to lug": f"{V.L2L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",
+               "Crystal": f"Ø{V.CRYSTAL_D:.0f} × {V.CRYSTAL_T:.1f} mm sapphire",
+               "Crown": f"{V.CROWN_D:.1f} mm", "Hand holes": hands.replace(" mm", "")}
+    return figures, tables, compare, thick
 
 
 def build_entry(name):
@@ -62,12 +129,16 @@ def build_entry(name):
     pdf = cp(os.path.join(out, "FIELD38_drawings.pdf"), "drawings.pdf")
     subprocess.run(["pdftoppm", "-r", "120", "-png", os.path.join(dst, pdf), os.path.join(dst, "sheet")], check=True)
     sheets = sorted(os.path.basename(p) for p in glob.glob(os.path.join(dst, "sheet-*.png")))
-    sheet_titles = ["Case — general arrangement", "Assembly section & stack-up",
-                    f"Caseback, {V.RING_NAME}, crown & tube", "Dial artwork & dimensions", "Hands"]
+    sheet_titles = (["Case — general arrangement", "Assembly sections & stack-up", "Caseback, movement shim, crown",
+                     "Dial artwork & dimensions", "Hands"] if getattr(V, "STYLE", "round") == "rect" else
+                    ["Case — general arrangement", "Assembly section & stack-up",
+                     f"Caseback, {V.RING_NAME}, crown & tube", "Dial artwork & dimensions", "Hands"])
 
     # artwork
     dials = []
-    for c in ("black", "olive", "khaki"):
+    order = ["silver", "black", "olive", "khaki", "champagne"]
+    found = [os.path.basename(p)[len("dial_preview_"):-4] for p in glob.glob(os.path.join(out, "dial", "dial_preview_*.svg"))]
+    for c in sorted(found, key=lambda n: order.index(n) if n in order else 99):
         dials.append({"name": c.capitalize(), "src": cp(os.path.join(out, "dial", f"dial_preview_{c}.svg"), f"art/dial_{c}.svg")})
     art_files = [cp(os.path.join(out, "dial", "dial_print_layer1_primary_1to1.svg"), "art/dial_print_layer1_primary_1to1.svg"),
                  cp(os.path.join(out, "dial", "dial_print_layer2_secondary_1to1.svg"), "art/dial_print_layer2_secondary_1to1.svg"),
@@ -92,7 +163,8 @@ def build_entry(name):
                 p = os.path.join(r, fn)
                 z.write(p, os.path.join(vid, "out", os.path.relpath(p, out)))
         z.write(os.path.join(dst, "spec.txt"), os.path.join(vid, "spec.txt"))
-        for fn in ("params.py", "build.py", "drawings.py", "dial_art.py", "hand_art.py", "glb_export.py", "make_all.sh"):
+        for fn in ("params.py", "build.py", "drawings.py", "dial_art.py", "hand_art.py", "glb_export.py", "make_all.sh",
+                   "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py"):
             z.write(os.path.join(ROOT, fn), os.path.join(vid, "src", fn))
         z.write(os.path.join(ROOT, "variants", f"{name}.py"), os.path.join(vid, "src", "variants", f"{name}.py"))
 
@@ -100,8 +172,7 @@ def build_entry(name):
     if os.path.exists(thumb):
         cp(thumb, "thumb.png")
 
-    top = max(V.CRYSTAL_Z + V.CRYSTAL_T, V.BEZEL_TOP_Z)
-    thick = top - V.CB_BOT_Z
+    figures, tables, compare, thick = info(V)
     M = V.META
     def d(rel, label):
         return {"href": f"watches/{vid}/{rel}", "label": label, "size": size(os.path.join(dst, rel))}
@@ -111,37 +182,10 @@ def build_entry(name):
         "base": f"watches/{vid}/",
         "thumb": f"watches/{vid}/thumb.png" if os.path.exists(thumb) else None,
         "model_js": f"watches/{vid}/model.js",
-        "figures": [["Diameter", mm(V.CASE_D, 1), "mm"], ["Thickness", mm(thick, 1), "mm"],
-                    ["Lug to lug", mm(V.L2L, 1), "mm"], ["Strap", mm(V.LUG_W, 0), "mm"]],
+        "figures": figures,
         "thickness": round(thick, 2),
-        "tables": {
-            "Case": [["Diameter", f"{V.CASE_D:.1f} mm"], ["Bezel ring", f"{2*V.BEZEL_R:.1f} mm, stepped"],
-                     ["Lug to lug", f"{V.L2L:.1f} mm"], ["Lug width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}"],
-                     ["Total thickness", f"{thick:.2f} mm"],
-                     ["Crystal", f"Flat sapphire {V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm"],
-                     ["Caseback", "4 × M1.4 screws, radial O-ring"],
-                     ["Crown", f"{V.CROWN_D:.1f} mm push-pull at 3"]],
-            "Movement interface": [["Movement", V.MOVEMENT], ["Movement Ø", f"{V.MOV_D:.2f} mm"],
-                     ["Movement height", f"{V.MOV_H:.2f} mm"],
-                     ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
-                     ["Stem axis", f"{abs(V.STEM_Z):.2f} mm below dial face"],
-                     ["Case bore", f"{V.MOV_BORE_D:.2f} mm"],
-                     [V.RING_NAME.capitalize(), f"Ø{V.MRING_ID:.2f} / Ø{V.MRING_OD:.2f} × {V.MRING_H:.2f} mm"],
-                     ["Dial", f"{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm" + (", day-date window" if V.HAS_DATE else ", no date")],
-                     ["Hand holes H / M / S", f"{V.HAND_HOLE_H:.2f} / {V.HAND_HOLE_M:.2f} / {V.HAND_HOLE_S:.2f} mm"]],
-            "Stack-up (Z from dial-side face)": [
-                     ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)], ["Bezel top", zf(V.BEZEL_TOP_Z)],
-                     ["Crystal underside", zf(V.CRYSTAL_Z)], ["Seconds hand top ≈", zf(V.SEC_Z + V.HAND_T)],
-                     ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)],
-                     ["Movement back", zf(-V.MOV_H)], ["Caseback floor", zf(V.CB_FLOOR_Z)],
-                     ["Case bottom", zf(V.CASE_BOT_Z)], ["Caseback outside", zf(V.CB_BOT_Z)]],
-        },
-        "compare": {"Movement": V.MOVEMENT, "Date": "Day-date at 3" if V.HAS_DATE else "None",
-                    "Diameter": f"{V.CASE_D:.1f} mm", "Thickness": f"{thick:.1f} mm",
-                    "Lug to lug": f"{V.L2L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",
-                    "Crystal": f"{V.CRYSTAL_D:.0f} × {V.CRYSTAL_T:.1f} mm sapphire",
-                    "Crown": f"{V.CROWN_D:.1f} mm", "Hand holes": f"{V.HAND_HOLE_H:.2f}/{V.HAND_HOLE_M:.2f}/{V.HAND_HOLE_S:.2f}",
-                    "Revision": f"{M['rev']} · {M['date']}"},
+        "tables": tables,
+        "compare": {**compare, "Revision": f"{M['rev']} · {M['date']}"},
         "sheets": [{"src": f"watches/{vid}/{s}", "title": sheet_titles[i] if i < len(sheet_titles) else s}
                    for i, s in enumerate(sheets)],
         "dials": [{"name": x["name"], "src": f"watches/{vid}/{x['src']}"} for x in dials],

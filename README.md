@@ -6,6 +6,7 @@ Watch designs, drawings and build files. Each design is a parametric CAD model: 
 
 | Design | Movement | Thickness | Status |
 |---|---|---|---|
+| FORME 36 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 6.4 mm (36 × 27 mm rectangular) | Concept (Rev A) |
 | FIELD 38 · Miyota 9039 | Miyota 9039, automatic, no date | 8.7 mm | Current (Rev B) |
 | FIELD 38 · Seiko NH36 | Seiko NH36A, automatic, day-date | 11.8 mm | Superseded (Rev A) |
 
@@ -18,9 +19,10 @@ docs/      the website (GitHub Pages serves this folder)
   watches/<id>/         model, drawings (PDF + PNG), artwork, STL, STEP, spec, package zip
 source/    the CAD pipeline that generates everything in docs/
   variants/             one config file per design
-  build.py              case, caseback, ring, dial, hands -> STEP / STL / GLB
-  drawings.py           5-sheet A3 drawing set
-  dial_art.py, hand_art.py   dial print layers and hand profiles (SVG, DXF)
+  build.py              round case, caseback, ring, dial, hands -> STEP / STL / GLB
+  build_rect.py         rectangular (Tank-style) case with side bars, used when a variant sets STYLE = "rect"
+  drawings.py, drawings_rect.py   5-sheet A3 drawing sets (round / rectangular)
+  dial_art.py, hand_art.py, rect_art.py   dial print layers and hand profiles (SVG, DXF)
   make_all.sh           regenerate every variant
   make_site.py          copy outputs into docs/ and rewrite data/watches.js
 ```

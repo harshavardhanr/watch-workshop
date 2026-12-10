@@ -1,0 +1,128 @@
+FORME 36 / ETA 7001 — DESIGN SPEC AND BUILD PLAN
+Rev A · 10 December 2026 · Concept
+
+"FORME 36" is a working name and the dial wordmark is a placeholder. The design is Tank-inspired,
+not a copy: own dial, numerals, hands, crown and name, and no Cartier marks or signature details.
+
+
+1. DESIGN INTENT
+
+A rectangular dress watch in the spirit of the 1917 Tank. Two full-length side bars (brancards) run
+from lug tip to lug tip and frame the dial. A flat rectangular sapphire sits flush with the bezel ends,
+and the strap fits between the side bars. Hand-wound and thin.
+
+Headline numbers
+  Case                   36.0 x 27.0 mm (for reference: large Tank Louis Cartier is 33.7 x 25.5)
+  Thickness              6.4 mm, side bars to caseback (6.2 mm at the crystal)
+  Strap                  20 mm between the side bars
+  Crystal                flat sapphire 19.2 x 26.0 x 1.2 mm, R1.0 corners, glued
+  Dial opening           18.0 x 24.8 mm
+  Caseback               flat plate, 4 x M1.2 screws, flat gasket
+  Crown                  4.0 mm beaded, with a cabochon
+  Mass (316L, estimate)  case about 14 g + caseback about 4 g
+
+Why 36 x 27 and not 33.7 x 25.5: the 7001 is 23.3 mm across. At the large Tank's 25.5 mm width,
+the walls would be about 1 mm, which is too thin for the crown tube.
+
+
+2. MOVEMENT: ETA/PESEUX 7001
+
+  Hand-wound, 17 jewels, 21,600 vph, about 42-45 h reserve, small seconds at 6, no hacking.
+  Diameter               23.30 mm mounting diameter (some sources give 23.7 overall)   VERIFY
+  Height                 2.50 mm
+  Total height           3.74 mm incl. hand posts -> posts 1.24 mm above the dial-side face
+  Hand holes H/M/S       1.30 / 0.80 / 0.17 mm
+  Stem height            1.25 mm (Ranfft "T")   VERIFY reference face
+  Small seconds          at 6, 6.40 mm from centre assumed   VERIFY
+  Seconds pinion         about 0.4 mm above the plate, so a 0.4 mm dial needs no recess
+
+
+3. CASE ARCHITECTURE
+
+Back-loading:
+  - The body between the side bars carries the crystal pocket and the dial opening. The side bars are
+    fused to the body; their tops are rounded and stand 0.2 mm above the crystal.
+  - From the back: a 23.45 mm bore locates the movement, merged with a 19.1 x 25.7 mm pocket so the
+    rectangular dial can pass through. The dial is clamped on a 0.5 mm ledge at Z +0.40.
+  - A 0.20 mm movement shim sits between the caseback and the 7001's back rim, so tightening the
+    caseback clamps the movement against the dial ledge. Shims come in 0.10, 0.20 and 0.30 mm.
+  - Flat caseback with 4 x M1.2 screws in the side bars. A 0.6 mm flat gasket sits in a groove on the
+    caseback's inner face.
+  - The crown tube bore is 1.98 mm (press fit for a 2.00 tube), on the stem axis at Z -1.25.
+  - Spring-bar holes Ø0.90 are drilled through the side bars at +/-16.6 mm.
+
+Hand lengths are set by the case: a minute hand longer than the opening's 9.0 mm half-width would
+hit the case wall at 3 and 9. Minute 8.8, hour 5.9, seconds 2.35.
+
+Vertical stack (Z, mm)
+  Brancard top              +3.00
+  Crystal / bezel top       +2.80
+  Crystal underside         +1.60
+  Hand posts top            +1.24   (0.36 clearance)
+  Dial face                 +0.40
+  Movement dial-side face    0.00
+  Stem axis                 -1.25   VERIFY
+  Movement back             -2.50
+  Case bottom / shim        -2.70
+  Caseback outside          -3.40
+  Total                      6.40
+
+
+4. VERIFY BEFORE THE FIRST PRINT
+
+  [ ] Stem height and its reference face: this sets the crown tube position.
+  [ ] Small seconds offset (6.40 assumed): print the dial 1:1 on paper and lay it on the movement.
+  [ ] Movement diameter at the dial side (23.3 vs 23.7 quoted): the bore is 23.45.
+  [ ] Back rim of the movement: the shim must bear on the plate rim, not on a bridge or the balance cock.
+  [ ] Hand heights once fitted: crystal clearance with a depth gauge.
+
+
+5. PARTS LIST
+
+Make
+  Case                     SLA resin (proto) -> 316L CNC / 5-axis     case.step / .stl
+  Caseback                 SLA resin (proto) -> 316L                  caseback.step / .stl
+  Movement shim            resin or brass shim stock                  movement_shim*.stl
+  Dial                     19.0 x 25.6 x 0.4 brass, printed           dial SVGs + dial_blank.step
+  Hands                    sword, blued steel                         hands_profiles.dxf / .svg
+
+Buy
+  ETA/Peseux 7001 (Swiss resellers or eBay; ETA's own supply to small brands is limited)
+  Crown 4.0 mm with cabochon, threaded for the 7001 stem; tube 2.00 mm
+  Flat rectangular sapphire 19.2 x 26.0 x 1.2 mm, R1.0, inner AR (custom-cut; glass for the prototype)
+  UV crystal adhesive
+  Flat gasket sheet 0.25 mm (NBR or PTFE), cut to the groove
+  4 x M1.2 x 2.5 mm screws
+  2 x 20 mm spring bars, Ø1.5 with 0.8 tips
+  20 mm leather strap, tapering to 16 at the buckle
+
+
+6. PROTOTYPE (3D PRINT)
+
+Resin SLA at 25 microns. Print the case face down, so the crystal pocket and brancard tops get the best
+surface and supports go inside. For the first build, use a mineral glass cut to size or a laser-cut
+acrylic crystal. Glue it in once the hands are checked.
+
+
+7. PRODUCTION
+
+Rectangular cases are milled, not turned: a 5-axis mill or wire-EDM plus milling. Send case.step,
+caseback.step and the drawing PDF. Critical: bore-to-opening alignment (0.02), stem axis height (±0.03),
+crystal pocket flatness. Finish: polished brancard tops and bezel ends, brushed flanks.
+
+
+8. DIAL AND HANDS
+
+The dial has a railroad minute track around the edge, serif 12, 3 and 9 (Cardo, SIL OFL), batons for the
+other hours, and a small-seconds sub-dial at 6. Colourways: silver, black, champagne.
+Hands: sword-shaped, blued steel. Hour 5.90, minute 8.80, seconds 2.35 with a 0.70 tail.
+
+
+9. ASSEMBLY
+
+  1. Press in the crown tube. Glue the crystal (UV adhesive), keeping adhesive out of the dial area.
+  2. Fit the dial to the 7001 (feet or dial dots). Fit the hands at 12, checking clearance at 3 and 9.
+  3. Remove the stem. Drop the movement in from the back, dial down. Refit the stem and cut it so the
+     crown sits 0.3 mm off the case.
+  4. Shim, gasket, caseback, then the 4 screws, tightened evenly.
+  5. Wind it fully, check it runs, and check that nothing touches the crystal.

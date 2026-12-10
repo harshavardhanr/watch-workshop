@@ -1,0 +1,71 @@
+"""FORME 36 — rectangular, Tank-inspired dress watch around the ETA/Peseux 7001 (hand-wound, small seconds)."""
+STYLE        = "rect"
+MOVEMENT     = "ETA/Peseux 7001"
+
+# ---------------- Movement: ETA 7001 ----------------
+MOV_D        = 23.30   # mounting diameter (Ranfft Dm); overall quoted 23.7 — VERIFY where the extra sits
+MOV_BORE_D   = 23.45
+MOV_H        = 2.50
+POST_TOP_Z   = 3.74 - MOV_H    # total height 3.74 incl. hand posts -> 1.24 above plate
+STEM_Z       = -1.25   # Ranfft "stem height (T) 1.25" — VERIFY reference face on the movement
+SEC_OFF      = 6.40    # small seconds at 6: centre distance — VERIFY on the movement before ordering dials
+
+# ---------------- Case (plan) ----------------
+CASE_L       = 36.00   # lug tip to lug tip (brancards)
+CASE_W       = 27.00   # across the brancards
+BRANC_W      = 3.50    # each brancard (side bar) width
+LUG_W        = CASE_W - 2 * BRANC_W        # 20 mm strap between the brancards
+BODY_HALF_L  = 14.50   # body between the brancards ends here (bezel ends)
+BAR_Y        = 16.60   # spring bar position
+BAR_HOLE_D   = 0.90
+
+# ---------------- Heights (Z0 = dial-side face of the 7001 main plate) ----------------
+DIAL_T       = 0.40    # 7001 seconds pinion sits ~0.4 above the plate: a 0.4 dial is flush
+HOUR_Z, MIN_Z, SEC_Z = 0.50, 0.92, 0.50   # hand-plate seats (estimates, H2 hand fitting)
+HAND_T       = 0.20
+HAND_CLEARANCE = 0.36
+CRYSTAL_T    = 1.20    # flat rectangular sapphire, glued
+CRYSTAL_Z    = round(POST_TOP_Z + HAND_CLEARANCE, 2)   # 1.60
+BEZEL_TOP_Z  = CRYSTAL_Z + CRYSTAL_T                   # 2.80, crystal flush with the bezel ends
+BRANC_TOP_Z  = BEZEL_TOP_Z + 0.20                       # brancards stand 0.2 proud
+SHIM_T       = 0.20    # movement shim between caseback and movement rim
+CASE_BOT_Z   = -MOV_H - SHIM_T                          # -2.70
+CB_T         = 0.70
+CB_BOT_Z     = CASE_BOT_Z - CB_T                        # -3.40
+
+# ---------------- Openings ----------------
+CRYSTAL_W, CRYSTAL_L, CRYSTAL_R = 19.20, 26.00, 1.00
+DIAL_W, DIAL_L, DIAL_R = 19.00, 25.60, 1.00
+OPEN_W, OPEN_L, OPEN_R = 18.00, 24.80, 0.80            # visible dial (rehaut opening)
+DIAL_HOLE_D  = 1.90
+SEC_HOLE_D   = 1.00
+
+# ---------------- Hands (ETA 7001: 130/80/17) ----------------
+HAND_HOLE_H, HAND_HOLE_M, HAND_HOLE_S = 1.30, 0.80, 0.17
+HOUR_LEN, MIN_LEN, SEC_LEN, SEC_TAIL = 5.90, 8.80, 2.35, 0.70   # minute hand must stay inside the 9.0 half-width at 3/9
+
+# ---------------- Crown, tube, caseback ----------------
+TUBE_BORE_D  = 1.98    # press fit for a 2.00 tube
+CROWN_D, CROWN_T, CROWN_GAP = 4.00, 2.40, 0.30
+CABOCHON_D   = 2.20
+CB_SCREW_PTS = [(sx * 11.90, sy * 14.70) for sx in (1, -1) for sy in (1, -1)]
+SCREW_TAP_D, SCREW_CLR_D, SCREW_HEAD_D, SCREW_CB_DEPTH = 0.95, 1.30, 1.80, 0.30   # M1.2
+GASKET_IN_X, GASKET_IN_Y, GASKET_W, GASKET_DEPTH = 12.00, 13.20, 0.60, 0.15
+
+# ---------------- Variant identity / site ----------------
+VARIANT_ID   = "forme36-7001"
+TITLE        = "FORME 36 / ETA 7001"
+RING_NAME    = "movement shim"
+MOVEMENT_DUMMY = "movement_eta7001_dummy"
+SPEC_FILE    = "forme36_7001_spec.txt"
+HAS_DATE     = False
+META = {
+    "id": VARIANT_ID, "name": "FORME 36", "variant": "ETA 7001", "rev": "Rev A", "date": "2026-12-10",
+    "status": "Concept", "tagline": "Rectangular, Tank-inspired dress watch. Hand-wound, 6.4 mm thick.",
+    "movement_line": "ETA/Peseux 7001 · hand-wound · 21,600 vph · about 42 h · small seconds at 6",
+    "changes": "New design: 36 × 27 mm rectangular case with full-length side bars, slightly larger than a large Tank so the 23.3 mm movement fits.",
+}
+
+# shared-module compatibility (round-dial names used by dial_art imports)
+DIAL_D, DIAL_OPEN_D = DIAL_L, OPEN_L
+WIN_CX, WIN_W, WIN_H = 0.0, 0.0, 0.0

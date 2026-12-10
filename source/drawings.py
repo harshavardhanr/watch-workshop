@@ -49,6 +49,33 @@ def hlr(obj, view_dir, x_dir):
     return vis, hid
 
 
+def chain_edges(w, proj):
+    """Ordered polyline for a wire: each edge sampled, flipped when needed to follow on."""
+    segs = []
+    for e in w.Edges():
+        k = 2 if e.geomType() == "LINE" else 24
+        segs.append([proj(p) for p in (e.positionAt(t) for t in np.linspace(0, 1, k))])
+    if not segs:
+        return np.zeros((0, 2))
+    pts = list(segs[0])
+    rest = segs[1:]
+    if rest:
+        d = lambda a, b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
+        s0 = segs[0]
+        # orient the first segment so that it leads into one of the others
+        best_end = min(min(d(s0[-1], r[0]), d(s0[-1], r[-1])) for r in rest)
+        best_start = min(min(d(s0[0], r[0]), d(s0[0], r[-1])) for r in rest)
+        if best_start < best_end:
+            pts = pts[::-1]
+    while rest:
+        end = pts[-1]
+        i, flip = min(((i, f) for i in range(len(rest)) for f in (False, True)),
+                      key=lambda t: (lambda s: (s[0] - end[0]) ** 2 + (s[1] - end[1]) ** 2)(rest[t[0]][-1] if t[1] else rest[t[0]][0]))
+        s = rest.pop(i)
+        pts += (s[::-1] if flip else s)[1:]
+    return np.array(pts)
+
+
 def section_xz(obj, y=0.0):
     """Cross-section faces of obj on the plane Y=y, returned as lists of (x,z) rings."""
     shape = obj.val() if isinstance(obj, cq.Workplane) else obj
@@ -59,11 +86,7 @@ def section_xz(obj, y=0.0):
     rings = []
     for f in sec.Faces():
         for w in [f.outerWire()] + f.innerWires():
-            pts = []
-            for e in w.Edges():
-                k = 2 if e.geomType() == "LINE" else 24
-                pts += [(p.x, p.z) for p in (e.positionAt(t) for t in np.linspace(0, 1, k))]
-            rings.append(np.array(pts))
+            rings.append(chain_edges(w, lambda p: (p.x, p.z)))
     return sec, rings
 
 
@@ -79,7 +102,7 @@ def sheet(title, number, scale_note):
     ax.text(293, 29, title, fontsize=9)
     ax.text(293, 22, f"Sheet {number}   ·   {scale_note}   ·   units mm", fontsize=7)
     ax.text(293, 16, "Third-angle projection · general tol. ±0.05 unless noted", fontsize=6.5)
-    ax.text(293, 12.5, "Rev A · 2026-12-09 · Harsha Vardhan", fontsize=6.5, color="#555")
+    ax.text(293, 12.5, f"{META['rev']} · {META['date']} · Harsha Vardhan", fontsize=6.5, color="#555")
     return fig, ax
 
 
