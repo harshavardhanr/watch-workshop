@@ -8,7 +8,6 @@ Watch designs, drawings and build files. Each design is a parametric CAD model: 
 |---|---|---|---|
 | FORME 36 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 6.4 mm (36 × 27 mm rectangular) | Concept (Rev A) |
 | FIELD 38 · Miyota 9039 | Miyota 9039, automatic, no date | 8.7 mm | Current (Rev B) |
-| FIELD 38 · Seiko NH36 | Seiko NH36A, automatic, day-date | 11.8 mm | Superseded (Rev A) |
 
 ## Layout
 

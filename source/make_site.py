@@ -15,7 +15,8 @@ SITE_META = {
     "intro": "Watch designs, drawings and build files. Each design is a parametric CAD model: "
              "3D-print the prototype, then CNC the case in steel.",
 }
-ORDER = ["forme36_7001", "field38_9039", "field38_nh36"]   # catalogue order; new variants not listed go first
+ORDER = ["forme36_7001", "field38_9039"]   # catalogue order; new variants not listed go first
+HIDDEN = {"field38_nh36"}   # kept in source/variants but not shown on the site
 
 
 def size(p):
@@ -33,7 +34,7 @@ def zf(v):
 
 def variant_names():
     names = [os.path.basename(p)[:-3] for p in glob.glob(os.path.join(ROOT, "variants", "*.py"))
-             if not p.endswith("__init__.py")]
+             if not p.endswith("__init__.py") and os.path.basename(p)[:-3] not in HIDDEN]
     return sorted(names, key=lambda n: (ORDER.index(n) if n in ORDER else -1, n))
 
 
