@@ -183,7 +183,7 @@ const longDate = d => {const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?
 const owner = D.site.owner||'';
 document.title = D.site.title;
 $('#siteTitle').textContent = D.site.title;
-$('#mastBy').textContent = `Watch designs by ${owner}`;
+$('#mastBy').textContent = 'Explorations in AI-assisted horology';
 $('#foot').innerHTML = `<a class="brand" href="#">${esc(D.site.title)}</a>
   <nav aria-label="Footer">${W.map(w=>`<a href="#${esc(w.id)}">${esc(w.name)}</a>`).join('')}<a href="#compare">The numbers</a></nav>
   <p>${W.length} design${W.length===1?'':'s'} by ${esc(owner)}. Every model is parametric: each file here is regenerated from the source in its package.</p>`;
