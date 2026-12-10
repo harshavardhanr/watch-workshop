@@ -133,7 +133,6 @@ META = {
 }
 
 # ------------------------------------------------------------------ movement story (site)
-MOVEMENT_MODEL = "miyota9039"
 MOVEMENT_INFO = {
     "name": "Miyota 9039",
     "maker": "Miyota, part of Citizen Watch Co. · Japan",
@@ -158,7 +157,6 @@ MOVEMENT_INFO = {
         ["Crown positions", "2 (wind, set)"],
     ],
     "used_by": "Baltic, Traska, Aquascaphe and many other independent brands.",
-    "model_note": "Illustrative model: the real layout of bridges and wheels differs. Hide the rotor to see the winding wheels.",
     "sources": [
         ["Miyota: Caliber 90 series", "https://miyotamovement.com/cal90series/"],
         ["Caliber Corner: Miyota 9039", "https://calibercorner.com/miyota-caliber-9039/"],

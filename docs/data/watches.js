@@ -17,7 +17,6 @@ window.WORKSHOP = {
    "base": "watches/forme36-7001/",
    "thumb": "watches/forme36-7001/thumb.png",
    "model_js": "watches/forme36-7001/model.js",
-   "movement_js": "watches/forme36-7001/movement.js",
    "movement": {
     "name": "ETA/Peseux 7001",
     "maker": "Peseux, then ETA (Swatch Group) · Switzerland",
@@ -61,7 +60,6 @@ window.WORKSHOP = {
      ]
     ],
     "used_by": "Omega (cal. 651), Nomos, Tissot, Longines, Baume & Mercier, Stowa and others over five decades.",
-    "model_note": "Illustrative model: the real bridge shapes differ. The large ratchet wheel and crown wheel are the 7001's signature from the back.",
     "sources": [
      [
       "Monochrome: History of the ETA/Peseux 7001",
@@ -344,11 +342,6 @@ window.WORKSHOP = {
        "href": "watches/forme36-7001/model.glb",
        "label": "assembly preview (GLB)",
        "size": "1.9 MB"
-      },
-      {
-       "href": "watches/forme36-7001/movement.glb",
-       "label": "movement, illustrative (GLB)",
-       "size": "1.1 MB"
       }
      ]
     },
@@ -383,7 +376,7 @@ window.WORKSHOP = {
       {
        "href": "watches/forme36-7001/forme36-7001_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "5.1 MB"
+       "size": "4.7 MB"
       }
      ]
     }
@@ -402,7 +395,6 @@ window.WORKSHOP = {
    "base": "watches/field38-9039/",
    "thumb": "watches/field38-9039/thumb.png",
    "model_js": "watches/field38-9039/model.js",
-   "movement_js": "watches/field38-9039/movement.js",
    "movement": {
     "name": "Miyota 9039",
     "maker": "Miyota, part of Citizen Watch Co. · Japan",
@@ -446,7 +438,6 @@ window.WORKSHOP = {
      ]
     ],
     "used_by": "Baltic, Traska, Aquascaphe and many other independent brands.",
-    "model_note": "Illustrative model: the real layout of bridges and wheels differs. Hide the rotor to see the winding wheels.",
     "sources": [
      [
       "Miyota: Caliber 90 series",
@@ -733,11 +724,6 @@ window.WORKSHOP = {
        "href": "watches/field38-9039/model.glb",
        "label": "assembly preview (GLB)",
        "size": "2.9 MB"
-      },
-      {
-       "href": "watches/field38-9039/movement.glb",
-       "label": "movement, illustrative (GLB)",
-       "size": "1.5 MB"
       }
      ]
     },
@@ -772,7 +758,7 @@ window.WORKSHOP = {
       {
        "href": "watches/field38-9039/field38-9039_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "9.2 MB"
+       "size": "8.6 MB"
       }
      ]
     }

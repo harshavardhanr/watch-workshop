@@ -76,7 +76,6 @@ DIAL_D, DIAL_OPEN_D = DIAL_L, OPEN_L
 WIN_CX, WIN_W, WIN_H = 0.0, 0.0, 0.0
 
 # ------------------------------------------------------------------ movement story (site)
-MOVEMENT_MODEL = "eta7001"
 MOVEMENT_INFO = {
     "name": "ETA/Peseux 7001",
     "maker": "Peseux, then ETA (Swatch Group) · Switzerland",
@@ -101,7 +100,6 @@ MOVEMENT_INFO = {
         ["Lift angle", "50°"],
     ],
     "used_by": "Omega (cal. 651), Nomos, Tissot, Longines, Baume & Mercier, Stowa and others over five decades.",
-    "model_note": "Illustrative model: the real bridge shapes differ. The large ratchet wheel and crown wheel are the 7001's signature from the back.",
     "sources": [
         ["Monochrome: History of the ETA/Peseux 7001", "https://monochrome-watches.com/in-depth-history-eta-peseux-7001-hand-wound-classic-movement-technical-review/"],
         ["Worn & Wound: Caliber spec, Peseux/ETA 7001", "https://wornandwound.com/caliber-spec-peseuxeta-7001/"],

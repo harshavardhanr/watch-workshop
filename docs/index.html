@@ -118,11 +118,10 @@ thead th{font:400 22px/1.2 "Playfair Display",serif;border-bottom:1px solid var(
 .sec>h2{font-size:clamp(32px,3.6vw,44px);margin:6px 0 22px}
 .lede{font:400 19px/1.65 "Playfair Display",Georgia,serif;max-width:40em;margin:0}
 .note{color:var(--mute);font-size:14px;max-width:62ch}
-.mov{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.mov{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:860px){.mov{grid-template-columns:1fr}}
-.mview{height:auto;aspect-ratio:1/1;min-height:300px}
 .movtext p{font:400 18px/1.65 "Playfair Display",Georgia,serif;margin:0 0 16px}
-.facts{margin-top:22px;border-top:1px solid var(--ink)}
+.facts{border-top:1px solid var(--ink)}
 .facts td:first-child{font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:14px;white-space:nowrap}
 .facts td+td{text-align:right;padding-right:0}
 .srcs{margin-top:22px}
@@ -240,14 +239,11 @@ function movementHTML(w){
   const m=w.movement;
   return `<section class="sec" id="movement"><div class="kicker">The movement</div><h2>${esc(m.name)}</h2>
     <div class="mov">
-      <div>
-        <div class="view mview" id="mview">${w.movement_js?'<div class="vmsg" id="mmsg">Loading movement…</div>':'<div class="vmsg">No movement model yet</div>'}<div class="hint">Drag to orbit · scroll or pinch to zoom</div></div>
-        <div class="bar">${m.name.includes('Miyota')?'<button id="mRotor" aria-pressed="false">Hide rotor</button>':''}<button id="mFlip" aria-pressed="false">Dial side</button><button id="mReset">Reset</button></div>
-        <p class="cap">${esc(m.model_note||'')}</p>
-      </div>
       <div class="movtext">
         <div class="by" style="margin-bottom:18px">${esc(m.maker)}</div>
         ${m.story.map(p=>`<p>${esc(p)}</p>`).join('')}
+      </div>
+      <div>
         <table class="facts"><tbody>${m.facts.map(f=>`<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td></tr>`).join('')}</tbody></table>
         ${m.used_by?`<p class="note" style="margin-top:18px"><span class="kicker" style="color:var(--ink);margin-right:8px">Found in</span>${esc(m.used_by)}</p>`:''}
         ${m.sources&&m.sources.length?`<div class="srcs"><span class="kicker">Sources</span><ul>${m.sources.map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul></div>`:''}
@@ -256,7 +252,7 @@ function movementHTML(w){
   </section>`;
 }
 
-let viewer = null, mviewer = null;
+let viewer = null;
 function detail(w){
   $('#topnav').innerHTML = navHome(w.id);
   app.innerHTML = `
@@ -313,7 +309,6 @@ function detail(w){
   lb.onkeydown=e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)};
   lb.onclick=e=>{if(e.target===lb)lb.close()};
   startViewer(w);
-  if(w.movement) startMovementViewer(w);
 }
 
 // ---------------------------------------------------------------- 3D viewer
@@ -337,38 +332,7 @@ function loadJS(src,key){
 }
 const loadModelJS=w=>loadJS(w.model_js,w.id);
 
-async function startMovementViewer(w){
-  if(mviewer){mviewer.dispose();mviewer=null}
-  const view=$('#mview'),msg=$('#mmsg');
-  if(!view||!w.movement_js) return;
-  try{
-    const [{THREE,OrbitControls,GLTFLoader,RoomEnvironment},b64]=await Promise.all([three(),loadJS(w.movement_js,w.id+'/movement')]);
-    if(!document.body.contains(view)) return;
-    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-    renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.0;
-    view.appendChild(renderer.domElement);
-    const scene=new THREE.Scene();
-    scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
-    const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(30,60,40);scene.add(key);
-    const cam=new THREE.PerspectiveCamera(30,1,0.5,1000);
-    const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
-    const home=()=>{cam.position.set(18,42,28);ctl.target.set(0,1,0);ctl.update()};home();
-    const parts={};const root=new THREE.Group();scene.add(root);
-    const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-    new GLTFLoader().parse(bin.buffer,'',g=>{g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.material.side=THREE.DoubleSide}});root.add(g.scene);msg&&msg.remove()},
-      e=>{if(msg)msg.textContent='Movement failed to load: '+e.message});
-    const tog=(id,fn)=>{const bt=$('#'+id);if(!bt)return;bt.onclick=()=>{const on=bt.getAttribute('aria-pressed')!=='true';bt.setAttribute('aria-pressed',on);fn(on)}};
-    tog('mRotor',on=>{for(const n in parts)if(n.startsWith('rotor'))parts[n].visible=!on});
-    tog('mFlip',on=>{root.rotation.x=on?Math.PI:0;home()});
-    $('#mReset').onclick=()=>home();
-    const size=()=>{const W_=view.clientWidth,H_=view.clientHeight;if(!W_)return;renderer.setSize(W_,H_,false);cam.aspect=W_/H_;cam.updateProjectionMatrix()};
-    const ro=new ResizeObserver(size);ro.observe(view);size();
-    renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam)});
-    mviewer={dispose(){renderer.setAnimationLoop(null);ro.disconnect();renderer.dispose()}};
-    window.__mready=()=>Object.keys(parts).length;
-  }catch(e){if(msg)msg.textContent='3D view unavailable: '+e.message}
-}
+
 async function startViewer(w){
   if(viewer){viewer.dispose();viewer=null}
   const view=$('#view'),msg=$('#vmsg');
@@ -413,7 +377,6 @@ async function startViewer(w){
 function route(){
   const id=location.hash.slice(1);
   if(viewer){viewer.dispose();viewer=null}
-  if(mviewer){mviewer.dispose();mviewer=null}
   const w=W.find(x=>x.id===id);
   if(w){detail(w);window.scrollTo(0,0)}
   else{home();if(id==='compare')$('#cmp').scrollIntoView();else window.scrollTo(0,0)}
