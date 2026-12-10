@@ -13,7 +13,7 @@ window.WORKSHOP = {
    "status": "Concept",
    "tagline": "Rectangular, Tank-inspired dress watch. Hand-wound, 6.4 mm thick.",
    "movement_line": "ETA/Peseux 7001 · hand-wound · 21,600 vph · about 42 h · small seconds at 6",
-   "changes": "New design: 36 × 27 mm rectangular case with full-length side bars, slightly larger than a large Tank so the 23.3 mm movement fits.",
+   "changes": "New design: 38 × 27 mm rectangular case with full-length side bars, slightly larger than a large Tank so the 23.3 mm movement fits.",
    "base": "watches/forme36-7001/",
    "thumb": "watches/forme36-7001/thumb.png",
    "model_js": "watches/forme36-7001/model.js",
@@ -84,7 +84,7 @@ window.WORKSHOP = {
    "figures": [
     [
      "Length",
-     "36",
+     "38",
      "mm"
     ],
     [
@@ -108,7 +108,7 @@ window.WORKSHOP = {
     "Case": [
      [
       "Length × width",
-      "36.0 × 27.0 mm"
+      "38.0 × 27.0 mm"
      ],
      [
       "Side bars (brancards)",
@@ -219,9 +219,9 @@ window.WORKSHOP = {
    "compare": {
     "Movement": "ETA/Peseux 7001",
     "Date": "None",
-    "Case size": "36.0 × 27.0 mm",
+    "Case size": "38.0 × 27.0 mm",
     "Thickness": "6.4 mm",
-    "Lug to lug": "36.0 mm",
+    "Lug to lug": "38.0 mm",
     "Lug width": "20 mm",
     "Crystal": "19.2 × 26.0 × 1.2 mm sapphire",
     "Crown": "4.0 mm",
@@ -265,7 +265,7 @@ window.WORKSHOP = {
     }
    ],
    "hands": "watches/forme36-7001/art/hands_profiles_1to1.svg",
-   "spec": "FORME 36 / ETA 7001 — DESIGN SPEC AND BUILD PLAN\nRev A · 10 December 2026 · Concept\n\n\"FORME 36\" is a working name and the dial wordmark is a placeholder. The design is Tank-inspired,\nnot a copy: own dial, numerals, hands, crown and name, and no Cartier marks or signature details.\n\n\n1. DESIGN INTENT\n\nA rectangular dress watch in the spirit of the 1917 Tank. Two full-length side bars (brancards) run\nfrom lug tip to lug tip and frame the dial. A flat rectangular sapphire sits flush with the bezel ends,\nand the strap fits between the side bars. Hand-wound and thin.\n\nHeadline numbers\n  Case                   36.0 x 27.0 mm (for reference: large Tank Louis Cartier is 33.7 x 25.5)\n  Thickness              6.4 mm, side bars to caseback (6.2 mm at the crystal)\n  Strap                  20 mm between the side bars\n  Crystal                flat sapphire 19.2 x 26.0 x 1.2 mm, R1.0 corners, glued\n  Dial opening           18.0 x 24.8 mm\n  Caseback               plain rectangular plate, flush in a recess, 4 x M1.0 screws, die-cut gasket\n  Crown                  4.0 mm beaded, with a cabochon\n  Mass (316L, estimate)  case about 14 g + caseback about 4 g\n\nWhy 36 x 27 and not 33.7 x 25.5: the 7001 is 23.3 mm across. At the large Tank's 25.5 mm width,\nthe walls would be about 1 mm, which is too thin for the crown tube.\n\n\n2. MOVEMENT: ETA/PESEUX 7001\n\n  Hand-wound, 17 jewels, 21,600 vph, about 42-45 h reserve, small seconds at 6, no hacking.\n  Diameter               23.30 mm mounting diameter (some sources give 23.7 overall)   VERIFY\n  Height                 2.50 mm\n  Total height           3.74 mm incl. hand posts -> posts 1.24 mm above the dial-side face\n  Hand holes H/M/S       1.30 / 0.80 / 0.17 mm\n  Stem height            1.25 mm (Ranfft \"T\")   VERIFY reference face\n  Small seconds          at 6, 6.40 mm from centre assumed   VERIFY\n  Seconds pinion         about 0.4 mm above the plate, so a 0.4 mm dial needs no recess\n\n\n3. CASE ARCHITECTURE\n\nBack-loading:\n  - The body between the side bars carries the crystal pocket and the dial opening. The side bars are\n    fused to the body; their tops are rounded and stand 0.2 mm above the crystal.\n  - From the back: a 23.45 mm bore locates the movement, merged with a 19.1 x 25.7 mm pocket so the\n    rectangular dial can pass through. The dial is clamped on a 0.5 mm ledge at Z +0.40.\n  - A 0.20 mm movement shim sits between the caseback and the 7001's back rim, so tightening the\n    caseback clamps the movement against the dial ledge. Shims come in 0.10, 0.20 and 0.30 mm.\n  - The caseback is a plain 24.5 x 27.9 mm rounded rectangle, 0.7 mm thick. It sits flush in a 0.85 mm\n    recess in the case bottom, so nothing protrudes. Four M1.0 screws pass through the plate, inside\n    its edge, into the recess floor. A die-cut flat gasket (0.20 mm sheet) under the plate seals\n    around the movement opening.\n  - The crown tube bore is 1.98 mm (press fit for a 2.00 tube), on the stem axis at Z -1.25.\n  - The side bars are a stadium in side view: straight, with full half-round ends (radius 3.2 = half\n    the bar height), symmetric top to bottom, and every edge rounded R1.0.\n  - Spring-bar holes Ø0.90 are drilled through the side bars at +/-16.6 mm, centred on the bar height.\n\nHand lengths are set by the case: a minute hand longer than the opening's 9.0 mm half-width would\nhit the case wall at 3 and 9. Minute 8.8, hour 5.9, seconds 2.35.\n\nVertical stack (Z, mm)\n  Brancard top              +3.00\n  Crystal / bezel top       +2.80\n  Crystal underside         +1.60\n  Hand posts top            +1.24   (0.36 clearance)\n  Dial face                 +0.40\n  Movement dial-side face    0.00\n  Stem axis                 -1.25   VERIFY\n  Movement back             -2.50\n  Recess floor (gasket)     -2.55\n  Caseback inner face       -2.70   (shim between this and the movement)\n  Caseback / case bottom    -3.40   (flush)\n  Total                      6.40\n\n\n4. VERIFY BEFORE THE FIRST PRINT\n\n  [ ] Stem height and its reference face: this sets the crown tube position.\n  [ ] Small seconds offset (6.40 assumed): print the dial 1:1 on paper and lay it on the movement.\n  [ ] Movement diameter at the dial side (23.3 vs 23.7 quoted): the bore is 23.45.\n  [ ] Back rim of the movement: the shim must bear on the plate rim, not on a bridge or the balance cock.\n  [ ] Hand heights once fitted: crystal clearance with a depth gauge.\n\n\n5. PARTS LIST\n\nMake\n  Case                     SLA resin (proto) -> 316L CNC / 5-axis     case.step / .stl\n  Caseback                 SLA resin (proto) -> 316L                  caseback.step / .stl\n  Movement shim            resin or brass shim stock                  movement_shim*.stl\n  Dial                     19.0 x 25.6 x 0.4 brass, printed           dial SVGs + dial_blank.step\n  Hands                    sword, blued steel                         hands_profiles.dxf / .svg\n\nBuy\n  ETA/Peseux 7001 (Swiss resellers or eBay; ETA's own supply to small brands is limited)\n  Crown 4.0 mm with cabochon, threaded for the 7001 stem; tube 2.00 mm\n  Flat rectangular sapphire 19.2 x 26.0 x 1.2 mm, R1.0, inner AR (custom-cut; glass for the prototype)\n  UV crystal adhesive\n  Flat gasket sheet 0.20 mm (NBR or PTFE), die-cut to caseback_gasket.step\n  4 x M1.0 x 2.0 mm screws\n  2 x 20 mm spring bars, Ø1.5 with 0.8 tips\n  20 mm leather strap, tapering to 16 at the buckle\n\n\n6. PROTOTYPE (3D PRINT)\n\nResin SLA at 25 microns. Print the case face down, so the crystal pocket and brancard tops get the best\nsurface and supports go inside. For the first build, use a mineral glass cut to size or a laser-cut\nacrylic crystal. Glue it in once the hands are checked.\n\n\n7. PRODUCTION\n\nRectangular cases are milled, not turned: a 5-axis mill or wire-EDM plus milling. Send case.step,\ncaseback.step and the drawing PDF. Critical: bore-to-opening alignment (0.02), stem axis height (±0.03),\ncrystal pocket flatness. Finish: polished brancard tops and bezel ends, brushed flanks.\n\n\n8. DIAL AND HANDS\n\nThe dial has a railroad minute track around the edge, serif 12, 3 and 9 (Cardo, SIL OFL), batons for the\nother hours, and a small-seconds sub-dial at 6. Colourways: silver, black, champagne.\nHands: sword-shaped, blued steel. Hour 5.90, minute 8.80, seconds 2.35 with a 0.70 tail.\n\n\n9. ASSEMBLY\n\n  1. Press in the crown tube. Glue the crystal (UV adhesive), keeping adhesive out of the dial area.\n  2. Fit the dial to the 7001 (feet or dial dots). Fit the hands at 12, checking clearance at 3 and 9.\n  3. Remove the stem. Drop the movement in from the back, dial down. Refit the stem and cut it so the\n     crown sits 0.3 mm off the case.\n  4. Shim, gasket, then the caseback into its recess, and the 4 screws tightened evenly.\n  5. Wind it fully, check it runs, and check that nothing touches the crystal.\n",
+   "spec": "FORME 36 / ETA 7001 — DESIGN SPEC AND BUILD PLAN\nRev A · 10 December 2026 · Concept\n\n\"FORME 36\" is a working name and the dial wordmark is a placeholder. The design is Tank-inspired,\nnot a copy: own dial, numerals, hands, crown and name, and no Cartier marks or signature details.\n\n\n1. DESIGN INTENT\n\nA rectangular dress watch in the spirit of the 1917 Tank. Two full-length side bars (brancards) run\nfrom lug tip to lug tip and frame the dial. A flat rectangular sapphire sits flush with the bezel ends,\nand the strap fits between the side bars. Hand-wound and thin.\n\nHeadline numbers\n  Case                   38.0 x 27.0 mm (for reference: large Tank Louis Cartier is 33.7 x 25.5)\n  Thickness              6.4 mm, side bars to caseback (6.2 mm at the crystal)\n  Strap                  20 mm between the side bars\n  Crystal                flat sapphire 19.2 x 26.0 x 1.2 mm, R1.0 corners, glued\n  Dial opening           18.0 x 24.8 mm\n  Caseback               plain rectangular plate, flush in a recess, 4 x M1.0 screws, die-cut gasket\n  Crown                  4.0 mm beaded, with a cabochon\n  Mass (316L, estimate)  case about 14 g + caseback about 4 g\n\nWhy 38 x 27 and not 33.7 x 25.5: the 7001 is 23.3 mm across. At the large Tank's 25.5 mm width,\nthe walls would be about 1 mm, which is too thin for the crown tube. The side bars run to 38 mm so the\nspring-bar holes sit well inside their rounded ends.\n\n\n2. MOVEMENT: ETA/PESEUX 7001\n\n  Hand-wound, 17 jewels, 21,600 vph, about 42-45 h reserve, small seconds at 6, no hacking.\n  Diameter               23.30 mm mounting diameter (some sources give 23.7 overall)   VERIFY\n  Height                 2.50 mm\n  Total height           3.74 mm incl. hand posts -> posts 1.24 mm above the dial-side face\n  Hand holes H/M/S       1.30 / 0.80 / 0.17 mm\n  Stem height            1.25 mm (Ranfft \"T\")   VERIFY reference face\n  Small seconds          at 6, 6.40 mm from centre assumed   VERIFY\n  Seconds pinion         about 0.4 mm above the plate, so a 0.4 mm dial needs no recess\n\n\n3. CASE ARCHITECTURE\n\nBack-loading:\n  - The body between the side bars carries the crystal pocket and the dial opening. The side bars are\n    fused to the body; their tops are rounded and stand 0.2 mm above the crystal.\n  - From the back: a 23.45 mm bore locates the movement, merged with a 19.1 x 25.7 mm pocket so the\n    rectangular dial can pass through. The dial is clamped on a 0.5 mm ledge at Z +0.40.\n  - A 0.20 mm movement shim sits between the caseback and the 7001's back rim, so tightening the\n    caseback clamps the movement against the dial ledge. Shims come in 0.10, 0.20 and 0.30 mm.\n  - The caseback is a plain 24.5 x 27.9 mm rounded rectangle, 0.7 mm thick. It sits flush in a 0.85 mm\n    recess in the case bottom, so nothing protrudes. Four M1.0 screws pass through the plate, inside\n    its edge, into the recess floor. A die-cut flat gasket (0.20 mm sheet) under the plate seals\n    around the movement opening.\n  - The crown tube bore is 1.98 mm (press fit for a 2.00 tube), on the stem axis at Z -1.25.\n  - The side bars are a stadium in side view: straight, with full half-round ends (radius 3.2 = half\n    the bar height), symmetric top to bottom, and every edge rounded R0.5.\n  - Spring-bar holes Ø0.90 are drilled through the side bars at +/-16.6 mm, centred on the bar height.\n\nHand lengths are set by the case: a minute hand longer than the opening's 9.0 mm half-width would\nhit the case wall at 3 and 9. Minute 8.8, hour 5.9, seconds 2.35.\n\nVertical stack (Z, mm)\n  Brancard top              +3.00\n  Crystal / bezel top       +2.80\n  Crystal underside         +1.60\n  Hand posts top            +1.24   (0.36 clearance)\n  Dial face                 +0.40\n  Movement dial-side face    0.00\n  Stem axis                 -1.25   VERIFY\n  Movement back             -2.50\n  Recess floor (gasket)     -2.55\n  Caseback inner face       -2.70   (shim between this and the movement)\n  Caseback / case bottom    -3.40   (flush)\n  Total                      6.40\n\n\n4. VERIFY BEFORE THE FIRST PRINT\n\n  [ ] Stem height and its reference face: this sets the crown tube position.\n  [ ] Small seconds offset (6.40 assumed): print the dial 1:1 on paper and lay it on the movement.\n  [ ] Movement diameter at the dial side (23.3 vs 23.7 quoted): the bore is 23.45.\n  [ ] Back rim of the movement: the shim must bear on the plate rim, not on a bridge or the balance cock.\n  [ ] Hand heights once fitted: crystal clearance with a depth gauge.\n\n\n5. PARTS LIST\n\nMake\n  Case                     SLA resin (proto) -> 316L CNC / 5-axis     case.step / .stl\n  Caseback                 SLA resin (proto) -> 316L                  caseback.step / .stl\n  Movement shim            resin or brass shim stock                  movement_shim*.stl\n  Dial                     19.0 x 25.6 x 0.4 brass, printed           dial SVGs + dial_blank.step\n  Hands                    sword, blued steel                         hands_profiles.dxf / .svg\n\nBuy\n  ETA/Peseux 7001 (Swiss resellers or eBay; ETA's own supply to small brands is limited)\n  Crown 4.0 mm with cabochon, threaded for the 7001 stem; tube 2.00 mm\n  Flat rectangular sapphire 19.2 x 26.0 x 1.2 mm, R1.0, inner AR (custom-cut; glass for the prototype)\n  UV crystal adhesive\n  Flat gasket sheet 0.20 mm (NBR or PTFE), die-cut to caseback_gasket.step\n  4 x M1.0 x 2.0 mm screws\n  2 x 20 mm spring bars, Ø1.5 with 0.8 tips\n  20 mm leather strap, tapering to 16 at the buckle\n\n\n6. PROTOTYPE (3D PRINT)\n\nResin SLA at 25 microns. Print the case face down, so the crystal pocket and brancard tops get the best\nsurface and supports go inside. For the first build, use a mineral glass cut to size or a laser-cut\nacrylic crystal. Glue it in once the hands are checked.\n\n\n7. PRODUCTION\n\nRectangular cases are milled, not turned: a 5-axis mill or wire-EDM plus milling. Send case.step,\ncaseback.step and the drawing PDF. Critical: bore-to-opening alignment (0.02), stem axis height (±0.03),\ncrystal pocket flatness. Finish: polished brancard tops and bezel ends, brushed flanks.\n\n\n8. DIAL AND HANDS\n\nThe dial has a railroad minute track around the edge, serif 12, 3 and 9 (Cardo, SIL OFL), batons for the\nother hours, and a small-seconds sub-dial at 6. Colourways: silver, black, champagne.\nHands: sword-shaped, blued steel. Hour 5.90, minute 8.80, seconds 2.35 with a 0.70 tail.\n\n\n9. ASSEMBLY\n\n  1. Press in the crown tube. Glue the crystal (UV adhesive), keeping adhesive out of the dial area.\n  2. Fit the dial to the 7001 (feet or dial dots). Fit the hands at 12, checking clearance at 3 and 9.\n  3. Remove the stem. Drop the movement in from the back, dial down. Refit the stem and cut it so the\n     crown sits 0.3 mm off the case.\n  4. Shim, gasket, then the caseback into its recess, and the 4 screws tightened evenly.\n  5. Wind it fully, check it runs, and check that nothing touches the crystal.\n",
    "downloads": [
     {
      "group": "Drawings & spec",
@@ -273,7 +273,7 @@ window.WORKSHOP = {
       {
        "href": "watches/forme36-7001/drawings.pdf",
        "label": "Drawing set, 5 × A3 (PDF)",
-       "size": "154 KB"
+       "size": "151 KB"
       },
       {
        "href": "watches/forme36-7001/spec.txt",
@@ -288,7 +288,7 @@ window.WORKSHOP = {
       {
        "href": "watches/forme36-7001/cad/case.stl",
        "label": "case.stl",
-       "size": "3.4 MB"
+       "size": "3.1 MB"
       },
       {
        "href": "watches/forme36-7001/cad/caseback.stl",
@@ -318,7 +318,7 @@ window.WORKSHOP = {
       {
        "href": "watches/forme36-7001/cad/case.step",
        "label": "case.step",
-       "size": "391 KB"
+       "size": "347 KB"
       },
       {
        "href": "watches/forme36-7001/cad/caseback.step",
@@ -338,12 +338,12 @@ window.WORKSHOP = {
       {
        "href": "watches/forme36-7001/cad/assembly_FIELD38.step",
        "label": "assembly_FIELD38.step",
-       "size": "10.4 MB"
+       "size": "10.3 MB"
       },
       {
        "href": "watches/forme36-7001/model.glb",
        "label": "assembly preview (GLB)",
-       "size": "2.0 MB"
+       "size": "1.9 MB"
       },
       {
        "href": "watches/forme36-7001/movement.glb",
@@ -383,7 +383,7 @@ window.WORKSHOP = {
       {
        "href": "watches/forme36-7001/forme36-7001_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "5.4 MB"
+       "size": "5.1 MB"
       }
      ]
     }

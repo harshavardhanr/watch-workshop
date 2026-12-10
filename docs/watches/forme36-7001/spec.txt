@@ -12,7 +12,7 @@ from lug tip to lug tip and frame the dial. A flat rectangular sapphire sits flu
 and the strap fits between the side bars. Hand-wound and thin.
 
 Headline numbers
-  Case                   36.0 x 27.0 mm (for reference: large Tank Louis Cartier is 33.7 x 25.5)
+  Case                   38.0 x 27.0 mm (for reference: large Tank Louis Cartier is 33.7 x 25.5)
   Thickness              6.4 mm, side bars to caseback (6.2 mm at the crystal)
   Strap                  20 mm between the side bars
   Crystal                flat sapphire 19.2 x 26.0 x 1.2 mm, R1.0 corners, glued
@@ -21,8 +21,9 @@ Headline numbers
   Crown                  4.0 mm beaded, with a cabochon
   Mass (316L, estimate)  case about 14 g + caseback about 4 g
 
-Why 36 x 27 and not 33.7 x 25.5: the 7001 is 23.3 mm across. At the large Tank's 25.5 mm width,
-the walls would be about 1 mm, which is too thin for the crown tube.
+Why 38 x 27 and not 33.7 x 25.5: the 7001 is 23.3 mm across. At the large Tank's 25.5 mm width,
+the walls would be about 1 mm, which is too thin for the crown tube. The side bars run to 38 mm so the
+spring-bar holes sit well inside their rounded ends.
 
 
 2. MOVEMENT: ETA/PESEUX 7001
@@ -52,7 +53,7 @@ Back-loading:
     around the movement opening.
   - The crown tube bore is 1.98 mm (press fit for a 2.00 tube), on the stem axis at Z -1.25.
   - The side bars are a stadium in side view: straight, with full half-round ends (radius 3.2 = half
-    the bar height), symmetric top to bottom, and every edge rounded R1.0.
+    the bar height), symmetric top to bottom, and every edge rounded R0.5.
   - Spring-bar holes Ø0.90 are drilled through the side bars at +/-16.6 mm, centred on the bar height.
 
 Hand lengths are set by the case: a minute hand longer than the opening's 9.0 mm half-width would
