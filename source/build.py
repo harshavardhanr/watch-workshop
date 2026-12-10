@@ -320,7 +320,7 @@ if __name__ == "__main__":
         ("movement", mov, (0.70, 0.70, 0.68, 1), 0.9, 0.45),
     ] + ([("dial_spacer", spacer, (0.45, 0.47, 0.50, 1), 0.0, 0.6)] if spacer is not None else []) + [
         ("posts_stem", posts, (0.78, 0.66, 0.42, 1), 1.0, 0.35),
-        ("dial", dial, (0.035, 0.04, 0.035, 1), 0.0, 0.9),
+        ("dial", dial, (0.010, 0.012, 0.010, 1), 0.0, 0.85),   # linear values: near-black
         ("dial_print_primary", art[0], (0.92, 0.89, 0.81, 1), 0.0, 0.7),
         ("dial_print_secondary", art[1], (0.66, 0.64, 0.59, 1), 0.0, 0.7),
     ]

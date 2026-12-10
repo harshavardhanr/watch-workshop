@@ -230,8 +230,8 @@ if __name__ == "__main__":
              ("crown", crown, (0.80, 0.81, 0.82, 1), 1.0, 0.28), ("cabochon", cab, blue, 0.0, 0.15),
              ("movement", mov, (0.70, 0.70, 0.68, 1), 0.9, 0.45), ("posts_stem", posts, (0.78, 0.66, 0.42, 1), 1.0, 0.35),
              ("dial", dial, (0.92, 0.91, 0.88, 1), 0.0, 0.75),
-             ("dial_print_primary", art[0], (0.08, 0.08, 0.09, 1), 0.0, 0.6),
-             ("dial_print_secondary", art[1], (0.40, 0.40, 0.42, 1), 0.0, 0.6)]
+             ("dial_print_primary", art[0], (0.006, 0.006, 0.007, 1), 0.0, 0.6),   # linear: black ink
+             ("dial_print_secondary", art[1], (0.12, 0.12, 0.13, 1), 0.0, 0.6)]
     for k, (h, _) in hands.items():
         parts.append((f"hand_{k}", h, blue, 1.0, 0.25))
     parts.append(("crystal", crystal, (0.88, 0.94, 1.0, 0.18), 0.0, 0.05))
