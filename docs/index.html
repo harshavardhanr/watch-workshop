@@ -11,9 +11,9 @@
 /* VOICE: a watch magazine writing about one person's own designs — measured, exact, a little reverent
    IDEA: each design is a feature story; the drawings and files are its appendix
    PICTURE: the watch itself, large, on a pale studio ground
-   COLOUR and TYPE: white paper, black ink, grey for secondary text, no accent colour; Playfair Display headlines, Inter for everything else, small tracked capitals for labels
+   COLOUR and TYPE: white paper, black ink, watches shown on a charcoal studio ground, grey for secondary text, no accent colour; Playfair Display headlines, Inter for everything else, small tracked capitals for labels
    LAYOUT: centred masthead and ruled nav; alternating full-width features; detail pages read like an article */
-:root{color-scheme:light;--bg:#fff;--paper:#f4f3f0;--ink:#111;--mute:#666;--rule:#111;--hair:#dcdad5}
+:root{color-scheme:light;--bg:#fff;--paper:#f4f3f0;--stage:radial-gradient(ellipse at 50% 42%,#3a3a38,#1b1b1a 72%);--ink:#111;--mute:#666;--rule:#111;--hair:#dcdad5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.005em}
@@ -51,7 +51,7 @@ html{scroll-padding-top:64px}
 .nav a:hover{border-bottom-color:var(--ink)}
 .nav a[aria-current=page]{border-bottom-color:var(--ink)}
 </style>
-<div class="util"><div class="wrap"><span id="utilL">Design notebook</span><a href="#compare">The numbers</a></div></div>
+<div class="util"><div class="wrap"><span id="utilL">Design notebook</span></div></div>
 <header class="wrap mast">
   <a class="brand" href="#" id="siteTitle">Watch Workshop</a>
   <div class="by" id="mastBy"></div>
@@ -66,7 +66,7 @@ html{scroll-padding-top:64px}
 .lead.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-areas:'txt pic'}
 .lead:last-child{border-bottom:0}
 @media(max-width:820px){.lead,.lead.flip{grid-template-columns:1fr;grid-template-areas:'pic' 'txt'}}
-.pic{background:var(--paper);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.pic{background:var(--stage);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:contain;transition:transform .6s ease}
 a:hover .pic img{transform:scale(1.03)}
 .lead h2{font-size:clamp(38px,5.2vw,64px);margin:14px 0 16px}
@@ -95,10 +95,10 @@ thead th{font:400 22px/1.2 "Playfair Display",serif;border-bottom:1px solid var(
 .ahead .dek{font:italic 400 clamp(19px,1.8vw,23px)/1.45 "Playfair Display",Georgia,serif;color:#333;margin:0 auto 20px;max-width:34em}
 .back{font:600 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--mute);display:inline-block;margin-top:22px}
 .back:hover{color:var(--ink)}
-.view{position:relative;height:min(68vh,660px);min-height:320px;background:radial-gradient(ellipse at 50% 45%,#fff,var(--paper) 70%);overflow:hidden}
+.view{position:relative;height:min(68vh,660px);min-height:320px;background:var(--stage);overflow:hidden}
 .view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
-.vmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);padding:20px;text-align:center}
-.hint{position:absolute;left:16px;bottom:12px;font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#aaa;padding:20px;text-align:center}
+.hint{position:absolute;left:16px;bottom:12px;font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#999;pointer-events:none}
 .cap{font-size:13px;color:var(--mute);margin:10px 0 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0 0}
 .bar label{display:flex;align-items:center;gap:12px;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
@@ -135,8 +135,8 @@ thead th{font:400 22px/1.2 "Playfair Display",serif;border-bottom:1px solid var(
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
 .dial{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:start}
 @media(max-width:760px){.dial{grid-template-columns:1fr}}
-.dialbox{background:var(--paper);padding:clamp(20px,5vw,56px);display:grid;place-items:center}
-.dialbox img{width:min(100%,440px);aspect-ratio:1;filter:drop-shadow(0 10px 22px rgba(0,0,0,.22))}
+.dialbox{background:var(--stage);padding:clamp(20px,5vw,56px);display:grid;place-items:center}
+.dialbox img{width:min(100%,440px);aspect-ratio:1;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55))}
 .handsbox{background:var(--paper);padding:20px;display:grid;place-items:center}
 .handsbox img{width:min(100%,360px)}
 .dial h3{font-size:24px;margin-bottom:12px}
@@ -191,7 +191,7 @@ $('#foot').innerHTML = `<a class="brand" href="#">${esc(D.site.title)}</a>
 const kick = w => `<div class="kicker">${esc(w.status)}<span class="sep">/</span>${esc(w.variant)}<span class="sep">/</span>${esc(w.rev)}</div>`;
 const byline = w => `<div class="by">By <b>${esc(owner)}</b> · ${longDate(w.date)}</div>`;
 const nums = w => `<div class="nums">${w.figures.map(f=>`<div><b>${esc(f[1])}</b><small>${esc(f[2])}</small><span>${esc(f[0])}</span></div>`).join('')}</div>`;
-const navHome = cur => `<a href="#" ${cur==='home'?'aria-current="page"':''}>All designs</a>${W.map(w=>`<a href="#${esc(w.id)}" ${cur===w.id?'aria-current="page"':''}>${esc(w.name)}</a>`).join('')}<a href="#compare">The numbers</a>`;
+const navHome = cur => `<a href="#" ${cur==='home'?'aria-current="page"':''}>All designs</a>${W.map(w=>`<a href="#${esc(w.id)}" ${cur===w.id?'aria-current="page"':''}>${esc(w.name)}</a>`).join('')}`;
 
 function home(){
   $('#topnav').innerHTML = navHome('home');
