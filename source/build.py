@@ -22,46 +22,45 @@ def x_cyl(d, x0, x1, y=0.0, z=0.0):
 
 
 # ------------------------------------------------------------------ case
+def make_lug(sign):
+    """One lug: half-round tip centred on the spring-bar hole, smooth S-curves into the case top and
+    bottom, every edge rounded. sign=+1 for the 12 o'clock side, -1 for 6 o'clock (built at +X)."""
+    tip = L2L / 2
+    s = sign
+    rt = tip - BAR_Y
+    zc = BAR_Z
+    wp = (cq.Workplane("YZ").workplane(offset=LUG_W / 2)
+          .moveTo(s * 12.0, CB_BOT_Z)
+          .spline([(s * BAR_Y, zc - rt)], tangents=[(s, 0), (s, 0)], includeCurrent=True)
+          .threePointArc((s * tip, zc), (s * BAR_Y, zc + rt))
+          .spline([(s * 14.0, MIDCASE_TOP_Z)], tangents=[(-s, 0), (-s, 0)], includeCurrent=True)
+          .lineTo(s * 12.0, MIDCASE_TOP_Z)
+          .close())
+    lug = wp.extrude(LUG_T)
+    for r in (LUG_EDGE_R, LUG_EDGE_R * 0.75, 0.3):
+        try:
+            f = lug.faces(">X").edges().fillet(r).faces("<X").edges().fillet(r)
+            if f.val().isValid():
+                return f
+        except Exception:
+            pass
+    return lug
+
+
 def make_case():
     R = CASE_D / 2
+    # body runs down to the caseback's outer face; the caseback sits flush in a recess
     outer = revolve([
-        (0, CASE_BOT_Z), (R - 0.9, CASE_BOT_Z), (R, CASE_BOT_Z + 0.6),
+        (0, CB_BOT_Z), (R - 0.6, CB_BOT_Z), (R, CB_BOT_Z + 0.5),
         (R, MIDCASE_TOP_Z - 0.2), (R - 0.2, MIDCASE_TOP_Z),
         (BEZEL_R, MIDCASE_TOP_Z), (BEZEL_R, BEZEL_TOP_Z - 0.5),
         (BEZEL_R - 0.5, BEZEL_TOP_Z), (0, BEZEL_TOP_Z),
     ])
-
-    # Lugs: side profile in the YZ plane, extruded across X
-    tip = L2L / 2
-    def lug_profile(sign):
-        s = sign
-        wp = (cq.Workplane("YZ").workplane(offset=LUG_W / 2)
-              .moveTo(s * 12.0, CASE_BOT_Z)
-              .lineTo(s * 20.6, CASE_BOT_Z + 0.5)
-              .threePointArc((s * (tip - 0.3), CASE_BOT_Z + 0.72), (s * tip, LUG_TIP_BOT))
-              .lineTo(s * tip, LUG_TIP_TOP)
-              .spline([(s * (tip - 1.6), LUG_TIP_TOP + 1.0), (s * (tip - 4.5), MIDCASE_TOP_Z - 0.5),
-                       (s * 14.0, MIDCASE_TOP_Z)],
-                      includeCurrent=True)
-              .lineTo(s * 12.0, MIDCASE_TOP_Z)
-              .close())
-        return wp.extrude(LUG_T)
-
     lugs = None
     for s in (1, -1):
-        l = lug_profile(s)
+        l = make_lug(s)
         l = l.union(l.mirror("YZ"))
         lugs = l if lugs is None else lugs.union(l)
-    # soften lug edges
-    for r in (0.35, 0.25, 0.15):
-        try:
-            f = lugs.edges("|Y").fillet(r)
-            if f.val().isValid():
-                lugs = f
-                break
-        except Exception:
-            pass
-
     body = outer.union(lugs)
 
     inner = revolve([
@@ -72,6 +71,9 @@ def make_case():
         (CRYSTAL_BORE_D / 2, BEZEL_TOP_Z + 0.1), (0, BEZEL_TOP_Z + 0.1),
     ])
     body = body.cut(inner)
+    # flush recess for the caseback flange: its floor (CASE_BOT_Z) is the old case bottom
+    body = body.cut(cq.Workplane("XY").workplane(offset=CB_BOT_Z - 0.1)
+                    .circle(CB_OD / 2 + 0.05).extrude(CASE_BOT_Z - CB_BOT_Z + 0.1))
 
     # crown tube bore at 3 o'clock
     body = body.cut(x_cyl(TUBE_BORE_D, MOV_BORE_D / 2 - 0.5, R + 3, 0, STEM_Z))
@@ -79,7 +81,7 @@ def make_case():
     for s in (1, -1):
         body = body.cut(x_cyl(BAR_HOLE_D, -(LUG_W / 2 + LUG_T + 1), LUG_W / 2 + LUG_T + 1,
                               s * BAR_Y, BAR_Z))
-    # caseback screw holes (tapped M1.4)
+    # caseback screw holes, tapped into the recess floor
     for p in screw_points():
         body = body.cut(cq.Workplane("XY").workplane(offset=CASE_BOT_Z - 0.1)
                         .center(*p).circle(SCREW_TAP_D / 2).extrude(2.7))

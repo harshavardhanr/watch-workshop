@@ -199,7 +199,7 @@ for xx in (-26, 26):
 a = view(fig, 200, 205, 200, 75, 0, -1, S)
 vis, hid = hlr(case.union(crown), (0, -1, 0), (1, 0, 0))
 draw_lines(a, vis)
-dim(a, (-CASE_D / 2, CASE_BOT_Z), (-CASE_D / 2, BEZEL_TOP_Z), -3, f"{BEZEL_TOP_Z-CASE_BOT_Z:.2f}", axis="v")
+dim(a, (-CASE_D / 2, CB_BOT_Z), (-CASE_D / 2, BEZEL_TOP_Z), -3, f"{BEZEL_TOP_Z-CB_BOT_Z:.2f}", axis="v")
 dim(a, (CASE_D / 2 + CROWN_GAP, STEM_Z), (CASE_D / 2 + CROWN_GAP + CROWN_T, STEM_Z), CROWN_D / 2 + 1.5, f"crown {CROWN_T:.1f}")
 dim(a, (CASE_D / 2 + CROWN_GAP + CROWN_T, STEM_Z - CROWN_D / 2), (CASE_D / 2 + CROWN_GAP + CROWN_T, STEM_Z + CROWN_D / 2), 2.5, f"Ø{CROWN_D:.1f}", axis="v")
 label(ax, 205, 280, "SIDE VIEW (from 6 o'clock)")
@@ -233,7 +233,7 @@ ax.text(20, 95, "\n".join([
     TXT["datum"],
     TXT["stem"],
     "3. Movement bore and caseback bore concentric within 0.02. Crystal bore Ra ≤ 0.4.",
-    "4. Prototype (SLA resin): open movement bore to Ø29.55, ream crown tube bore, tap M1.4 by hand.",
+    "4. Prototype (SLA resin): open movement bore to Ø29.55, ream crown tube bore, tap M1.2 by hand.",
     "5. Production: 316L, CNC turned + milled lugs. Bezel top + flanks brushed, chamfers polished.",
     "6. Spring-bar holes drilled through Ø1.10, deburr both sides.",
     "7. Break all sharp edges 0.05–0.1 unless chamfer shown.",
@@ -265,7 +265,7 @@ levels = [(TOP, f"crystal top / bezel top {f(TOP)}"), (CRYSTAL_Z, f"crystal unde
           (0, "Z0 movement dial face"), (STEM_Z, f"stem axis {f(STEM_Z)}"), 
           (CB_SPIGOT_TOP, f"spigot top {f(CB_SPIGOT_TOP)}"),
           *([(-SPACER_H, f"spacer bottom (VERIFY) {f(-SPACER_H)}")] if SPACER_H else []), (-MOV_H, f"movement back {f(-MOV_H)}"),
-          (CB_FLOOR_Z, f"caseback floor {f(CB_FLOOR_Z)}"), (CASE_BOT_Z, f"case bottom {f(CASE_BOT_Z)}"), (CB_BOT_Z, f"caseback outside {f(CB_BOT_Z)}")]
+          (CB_FLOOR_Z, f"caseback floor {f(CB_FLOOR_Z)}"), (CASE_BOT_Z, f"caseback seat (recess) {f(CASE_BOT_Z)}"), (CB_BOT_Z, f"case / caseback flush {f(CB_BOT_Z)}")]
 for z, t in levels:
     a.plot([-3, 23.6], [z, z], color="#2a6fdb", lw=0.2, ls=(0, (4, 2)))
 ly = 99
@@ -281,8 +281,8 @@ label(ax, 20, 280, "SECTION THROUGH CROWN AXIS — half view (12 o'clock side re
 ax.text(330, 200, "\n".join([
     "STACK-UP (Z, mm)",
     "",
-    f"Caseback outside        {f(CB_BOT_Z)}",
-    f"Case bottom face        {f(CASE_BOT_Z)}",
+    f"Case & caseback (flush) {f(CB_BOT_Z)}",
+    f"Caseback seat (recess)  {f(CASE_BOT_Z)}",
     f"Caseback floor          {f(CB_FLOOR_Z)}",
     f"Movement back           {f(-MOV_H)}",
     f"Spigot top              {f(CB_SPIGOT_TOP)}",
@@ -326,7 +326,7 @@ dim(a, (CB_SPIGOT_OD / 2, CASE_BOT_Z), (CB_SPIGOT_OD / 2, CB_SPIGOT_TOP), 1.2, f
 dim(a, (11.0, CB_BOT_Z), (11.0, CB_FLOOR_Z), 0, f"{CB_FLOOR_Z-CB_BOT_Z:.2f}", axis="v")
 dim(a, (CB_SPIGOT_ID / 2, CB_BOT_Z), (CB_SPIGOT_OD / 2, CB_BOT_Z), -0.6, f"spigot wall {(CB_SPIGOT_OD-CB_SPIGOT_ID)/2:.2f}")
 a.text(9.6, 1.6, "\n".join([f"Spigot Ø{CB_SPIGOT_OD:.2f} g6 / bore Ø{CB_SPIGOT_ID:.2f}",
-    f"Flange Ø{CB_OD:.2f}", f"O-ring groove root Ø{ORING_ROOT_D:.2f} × {ORING_W:.2f} wide",
+    f"Flange Ø{CB_OD:.2f}, flush in Ø{CB_OD+0.1:.2f} recess", f"O-ring groove root Ø{ORING_ROOT_D:.2f} × {ORING_W:.2f} wide",
     *TXT["ring_detail"]]), fontsize=6.4, va="top")
 label(ax, 200, 280, "CASEBACK + MOVEMENT RING — half section 14:1")
 
@@ -342,12 +342,12 @@ ax.text(20, 108, "\n".join([
     "BOUGHT PARTS — match the model to what arrives",
     TXT["crown"],
     "  Re-measure the tube OD and update TUBE_BORE_D before machining.",
-    f"• Caseback O-ring: {ORING_CS:.1f} mm cross-section, ID ≈ 29.5 mm (NBR or FKM). 4× M1.4 × 3 screws, A2/A4.",
+    f"• Caseback O-ring: {ORING_CS:.1f} mm cross-section, ID ≈ 29.5 mm (NBR or FKM). 4× M1.2 × 3 screws, A2/A4.",
     f"• Crystal: flat sapphire Ø{CRYSTAL_D:.1f} × {CRYSTAL_T:.1f}, inner AR, with I-type glass gasket 0.30 wall.",
     TXT["ring_bom"],
     "",
     "Screw-down caseback alternative for the CNC case: M33 × 0.5 thread on the spigot, 4-notch",
-    "or flat-face key, flat gasket under the flange. Swap only the caseback and the bore below Z −3.9.",
+    "or flat-face key, flat gasket under the flange. Swap only the caseback and the recess.",
 ]), fontsize=7, va="top")
 pdf.savefig(fig); plt.close(fig)
 

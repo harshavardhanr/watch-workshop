@@ -78,7 +78,7 @@ def info(V):
                  ["Lug to lug", f"{V.L2L:.1f} mm"], ["Lug width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}"],
                  ["Total thickness", f"{thick:.2f} mm"],
                  ["Crystal", f"Flat sapphire {V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm"],
-                 ["Caseback", "4 × M1.4 screws, radial O-ring"],
+                 ["Caseback", "Flush in a recess, 4 × M1.2 screws, radial O-ring"],
                  ["Crown", f"{V.CROWN_D:.1f} mm push-pull at 3"]],
         "Movement interface": [["Movement", V.MOVEMENT], ["Movement Ø", f"{V.MOV_D:.2f} mm"],
                  ["Movement height", f"{V.MOV_H:.2f} mm"],
@@ -93,7 +93,7 @@ def info(V):
                  ["Crystal underside", zf(V.CRYSTAL_Z)], ["Seconds hand top ≈", zf(V.SEC_Z + V.HAND_T)],
                  ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)],
                  ["Movement back", zf(-V.MOV_H)], ["Caseback floor", zf(V.CB_FLOOR_Z)],
-                 ["Case bottom", zf(V.CASE_BOT_Z)], ["Caseback outside", zf(V.CB_BOT_Z)]],
+                 ["Caseback seat (recess)", zf(V.CASE_BOT_Z)], ["Case & caseback (flush)", zf(V.CB_BOT_Z)]],
     }
     compare = {"Movement": V.MOVEMENT, "Date": "Day-date at 3" if V.HAS_DATE else "None",
                "Case size": f"Ø{V.CASE_D:.1f} mm", "Thickness": f"{thick:.1f} mm",
