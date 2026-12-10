@@ -49,7 +49,7 @@ def info(V):
                      ["Strap width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}"], ["Total thickness", f"{thick:.2f} mm"],
                      ["Crystal", f"Flat sapphire {V.CRYSTAL_W:.1f} × {V.CRYSTAL_L:.1f} × {V.CRYSTAL_T:.1f} mm, glued"],
                      ["Dial opening", f"{V.OPEN_W:.1f} × {V.OPEN_L:.1f} mm"],
-                     ["Caseback", "4 × M1.2 screws, flat gasket"],
+                     ["Caseback", "Flush rectangular plate, 4 × M1.0 screws, die-cut gasket"],
                      ["Crown", f"{V.CROWN_D:.1f} mm beaded, cabochon"]],
             "Movement interface": [["Movement", V.MOVEMENT], ["Movement Ø", f"{V.MOV_D:.2f} mm"],
                      ["Movement height", f"{V.MOV_H:.2f} mm"], ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
@@ -62,7 +62,7 @@ def info(V):
                      ["Brancard top", zf(V.BRANC_TOP_Z)], ["Crystal / bezel top", zf(V.BEZEL_TOP_Z)],
                      ["Crystal underside", zf(V.CRYSTAL_Z)], ["Hand posts top", zf(V.POST_TOP_Z)],
                      ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)], ["Movement back", zf(-V.MOV_H)],
-                     ["Case bottom / shim", zf(V.CASE_BOT_Z)], ["Caseback outside", zf(V.CB_BOT_Z)]],
+                     ["Caseback inner face", zf(V.CB_TOP_Z)], ["Caseback outside (flush)", zf(V.CB_BOT_Z)]],
         }
         compare = {"Movement": V.MOVEMENT, "Date": "None", "Case size": f"{V.CASE_L:.1f} × {V.CASE_W:.1f} mm",
                    "Thickness": f"{thick:.1f} mm", "Lug to lug": f"{V.CASE_L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",

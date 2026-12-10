@@ -22,28 +22,24 @@ def x_cyl(d, x0, x1, y=0.0, z=0.0):
 
 # ------------------------------------------------------------------ case
 def brancard(sign):
-    """Side bar: full-length rail with curved ends, extruded across its width."""
+    """Side bar: a stadium in side view — straight rail with full half-round ends (radius = half the
+    rail height), symmetric top to bottom — then every edge rounded."""
     tip = CASE_L / 2
     top, bot = BRANC_TOP_Z, CASE_BOT_Z
-    pts_top = [(-tip, 0.55), (-(tip - 1.4), top - 0.75), (-(BODY_HALF_L - 0.2), top), (BODY_HALF_L - 0.2, top),
-               ((tip - 1.4), top - 0.75), (tip, 0.55)]
+    r = (top - bot) / 2
+    zc = (top + bot) / 2
     x0 = LUG_W / 2 if sign > 0 else -(LUG_W / 2 + BRANC_W)
     wp = (cq.Workplane("YZ").workplane(offset=x0)
-          .moveTo(-tip, -0.55)
-          .threePointArc((-(tip - 0.9), bot + 0.42), (-(tip - 2.6), bot))
-          .lineTo(tip - 2.6, bot)
-          .threePointArc((tip - 0.9, bot + 0.42), (tip, -0.55))
-          .lineTo(tip, 0.55)
-          .spline([(tip - 1.4, top - 0.62), (BODY_HALF_L - 0.6, top)], includeCurrent=True)
-          .lineTo(-(BODY_HALF_L - 0.6), top)
-          .spline([(-(tip - 1.4), top - 0.62), (-tip, 0.55)], includeCurrent=True)
+          .moveTo(-(tip - r), top).lineTo(tip - r, top)
+          .threePointArc((tip, zc), (tip - r, bot))
+          .lineTo(-(tip - r), bot)
+          .threePointArc((-tip, zc), (-(tip - r), top))
           .close())
     b = wp.extrude(BRANC_W)
-    b = b.intersect(cq.Workplane("XY").box(60, 60, top - bot + 2, centered=(True, True, False)).translate((0, 0, bot)))
-    # round the long top edges
-    for r in (1.1, 0.9, 0.7, 0.5):
+    outer, inner = (">X", "<X") if sign > 0 else ("<X", ">X")
+    for ro in (BRANC_EDGE_R, 0.8, 0.6):
         try:
-            f = b.faces(">Z").edges("|Y").fillet(r)
+            f = b.faces(outer).edges().fillet(ro).faces(inner).edges().fillet(ro)
             if f.val().isValid():
                 return f
         except Exception:
@@ -52,7 +48,8 @@ def brancard(sign):
 
 
 def make_case():
-    body = rrect_solid(LUG_W + 0.4, 2 * BODY_HALF_L, 0.3, CASE_BOT_Z, BEZEL_TOP_Z)
+    # body is wider than the gap so it fills the rounded inner edges of the side bars
+    body = rrect_solid(LUG_W + 2 * BRANC_EDGE_R, 2 * BODY_HALF_L, 0.3, CASE_BOT_Z, BEZEL_TOP_Z)
     body = body.faces(">Z").edges().chamfer(0.25)
     case = body.union(brancard(1)).union(brancard(-1))
 
@@ -62,6 +59,8 @@ def make_case():
     # from the back: movement bore + dial pocket (dial must pass through), up to the rehaut ledge
     case = case.cut(cq.Workplane("XY").workplane(offset=CASE_BOT_Z - 1).circle(MOV_BORE_D / 2).extrude(1 - CASE_BOT_Z))
     case = case.cut(rrect_solid(DIAL_W + 0.10, DIAL_L + 0.10, DIAL_R + 0.05, CASE_BOT_Z - 1, DIAL_T))
+    # flush recess for the rectangular caseback
+    case = case.cut(rrect_solid(2 * RECESS_HW, 2 * RECESS_HL, RECESS_R, CASE_BOT_Z - 0.1, SHELF_Z))
     # crown tube bore at 3
     case = case.cut(x_cyl(TUBE_BORE_D, MOV_BORE_D / 2 - 0.4, CASE_W / 2 + 1, 0, STEM_Z))
     # spring-bar holes through the brancards
@@ -70,52 +69,49 @@ def make_case():
         case = case.cut(x_cyl(BAR_HOLE_D, -CASE_W / 2 - 1, CASE_W / 2 + 1, sy * BAR_Y, zb))
     # caseback screw holes
     for (x, y) in CB_SCREW_PTS:
-        case = case.cut(cq.Workplane("XY").workplane(offset=CASE_BOT_Z - 0.1).center(x, y)
-                        .circle(SCREW_TAP_D / 2).extrude(2.0))
+        case = case.cut(cq.Workplane("XY").workplane(offset=SHELF_Z - 0.1).center(x, y)
+                        .circle(SCREW_TAP_D / 2).extrude(1.9))
     return case
 
 
 def bar_z():
-    return round((CASE_BOT_Z + 0.9 + BRANC_TOP_Z - 0.9) / 2 - 0.35, 2)
+    return round((BRANC_TOP_Z + CASE_BOT_Z) / 2, 3)
+
+
+def opening_2d(off=0.0):
+    """Footprint of the movement bore + dial pocket (what the gasket must seal around)."""
+    c = cq.Workplane("XY").circle(MOV_BORE_D / 2 + off).extrude(1)
+    return c.union(rrect_solid(DIAL_W + 0.10 + 2 * off, DIAL_L + 0.10 + 2 * off, DIAL_R + 0.05 + off, 0, 1))
 
 
 # ------------------------------------------------------------------ caseback, shim, crystal, crown
-def cb_outline(z0, z1):
-    main = rrect_solid(CASE_W - 0.8, 2 * BODY_HALF_L - 0.2, 1.6, z0, z1)
-    ears = None
-    for sx in (1, -1):
-        e = rrect_solid(BRANC_W - 0.5, 4.6, 1.0, z0, z1, cx=sx * (LUG_W / 2 + BRANC_W / 2 - 0.15), cy=0)
-        e = e.union(rrect_solid(BRANC_W - 0.5, 2 * 15.6, 1.0, z0, z1, cx=sx * (LUG_W / 2 + BRANC_W / 2 - 0.15)))
-        ears = e if ears is None else ears.union(e)
-    return main.union(ears)
-
-
 def make_caseback():
-    cb = cb_outline(CB_BOT_Z, CASE_BOT_Z)
+    """Plain rounded rectangle that sits flush in the case-bottom recess; screws inside the plate."""
+    cb = rrect_solid(2 * CB_HALF_W, 2 * CB_HALF_L, RECESS_R - 0.05, CB_BOT_Z, CB_TOP_Z)
     try:
-        cb = cb.faces("<Z").edges().chamfer(0.2)
+        cb = cb.faces("<Z").edges().chamfer(0.15)
     except Exception:
         pass
-    # flat-gasket groove in the top face
-    outer = rrect_solid(2 * (GASKET_IN_X + GASKET_W), 2 * (GASKET_IN_Y + GASKET_W), 1.6, CASE_BOT_Z - GASKET_DEPTH, CASE_BOT_Z + 0.1)
-    inner = rrect_solid(2 * GASKET_IN_X, 2 * GASKET_IN_Y, 1.0, CASE_BOT_Z - GASKET_DEPTH - 0.1, CASE_BOT_Z + 0.2)
-    cb = cb.cut(outer.cut(inner))
     for (x, y) in CB_SCREW_PTS:
         cb = cb.cut(cq.Workplane("XY").workplane(offset=CB_BOT_Z - 0.1).center(x, y).circle(SCREW_CLR_D / 2).extrude(2))
         cb = cb.cut(cq.Workplane("XY").workplane(offset=CB_BOT_Z - 0.1).center(x, y).circle(SCREW_HEAD_D / 2).extrude(SCREW_CB_DEPTH + 0.1))
-    return cb
+    ring = (cq.Workplane("XY").workplane(offset=CB_BOT_Z - 0.1).circle(7.0).circle(6.8).extrude(0.18))   # light engraved ring
+    return cb.cut(ring)
 
 
 def make_gasket():
-    outer = rrect_solid(2 * (GASKET_IN_X + GASKET_W) - 0.05, 2 * (GASKET_IN_Y + GASKET_W) - 0.05, 1.58, CASE_BOT_Z - GASKET_DEPTH, CASE_BOT_Z + 0.03)
-    inner = rrect_solid(2 * GASKET_IN_X + 0.05, 2 * GASKET_IN_Y + 0.05, 1.02, CASE_BOT_Z - GASKET_DEPTH - 0.1, CASE_BOT_Z + 0.2)
-    return outer.cut(inner)
+    """Die-cut flat gasket: recess outline minus the opening and the screw holes."""
+    g = rrect_solid(2 * CB_HALF_W, 2 * CB_HALF_L, RECESS_R - 0.05, CB_TOP_Z, SHELF_Z)
+    g = g.cut(opening_2d(0.05).translate((0, 0, CB_TOP_Z - 0.2)))
+    for (x, y) in CB_SCREW_PTS:
+        g = g.cut(cq.Workplane("XY").workplane(offset=CB_TOP_Z - 0.1).center(x, y).circle(0.55).extrude(1))
+    return g
 
 
 def make_movement_ring(h=None):
     """Movement shim: thin ring between caseback and the 7001's back rim."""
     t = SHIM_T if h is None else h
-    return (cq.Workplane("XY").workplane(offset=CASE_BOT_Z).circle(MOV_D / 2 - 0.1).circle(MOV_D / 2 - 1.0).extrude(t))
+    return (cq.Workplane("XY").workplane(offset=CB_TOP_Z).circle(MOV_D / 2 - 0.1).circle(MOV_D / 2 - 1.0).extrude(t))
 
 
 def make_crystal():

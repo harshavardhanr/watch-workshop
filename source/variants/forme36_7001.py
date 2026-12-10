@@ -18,6 +18,7 @@ LUG_W        = CASE_W - 2 * BRANC_W        # 20 mm strap between the brancards
 BODY_HALF_L  = 14.50   # body between the brancards ends here (bezel ends)
 BAR_Y        = 16.60   # spring bar position
 BAR_HOLE_D   = 0.90
+BRANC_EDGE_R = 1.00    # rounding on every outer edge of the side bars
 
 # ---------------- Heights (Z0 = dial-side face of the 7001 main plate) ----------------
 DIAL_T       = 0.40    # 7001 seconds pinion sits ~0.4 above the plate: a 0.4 dial is flush
@@ -29,9 +30,12 @@ CRYSTAL_Z    = round(POST_TOP_Z + HAND_CLEARANCE, 2)   # 1.60
 BEZEL_TOP_Z  = CRYSTAL_Z + CRYSTAL_T                   # 2.80, crystal flush with the bezel ends
 BRANC_TOP_Z  = BEZEL_TOP_Z + 0.20                       # brancards stand 0.2 proud
 SHIM_T       = 0.20    # movement shim between caseback and movement rim
-CASE_BOT_Z   = -MOV_H - SHIM_T                          # -2.70
+CB_TOP_Z     = -MOV_H - SHIM_T                          # -2.70 caseback inner face
 CB_T         = 0.70
-CB_BOT_Z     = CASE_BOT_Z - CB_T                        # -3.40
+CB_BOT_Z     = CB_TOP_Z - CB_T                          # -3.40
+CASE_BOT_Z   = CB_BOT_Z                                 # caseback sits flush in a recess
+GASKET_T     = 0.15    # die-cut flat gasket (0.20 sheet, compressed)
+SHELF_Z      = CB_TOP_Z + GASKET_T                      # -2.55 recess floor
 
 # ---------------- Openings ----------------
 CRYSTAL_W, CRYSTAL_L, CRYSTAL_R = 19.20, 26.00, 1.00
@@ -48,9 +52,10 @@ HOUR_LEN, MIN_LEN, SEC_LEN, SEC_TAIL = 5.90, 8.80, 2.35, 0.70   # minute hand mu
 TUBE_BORE_D  = 1.98    # press fit for a 2.00 tube
 CROWN_D, CROWN_T, CROWN_GAP = 4.00, 2.40, 0.30
 CABOCHON_D   = 2.20
-CB_SCREW_PTS = [(sx * 11.90, sy * 14.70) for sx in (1, -1) for sy in (1, -1)]
-SCREW_TAP_D, SCREW_CLR_D, SCREW_HEAD_D, SCREW_CB_DEPTH = 0.95, 1.30, 1.80, 0.30   # M1.2
-GASKET_IN_X, GASKET_IN_Y, GASKET_W, GASKET_DEPTH = 12.00, 13.20, 0.60, 0.15
+CB_SCREW_PTS = [(sx * 11.00, sy * 12.95) for sx in (1, -1) for sy in (1, -1)]   # inside the plate, clear of the opening
+SCREW_TAP_D, SCREW_CLR_D, SCREW_HEAD_D, SCREW_CB_DEPTH = 0.75, 1.10, 1.70, 0.35   # M1.0
+RECESS_HW, RECESS_HL, RECESS_R = 12.30, 14.00, 1.25   # caseback recess in the case bottom
+CB_HALF_W, CB_HALF_L = RECESS_HW - 0.05, RECESS_HL - 0.05
 
 # ---------------- Variant identity / site ----------------
 VARIANT_ID   = "forme36-7001"

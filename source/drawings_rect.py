@@ -95,7 +95,8 @@ note(a, (-SEC_OFF, SEC_Z + 0.1), (-9.5, 4.2), f"small seconds at 6, {SEC_OFF:.2f
 label(ax, 20, 146, "SECTION B–B through 12–6 axis (6 o'clock half)")
 levels = [(TOP, "brancard top"), (BEZEL_TOP_Z, "crystal / bezel top"), (CRYSTAL_Z, "crystal underside"),
           (POST_TOP_Z, "hand posts top"), (DIAL_T, "dial face"), (0, "Z0 movement dial face"), (STEM_Z, "stem axis"),
-          (-MOV_H, "movement back"), (CASE_BOT_Z, "case bottom / shim"), (CB_BOT_Z, "caseback outside")]
+          (-MOV_H, "movement back"), (SHELF_Z, "recess floor (gasket)"), (CB_TOP_Z, "caseback inner face"),
+          (CB_BOT_Z, "caseback / case bottom (flush)")]
 ax.text(300, 270, "\n".join(["STACK-UP (Z, mm)", ""] + [f"{t:<24}{f(z):>7}" for z, t in levels] +
                             ["", f"{'Total thickness':<24}{THICK:>7.2f}", "",
                              "Hand heights are estimated from", "the 3.74 mm total height (posts).",
@@ -111,10 +112,11 @@ fig, ax = sheet("Caseback, movement shim, crown", "3/5", "scale 3:1 / 8:1")
 a = view(fig, 15, 75, 150, 205, 0, 0, 3.0)
 vis, _ = hlr(cb, (0, 0, -1), (1, 0, 0)); draw_lines(a, vis)
 vis, hid = hlr(case, (0, 0, -1), (1, 0, 0)); draw_lines(a, [], vis)
-dim(a, (-(CASE_W / 2 - 0.4), -14.4), (CASE_W / 2 - 0.4, -14.4), -5.0, f"{CASE_W-0.8:.1f}")
-note(a, (CB_SCREW_PTS[0][0], -CB_SCREW_PTS[0][1]), (4, -22), f"4× M1.2: Ø{SCREW_CLR_D:.2f} thru, cbore Ø{SCREW_HEAD_D:.2f}×{SCREW_CB_DEPTH:.2f}")
-note(a, (GASKET_IN_X + GASKET_W / 2, 0), (4, 20), f"flat gasket groove {GASKET_W:.2f} wide × {GASKET_DEPTH:.2f} deep\n(inner {2*GASKET_IN_X:.1f} × {2*GASKET_IN_Y:.1f}) — on the inside face")
-label(ax, 20, 280, "CASEBACK — outside view (case dashed)")
+dim(a, (-CB_HALF_W, -CB_HALF_L), (CB_HALF_W, -CB_HALF_L), -4.0, f"{2*CB_HALF_W:.2f}")
+dim(a, (CB_HALF_W, -CB_HALF_L), (CB_HALF_W, CB_HALF_L), 2.6, f"{2*CB_HALF_L:.2f}", axis="v")
+note(a, (CB_SCREW_PTS[0][0], -CB_SCREW_PTS[0][1]), (4, -22), f"4× M1.0: Ø{SCREW_CLR_D:.2f} thru, cbore Ø{SCREW_HEAD_D:.2f}×{SCREW_CB_DEPTH:.2f}")
+note(a, (CB_HALF_W, CB_HALF_L - 2), (2, 19.5), f"plate {CB_T:.2f} thick, R{RECESS_R-0.05:.2f}, flush in a {SHELF_Z - CASE_BOT_Z:.2f} deep recess\n({2*RECESS_HW:.2f} × {2*RECESS_HL:.2f}); die-cut flat gasket {GASKET_T:.2f} under it")
+label(ax, 20, 280, "CASEBACK — outside view, flush in the case (case dashed)")
 a = view(fig, 175, 175, 225, 100, 13.0, STEM_Z, 8.0)
 _, rings = section_xz(case, 0.0); draw_section(a, rings, lw=0.4)
 _, rings = section_xz(crown, 0.0); draw_section(a, rings, face="#b9bec2", hatch="xx", lw=0.4)
@@ -124,7 +126,7 @@ _, rings = section_xz(shim, 0.0); draw_section(a, rings, face="#c9a865", hatch="
 _, rings = section_xz(mov, 0.0); draw_section(a, rings, face="#e6e2d3", hatch="", lw=0.4)
 dim(a, (CASE_W / 2 + CROWN_GAP, STEM_Z + CROWN_D / 2), (CASE_W / 2 + CROWN_GAP + CROWN_T, STEM_Z + CROWN_D / 2), 0.5, f"{CROWN_T:.2f}")
 dim(a, (CASE_W / 2 + CROWN_GAP + CROWN_T, STEM_Z - CROWN_D / 2), (CASE_W / 2 + CROWN_GAP + CROWN_T, STEM_Z + CROWN_D / 2), 1.8, f"Ø{CROWN_D:.1f}", axis="v")
-note(a, (MOV_D / 2 - 0.5, CASE_BOT_Z + SHIM_T / 2), (9.5, CB_BOT_Z - 1.0), f"movement shim {SHIM_T:.2f} (0.10 / 0.30 variants)")
+note(a, (MOV_D / 2 - 0.5, CB_TOP_Z + SHIM_T / 2), (9.5, CB_BOT_Z - 1.0), f"movement shim {SHIM_T:.2f} (0.10 / 0.30 variants)")
 label(ax, 180, 280, "CROWN / TUBE / SHIM DETAIL 8:1")
 ax.text(180, 160, "\n".join([
     "BOUGHT PARTS",
@@ -132,8 +134,8 @@ ax.text(180, 160, "\n".join([
     f"• Crown: Ø{CROWN_D:.1f} beaded, cabochon Ø{CABOCHON_D:.1f} (synthetic spinel or sapphire), tap to suit 7001 stem.",
     f"• Crown tube Ø2.00, bore Ø{TUBE_BORE_D:.2f} press fit.",
     f"• Crystal: flat sapphire {CRYSTAL_W:.1f} × {CRYSTAL_L:.1f} × {CRYSTAL_T:.1f}, corner R{CRYSTAL_R:.1f}, inner AR — glued.",
-    f"• Caseback gasket: flat, cut from 0.25 mm NBR/PTFE sheet to the groove.",
-    "• 4 × M1.2 × 2.5 caseback screws, stainless.",
+    f"• Caseback gasket: die-cut from 0.20 mm NBR/PTFE sheet (shape in caseback_gasket.step).",
+    "• 4 × M1.0 × 2.0 caseback screws, stainless.",
     "• 2 × 20 mm spring bars, Ø1.5 with Ø0.8 tips.",
     "",
     "SHIM: sits between the caseback and the 7001's back rim so the movement",

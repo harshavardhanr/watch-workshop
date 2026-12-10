@@ -17,7 +17,7 @@ Headline numbers
   Strap                  20 mm between the side bars
   Crystal                flat sapphire 19.2 x 26.0 x 1.2 mm, R1.0 corners, glued
   Dial opening           18.0 x 24.8 mm
-  Caseback               flat plate, 4 x M1.2 screws, flat gasket
+  Caseback               plain rectangular plate, flush in a recess, 4 x M1.0 screws, die-cut gasket
   Crown                  4.0 mm beaded, with a cabochon
   Mass (316L, estimate)  case about 14 g + caseback about 4 g
 
@@ -46,10 +46,14 @@ Back-loading:
     rectangular dial can pass through. The dial is clamped on a 0.5 mm ledge at Z +0.40.
   - A 0.20 mm movement shim sits between the caseback and the 7001's back rim, so tightening the
     caseback clamps the movement against the dial ledge. Shims come in 0.10, 0.20 and 0.30 mm.
-  - Flat caseback with 4 x M1.2 screws in the side bars. A 0.6 mm flat gasket sits in a groove on the
-    caseback's inner face.
+  - The caseback is a plain 24.5 x 27.9 mm rounded rectangle, 0.7 mm thick. It sits flush in a 0.85 mm
+    recess in the case bottom, so nothing protrudes. Four M1.0 screws pass through the plate, inside
+    its edge, into the recess floor. A die-cut flat gasket (0.20 mm sheet) under the plate seals
+    around the movement opening.
   - The crown tube bore is 1.98 mm (press fit for a 2.00 tube), on the stem axis at Z -1.25.
-  - Spring-bar holes Ø0.90 are drilled through the side bars at +/-16.6 mm.
+  - The side bars are a stadium in side view: straight, with full half-round ends (radius 3.2 = half
+    the bar height), symmetric top to bottom, and every edge rounded R1.0.
+  - Spring-bar holes Ø0.90 are drilled through the side bars at +/-16.6 mm, centred on the bar height.
 
 Hand lengths are set by the case: a minute hand longer than the opening's 9.0 mm half-width would
 hit the case wall at 3 and 9. Minute 8.8, hour 5.9, seconds 2.35.
@@ -63,8 +67,9 @@ Vertical stack (Z, mm)
   Movement dial-side face    0.00
   Stem axis                 -1.25   VERIFY
   Movement back             -2.50
-  Case bottom / shim        -2.70
-  Caseback outside          -3.40
+  Recess floor (gasket)     -2.55
+  Caseback inner face       -2.70   (shim between this and the movement)
+  Caseback / case bottom    -3.40   (flush)
   Total                      6.40
 
 
@@ -91,8 +96,8 @@ Buy
   Crown 4.0 mm with cabochon, threaded for the 7001 stem; tube 2.00 mm
   Flat rectangular sapphire 19.2 x 26.0 x 1.2 mm, R1.0, inner AR (custom-cut; glass for the prototype)
   UV crystal adhesive
-  Flat gasket sheet 0.25 mm (NBR or PTFE), cut to the groove
-  4 x M1.2 x 2.5 mm screws
+  Flat gasket sheet 0.20 mm (NBR or PTFE), die-cut to caseback_gasket.step
+  4 x M1.0 x 2.0 mm screws
   2 x 20 mm spring bars, Ø1.5 with 0.8 tips
   20 mm leather strap, tapering to 16 at the buckle
 
@@ -124,5 +129,5 @@ Hands: sword-shaped, blued steel. Hour 5.90, minute 8.80, seconds 2.35 with a 0.
   2. Fit the dial to the 7001 (feet or dial dots). Fit the hands at 12, checking clearance at 3 and 9.
   3. Remove the stem. Drop the movement in from the back, dial down. Refit the stem and cut it so the
      crown sits 0.3 mm off the case.
-  4. Shim, gasket, caseback, then the 4 screws, tightened evenly.
+  4. Shim, gasket, then the caseback into its recess, and the 4 screws tightened evenly.
   5. Wind it fully, check it runs, and check that nothing touches the crystal.
