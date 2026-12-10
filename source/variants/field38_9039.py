@@ -131,3 +131,38 @@ META = {
     "movement_line": "Miyota 9039 · automatic · 28,800 vph · 42 h · hacking · no date",
     "changes": "Moved from the Seiko NH36 to the Miyota 9039: 3.1 mm thinner, date removed, own movement ring, 1.5 mm crystal flush with the bezel.",
 }
+
+# ------------------------------------------------------------------ movement story (site)
+MOVEMENT_MODEL = "miyota9039"
+MOVEMENT_INFO = {
+    "name": "Miyota 9039",
+    "maker": "Miyota, part of Citizen Watch Co. · Japan",
+    "story": [
+        "Miyota is named after the town of Miyota in Nagano, where Citizen opened a movement factory in 1959. "
+        "It became a separate brand selling movements to other watchmakers in 1980, and today it powers a large "
+        "share of the world's independent and microbrand watches.",
+        "The 9000 family arrived in 2009 with the calibre 9015. Miyota describes it as its first new mechanical "
+        "movement in about 30 years, and it was a slimmer, faster-beating step up from the long-running 8200 series.",
+        "The 9039 is the no-date member of the family, added around 2018. It keeps the 9015's 3.9 mm height and "
+        "4 Hz beat, but has no date wheel at all, so there's no phantom crown position, and it uses a lower hand "
+        "stack. That lower stack is the main reason the FIELD 38 gets down to 8.7 mm.",
+    ],
+    "facts": [
+        ["Introduced", "About 2018 (9015 base: 2009)"],
+        ["Type", "Automatic, hand-winding, hacking"],
+        ["Size", "11½ lignes · Ø26.0 mm"],
+        ["Height", "3.90 mm"],
+        ["Beat", "28,800 vph (4 Hz)"],
+        ["Power reserve", "About 42 h"],
+        ["Jewels", "24"],
+        ["Crown positions", "2 (wind, set)"],
+    ],
+    "used_by": "Baltic, Traska, Aquascaphe and many other independent brands.",
+    "model_note": "Illustrative model: the real layout of bridges and wheels differs. Hide the rotor to see the winding wheels.",
+    "sources": [
+        ["Miyota: Caliber 90 series", "https://miyotamovement.com/cal90series/"],
+        ["Caliber Corner: Miyota 9039", "https://calibercorner.com/miyota-caliber-9039/"],
+        ["Fratello: Miyota and its movements", "https://www.fratellowatches.com/a-closer-look-at-miyota-and-its-movements-for-microbrands/"],
+        ["Monochrome: Miyota 9015 deconstructed", "https://monochrome-watches.com/miyota-9015-automatic-movement-deconstruction-history-miyota-manufacture-technical-perspective"],
+    ],
+}

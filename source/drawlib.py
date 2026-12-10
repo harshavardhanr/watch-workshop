@@ -102,7 +102,7 @@ def sheet(title, number, scale_note):
     ax.text(293, 29, title, fontsize=9)
     ax.text(293, 22, f"Sheet {number}   ·   {scale_note}   ·   units mm", fontsize=7)
     ax.text(293, 16, "Third-angle projection · general tol. ±0.05 unless noted", fontsize=6.5)
-    ax.text(293, 12.5, f"{META['rev']} · {META['date']} · Harsha Vardhan", fontsize=6.5, color="#555")
+    ax.text(293, 12.5, f"{META['rev']} · {META['date']}", fontsize=6.5, color="#555")
     return fig, ax
 
 

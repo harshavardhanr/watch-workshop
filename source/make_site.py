@@ -11,7 +11,6 @@ SITE = os.environ.get("SITE_DIR") or (os.path.join(os.path.dirname(ROOT), "docs"
         if os.path.isdir(os.path.join(os.path.dirname(ROOT), "docs")) else os.path.join(ROOT, "site"))
 SITE_META = {
     "title": "Watch Workshop",
-    "owner": "Harsha Vardhan",
     "intro": "Watch designs, drawings and build files. Each design is a parametric CAD model: "
              "3D-print the prototype, then CNC the case in steel.",
 }
@@ -126,6 +125,15 @@ def build_entry(name):
     with open(os.path.join(dst, "model.js"), "w") as f:
         f.write(f'(window.__GLB=window.__GLB||{{}})["{vid}"]="{b64}";')
 
+    # illustrative movement model (movement_model.py), same JS wrapper trick
+    mov_glb = os.path.join(out, "movement.glb")
+    has_mov = os.path.exists(mov_glb)
+    if has_mov:
+        cp(mov_glb, "movement.glb")
+        mb64 = base64.b64encode(open(mov_glb, "rb").read()).decode()
+        with open(os.path.join(dst, "movement.js"), "w") as f:
+            f.write(f'(window.__GLB=window.__GLB||{{}})["{vid}/movement"]="{mb64}";')
+
     # drawings: PDF + PNG previews of every sheet
     pdf = cp(os.path.join(out, "FIELD38_drawings.pdf"), "drawings.pdf")
     subprocess.run(["pdftoppm", "-r", "120", "-png", os.path.join(dst, pdf), os.path.join(dst, "sheet")], check=True)
@@ -165,7 +173,7 @@ def build_entry(name):
                 z.write(p, os.path.join(vid, "out", os.path.relpath(p, out)))
         z.write(os.path.join(dst, "spec.txt"), os.path.join(vid, "spec.txt"))
         for fn in ("params.py", "build.py", "drawings.py", "dial_art.py", "hand_art.py", "glb_export.py", "make_all.sh",
-                   "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py"):
+                   "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py", "movement_model.py"):
             z.write(os.path.join(ROOT, fn), os.path.join(vid, "src", fn))
         z.write(os.path.join(ROOT, "variants", f"{name}.py"), os.path.join(vid, "src", "variants", f"{name}.py"))
 
@@ -183,6 +191,8 @@ def build_entry(name):
         "base": f"watches/{vid}/",
         "thumb": f"watches/{vid}/thumb.png" if os.path.exists(thumb) else None,
         "model_js": f"watches/{vid}/model.js",
+        "movement_js": f"watches/{vid}/movement.js" if has_mov else None,
+        "movement": getattr(V, "MOVEMENT_INFO", None),
         "figures": figures,
         "thickness": round(thick, 2),
         "tables": tables,
@@ -195,7 +205,8 @@ def build_entry(name):
         "downloads": [
             {"group": "Drawings & spec", "items": [d(pdf, "Drawing set, 5 × A3 (PDF)"), d("spec.txt", "Design spec & build plan (TXT)")]},
             {"group": "For 3D printing (STL)", "items": [d(p, os.path.basename(p)) for p in stl]},
-            {"group": "For CNC & CAD (STEP)", "items": [d(p, os.path.basename(p)) for p in step] + [d("model.glb", "assembly preview (GLB)")]},
+            {"group": "For CNC & CAD (STEP)", "items": [d(p, os.path.basename(p)) for p in step] + [d("model.glb", "assembly preview (GLB)")]
+             + ([d("movement.glb", "movement, illustrative (GLB)")] if has_mov else [])},
             {"group": "Dial & hands artwork", "items": [d(p, os.path.basename(p)) for p in art_files]},
             {"group": "Everything", "items": [d(os.path.basename(zpath), "Complete package incl. source (ZIP)")]},
         ],

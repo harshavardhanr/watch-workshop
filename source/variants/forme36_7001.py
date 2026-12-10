@@ -74,3 +74,38 @@ META = {
 # shared-module compatibility (round-dial names used by dial_art imports)
 DIAL_D, DIAL_OPEN_D = DIAL_L, OPEN_L
 WIN_CX, WIN_W, WIN_H = 0.0, 0.0, 0.0
+
+# ------------------------------------------------------------------ movement story (site)
+MOVEMENT_MODEL = "eta7001"
+MOVEMENT_INFO = {
+    "name": "ETA/Peseux 7001",
+    "maker": "Peseux, then ETA (Swatch Group) · Switzerland",
+    "story": [
+        "The 7001 was designed by the Fabrique d'Ébauches de Peseux, a movement maker founded in 1923 in Peseux, "
+        "in the canton of Neuchâtel. It came out in 1971, when small, slim dress watches were in fashion.",
+        "ETA bought Peseux in 1985 and kept building the 7001 with few changes, which is why it is usually called "
+        "the ETA/Peseux 7001. It is often quoted at over two million made. Omega's calibre 651 was based on it, "
+        "Nomos used it through the 1990s, and it has turned up in Tissot, Longines, Baume & Mercier, Stowa and many others.",
+        "At 23.3 mm wide and only 2.5 mm thick, with small seconds at 6, it suits a Tank-style case: it fits inside "
+        "the FORME 36's 27 mm width and keeps the watch at 6.4 mm. Being hand-wound, it has no rotor, so the back "
+        "is flat and you wind it every morning.",
+    ],
+    "facts": [
+        ["Introduced", "1971 (Peseux), ETA from 1985"],
+        ["Type", "Hand-wound, small seconds at 6"],
+        ["Size", "10½ lignes · Ø23.3 mm"],
+        ["Height", "2.50 mm"],
+        ["Beat", "21,600 vph (3 Hz)"],
+        ["Power reserve", "About 42 h"],
+        ["Jewels", "17"],
+        ["Lift angle", "50°"],
+    ],
+    "used_by": "Omega (cal. 651), Nomos, Tissot, Longines, Baume & Mercier, Stowa and others over five decades.",
+    "model_note": "Illustrative model: the real bridge shapes differ. The large ratchet wheel and crown wheel are the 7001's signature from the back.",
+    "sources": [
+        ["Monochrome: History of the ETA/Peseux 7001", "https://monochrome-watches.com/in-depth-history-eta-peseux-7001-hand-wound-classic-movement-technical-review/"],
+        ["Worn & Wound: Caliber spec, Peseux/ETA 7001", "https://wornandwound.com/caliber-spec-peseuxeta-7001/"],
+        ["Caliber Corner: ETA 7001", "https://calibercorner.com/eta-caliber-7001/"],
+        ["Fratello: The Peseux 7001 revival", "https://fratellowatches.com/the-peseux-7001-revival"],
+    ],
+}

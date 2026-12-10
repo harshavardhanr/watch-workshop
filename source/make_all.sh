@@ -16,4 +16,8 @@ for v in variants/*.py; do
     WATCH_VARIANT=$n python3 build.py
     WATCH_VARIANT=$n python3 drawings.py
   fi
+  # illustrative movement model for the site, if the variant names one
+  mv=$(WATCH_VARIANT=$n python3 -c "import params; print(getattr(params, 'MOVEMENT_MODEL', ''))")
+  vid=$(WATCH_VARIANT=$n python3 -c "import params; print(params.VARIANT_ID)")
+  [ -n "$mv" ] && python3 movement_model.py "$mv" "out/$vid/movement.glb"
 done
