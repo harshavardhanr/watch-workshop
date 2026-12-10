@@ -49,7 +49,9 @@ LUG_T        = 2.40
 L2L          = 46.00
 BAR_Y        = 21.30
 BAR_HOLE_D   = 1.10
-LUG_EDGE_R   = 0.60    # rounding on every lug edge
+LUG_TIP_R    = 1.20    # rounds the two corners of the lug tip
+LUG_DROP     = 0.70    # lug top meets the case side this far below the case top
+LUG_EDGE_R   = 0.35    # light softening of the lug face edges
 
 CRYSTAL_D    = 31.00
 CRYSTAL_T    = 1.50    # flat sapphire
@@ -79,18 +81,18 @@ CASE_BOT_Z   = CB_BOT_Z + CB_FLANGE_T        # -3.98
 CB_SPIGOT_TOP= CASE_BOT_Z + 1.40             # -2.58 (room for the O-ring groove)
 CB_STEP_Z    = CB_SPIGOT_TOP + 0.10
 MRING_H      = -CB_SPIGOT_TOP                # ring runs from spigot top to Z0
-CB_OD        = 35.40   # flange sits flush in a Ø35.50 recess in the case bottom
+CB_OD        = 35.80   # flange sits flush in a Ø35.90 recess in the case bottom
 CB_SPIGOT_OD = 31.00
 CB_SPIGOT_ID = 26.40   # clears the 26.00 movement
 ORING_ROOT_D = 30.00
 ORING_W      = 0.90
 ORING_CS     = 0.70
-SCREW_R      = 16.60
+SCREW_R      = 16.40
 SCREW_ANG    = 40.0
-SCREW_TAP_D  = 0.95    # M1.2
-SCREW_CLR_D  = 1.30
-SCREW_HEAD_D = 2.00
-SCREW_CB_DEPTH = 0.40
+SCREW_TAP_D  = 0.75    # M1.0
+SCREW_CLR_D  = 1.10
+SCREW_HEAD_D = 1.70
+SCREW_CB_DEPTH = 0.35
 
 # ---------------- Lugs (side profile heights) ----------------
 LUG_TIP_BOT  = CASE_BOT_Z + 1.00

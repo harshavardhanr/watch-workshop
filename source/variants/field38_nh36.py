@@ -20,7 +20,9 @@ HAND_COLLETS = {"hour": (2.30, 0.55), "minute": (1.55, 0.33), "seconds": (0.70, 
 
 CASE_D, LUG_W, LUG_T, L2L = 38.00, 20.00, 2.40, 46.00
 BAR_Y, BAR_HOLE_D = 21.30, 1.10
-LUG_EDGE_R   = 0.60
+LUG_TIP_R    = 1.20
+LUG_DROP     = 0.70    # lug top meets the case side this far below the case top
+LUG_EDGE_R   = 0.35
 CRYSTAL_D, CRYSTAL_T, CRYSTAL_Z = 31.00, 2.00, 2.85
 BEZEL_TOP_Z  = 4.65    # crystal stands 0.2 proud
 MIDCASE_TOP_Z= 3.40
@@ -32,14 +34,14 @@ CROWN_D, CROWN_T, CROWN_GAP = 6.00, 3.00, 0.40
 
 CASE_BOT_Z   = -6.00
 CB_STEP_Z    = -4.40
-CB_OD        = 35.40   # flange sits flush in a Ø35.50 recess in the case bottom
+CB_OD        = 35.80   # flange sits flush in a Ø35.90 recess in the case bottom
 CB_BOT_Z     = -6.95
 CB_SPIGOT_OD, CB_SPIGOT_ID, CB_SPIGOT_TOP = 31.00, 27.80, -4.50
 CB_FLOOR_Z   = -5.75
 ROTOR_GAP    = round(-MOV_H - CB_FLOOR_Z, 2)
 ORING_ROOT_D, ORING_W, ORING_CS = 30.00, 0.90, 0.70
-SCREW_R, SCREW_ANG = 16.60, 40.0
-SCREW_TAP_D, SCREW_CLR_D, SCREW_HEAD_D, SCREW_CB_DEPTH = 0.95, 1.30, 2.00, 0.40   # M1.2
+SCREW_R, SCREW_ANG = 16.40, 40.0
+SCREW_TAP_D, SCREW_CLR_D, SCREW_HEAD_D, SCREW_CB_DEPTH = 0.75, 1.10, 1.70, 0.35   # M1.0
 
 # retaining ring under the stock spacer
 MRING_ID, MRING_OD = CB_SPIGOT_ID, MOV_BORE_D - 0.20

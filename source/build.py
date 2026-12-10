@@ -23,21 +23,37 @@ def x_cyl(d, x0, x1, y=0.0, z=0.0):
 
 # ------------------------------------------------------------------ case
 def make_lug(sign):
-    """One lug: half-round tip centred on the spring-bar hole, smooth S-curves into the case top and
-    bottom, every edge rounded. sign=+1 for the 12 o'clock side, -1 for 6 o'clock (built at +X)."""
+    """One lug in the original Rev A/B silhouette; only the tip is changed: its two corners are
+    rounded (LUG_TIP_R) so the end reads as a soft round instead of a square edge.
+    sign=+1 for the 12 o'clock side, -1 for 6 o'clock (built at +X)."""
     tip = L2L / 2
     s = sign
-    rt = tip - BAR_Y
-    zc = BAR_Z
-    wp = (cq.Workplane("YZ").workplane(offset=LUG_W / 2)
-          .moveTo(s * 12.0, CB_BOT_Z)
-          .spline([(s * BAR_Y, zc - rt)], tangents=[(s, 0), (s, 0)], includeCurrent=True)
-          .threePointArc((s * tip, zc), (s * BAR_Y, zc + rt))
-          .spline([(s * 14.0, MIDCASE_TOP_Z)], tangents=[(-s, 0), (-s, 0)], includeCurrent=True)
-          .lineTo(s * 12.0, MIDCASE_TOP_Z)
-          .close())
-    lug = wp.extrude(LUG_T)
-    for r in (LUG_EDGE_R, LUG_EDGE_R * 0.75, 0.3):
+    # the lug top runs down into the case side below its top edge, so the rim stays unbroken
+    join_z = MIDCASE_TOP_Z - LUG_DROP
+    lug = (cq.Workplane("YZ").workplane(offset=LUG_W / 2)
+           .moveTo(s * 12.0, CASE_BOT_Z)
+           .lineTo(s * 20.6, CASE_BOT_Z + 0.5)
+           .spline([(s * tip, LUG_TIP_BOT)], tangents=[(s, 0.06), (0.0, 1.0)], includeCurrent=True)
+           .lineTo(s * tip, LUG_TIP_TOP)
+           .spline([(s * (tip - 1.6), LUG_TIP_TOP + 1.0), (s * (tip - 4.5), join_z - 0.35),
+                    (s * 14.0, join_z)], tangents=[(-s * 0.6, 1.0), (-s, 0.0)], includeCurrent=True)
+           .lineTo(s * 12.0, join_z)
+           .close()).extrude(LUG_T)
+
+    def tip_edges(obj):
+        return [ed for ed in obj.edges().vals()
+                if abs(abs(ed.Center().y) - tip) < 0.05 and abs(ed.Center().z - BAR_Z) > 0.5]
+
+    for r in (LUG_TIP_R, LUG_TIP_R * 0.8, 0.8):
+        try:
+            f = lug.newObject(tip_edges(lug)).fillet(r)
+            if f.val().isValid():
+                lug = f
+                break
+        except Exception:
+            pass
+    # soften the face edges a touch so nothing reads as a sharp edge
+    for r in (LUG_EDGE_R, 0.25, 0.15):
         try:
             f = lug.faces(">X").edges().fillet(r).faces("<X").edges().fillet(r)
             if f.val().isValid():
@@ -51,7 +67,7 @@ def make_case():
     R = CASE_D / 2
     # body runs down to the caseback's outer face; the caseback sits flush in a recess
     outer = revolve([
-        (0, CB_BOT_Z), (R - 0.6, CB_BOT_Z), (R, CB_BOT_Z + 0.5),
+        (0, CB_BOT_Z), (R - 0.45, CB_BOT_Z), (R, CB_BOT_Z + 0.45),
         (R, MIDCASE_TOP_Z - 0.2), (R - 0.2, MIDCASE_TOP_Z),
         (BEZEL_R, MIDCASE_TOP_Z), (BEZEL_R, BEZEL_TOP_Z - 0.5),
         (BEZEL_R - 0.5, BEZEL_TOP_Z), (0, BEZEL_TOP_Z),
