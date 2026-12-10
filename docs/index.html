@@ -316,7 +316,7 @@ async function startViewer(w){
     const key=new THREE.DirectionalLight(0xffffff,1.5);key.position.set(40,80,60);scene.add(key);
     const cam=new THREE.PerspectiveCamera(30,1,1,2000);
     const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
-    const home=()=>{cam.position.set(40,44,64);ctl.target.set(0,-1,0);ctl.update()};home();
+    const home=()=>{cam.position.set(0,96,22);ctl.target.set(0,-1,0);ctl.update()};home();
     const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
     const parts={};
     const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
