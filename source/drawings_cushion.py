@@ -208,7 +208,7 @@ ax.text(20, 165, "\n".join([
     (f"  Wire lugs            Ø{WIRE_D:.2f} round, fixed bar; laser-welded wire or machined integral" if WIRE else
      f"  Spring-bar holes     Ø{BAR_HOLE_D:.2f}  +0.03 / 0     drilled through both lugs, one setup"),
     f"  Caseback recess      outline +0.05, floor Z {f(SEAT_Z)} ±0.01",
-    f"  Screw holes          M1.2 × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, 1.6 deep min., {len(SCREW_ANGS)} places",
+    f"  Screw holes          M1.2 × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {min(1.6, B._g.get('SCREW_TAP_DEPTH', 2.1)):.1f} deep, {len(SCREW_ANGS)} places",
     "  Edges                break 0.05 unless a radius is modelled",
     "",
     "FINISH",

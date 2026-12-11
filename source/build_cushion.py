@@ -198,7 +198,7 @@ def make_case():
             case = case.cut(x_cyl(BAR_HOLE_D, -(LUG_W / 2 + LUG_T + 1), LUG_W / 2 + LUG_T + 1, sy * BAR_Y, BAR_Z))
     for a in SCREW_ANGS:
         x, y = SCREW_R * math.cos(math.radians(a)), SCREW_R * math.sin(math.radians(a))
-        case = case.cut(cyl(SCREW_TAP_D / 2, SEAT_Z - 0.1, SEAT_Z + 2.1, x, y))
+        case = case.cut(cyl(SCREW_TAP_D / 2, SEAT_Z - 0.1, SEAT_Z + _g.get("SCREW_TAP_DEPTH", 2.1), x, y))
     return case
 
 

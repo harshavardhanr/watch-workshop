@@ -78,7 +78,8 @@ CLAMP_TAB_R, CLAMP_SCREW_R, CLAMP_TAB_W = 17.90, 17.55, 1.30
 # ---------------- Caseback ----------------
 CB_INSET     = 0.90
 SCREW_R      = 20.40
-SCREW_ANGS   = (38.0, 52.0, 135.0, 225.0, 315.0)   # in the corners; a pair flanks the crown tube
+SCREW_ANGS   = (45.0, 135.0, 225.0, 315.0)   # one in each corner; the crown-corner screw sits under the crown tube
+SCREW_TAP_DEPTH = 1.30  # blind tap drill depth: leaves steel between the crown-corner hole and the tube bore
 SCREW_TAP_D, SCREW_CLR_D, SCREW_HEAD_D, SCREW_CB_DEPTH = 0.95, 1.30, 2.00, 0.40   # M1.2
 
 # ---------------- Crown ----------------

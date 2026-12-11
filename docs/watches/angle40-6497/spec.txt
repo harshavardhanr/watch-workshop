@@ -29,8 +29,8 @@ blackened spade and lance hands with gold fills.
   Bezel                  stepped cushion tier, 0.9 inside the case, R1.1 top edge; polished
   Crystal                stock flat sapphire Ø35.5 x 1.8, pressed in on a 0.2 gasket
   Opening                Ø34.6 at the shoulder, conical rehaut to Ø35.0
-  Caseback               cushion-shaped plate, flush in a recess, 5 x M1.2 screws (three corners,
-                         plus a pair either side of the crown tube), die-cut flat gasket
+  Caseback               cushion-shaped plate, flush in a recess, 4 x M1.2 screws, one in each corner
+                         (the crown-corner screw runs in a short hole under the crown tube), die-cut flat gasket
   Crown                  Ø6.0 x 3.2 fluted, gently domed, at the top-right corner on a Ø2.5 tube
   Finish (render)        yellow-gold look. Build in 316L with gold PVD/plating, or 18k for a precious version
   Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed
@@ -38,8 +38,10 @@ blackened spade and lance hands with gold fills.
 
 3. WHAT CARRIED OVER FROM THE EARLIER DESIGNS
 
-  - Flush cushion caseback with the screws where the steel is: heads at least 0.74 inside the caseback
-    edge, 0.92 wall from the tap holes to the bore, the crown-side pair 0.77 clear of the crown tube.
+  - Flush cushion caseback with the screws where the steel is: one screw per corner, heads at least
+    0.89 inside the caseback edge, 0.92 wall from the tap holes to the bore. The crown-corner hole sits
+    under the crown tube, so all four are drilled 1.3 deep (about 1.0 of thread), leaving 0.41 of steel
+    between that hole and the tube bore.
   - CUSHION 35's lug: straight flank tangent to a round tip, hole centred in the tip, flank meeting the
     case side below the rounded top edge.
   - Movement held in a casing ring with two clamps; the ring bears on a case shoulder and the dial
