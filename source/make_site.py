@@ -62,12 +62,12 @@ def info(V):
                                                                    else "push-pull at 3" if abs(V.CROWN_ANG) < 1
                                                                    else f"push-pull at the top-right corner ({abs(V.CROWN_ANG):.0f}°)")]],
             "Movement interface": [["Movement", V.MOVEMENT]] + ([["Rotation in the case", f"{abs(V.MOV_ROT):.0f}°"]] if V.MOV_ROT else []) + [
-                     ["Movement Ø", f"{V.MOV_D:.2f} mm (verify)"], ["Movement height", f"{V.MOV_H:.2f} mm"],
+                     ["Movement Ø", f"{V.MOV_D:.2f} mm" + ("" if getattr(V, "MOV_D_CONFIRMED", False) else " (verify)")], ["Movement height", f"{V.MOV_H:.2f} mm"],
                      ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
                      ["Stem axis", f"{abs(V.STEM_Z):.2f} mm below dial face (verify)"],
                      ["Small seconds", f"{V.SEC_OFF:.2f} mm from centre (verify)"],
                      ["Casing ring", f"Ø{V.RING_ID:.2f} / Ø{V.RING_OD:.2f} mm, with 2 clamps"],
-                     ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, sits free in the ring"],
+                     ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, centred by the ring; dial feet to be added"],
                      ["Hand holes H / M / S", hands]],
             "Stack-up (Z from dial-side face)": [
                      ["Bezel top", zf(V.BEZEL_TOP_Z)], ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)],

@@ -16,6 +16,7 @@ MOV_ROT      = 45.0    # movement turned so its stem points to the top-right cor
 DIAL_ROT     = -90.0   # Lepine: dial 12 sits over the stem, small seconds at 6
 
 # ---------------- Movement: ETA/Unitas 6497-1 (movement frame: stem along +X) ----------------
+MOV_D_CONFIRMED = True   # 36.60 per ETA, Ranfft and suppliers
 MOV_D        = 36.60
 MOV_H        = 4.50
 POST_TOP_Z   = 1.54    # total height with hand posts 6.04 (supplier data) — VERIFY
@@ -131,8 +132,8 @@ META = {
     "status": "Concept",
     "tagline": "1919-style driver's cushion: crown at the top-right corner, 12 and seconds on the diagonal. Hand-wound, 9.7 mm.",
     "movement_line": "ETA/Unitas 6497-1 · hand-wound · Lépine · 18,000 vph · about 46 h · small seconds opposite the crown",
-    "changes": "New design: CUSHION 35 modified after the 1919 cushion watches. Lépine 6497 turned 45°, cushion-shaped "
-               "stepped bezel, solid lugs with 20 mm spring bars, big two-tone numerals and spade hands.",
+    "changes": "A variation on CUSHION 35 after the 1919 cushion watches: the Lépine 6497 turned 45°, a stepped cushion "
+               "bezel, solid lugs with 20 mm spring bars, big two-tone numerals and spade hands.",
 }
 
 MOVEMENT_INFO = {

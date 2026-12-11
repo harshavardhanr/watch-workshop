@@ -216,8 +216,7 @@ COLOURWAYS = ({"white enamel": ("#f4f2ec", "#1b1712", "#d7a06a"),
 
 def write_svg(path, layers, bg=None, guides=True):
     W = DIAL_D + 2
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{W}mm" viewBox="{-W/2} {-W/2} {W} {W}">',
-           '<g transform="scale(1,-1)">']
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{W}mm" viewBox="{-W/2} {-W/2} {W} {W}">']   # geom_d already flips y for SVG
     if bg:
         out.append(f'<path d="{geom_d(dial_base())}" fill="{bg}" fill-rule="evenodd"/>')
     for g, col in layers:
@@ -225,7 +224,7 @@ def write_svg(path, layers, bg=None, guides=True):
     if guides:
         out.append(f'<path d="{geom_d(dial_base())}" fill="none" stroke="#e0218a" stroke-width="0.03"/>')
         out.append(f'<circle r="{OPEN_D/2}" fill="none" stroke="#2196f3" stroke-width="0.03" stroke-dasharray="0.3 0.2"/>')
-    out.append("</g></svg>")
+    out.append("</svg>")
     open(path, "w").write("\n".join(out))
 
 
@@ -248,15 +247,17 @@ if __name__ == "__main__":
         msp.add_circle((x, 0), hd / 2, dxfattribs={"layer": "HOLE"})
         x += 6.0
     doc.saveas(f"{oh}/hands_profiles.dxf")
-    parts, x = [], -6.0
+    parts, x, tops = [], -6.0, []
     for name in ("hour", "minute", "seconds"):
         geom, hd = hand_geom(name)
-        p = affinity.scale(affinity.translate(geom, x, 0), 1, -1, origin=(0, 0))
+        p = affinity.translate(geom, x, 0)      # geom_d flips y for SVG, so the tip points up
+        tops.append(geom.bounds[3])
         parts.append(f'<path d="{geom_d(p)}" fill="#1c2e6e" stroke="#000" stroke-width="0.02"/>')
         parts.append(f'<circle cx="{x}" cy="0" r="{hd/2}" fill="#fff" stroke="#00f" stroke-width="0.02"/>')
         parts.append(f'<text x="{x}" y="2.4" font-size="0.6" text-anchor="middle" font-family="sans-serif">'
                      f'<tspan x="{x}">{name.upper()}</tspan><tspan x="{x}" dy="0.8">Ø{hd:.2f}</tspan></text>')
         x += 6.0
     open(f"{oh}/hands_profiles_1to1.svg", "w").write(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="19mm" height="16mm" viewBox="-9.5 -12.5 19 16">' + "".join(parts) + "</svg>")
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="19mm" height="{max(tops) + 5.0:.1f}mm" '
+        f'viewBox="-9.5 {-(max(tops) + 1.0):.2f} 19 {max(tops) + 5.0:.2f}">' + "".join(parts) + "</svg>")
     print("angle art written")

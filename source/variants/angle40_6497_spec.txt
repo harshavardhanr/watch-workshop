@@ -82,7 +82,8 @@ blackened spade and lance hands with gold fills.
 
 6. DIAL AND HANDS
 
-  Dial Ø36.5 x 0.40 on the 6497's dial feet (positions to be confirmed), sitting free inside the ring lip.
+  Dial Ø36.5 x 0.40, centred by the casing ring and sitting 0.05 below the case shoulder. Dial feet (two, Ø1.0)
+  are not modelled yet: their positions on the 6497 are to be measured. For prototypes, use dial dots.
   Railway track r16.2-17.0 with diamonds at 12, 3 and 9; numerals 1-12 (no 6) at r12.45, 4.4 mm high,
   Bitter ExtraBold condensed to 80%, dark outline with a 0.2 gold fill inset; small seconds r4.7 with
   10-60. Colourways: white enamel, silver, black.
@@ -94,8 +95,9 @@ blackened spade and lance hands with gold fills.
   case, caseback, casing_ring, clamps, crown, dial, hand_*      STEP + STL
   caseback_gasket, crystal_gasket, crystal_ref                  STEP
   movement_eta6497_dummy                                        STEP + STL
-  assembly_ANGLE40.step / .glb                                full assembly
-  ANGLE40_drawings.pdf                                        3 sheets
+  assembly_ANGLE40.step / .glb                                  full assembly
+  ANGLE40_drawings.pdf                                          3 sheets: GA, sections + stack-up,
+                                                                ring/clamps + fits + verify list
   dial/, hands/                                                 print layers, colourway previews, DXF
 
 

@@ -220,7 +220,7 @@ function home(){
 }
 
 const KEEP=new Set(['CNC','STL','STEP','SLA','TMI','NH36','NH35','NH36A','316L','UK','PDF','DXF','SVG','GLB','O-RING','ETA']);
-const PROPER={MIYOTA:'Miyota',SEIKO:'Seiko',SELLITA:'Sellita',PESEUX:'Peseux',CARTIER:'Cartier',TANK:'Tank'};
+const PROPER={MIYOTA:'Miyota',SEIKO:'Seiko',SELLITA:'Sellita',PESEUX:'Peseux',UNITAS:'Unitas',LÉPINE:'Lépine',CARTIER:'Cartier',TANK:'Tank'};
 function headCase(t){
   return t.split(/(\s+|[(),/])/).map((w,i)=>{const u=w.toUpperCase();
     if(KEEP.has(u)||/\d/.test(w))return w; if(PROPER[u])return PROPER[u]; return w.toLowerCase();}).join('').replace(/^\s*\w/,c=>c.toUpperCase());
@@ -269,14 +269,14 @@ function detail(w){
   <div class="figs">${w.figures.map(f=>`<div><b>${esc(f[1])}</b><small>${esc(f[2])}</small><span>${esc(f[0])}</span></div>`).join('')}</div>
   <nav class="secnav scroll" aria-label="Sections"><a href="#${esc(w.id)}" data-s="specs">Specs</a>${w.movement?`<a href="#${esc(w.id)}" data-s="movement">Movement</a>`:''}<a href="#${esc(w.id)}" data-s="drawings">Drawings</a><a href="#${esc(w.id)}" data-s="dial">Dial &amp; hands</a><a href="#${esc(w.id)}" data-s="plan">Build plan</a><a href="#${esc(w.id)}" data-s="downloads">Downloads</a></nav>
 
-  <section class="sec" id="specs"><div class="kicker">The movement</div><h2>Specs</h2>
+  <section class="sec" id="specs"><div class="kicker">The design</div><h2>Specs</h2>
     <p class="lede">${esc(w.movement_line)}. ${esc(w.changes)}</p>
     <div class="tables">${Object.entries(w.tables).map(([t,rows])=>`<div><h3>${esc(t)}</h3><table><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
   </section>
 
   ${w.movement?movementHTML(w):''}
 
-  <section class="sec" id="drawings"><div class="kicker">Five sheets, A3</div><h2>Drawings</h2>
+  <section class="sec" id="drawings"><div class="kicker">${["One sheet","Two sheets","Three sheets","Four sheets","Five sheets","Six sheets"][w.sheets.length-1]||w.sheets.length+" sheets"}, A3</div><h2>Drawings</h2>
     <div class="sheets" id="sheets">${w.sheets.map((s,i)=>`<figure><button data-i="${i}" aria-label="Open sheet ${i+1}: ${esc(s.title)}"><img src="${esc(s.src)}" alt="Sheet ${i+1}: ${esc(s.title)}"></button><figcaption><b>Sheet ${i+1}</b>${esc(s.title)}</figcaption></figure>`).join('')}</div>
     <div class="row"><button id="shPrev" aria-label="Previous sheets">‹ Previous</button><button id="shNext" aria-label="Next sheets">Next ›</button><a class="btn" href="${esc(w.base)}drawings.pdf">Open PDF</a></div>
   </section>
