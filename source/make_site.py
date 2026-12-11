@@ -47,13 +47,20 @@ def info(V):
                    ["Lug to lug", mm(V.L2L, 1), "mm"], ["Strap", mm(V.LUG_W, 0), "mm"]]
         tables = {
             "Case": [["Cushion", f"{2*V.CUSHION_A:.1f} mm across the flats, {corner:.1f} across the corners"],
-                     ["Bezel", f"Round, Ø{2*V.BEZEL_R:.1f} mm, raised"], ["Lug to lug", f"{V.L2L:.1f} mm"],
-                     ["Lug width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}, {V.LUG_TIP_R-V.BAR_HOLE_D/2:.2f} steel round the hole"],
+                     (["Bezel", f"Stepped cushion bezel, {V.BEZEL_INSET:.1f} mm in, polished"]
+                      if getattr(V, "BEZEL_STYLE", "round") == "cushion" else
+                      ["Bezel", f"Round, Ø{2*V.BEZEL_R:.1f} mm, raised"]),
+                     ["Lug to lug", f"{V.L2L:.1f} mm"],
+                     (["Lugs", f"Fixed wire lugs Ø{V.WIRE_D:.1f} mm, {2*V.WIRE_X-V.WIRE_D:.0f} mm between the arms, fixed bar"]
+                      if getattr(V, "LUG_STYLE", "solid") == "wire" else
+                      ["Lug width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}, {V.LUG_TIP_R-V.BAR_HOLE_D/2:.2f} steel round the hole"]),
                      ["Total thickness", f"{thick:.2f} mm"],
                      ["Crystal", f"Stock flat sapphire Ø{V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm, pressed on a gasket"],
-                     ["Caseback", "Flush cushion plate, 4 × M1.2 screws in the corners, flat gasket"
+                     ["Caseback", f"Flush cushion plate, {len(V.SCREW_ANGS)} × M1.2 screws in the corners, flat gasket"
                       + (", notched round the crown scallop" if V.SCALLOP_R > 0 else "")],
-                     ["Crown", f"Ø{V.CROWN_D:.1f} mm fluted, " + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0 else "push-pull at 3")]],
+                     ["Crown", f"Ø{V.CROWN_D:.1f} mm fluted, " + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
+                                                                   else "push-pull at 3" if abs(V.CROWN_ANG) < 1
+                                                                   else f"push-pull at the top-right corner ({abs(V.CROWN_ANG):.0f}°)")]],
             "Movement interface": [["Movement", V.MOVEMENT]] + ([["Rotation in the case", f"{abs(V.MOV_ROT):.0f}°"]] if V.MOV_ROT else []) + [
                      ["Movement Ø", f"{V.MOV_D:.2f} mm (verify)"], ["Movement height", f"{V.MOV_H:.2f} mm"],
                      ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
@@ -154,7 +161,7 @@ def build_entry(name):
         return rel
 
     style = getattr(V, "STYLE", "round")
-    stem_name = "ANGLE35" if style == "cushion" else "FIELD38"
+    stem_name = getattr(V, "FILE_TAG", "FIELD38") if style == "cushion" else "FIELD38"
     # model: GLB file + JS wrapper so the viewer also works when opened from disk
     cp(os.path.join(out, f"assembly_{stem_name}.glb"), "model.glb")
     b64 = base64.b64encode(open(os.path.join(out, f"assembly_{stem_name}.glb"), "rb").read()).decode()
@@ -174,7 +181,7 @@ def build_entry(name):
 
     # artwork
     dials = []
-    order = ["ivory", "slate", "racing_green", "silver", "black", "olive", "khaki", "champagne"]
+    order = ["white_enamel", "ivory", "slate", "racing_green", "silver", "black", "olive", "khaki", "champagne"]
     found = [os.path.basename(p)[len("dial_preview_"):-4] for p in glob.glob(os.path.join(out, "dial", "dial_preview_*.svg"))]
     for c in sorted(found, key=lambda n: order.index(n) if n in order else 99):
         dials.append({"name": c.replace("_", " ").capitalize(), "src": cp(os.path.join(out, "dial", f"dial_preview_{c}.svg"), f"art/dial_{c}.svg")})
@@ -205,7 +212,7 @@ def build_entry(name):
         z.write(os.path.join(dst, "spec.txt"), os.path.join(vid, "spec.txt"))
         for fn in ("params.py", "build.py", "drawings.py", "dial_art.py", "hand_art.py", "glb_export.py", "make_all.sh",
                    "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py",
-                   "build_cushion.py", "drawings_cushion.py", "angle_art.py"):
+                   "build_cushion.py", "drawings_cushion.py", "cushion_art.py"):
             z.write(os.path.join(ROOT, fn), os.path.join(vid, "src", fn))
         z.write(os.path.join(ROOT, "variants", f"{name}.py"), os.path.join(vid, "src", "variants", f"{name}.py"))
 
@@ -223,6 +230,7 @@ def build_entry(name):
         "base": f"watches/{vid}/",
         "thumb": f"watches/{vid}/thumb.png" if os.path.exists(thumb) else None,
         "model_js": f"watches/{vid}/model.js",
+        "view_scale": round(max(1.0, float(getattr(V, "L2L", getattr(V, "CASE_L", 44.0))) / 44.0), 3),
         "movement": getattr(V, "MOVEMENT_INFO", None),
         "figures": figures,
         "thickness": round(thick, 2),

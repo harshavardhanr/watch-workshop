@@ -6,7 +6,8 @@ Watch designs, drawings and build files. Each design is a parametric CAD model: 
 
 | Design | Movement | Thickness | Status |
 |---|---|---|---|
-| ANGLE 35 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 7.0 mm (35 mm cushion) | Concept (Rev B) |
+| ANGLE 40 · ETA 6497 | ETA/Unitas 6497, hand-wound, small seconds | 9.65 mm (42 mm cushion, dial turned 45°) | Concept (Rev A) |
+| CUSHION 35 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 7.0 mm (35 mm cushion) | Concept (Rev B) |
 | FORME 36 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 6.4 mm (37 × 27 mm rectangular) | Concept (Rev A) |
 | FIELD 38 · Miyota 9039 | Miyota 9039, automatic, no date | 8.7 mm | Current (Rev B) |
 
@@ -23,7 +24,8 @@ source/    the CAD pipeline that generates everything in docs/
   build_rect.py         rectangular (Tank-style) case with side bars, used when a variant sets STYLE = "rect"
   build_cushion.py      cushion case with casing ring and clamps, used when a variant sets STYLE = "cushion"
   drawings.py, drawings_rect.py, drawings_cushion.py   A3 drawing sets (round / rectangular / cushion)
-  dial_art.py, hand_art.py, rect_art.py, angle_art.py   dial print layers and hand profiles (SVG, DXF)
+  dial_art.py, hand_art.py, rect_art.py, cushion_art.py   dial print layers and hand profiles (SVG, DXF)
+  fonts/                Bitter ExtraBold instance (SIL OFL) for the ANGLE 40 numerals
   make_all.sh           regenerate every variant
   make_site.py          copy outputs into docs/ and rewrite data/watches.js
 ```
@@ -49,4 +51,4 @@ python make_site.py    # copies into ../docs and rewrites docs/data/watches.js
 
 One variant only: `WATCH_VARIANT=field38_9039 python build.py && WATCH_VARIANT=field38_9039 python drawings.py`.
 
-Catalogue thumbnails come from `tools/thumb.py`, which renders each GLB to `thumbs/<id>.png`. It needs a local web server and a copy of three.js; see `tools/thumb.html`.
+Catalogue thumbnails come from `tools/thumb.py`, which renders each GLB to `thumbs/<id>.png` (`thumb_far.html` frames the larger cases, `thumb_face.html` gives the face-on view). It needs a local web server and a copy of three.js; see `tools/thumb.html`.

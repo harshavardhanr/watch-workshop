@@ -71,7 +71,12 @@ def export_glb(parts, path, exact=()):
     scene = trimesh.Scene()
     R = trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0])   # Z-up -> Y-up
     for name, obj, rgba, metal, rough in parts:
-        m = to_mesh_exact(obj) if name in exact else to_mesh(obj)
+        if isinstance(exact, dict) and name in exact:
+            m = to_mesh_exact(obj, *exact[name])
+        elif name in exact:
+            m = to_mesh_exact(obj)
+        else:
+            m = to_mesh(obj)
         m.apply_transform(R)
         mat = trimesh.visual.material.PBRMaterial(
             name=name, baseColorFactor=[int(c * 255) for c in rgba],

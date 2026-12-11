@@ -1,0 +1,106 @@
+ANGLE 40 / ETA 6497 — DESIGN SPEC AND BUILD PLAN
+Rev A · 2026-12-11 · Concept
+
+A modification of CUSHION 35, after the 1919 cushion driver's watches. "ANGLE" on the dial is a
+placeholder wordmark; no historical maker's name or marks are used.
+
+
+1. THE IDEA
+
+The 1919 cushion watches used a small pocket-watch movement turned 45 degrees in the case, so the crown
+sat at a top corner and the crown, the 12 and the small seconds lined up on one diagonal. The ETA/Unitas
+6497-1 is a Lépine pocket calibre with exactly that layout (crown at 12, seconds at 6), so ANGLE 40
+turns it 45 degrees: crown at the top-right corner, 12 pointing at the crown, seconds at the lower left.
+
+The details follow the period: a cushion case with a stepped cushion bezel, solid lugs that sweep down
+to a round tip, a large fluted crown, a white dial with big two-tone numerals (dark outline, gold fill; the 5 and 7 tucked
+behind the seconds), a railway track with diamonds at the quarters, numbered small seconds, and
+blackened spade and lance hands with gold fills.
+
+
+2. CASE
+
+  Cushion                42.0 mm across the flats (superellipse, n = 2.8), 46.4 across the corners
+  Lug to lug             50.5 mm
+  Lugs                   solid, 20 mm strap, straight flank into a R1.75 tip concentric with the
+                         Ø1.10 spring-bar hole (1.2 steel all round), edges R0.5; 1.78 mm spring bars,
+                         1.6 strap gap past the cushion bulge
+  Thickness              9.65 mm (bezel top to caseback, caseback flush)
+  Bezel                  stepped cushion tier, 0.9 inside the case, R1.1 top edge; polished
+  Crystal                stock flat sapphire Ø35.5 x 1.8, pressed in on a 0.2 gasket
+  Opening                Ø34.6 at the shoulder, conical rehaut to Ø35.0
+  Caseback               cushion-shaped plate, flush in a recess, 5 x M1.2 screws (three corners,
+                         plus a pair either side of the crown tube), die-cut flat gasket
+  Crown                  Ø6.0 x 3.2 fluted, gently domed, at the top-right corner on a Ø2.5 tube
+  Finish (render)        yellow-gold look. Build in 316L with gold PVD/plating, or 18k for a precious version
+  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed
+
+
+3. WHAT CARRIED OVER FROM THE EARLIER DESIGNS
+
+  - Flush cushion caseback with the screws where the steel is: heads at least 0.74 inside the caseback
+    edge, 0.92 wall from the tap holes to the bore, the crown-side pair 0.77 clear of the crown tube.
+  - CUSHION 35's lug: straight flank tangent to a round tip, hole centred in the tip, flank meeting the
+    case side below the rounded top edge.
+  - Movement held in a casing ring with two clamps; the ring bears on a case shoulder and the dial
+    sits free 0.05 below it.
+  - Stock round sapphire, softened edges throughout, smooth-shaded web model.
+
+
+4. MOVEMENT: ETA/UNITAS 6497-1
+
+  Hand-wound, Lépine, 17 jewels, 18,000 vph, about 46 h, 16.5 lignes.
+  Diameter               36.60
+  Height                 4.50; 6.04 with the hand posts (supplier data)
+  Stem height            1.85 from the dial-side plate face   VERIFY reference face
+  Small seconds          11.00 from centre, opposite the crown   VERIFY (not published; measure)
+  Hand holes H/M/S       2.00 / 1.15 / 0.27 (supplier data)
+  Casing clamps          positions assumed at 90 and 270 degrees from the stem   VERIFY
+  Rotation               movement 45 degrees in the case; dial -90 degrees on the movement (Lépine)
+
+
+5. STACK-UP (Z, mm; Z0 = dial-side face of the main plate)
+
+  Bezel top                 +3.80
+  Crystal top               +3.70
+  Middle case top           +2.50
+  Crystal underside         +1.90   (0.36 over the hand posts)
+  Hand posts top            +1.54
+  Case shoulder             +0.45
+  Dial face                 +0.40
+  Movement dial face         0.00
+  Stem axis                 -1.85   VERIFY
+  Movement back             -4.50
+  Clamp screw heads         -4.87   (0.08 clear of the caseback)
+  Recess floor              -4.80
+  Caseback inner / ring     -4.95
+  Caseback / case bottom    -5.85
+  Total                      9.65
+
+
+6. DIAL AND HANDS
+
+  Dial Ø36.5 x 0.40 on the 6497's dial feet (positions to be confirmed), sitting free inside the ring lip.
+  Railway track r16.2-17.0 with diamonds at 12, 3 and 9; numerals 1-12 (no 6) at r12.45, 4.4 mm high,
+  Bitter ExtraBold condensed to 80%, dark outline with a 0.2 gold fill inset; small seconds r4.7 with
+  10-60. Colourways: white enamel, silver, black.
+  Hands: spade hour (10.2), lance minute (15.7), needle seconds (3.9), blackened steel with gold fills.
+
+
+7. FILES (out/angle40-6497/)
+
+  case, caseback, casing_ring, clamps, crown, dial, hand_*      STEP + STL
+  caseback_gasket, crystal_gasket, crystal_ref                  STEP
+  movement_eta6497_dummy                                        STEP + STL
+  assembly_ANGLE40.step / .glb                                full assembly
+  ANGLE40_drawings.pdf                                        3 sheets
+  dial/, hands/                                                 print layers, colourway previews, DXF
+
+
+8. BUILD PLAN
+
+  1. Buy a 6497-1; confirm stem height, seconds offset, dial feet, clamp positions, hand seats.
+  2. Choose stock parts: Ø35.5 x 1.8 sapphire and gasket, 2.5 tube, Ø6 crown, 6497 hands.
+  3. SLA print case, caseback and casing ring; test-fit movement, dial, hands, crown and a 20 mm strap.
+  4. Rev B with measured values.
+  5. Send STEP + drawings to a watch case maker for a DFM review.

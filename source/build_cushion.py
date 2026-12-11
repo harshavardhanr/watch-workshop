@@ -1,15 +1,26 @@
 """
-Cushion-case model for STYLE == "cushion" variants (ANGLE 35 / ETA 7001).
-  WATCH_VARIANT=angle35_7001 python3 build_cushion.py
+Cushion-case model for STYLE == "cushion" variants (CUSHION 35 / ETA 7001, CUSHION 40 / Unitas 6497).
+  WATCH_VARIANT=cushion35_7001 python3 build_cushion.py
 Outputs STEP/STL per part plus assembly STEP + GLB in out/<VARIANT_ID>/.
 
 Frames: the case frame has the strap along Y. Movement, casing ring, clamps, dial and hands are built in
-the movement frame (stem +X, 12 o'clock +Y) and turned by MOV_ROT into the case.
+the movement frame (stem +X) and turned by MOV_ROT into the case. The dial and hands are drawn in the dial
+frame (12 = +Y) and turned by DIAL_ROT onto the movement first: 0 for the 7001 (crown at 3), -90 for the
+Lepine 6497 (crown at 12, seconds at 6).
 """
 import math, os
 import cadquery as cq
 from shapely.geometry import Polygon, Point
 from params import *
+
+_g = globals()
+DIAL_ROT = _g.get("DIAL_ROT", 0.0)
+BEZEL_STYLE = _g.get("BEZEL_STYLE", "round")
+LUG_STYLE = _g.get("LUG_STYLE", "solid")
+FILE_TAG = _g.get("FILE_TAG", "CUSHION")
+CLAMP_TAB_R, CLAMP_SCREW_R, CLAMP_TAB_W = _g.get("CLAMP_TAB_R", 11.85), _g.get("CLAMP_SCREW_R", 11.25), _g.get("CLAMP_TAB_W", 1.9)
+CROWN_FLUTES = _g.get("CROWN_FLUTES", 20)
+TUBE_OD_CLEAR = _g.get("TUBE_OD_CLEAR", 0.0)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", VARIANT_ID)
 os.makedirs(OUT, exist_ok=True)
@@ -87,7 +98,7 @@ def lug(sign_y, sign_x):
     s = sign_y
     r = LUG_TIP_R
     cy, cz = BAR_Y, BAR_Z
-    qy, qz = 14.0, LUG_JOIN_Z                         # inside the cushion for every lug face
+    qy, qz = _g.get("LUG_ROOT_Y", 14.0), LUG_JOIN_Z   # inside the cushion for every lug face
     # upper tangent point from Q to the tip circle (local frame u = s*y)
     du, dz = qy - cy, qz - cz
     d = math.hypot(du, dz)
@@ -116,16 +127,50 @@ def lug(sign_y, sign_x):
     return l
 
 
+def wire_lugs():
+    """Fixed wire lugs, period style: two arms leave the case side and hook down to a solid bar.
+    The bar is the strap bar (no spring bars). Joints rounded with spheres."""
+    r = WIRE_D / 2
+    out = None
+    for sy in (1, -1):
+        parts = []
+        for sx in (1, -1):
+            x = sx * WIRE_X
+            p0 = cq.Vector(x, sy * WIRE_ROOT_Y, WIRE_ROOT_Z)
+            p1 = cq.Vector(x, sy * WIRE_BAR_Y, WIRE_BAR_Z)
+            t0 = cq.Vector(0, sy * 1.0, 0.15)
+            t1 = cq.Vector(0, sy * 0.30, -1.0)
+            path = cq.Wire.assembleEdges([cq.Edge.makeSpline([p0, p1], tangents=[t0, t1])])
+            prof = cq.Wire.makeCircle(r, p0, t0.normalized())
+            arm = cq.Solid.sweep(prof, [], path, True, True)
+            parts.append(cq.Workplane("XY").newObject([arm]))
+            parts.append(cq.Workplane("XY").newObject([cq.Solid.makeSphere(r, cq.Vector(x, sy * WIRE_BAR_Y, WIRE_BAR_Z), angleDegrees1=-90, angleDegrees2=90)]))
+        bar = x_cyl(WIRE_D, -WIRE_X, WIRE_X, sy * WIRE_BAR_Y, WIRE_BAR_Z)
+        l = bar
+        for p in parts:
+            l = l.union(p)
+        out = l if out is None else out.union(l)
+    return out
+
+
 def make_case():
     body = spline_solid(cushion_poly(), CASE_BOT_Z, MID_TOP_Z)
     body = try_fillet(body, lambda o: o.faces(">Z").edges(), (TOP_EDGE_R, 0.8, 0.6))
     body = try_fillet(body, lambda o: o.faces("<Z").edges(), (CB_EDGE_R, 0.4))
-    bezel = cyl(BEZEL_R, MID_TOP_Z - 0.3, BEZEL_TOP_Z)
-    bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (0.55, 0.4))
+    if BEZEL_STYLE == "cushion":
+        # stepped cushion bezel: a second, smaller cushion tier with a soft top edge
+        bezel = spline_solid(cushion_poly(a=CUSHION_A - BEZEL_INSET), MID_TOP_Z - 0.3, BEZEL_TOP_Z)
+        bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (BEZEL_EDGE_R, 0.8, 0.6))
+    else:
+        bezel = cyl(BEZEL_R, MID_TOP_Z - 0.3, BEZEL_TOP_Z)
+        bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (0.55, 0.4))
     case = body.union(bezel)
-    for sy in (1, -1):
-        for sx in (1, -1):
-            case = case.union(lug(sy, sx))
+    if LUG_STYLE == "wire":
+        case = case.union(wire_lugs())
+    else:
+        for sy in (1, -1):
+            for sx in (1, -1):
+                case = case.union(lug(sy, sx))
 
     # crown scallop (vertical), its edges eased
     if SCALLOP_R > 0:
@@ -148,8 +193,9 @@ def make_case():
 
     # crown tube, spring-bar holes, caseback screw holes
     case = case.cut(axis_cyl(TUBE_BORE_D, BORE_D / 2 - 0.5, CROWN_R0 + 0.5, STEM_Z))
-    for sy in (1, -1):
-        case = case.cut(x_cyl(BAR_HOLE_D, -(LUG_W / 2 + LUG_T + 1), LUG_W / 2 + LUG_T + 1, sy * BAR_Y, BAR_Z))
+    if LUG_STYLE != "wire":
+        for sy in (1, -1):
+            case = case.cut(x_cyl(BAR_HOLE_D, -(LUG_W / 2 + LUG_T + 1), LUG_W / 2 + LUG_T + 1, sy * BAR_Y, BAR_Z))
     for a in SCREW_ANGS:
         x, y = SCREW_R * math.cos(math.radians(a)), SCREW_R * math.sin(math.radians(a))
         case = case.cut(cyl(SCREW_TAP_D / 2, SEAT_Z - 0.1, SEAT_Z + 2.1, x, y))
@@ -196,12 +242,12 @@ def make_crown():
     c = cq.Workplane("YZ").workplane(offset=r0).center(0, STEM_Z).circle(CROWN_D / 2).extrude(CROWN_T)
     c = try_fillet(c, lambda o: o.faces(">X").edges(), (0.45, 0.3))
     c = try_fillet(c, lambda o: o.faces("<X").edges(), (0.2,))
-    n = 20
+    n = CROWN_FLUTES
     for i in range(n):
         a = 2 * math.pi * (i + 0.5) / n
         y, z = (CROWN_D / 2 + 0.1) * math.cos(a), (CROWN_D / 2 + 0.1) * math.sin(a) + STEM_Z
-        c = c.cut(x_cyl(0.42, r0 + 0.25, r1 - 0.45, y, z))
-    neck = x_cyl(1.9, r0 - 1.2, r0 + 0.01, 0, STEM_Z)
+        c = c.cut(x_cyl(min(0.6, CROWN_D * 0.1), r0 + 0.25, r1 - 0.45, y, z))
+    neck = x_cyl(TUBE_BORE_D - 0.08, r0 - 1.2, r0 + 0.01, 0, STEM_Z)
     c = c.union(neck)
     return c.rotate((0, 0, 0), (0, 0, 1), CROWN_ANG)
 
@@ -209,6 +255,15 @@ def make_crown():
 # ------------------------------------------------------------------ casing ring, clamps, movement (movement frame)
 def mrot(obj):
     return obj.rotate((0, 0, 0), (0, 0, 1), ROT)
+
+
+def drot(obj):
+    """dial frame -> movement frame -> case"""
+    return mrot(obj.rotate((0, 0, 0), (0, 0, 1), DIAL_ROT))
+
+
+_a = math.radians(DIAL_ROT)
+SEC_MOV = (SEC_OFF * math.sin(_a), -SEC_OFF * math.cos(_a))   # seconds pivot in the movement frame
 
 
 def make_casing_ring():
@@ -226,11 +281,11 @@ def make_clamps():
     """Two casing clamps screwed to the movement back, hooking over the ring's back face."""
     out = None
     for a in CLAMP_ANGS:
-        tab = (cq.Workplane("XY").workplane(offset=-MOV_H - CLAMP_T).center(11.85, 0)
-               .rect(1.9, 1.8).extrude(CLAMP_T))
-        tab = try_fillet(tab, lambda o: o.edges("|Z"), (0.4,))
-        head = cyl(0.65, -MOV_H - CLAMP_T - 0.12, -MOV_H - CLAMP_T, 11.25, 0)
-        head = head.cut(cq.Workplane("XY").box(1.6, 0.18, 0.1).translate((11.25, 0, -MOV_H - CLAMP_T - 0.09)))
+        tab = (cq.Workplane("XY").workplane(offset=-MOV_H - CLAMP_T).center(CLAMP_TAB_R, 0)
+               .rect(CLAMP_TAB_W, 1.8).extrude(CLAMP_T))
+        tab = try_fillet(tab, lambda o: o.edges("|Z"), (0.4, 0.25))
+        head = cyl(0.65, -MOV_H - CLAMP_T - 0.12, -MOV_H - CLAMP_T, CLAMP_SCREW_R, 0)
+        head = head.cut(cq.Workplane("XY").box(1.6, 0.18, 0.1).translate((CLAMP_SCREW_R, 0, -MOV_H - CLAMP_T - 0.09)))
         part = tab.union(head).rotate((0, 0, 0), (0, 0, 1), a)
         out = part if out is None else out.union(part)
     return mrot(out)
@@ -240,7 +295,7 @@ def make_movement():
     m = cyl(MOV_D / 2, -MOV_H, 0.0)
     posts = cyl(HAND_HOLE_H / 2 - 0.01, 0, HOUR_Z + HAND_T + 0.08)
     posts = posts.union(cyl(HAND_HOLE_M / 2 - 0.01, 0, POST_TOP_Z))
-    posts = posts.union(cyl(HAND_HOLE_S / 2 - 0.005, 0, SEC_Z + HAND_T, 0, -SEC_OFF))
+    posts = posts.union(cyl(HAND_HOLE_S / 2 - 0.005, 0, SEC_Z + HAND_T, *SEC_MOV))
     stem = x_cyl(0.9, MOV_D / 2 - 1.0, CROWN_R0 + 0.8, 0, STEM_Z)
     return mrot(m), mrot(posts.union(stem))
 
@@ -249,7 +304,7 @@ def make_dial():
     d = cyl(DIAL_D / 2, 0, DIAL_T)
     d = d.cut(cyl(DIAL_HOLE_D / 2, -0.5, 1))
     d = d.cut(cyl(SEC_HOLE_D / 2, -0.5, 1, 0, -SEC_OFF))
-    return mrot(d)
+    return drot(d)
 
 
 def shapely_extrude(geom, z, h):
@@ -266,23 +321,24 @@ def shapely_extrude(geom, z, h):
 
 
 def make_dial_print():
-    import angle_art
-    g = angle_art.geometry()
-    return mrot(shapely_extrude(g["primary"], DIAL_T, 0.03)), mrot(shapely_extrude(g["secondary"], DIAL_T + 0.001, 0.03))
+    import cushion_art
+    g = cushion_art.geometry()
+    z2 = DIAL_T + (0.031 if g.get("overlay") else 0.001)       # overlay: secondary ink printed on top of the primary
+    return drot(shapely_extrude(g["primary"], DIAL_T, 0.03)), drot(shapely_extrude(g["secondary"], z2, 0.025))
 
 
 HAND_POSE = {"hour": -52.0, "minute": 58.0, "seconds": 140.0}   # about 10:10 on the dial
 
 
 def make_hands():
-    import angle_art
+    import cushion_art
     out = {}
     for name, z, hole, boss, h, centre in (
         ("hour", HOUR_Z, HAND_HOLE_H, 1.90, 0.10, (0, 0)),
         ("minute", MIN_Z, HAND_HOLE_M, 1.40, 0.10, (0, 0)),
         ("seconds", SEC_Z, HAND_HOLE_S, 0.50, -0.18, (0, -SEC_OFF)),
     ):
-        outline = angle_art.hand_outline(name)
+        outline = cushion_art.hand_outline(name)
         plate = cq.Workplane("XY").polyline(outline).close().extrude(HAND_T)
         if h > 0:
             boss_s = cyl(boss / 2, HAND_T, HAND_T + h)
@@ -290,7 +346,12 @@ def make_hands():
             boss_s = cyl(boss / 2, h, 0)
         hand = plate.union(boss_s).cut(cyl(hole / 2, -2, 3))
         hand = hand.rotate((0, 0, 0), (0, 0, 1), HAND_POSE[name]).translate((centre[0], centre[1], z))
-        out[name] = mrot(hand)
+        out[name] = drot(hand)
+        fill = cushion_art.hand_fill(name)
+        if fill is not None:
+            f = shapely_extrude(fill, HAND_T, 0.03)
+            f = f.rotate((0, 0, 0), (0, 0, 1), HAND_POSE[name]).translate((centre[0], centre[1], z))
+            out[name + "_fill"] = drot(f)
     return out
 
 
@@ -316,7 +377,7 @@ if __name__ == "__main__":
         export(P[name], name)
     for name in ("caseback_gasket", "crystal", "crystal_gasket"):
         export(P[name], name + ("_ref" if name == "crystal" else ""), stl=False)
-    export(P["movement"].union(P["posts_stem"]), "movement_eta7001_dummy")
+    export(P["movement"].union(P["posts_stem"]), MOVEMENT_DUMMY_NAME)
 
     C = cq.Color
     steel = C(0.80, 0.81, 0.82)
@@ -327,23 +388,25 @@ if __name__ == "__main__":
                 hand_hour=C(0.1, 0.16, 0.45), hand_minute=C(0.1, 0.16, 0.45), hand_seconds=C(0.6, 0.1, 0.1))
     assy = cq.Assembly(name=VARIANT_ID.replace("-", "_"))
     for k, v in P.items():
-        assy.add(v, name=k, color=cols[k])
-    assy.export(os.path.join(OUT, "assembly_ANGLE35.step"))
+        assy.add(v, name=k, color=cols.get(k, C(0.8, 0.6, 0.3)))
+    assy.export(os.path.join(OUT, f"assembly_{FILE_TAG}.step"))
 
     from glb_export import export_glb
-    st = (0.80, 0.81, 0.82, 1)
-    blued = (0.03, 0.05, 0.22, 1)
-    red = (0.42, 0.02, 0.02, 1)
+    st = _g.get("CASE_RGBA", (0.80, 0.81, 0.82, 1))
+    blued = _g.get("HAND_RGBA", (0.03, 0.05, 0.22, 1))
+    red = _g.get("PRINT2_RGBA", (0.42, 0.02, 0.02, 1))
+    sec_rgba = _g.get("SEC_HAND_RGBA", red)
     mats = dict(case=(st, 1.0, 0.26), caseback=(st, 1.0, 0.34), casing_ring=((0.70, 0.52, 0.25, 1), 1.0, 0.45),
                 clamps=((0.55, 0.56, 0.58, 1), 1.0, 0.35), caseback_gasket=((0.03, 0.03, 0.03, 1), 0.0, 0.8),
                 crystal_gasket=((0.03, 0.03, 0.03, 1), 0.0, 0.8), crown=(st, 1.0, 0.26),
                 movement=((0.62, 0.62, 0.60, 1), 0.9, 0.45), posts_stem=((0.70, 0.52, 0.25, 1), 1.0, 0.35),
-                dial=((0.78, 0.72, 0.60, 1), 0.0, 0.70),                  # linear: warm ivory
+                dial=(_g.get("DIAL_RGBA", (0.78, 0.72, 0.60, 1)), 0.0, 0.70),   # linear: warm ivory by default
                 dial_print_primary=((0.006, 0.007, 0.010, 1), 0.0, 0.6),  # linear: near-black ink
                 dial_print_secondary=(red, 0.0, 0.6),
-                hand_hour=(blued, 1.0, 0.22), hand_minute=(blued, 1.0, 0.22), hand_seconds=(red, 0.6, 0.3),
+                hand_hour=(blued, 1.0, 0.22), hand_minute=(blued, 1.0, 0.22), hand_seconds=(sec_rgba, 0.6, 0.3),
+                hand_hour_fill=(red, 0.3, 0.45), hand_minute_fill=(red, 0.3, 0.45), hand_seconds_fill=(red, 0.3, 0.45),
                 crystal=((0.88, 0.94, 1.0, 0.18), 0.0, 0.05))
     order = [k for k in P if k != "crystal"] + ["crystal"]
-    export_glb([(k, P[k], *mats[k]) for k in order], os.path.join(OUT, "assembly_ANGLE35.glb"),
-               exact=("case", "crown"))
+    export_glb([(k, P[k], *mats[k]) for k in order], os.path.join(OUT, f"assembly_{FILE_TAG}.glb"),
+               exact={"case": (0.008, 0.10), "crown": (0.008, 0.10), "caseback": (0.02, 0.2)})
     print("done")

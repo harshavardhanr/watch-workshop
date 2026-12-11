@@ -7,7 +7,7 @@ for v in variants/*.py; do
   echo "== $n"
   style=$(WATCH_VARIANT=$n python3 -c "import params; print(getattr(params, 'STYLE', 'round'))")
   if [ "$style" = "cushion" ]; then
-    WATCH_VARIANT=$n python3 angle_art.py
+    WATCH_VARIANT=$n python3 cushion_art.py
     WATCH_VARIANT=$n python3 build_cushion.py
     WATCH_VARIANT=$n python3 drawings_cushion.py
   elif [ "$style" = "rect" ]; then
