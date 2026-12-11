@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const W=1200,H=900,r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.setClearColor(0,0);r.toneMapping=THREE.NeutralToneMapping;r.toneMappingExposure=1.0;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+const l=new THREE.DirectionalLight(0xffffff,1.6);l.position.set(40,80,60);s.add(l);
+const c=new THREE.PerspectiveCamera(25,W/H,1,2000);c.position.set(0,118,10);c.lookAt(0,0,0.5);
+new GLTFLoader().load(location.hash.slice(1),g=>{g.scene.traverse(o=>{if(o.isMesh&&o.name==='crystal'){o.material.transparent=true;o.material.opacity=0.05;o.material.depthWrite=false;o.material.metalness=0;o.material.roughness=0}});
+ s.add(g.scene);r.render(s,c);window.__done=true});
+</script></body></html>

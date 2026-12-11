@@ -330,5 +330,5 @@ if __name__ == "__main__":
         if l is not None:
             parts.append((f"lume_{k}", l, (0.92, 0.90, 0.80, 1), 0.0, 0.7))
     parts.append(("crystal", crystal, (0.88, 0.94, 1.0, 0.18), 0.0, 0.05))
-    export_glb(parts, os.path.join(OUT, "assembly_FIELD38.glb"))
+    export_glb(parts, os.path.join(OUT, "assembly_FIELD38.glb"), exact=("case", "caseback", "crown", "crystal"))   # smooth-shaded web mesh
     print("done")

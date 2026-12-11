@@ -5,6 +5,399 @@ window.WORKSHOP = {
  },
  "watches": [
   {
+   "id": "angle35-7001",
+   "name": "ANGLE 35",
+   "variant": "ETA 7001",
+   "rev": "Rev B",
+   "date": "2026-12-11",
+   "status": "Concept",
+   "tagline": "Cushion-case dress watch with a round bezel, crown at 3, small seconds at 6. Hand-wound, 7.0 mm.",
+   "movement_line": "ETA/Peseux 7001 · hand-wound · 21,600 vph · about 42 h · small seconds at 6",
+   "changes": "Rev B: movement squared up (crown at 3, seconds at 6), corner scallop and caseback notch removed, caseback screws moved to the corners. Casing ring and clamps, stock round sapphire, flush caseback.",
+   "base": "watches/angle35-7001/",
+   "thumb": "watches/angle35-7001/thumb.png",
+   "model_js": "watches/angle35-7001/model.js",
+   "movement": {
+    "name": "ETA/Peseux 7001",
+    "maker": "Peseux, then ETA (Swatch Group) · Switzerland",
+    "story": [
+     "The 7001 was designed by the Fabrique d'Ébauches de Peseux, a movement maker founded in 1923 in Peseux, in the canton of Neuchâtel. It came out in 1971, when small, slim dress watches were in fashion.",
+     "ETA bought Peseux in 1985 and kept building the 7001 with few changes, which is why it is usually called the ETA/Peseux 7001. It is often quoted at over two million made. Omega's calibre 651 was based on it, Nomos used it through the 1990s, and it has turned up in Tissot, Longines, Baume & Mercier, Stowa and many others.",
+     "At 23.3 mm wide and 2.5 mm thick, with small seconds at 6, it sits in a casing ring inside the 35 mm cushion and keeps the watch at 7.0 mm. Being hand-wound, there is no rotor: you wind it at the crown at 3 each morning."
+    ],
+    "facts": [
+     [
+      "Introduced",
+      "1971 (Peseux), ETA from 1985"
+     ],
+     [
+      "Type",
+      "Hand-wound, small seconds at 6"
+     ],
+     [
+      "Size",
+      "10½ lignes · Ø23.3 mm"
+     ],
+     [
+      "Height",
+      "2.50 mm"
+     ],
+     [
+      "Beat",
+      "21,600 vph (3 Hz)"
+     ],
+     [
+      "Power reserve",
+      "About 42 h"
+     ],
+     [
+      "Jewels",
+      "17"
+     ],
+     [
+      "Lift angle",
+      "50°"
+     ]
+    ],
+    "used_by": "Omega (cal. 651), Nomos, Tissot, Longines, Baume & Mercier, Stowa and others over five decades.",
+    "sources": [
+     [
+      "Monochrome: History of the ETA/Peseux 7001",
+      "https://monochrome-watches.com/in-depth-history-eta-peseux-7001-hand-wound-classic-movement-technical-review/"
+     ],
+     [
+      "Worn & Wound: Caliber spec, Peseux/ETA 7001",
+      "https://wornandwound.com/caliber-spec-peseuxeta-7001/"
+     ],
+     [
+      "Caliber Corner: ETA 7001",
+      "https://calibercorner.com/eta-caliber-7001/"
+     ],
+     [
+      "Fratello: The Peseux 7001 revival",
+      "https://fratellowatches.com/the-peseux-7001-revival"
+     ]
+    ]
+   },
+   "figures": [
+    [
+     "Cushion",
+     "35",
+     "mm"
+    ],
+    [
+     "Thickness",
+     "7",
+     "mm"
+    ],
+    [
+     "Lug to lug",
+     "43.2",
+     "mm"
+    ],
+    [
+     "Strap",
+     "18",
+     "mm"
+    ]
+   ],
+   "thickness": 7.0,
+   "tables": {
+    "Case": [
+     [
+      "Cushion",
+      "35.0 mm across the flats, 38.6 across the corners"
+     ],
+     [
+      "Bezel",
+      "Round, Ø31.0 mm, raised"
+     ],
+     [
+      "Lug to lug",
+      "43.2 mm"
+     ],
+     [
+      "Lug width",
+      "18 mm, drilled Ø1.00, 1.25 steel round the hole"
+     ],
+     [
+      "Total thickness",
+      "7.00 mm"
+     ],
+     [
+      "Crystal",
+      "Stock flat sapphire Ø28.0 × 1.5 mm, pressed on a gasket"
+     ],
+     [
+      "Caseback",
+      "Flush cushion plate, 4 × M1.2 screws in the corners, flat gasket"
+     ],
+     [
+      "Crown",
+      "Ø4.2 mm fluted, push-pull at 3"
+     ]
+    ],
+    "Movement interface": [
+     [
+      "Movement",
+      "ETA/Peseux 7001"
+     ],
+     [
+      "Movement Ø",
+      "23.30 mm (verify)"
+     ],
+     [
+      "Movement height",
+      "2.50 mm"
+     ],
+     [
+      "Hand posts",
+      "1.24 mm above dial face"
+     ],
+     [
+      "Stem axis",
+      "1.25 mm below dial face (verify)"
+     ],
+     [
+      "Small seconds",
+      "6.40 mm from centre (verify)"
+     ],
+     [
+      "Casing ring",
+      "Ø23.36 / Ø28.30 mm, with 2 clamps"
+     ],
+     [
+      "Dial",
+      "Ø27.0 × 0.40 mm, sits free in the ring"
+     ],
+     [
+      "Hand holes H / M / S",
+      "1.30 / 0.80 / 0.17 mm"
+     ]
+    ],
+    "Stack-up (Z from dial-side face)": [
+     [
+      "Bezel top",
+      "+3.20"
+     ],
+     [
+      "Crystal top",
+      "+3.10"
+     ],
+     [
+      "Cushion top",
+      "+2.20"
+     ],
+     [
+      "Crystal underside",
+      "+1.60"
+     ],
+     [
+      "Hand posts top",
+      "+1.24"
+     ],
+     [
+      "Case shoulder",
+      "+0.45"
+     ],
+     [
+      "Dial face",
+      "+0.40"
+     ],
+     [
+      "Stem axis",
+      "−1.25"
+     ],
+     [
+      "Movement back",
+      "−2.50"
+     ],
+     [
+      "Caseback inner face",
+      "−2.95"
+     ],
+     [
+      "Case & caseback (flush)",
+      "−3.80"
+     ]
+    ]
+   },
+   "compare": {
+    "Movement": "ETA/Peseux 7001",
+    "Date": "None",
+    "Case size": "35.0 mm cushion",
+    "Thickness": "7.0 mm",
+    "Lug to lug": "43.2 mm",
+    "Lug width": "18 mm",
+    "Crystal": "Ø28 × 1.5 mm sapphire",
+    "Crown": "4.2 mm",
+    "Hand holes": "1.30 / 0.80 / 0.17",
+    "Revision": "Rev B · 2026-12-11"
+   },
+   "sheets": [
+    {
+     "src": "watches/angle35-7001/sheet-1.png",
+     "title": "Case — general arrangement"
+    },
+    {
+     "src": "watches/angle35-7001/sheet-2.png",
+     "title": "Sections & stack-up"
+    },
+    {
+     "src": "watches/angle35-7001/sheet-3.png",
+     "title": "Casing ring, clamps, fits & checks"
+    }
+   ],
+   "dials": [
+    {
+     "name": "Ivory",
+     "src": "watches/angle35-7001/art/dial_ivory.svg"
+    },
+    {
+     "name": "Slate",
+     "src": "watches/angle35-7001/art/dial_slate.svg"
+    },
+    {
+     "name": "Racing green",
+     "src": "watches/angle35-7001/art/dial_racing_green.svg"
+    }
+   ],
+   "hands": "watches/angle35-7001/art/hands_profiles_1to1.svg",
+   "spec": "ANGLE 35 / ETA 7001 — DESIGN SPEC AND BUILD PLAN\nRev B · 2026-12-11 · Concept (local, not published)\n\n\"ANGLE 35\" is a working name and the dial wordmark is a placeholder.\n\n\n1. THE IDEA\n\nA 35 mm cushion-case dress watch around the ETA/Peseux 7001, laid out the usual way: 12 at the top,\ncrown at 3, small seconds at 6. A round polished bezel stands on a softly rounded cushion; the dial is\nivory with a railway track, Cardo numerals at 12, 3 and 9, blued leaf hands and one red mark outside 12.\n\nRev A turned the movement 45 degrees as a driver's watch with the crown in a corner scallop. Rev B squares\nit up: no rotation, no scallop, no caseback notch, and the caseback screws move into the corners.\n\n\n2. CASE\n\n  Cushion                35.0 mm across the flats (superellipse, n = 2.8), 38.6 mm across the corners\n  Lug to lug             43.2 mm\n  Lug width              18 mm\n  Thickness              7.00 mm (bezel top to caseback, caseback flush)\n  Bezel                  round, Ø31.0, raised 1.0 mm above the cushion top, polished\n  Crystal                stock flat sapphire Ø28.0 x 1.5, pressed in on a 0.2 gasket (no custom cut, no glue)\n  Opening                Ø26.2 at the shoulder, conical rehaut to Ø26.8 at the crystal seat\n  Caseback               cushion-shaped plate, flush in a recess, 4 x M1.2 screws in the corners,\n                         die-cut flat gasket\n  Crown                  Ø4.2 fluted, gently domed, at 3, 0.3 off the case side; side wall 3.3\n  Spring bars            Ø1.5 with 0.8 tips, 18 mm, in Ø1.0 drilled holes\n  Water resistance       splash-resistant by design intent (pressed crystal with gasket, flat caseback\n                         gasket, push-in crown); confirm by pressure test, no rating claimed\n\n\n3. WHAT CARRIED OVER FROM FIELD 38 AND FORME 36\n\n  - Every edge softened with modest radii: cushion top edge R1.0, bottom edge R0.6, lug edges R0.45,\n    bezel top R0.55. Nothing sharp, nothing over-rounded.\n  - Lug tips are half-round and concentric with the spring-bar hole: 1.25 mm of steel all round.\n  - Lug tops run into the cushion side at Z +1.00, below the rounded top edge, so the rim is unbroken.\n  - The spring bars clear the cushion's bulge at 12 and 6 by 1.6 mm for the strap.\n  - The caseback sits flush. Screws sit in the cushion's corners, where there is most steel:\n    heads 1.17 inside the caseback edge, 0.88 wall from the tap holes to the bore.\n  - Standard round sapphire instead of a custom glued crystal.\n\n\n4. MOVEMENT RETENTION (the main change from FORME 36)\n\n  The 7001 sits in a casing ring (brass or POM). The ring locates the movement radially, carries the\n  dial in a pocket on its top face, and bears on a shoulder in the case at Z +0.45. Two casing clamps\n  screwed to the movement back hook over the ring's back face. The caseback presses the ring up\n  against the shoulder. The dial top is 0.05 below the shoulder, so the dial is never clamped.\n  The ring has a slot for the stem.\n\n\n5. MOVEMENT: ETA/PESEUX 7001\n\n  Hand-wound, 17 jewels, 21,600 vph, about 42 h, small seconds at 6, 10.5 lignes.\n  Diameter               23.30 mounting   VERIFY (23.7 also quoted)\n  Height                 2.50\n  Hand posts top         +1.24\n  Stem axis              -1.25            VERIFY reference face\n  Small seconds          6.40 below centre   VERIFY\n  Hand holes H/M/S       1.30 / 0.80 / 0.17   VERIFY with the supplier\n  Casing clamps          positions assumed at 125 and 305 degrees from 3 o'clock   VERIFY\n\n\n6. STACK-UP (Z, mm; Z0 = dial-side face of the main plate)\n\n  Bezel top                 +3.20\n  Crystal top               +3.10\n  Cushion top               +2.20\n  Crystal underside         +1.60   (0.36 over the hand posts)\n  Hand posts top            +1.24\n  Case shoulder             +0.45\n  Dial face                 +0.40\n  Movement dial face         0.00\n  Stem axis                 -1.25   VERIFY\n  Movement back             -2.50\n  Clamp screw heads         -2.87   (0.08 clear of the caseback)\n  Recess floor              -2.80\n  Caseback inner / ring     -2.95\n  Caseback / case bottom    -3.80\n  Total                      7.00\n\n\n7. DIAL AND HANDS\n\n  Dial Ø27.0 x 0.40, larger than the movement: it rests in the casing ring's pocket.\n  Railway track r12.05-12.85, Cardo numerals at 12 / 3 / 9, tapered batons, small-seconds ring r2.65.\n  One red triangle outside 12. Wordmark \"ANGLE\", legend \"HAND WOUND\".\n  Colourways: ivory (black print, red mark), slate, racing green.\n  Hands: leaf (feuille), blued steel; hour 7.2, minute 11.4, seconds 2.4 in red.\n  Dial-foot positions for the 7001 must be confirmed before ordering dials.\n\n\n8. FILES (out/angle35-7001/)\n\n  case, caseback, casing_ring, clamps, crown, dial, hand_*      STEP + STL\n  caseback_gasket, crystal_gasket, crystal_ref                  STEP\n  movement_eta7001_dummy                                        STEP + STL\n  assembly_ANGLE35.step / .glb                                  full assembly\n  ANGLE35_drawings.pdf                                          3 sheets: GA, sections + stack-up,\n                                                                ring/clamps + fits + verify list\n  dial/, hands/                                                 print layers, colourway previews, DXF\n\n\n9. BUILD PLAN\n\n  1. Buy a 7001 and get ETA's casing drawing (or measure). Tick off every VERIFY item.\n  2. Choose the stock parts first: Ø28.0 x 1.5 sapphire and gasket, 2.00 crown tube, Ø4.2 crown,\n     7001 hands. Adjust the model to them.\n  3. SLA print case, caseback and casing ring (resin), dial blank; test-fit movement, dial, hands, crown.\n  4. Rev B with measured values and the tolerance table on sheet 3.\n  5. Send STEP + drawings to a watch case maker for a DFM review before quoting in 316L.\n",
+   "downloads": [
+    {
+     "group": "Drawings & spec",
+     "items": [
+      {
+       "href": "watches/angle35-7001/drawings.pdf",
+       "label": "Drawing set, 3 × A3 (PDF)",
+       "size": "113 KB"
+      },
+      {
+       "href": "watches/angle35-7001/spec.txt",
+       "label": "Design spec & build plan (TXT)",
+       "size": "6 KB"
+      }
+     ]
+    },
+    {
+     "group": "For 3D printing (STL)",
+     "items": [
+      {
+       "href": "watches/angle35-7001/cad/case.stl",
+       "label": "case.stl",
+       "size": "7.5 MB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/caseback.stl",
+       "label": "caseback.stl",
+       "size": "4.2 MB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/casing_ring.stl",
+       "label": "casing_ring.stl",
+       "size": "129 KB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/clamps.stl",
+       "label": "clamps.stl",
+       "size": "130 KB"
+      }
+     ]
+    },
+    {
+     "group": "For CNC & CAD (STEP)",
+     "items": [
+      {
+       "href": "watches/angle35-7001/cad/case.step",
+       "label": "case.step",
+       "size": "1.3 MB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/caseback.step",
+       "label": "caseback.step",
+       "size": "236 KB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/casing_ring.step",
+       "label": "casing_ring.step",
+       "size": "40 KB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/clamps.step",
+       "label": "clamps.step",
+       "size": "122 KB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/crown.step",
+       "label": "crown.step",
+       "size": "213 KB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/dial.step",
+       "label": "dial.step",
+       "size": "15 KB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/caseback_gasket.step",
+       "label": "caseback_gasket.step",
+       "size": "135 KB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/crystal_gasket.step",
+       "label": "crystal_gasket.step",
+       "size": "11 KB"
+      },
+      {
+       "href": "watches/angle35-7001/cad/assembly_ANGLE35.step",
+       "label": "assembly_ANGLE35.step",
+       "size": "9.9 MB"
+      },
+      {
+       "href": "watches/angle35-7001/model.glb",
+       "label": "assembly preview (GLB)",
+       "size": "7.2 MB"
+      }
+     ]
+    },
+    {
+     "group": "Dial & hands artwork",
+     "items": [
+      {
+       "href": "watches/angle35-7001/art/dial_print_layer1_primary_1to1.svg",
+       "label": "dial_print_layer1_primary_1to1.svg",
+       "size": "132 KB"
+      },
+      {
+       "href": "watches/angle35-7001/art/dial_print_layer2_secondary_1to1.svg",
+       "label": "dial_print_layer2_secondary_1to1.svg",
+       "size": "23 KB"
+      },
+      {
+       "href": "watches/angle35-7001/art/hands_profiles_1to1.svg",
+       "label": "hands_profiles_1to1.svg",
+       "size": "23 KB"
+      },
+      {
+       "href": "watches/angle35-7001/art/hands_profiles.dxf",
+       "label": "hands_profiles.dxf",
+       "size": "78 KB"
+      }
+     ]
+    },
+    {
+     "group": "Everything",
+     "items": [
+      {
+       "href": "watches/angle35-7001/angle35-7001_package.zip",
+       "label": "Complete package incl. source (ZIP)",
+       "size": "10.9 MB"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "forme36-7001",
    "name": "FORME 36",
    "variant": "ETA 7001",
@@ -341,7 +734,7 @@ window.WORKSHOP = {
       {
        "href": "watches/forme36-7001/model.glb",
        "label": "assembly preview (GLB)",
-       "size": "1.9 MB"
+       "size": "2.2 MB"
       }
      ]
     },
@@ -723,7 +1116,7 @@ window.WORKSHOP = {
       {
        "href": "watches/field38-9039/model.glb",
        "label": "assembly preview (GLB)",
-       "size": "2.9 MB"
+       "size": "3.5 MB"
       }
      ]
     },

@@ -6,7 +6,8 @@ Watch designs, drawings and build files. Each design is a parametric CAD model: 
 
 | Design | Movement | Thickness | Status |
 |---|---|---|---|
-| FORME 36 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 6.4 mm (36 × 27 mm rectangular) | Concept (Rev A) |
+| ANGLE 35 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 7.0 mm (35 mm cushion) | Concept (Rev B) |
+| FORME 36 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 6.4 mm (37 × 27 mm rectangular) | Concept (Rev A) |
 | FIELD 38 · Miyota 9039 | Miyota 9039, automatic, no date | 8.7 mm | Current (Rev B) |
 
 ## Layout
@@ -20,8 +21,9 @@ source/    the CAD pipeline that generates everything in docs/
   variants/             one config file per design
   build.py              round case, caseback, ring, dial, hands -> STEP / STL / GLB
   build_rect.py         rectangular (Tank-style) case with side bars, used when a variant sets STYLE = "rect"
-  drawings.py, drawings_rect.py   5-sheet A3 drawing sets (round / rectangular)
-  dial_art.py, hand_art.py, rect_art.py   dial print layers and hand profiles (SVG, DXF)
+  build_cushion.py      cushion case with casing ring and clamps, used when a variant sets STYLE = "cushion"
+  drawings.py, drawings_rect.py, drawings_cushion.py   A3 drawing sets (round / rectangular / cushion)
+  dial_art.py, hand_art.py, rect_art.py, angle_art.py   dial print layers and hand profiles (SVG, DXF)
   make_all.sh           regenerate every variant
   make_site.py          copy outputs into docs/ and rewrite data/watches.js
 ```

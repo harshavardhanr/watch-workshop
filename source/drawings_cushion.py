@@ -1,0 +1,206 @@
+"""Dimensioned A3 drawing set for STYLE == "cushion" variants (ANGLE 35 / ETA 7001)."""
+import os, math
+import cadquery as cq
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
+from drawlib import *
+import build_cushion as B
+
+pdf_path = os.path.join(B.OUT, "ANGLE35_drawings.pdf")
+print("building shapes…")
+P = B.all_parts()
+case, cb, ring, clamps = P["case"], P["caseback"], P["casing_ring"], P["clamps"]
+gasket, crystal, cgasket, crown = P["caseback_gasket"], P["crystal"], P["crystal_gasket"], P["crown"]
+mov, dial = P["movement"], P["dial"]
+TOP = BEZEL_TOP_Z
+THICK = TOP - CB_BOT_Z
+f = lambda v: f"{v:+.2f}".replace("-", "−")
+pdf = PdfPages(pdf_path)
+
+
+def mesh_outline(obj, proj, tol=0.06):
+    """Silhouette of obj projected with proj(v)->(u,w): union of tessellated triangles. Fast stand-in for HLR."""
+    from shapely.geometry import Polygon as SP
+    from shapely.ops import unary_union
+    vals = obj.vals() if isinstance(obj, cq.Workplane) else [obj]
+    tris = []
+    for v in vals:
+        verts, faces = v.tessellate(tol, 0.2)
+        pts = [proj(p) for p in verts]
+        for i, j, k in faces:
+            t = SP([pts[i], pts[j], pts[k]])
+            if t.area > 1e-6:
+                tris.append(t)
+    return unary_union(tris).buffer(0.002).buffer(-0.002)
+
+
+def draw_geom(a, g, lw=0.5, color=INK, ls="-"):
+    polys = [g] if g.geom_type == "Polygon" else [p for p in getattr(g, "geoms", []) if p.geom_type == "Polygon"]
+    for p in polys:
+        for r in [p.exterior] + list(p.interiors):
+            xs, ys = zip(*r.coords)
+            a.plot(xs, ys, color=color, lw=lw, ls=ls, solid_capstyle="round")
+
+
+def circ(a, r, lw=0.4, ls="-", color=INK, cx=0.0, cy=0.0):
+    t = [2 * math.pi * i / 240 for i in range(241)]
+    a.plot([cx + r * math.cos(x) for x in t], [cy + r * math.sin(x) for x in t], color=color, lw=lw, ls=ls)
+
+
+def turned(obj, deg):
+    return obj.rotate((0, 0, 0), (0, 0, 1), deg)
+
+
+# ================================================================== SHEET 1: general arrangement
+print("sheet 1…")
+fig, ax = sheet("Case — general arrangement", "1/3", "scale 3:1")
+S = 3.0
+a = view(fig, 15, 70, 160, 210, 0, 0, S)
+draw_geom(a, mesh_outline(case.union(crown), lambda p: (p.x, p.y)))
+for r in (BEZEL_R, CRYSTAL_BORE_D / 2, OPEN_D / 2):
+    circ(a, r, lw=0.35)
+for sy in (1, -1):
+    for sx in (1, -1):
+        x0 = LUG_W / 2 if sx > 0 else -(LUG_W / 2 + LUG_T)
+        a.plot([x0, x0 + LUG_T], [sy * BAR_Y, sy * BAR_Y], color="#888", lw=0.25, ls=(0, (2, 1.5)))
+a.plot([-20, 20], [0, 0], color="#c33", lw=0.25, ls="-.")
+a.plot([0, 0], [-24, 24], color="#c33", lw=0.25, ls="-.")
+a.plot([0, 21 * B.UX], [0, 21 * B.UY], color="#c33", lw=0.25, ls="-.")
+dim(a, (-CUSHION_A, -12), (CUSHION_A, -12), -13.5, f"{2*CUSHION_A:.1f}")
+dim(a, (-(LUG_W / 2 + LUG_T), L2L / 2), (-LUG_W / 2 - LUG_T, -L2L / 2), -9.0, f"{L2L:.1f} lug to lug", axis="v")
+dim(a, (-LUG_W / 2, L2L / 2), (LUG_W / 2, L2L / 2), 1.2, f"{LUG_W:.0f} strap")
+dim(a, (-BEZEL_R, 6), (BEZEL_R, 6), 0, f"bezel Ø{2*BEZEL_R:.1f}", ext=False, fs=5.8)
+dim(a, (-OPEN_D / 2, 2), (OPEN_D / 2, 2), 0, f"opening Ø{OPEN_D:.2f}", ext=False, fs=5.8)
+note(a, (B.CROWN_R0 + 1.0, 0), (20, -9), f"crown at 3, Ø{CROWN_D:.1f}\n{CROWN_GAP:.1f} off the case side")
+note(a, (LUG_W / 2 + LUG_T, BAR_Y), (21, 19), f"bars ±{BAR_Y:.2f}\nØ{BAR_HOLE_D:.2f} drilled")
+a.text(-21, 27.5, "12 at the top, crown at 3, small seconds at 6", fontsize=6)
+for xx, yy in ((-22 * B.UX, -22 * B.UY), (22 * B.UX, 22 * B.UY)):
+    a.text(xx, yy, "A", fontsize=9, weight="bold", color="#c33", ha="center", va="center")
+label(ax, 20, 280, "TOP VIEW")
+
+a = view(fig, 180, 205, 220, 72, 0, -0.3, S)
+draw_geom(a, mesh_outline(case.union(crown).union(cb), lambda p: (p.y, p.z)))
+for sy in (1, -1):
+    circ(a, BAR_HOLE_D / 2, lw=0.35, cx=sy * BAR_Y, cy=BAR_Z)
+a.plot([-L2L / 2, L2L / 2], [MID_TOP_Z, MID_TOP_Z], color="#888", lw=0.2, ls=(0, (2, 1.5)))
+dim(a, (-L2L / 2, CB_BOT_Z), (-L2L / 2, TOP), -2.5, f"{THICK:.2f}", axis="v")
+dim(a, (L2L / 2, BAR_Z), (L2L / 2, CB_BOT_Z), 2.5, f"{BAR_Z-CB_BOT_Z:.2f}", axis="v", fs=5.8)
+note(a, (BAR_Y, BAR_Z), (16, 5.3), f"tip R{LUG_TIP_R:.2f} concentric with the bar hole:\n{LUG_TIP_R-BAR_HOLE_D/2:.2f} steel all round")
+note(a, (15.6, LUG_JOIN_Z), (4, 5.6), f"lug top meets the side at Z {f(LUG_JOIN_Z)},\nbelow the R{TOP_EDGE_R:.1f} top edge")
+label(ax, 185, 280, "SIDE VIEW (from 3 o'clock)")
+
+a = view(fig, 180, 70, 220, 128, 0, 0, S)
+draw_geom(a, mesh_outline(case.union(crown), lambda p: (-p.x, p.y)))
+from shapely import affinity as _aff
+draw_geom(a, _aff.scale(B.caseback_poly(), -1, 1, origin=(0, 0)), lw=0.45)
+for (x, y) in B.screw_pts():
+    circ(a, SCREW_HEAD_D / 2, lw=0.35, cx=-x, cy=y); circ(a, SCREW_CLR_D / 2, lw=0.25, cx=-x, cy=y)
+for r in (9.0, 8.4):
+    circ(a, r, lw=0.2, color="#888")
+for (x, y), ang in zip(B.screw_pts(), SCREW_ANGS):
+    a.plot([0, -x], [0, y], color="#c33", lw=0.2, ls="-.")
+note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (19, 21),
+     f"4 × M1.2 at R{SCREW_R:.2f}, {', '.join(f'{x:.0f}°' for x in SCREW_ANGS)}\n"
+     f"in the corners: heads ≥1.0 inside the edge, wall to bore ≥0.85")
+note(a, (-12.6, -9.5), (6, -24), "cushion-shaped caseback,\nflush in a matching recess (0.05 clear)")
+label(ax, 185, 200, "BACK VIEW (mirrored: crown appears on the left)")
+pdf.savefig(fig); plt.close(fig)
+
+# ================================================================== SHEET 2: section through crown axis + lug
+print("sheet 2…")
+fig, ax = sheet("Sections & stack-up", "2/3", "scale 8:1 / 5:1")
+S = 8.0
+rot = -CROWN_ANG                                   # crown axis -> +X
+a = view(fig, 15, 150, 270, 128, 0.0, -0.4, S)
+cols = [(case, "#cfd3d6", "////"), (cb, "#cfd3d6", "\\\\\\\\"), (gasket, "#222", ""), (ring, "#c9a865", ""),
+        (clamps, "#9aa0a6", ""), (mov, "#e6e2d3", ""), (dial, "#f1ead9", ""), (crystal, "#dbeefa", ""),
+        (cgasket, "#222", ""), (crown, "#cfd3d6", "xx")]
+for obj, fc, ht in cols:
+    _, rings = section_xz(turned(obj, rot), 0.0); draw_section(a, rings, face=fc, hatch=ht, lw=0.3)
+a.add_patch(plt.Rectangle((MOV_D / 2 - 1, STEM_Z - 0.45), B.CROWN_R0 + 0.8 - MOV_D / 2 + 1, 0.9, fc="#c9a865", ec=INK, lw=0.3, zorder=5))
+a.set_xlim(-1.5, 21.5)
+note(a, (RING_OD / 2 - 0.3, SHOULDER_Z - 0.2), (3.0, 4.4), "casing ring bears on the case shoulder; dial sits free in its pocket (0.05 above)")
+note(a, (CUSHION_A - 0.5, -2.0), (17.0, -5.2), f"side wall {CUSHION_A-BORE_D/2:.2f}")
+note(a, (B.CROWN_R0 + 1.0, STEM_Z), (18.2, 4.0), f"stem axis Z {f(STEM_Z)} (VERIFY)\ntube bore Ø{TUBE_BORE_D:.2f}")
+label(ax, 20, 280, "SECTION A–A through the crown axis (half)")
+
+a = view(fig, 15, 30, 270, 112, 0.0, -0.6, 5.0)
+xs = LUG_W / 2 + LUG_T / 2
+for obj, fc, ht in ((case, "#cfd3d6", "////"), (cb, "#cfd3d6", "\\\\\\\\")):
+    _, rings = section_yz(obj, xs); draw_section(a, rings, face=fc, hatch=ht, lw=0.3)
+a.set_xlim(-1, 24)
+dim(a, (BAR_Y, CB_BOT_Z), (BAR_Y + LUG_TIP_R, CB_BOT_Z), -1.2, f"R{LUG_TIP_R:.2f}", fs=5.6)
+dim(a, (CUSHION_A, -4.8), (BAR_Y, -4.8), 0, f"{BAR_Y-CUSHION_A:.2f}", ext=False, fs=5.6)
+note(a, (BAR_Y, BAR_Z), (20.5, 3.2), f"bar Ø{BAR_HOLE_D:.2f} at Y {BAR_Y:.2f}, Z {f(BAR_Z)}\nstrap gap past the cushion bulge {BAR_Y-CUSHION_A-0.75:.2f}")
+label(ax, 20, 144, f"SECTION B–B through a lug (X = {xs:.2f})")
+
+levels = [(TOP, "bezel top"), (CRYSTAL_Z + CRYSTAL_T, "crystal top"), (MID_TOP_Z, "cushion top"),
+          (CRYSTAL_Z, "crystal underside"), (POST_TOP_Z, "hand posts top"), (SHOULDER_Z, "case shoulder"),
+          (DIAL_T, "dial face"), (0, "Z0 movement dial face"), (STEM_Z, "stem axis"), (-MOV_H, "movement back"),
+          (-MOV_H - CLAMP_T - 0.12, "clamp screw heads"), (SEAT_Z, "recess floor (gasket)"),
+          (CB_IN_Z, "caseback inner = ring bottom"), (CB_BOT_Z, "caseback / case bottom")]
+ax.text(298, 272, "\n".join(["STACK-UP (Z, mm)", ""] + [f"{t:<28}{f(z):>7}" for z, t in levels] +
+                            ["", f"{'Total thickness':<28}{THICK:>7.2f}", "",
+                             f"Crystal clears the posts by {CRYSTAL_Z-POST_TOP_Z:.2f}.",
+                             f"Clamp heads clear the caseback by {(-MOV_H-CLAMP_T-0.12)-CB_IN_Z:.2f}.",
+                             "Hand seat heights are estimates:",
+                             "confirm with the hand supplier."]),
+        fontsize=6.8, va="top", family="DejaVu Sans Mono")
+pdf.savefig(fig); plt.close(fig)
+
+# ================================================================== SHEET 3: ring, clamps, fits, verify
+print("sheet 3…")
+fig, ax = sheet("Casing ring, clamps, fits & checks", "3/3", "scale 6:1")
+a = view(fig, 15, 175, 190, 100, 12.4, -1.25, 14.0)
+r0 = turned(ring, -MOV_ROT + 90)             # section away from the stem slot and the clamps
+_, rings = section_xz(r0, 0.0); draw_section(a, rings, face="#c9a865", hatch="", lw=0.4)
+dim(a, (RING_ID / 2, -MOV_H), (RING_OD / 2, -MOV_H), -0.9, f"{(RING_OD-RING_ID)/2:.2f}", fs=5.6)
+note(a, (RING_ID / 2, -1.2), (8.2, -3.9), f"ID Ø{RING_ID:.2f} (movement Ø{MOV_D:.2f} — VERIFY)")
+note(a, (RING_OD / 2, -1.0), (14.6, -2.0), f"OD Ø{RING_OD:.2f} in bore Ø{BORE_D:.2f}")
+note(a, (RING_DIAL_R, 0.0), (8.4, 1.6), f"dial pocket Ø{2*RING_DIAL_R:.2f} for a Ø{DIAL_D:.2f} dial")
+label(ax, 20, 280, "CASING RING — half section, 14:1 (brass or POM)")
+
+a = view(fig, 215, 175, 185, 100, 0, 0, 3.0)
+draw_geom(a, mesh_outline(turned(ring, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.4)
+circ(a, MOV_D / 2, lw=0.3, ls=(0, (3, 2)), color="#666")
+draw_geom(a, mesh_outline(turned(clamps, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.45)
+for ang in CLAMP_ANGS:
+    a.text(14.8 * math.cos(math.radians(ang)), -14.8 * math.sin(math.radians(ang)), f"{ang:.0f}°", fontsize=6, ha="center")
+a.text(-14, 15.5, "Back of movement, movement frame (stem → right).\nClamp screws M1.0 into the 7001's\ncasing-clamp holes — VERIFY positions.", fontsize=6)
+label(ax, 220, 280, "CLAMPS ON THE RING (from the back)")
+
+ax.text(20, 165, "\n".join([
+    "FITS AND TOLERANCES (to confirm with the case maker)",
+    f"  Back bore            Ø{BORE_D:.2f}  +0.02 / 0     casing ring Ø{RING_OD:.2f}  0 / −0.02",
+    f"  Crystal bore         Ø{CRYSTAL_BORE_D:.2f}  +0.01 / 0     stock sapphire Ø{CRYSTAL_D:.2f} × {CRYSTAL_T:.2f} + 0.20 gasket",
+    f"  Conical rehaut       Ø{OPEN_D:.2f} → Ø{REHAUT_D:.2f}, Z {f(SHOULDER_Z)} → {f(CRYSTAL_Z)}",
+    f"  Crown tube bore      Ø{TUBE_BORE_D:.2f}  +0.01 / 0     press fit, tube Ø2.00 (supplier part)",
+    f"  Spring-bar holes     Ø{BAR_HOLE_D:.2f}  +0.03 / 0     drilled through both lugs, one setup",
+    f"  Caseback recess      outline +0.05, floor Z {f(SEAT_Z)} ±0.01",
+    f"  Screw holes          M1.2 × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, 1.6 deep min., 4 places",
+    "  Edges                break 0.05 unless a radius is modelled",
+    "",
+    "FINISH",
+    "  Cushion top: radial brush. Bezel, sides, lugs: polished. Caseback: circular brush with engraved rings.",
+    "",
+    "MATERIAL",
+    "  Case and caseback 316L. Casing ring brass (CuZn39Pb3) or POM. Clamps stainless.",
+]), fontsize=6.8, va="top", family="DejaVu Sans Mono")
+ax.text(225, 165, "\n".join([
+    "VERIFY ON A REAL 7001 / ETA CASING DRAWING BEFORE CUTTING METAL",
+    f"  [ ] Mounting diameter {MOV_D:.2f} (sources also quote 23.7)",
+    f"  [ ] Stem axis {abs(STEM_Z):.2f} below the dial-side plate face",
+    f"  [ ] Small seconds {SEC_OFF:.2f} below centre",
+    f"  [ ] Hand holes {HAND_HOLE_H:.2f} / {HAND_HOLE_M:.2f} / {HAND_HOLE_S:.2f} and seat heights",
+    "  [ ] Casing-clamp screw positions and thread",
+    "  [ ] Dial-foot positions (dial is Ø27.0, larger than the movement)",
+    f"  [ ] Stem length for a {CUSHION_A-BORE_D/2:.1f} mm wall + tube",
+    "",
+    "THEN",
+    "  1. SLA print the case, ring and caseback; fit movement, dial, hands, crown.",
+    "  2. Update this drawing to Rev B with measured values.",
+    "  3. Send STEP + this PDF to a watch case maker for a DFM review.",
+]), fontsize=6.8, va="top", family="DejaVu Sans Mono")
+pdf.savefig(fig); plt.close(fig)
+pdf.close()
+print("wrote", pdf_path)

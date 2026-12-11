@@ -40,6 +40,40 @@ def variant_names():
 def info(V):
     """Headline figures, spec tables and comparison row for one variant."""
     hands = f"{V.HAND_HOLE_H:.2f} / {V.HAND_HOLE_M:.2f} / {V.HAND_HOLE_S:.2f} mm"
+    if getattr(V, "STYLE", "round") == "cushion":
+        thick = V.BEZEL_TOP_Z - V.CB_BOT_Z
+        corner = 2 * V.cushion_r(45)
+        figures = [["Cushion", mm(2 * V.CUSHION_A, 1), "mm"], ["Thickness", mm(thick, 1), "mm"],
+                   ["Lug to lug", mm(V.L2L, 1), "mm"], ["Strap", mm(V.LUG_W, 0), "mm"]]
+        tables = {
+            "Case": [["Cushion", f"{2*V.CUSHION_A:.1f} mm across the flats, {corner:.1f} across the corners"],
+                     ["Bezel", f"Round, Ø{2*V.BEZEL_R:.1f} mm, raised"], ["Lug to lug", f"{V.L2L:.1f} mm"],
+                     ["Lug width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}, {V.LUG_TIP_R-V.BAR_HOLE_D/2:.2f} steel round the hole"],
+                     ["Total thickness", f"{thick:.2f} mm"],
+                     ["Crystal", f"Stock flat sapphire Ø{V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm, pressed on a gasket"],
+                     ["Caseback", "Flush cushion plate, 4 × M1.2 screws in the corners, flat gasket"
+                      + (", notched round the crown scallop" if V.SCALLOP_R > 0 else "")],
+                     ["Crown", f"Ø{V.CROWN_D:.1f} mm fluted, " + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0 else "push-pull at 3")]],
+            "Movement interface": [["Movement", V.MOVEMENT]] + ([["Rotation in the case", f"{abs(V.MOV_ROT):.0f}°"]] if V.MOV_ROT else []) + [
+                     ["Movement Ø", f"{V.MOV_D:.2f} mm (verify)"], ["Movement height", f"{V.MOV_H:.2f} mm"],
+                     ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
+                     ["Stem axis", f"{abs(V.STEM_Z):.2f} mm below dial face (verify)"],
+                     ["Small seconds", f"{V.SEC_OFF:.2f} mm from centre (verify)"],
+                     ["Casing ring", f"Ø{V.RING_ID:.2f} / Ø{V.RING_OD:.2f} mm, with 2 clamps"],
+                     ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, sits free in the ring"],
+                     ["Hand holes H / M / S", hands]],
+            "Stack-up (Z from dial-side face)": [
+                     ["Bezel top", zf(V.BEZEL_TOP_Z)], ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)],
+                     ["Cushion top", zf(V.MID_TOP_Z)], ["Crystal underside", zf(V.CRYSTAL_Z)],
+                     ["Hand posts top", zf(V.POST_TOP_Z)], ["Case shoulder", zf(V.SHOULDER_Z)],
+                     ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)], ["Movement back", zf(-V.MOV_H)],
+                     ["Caseback inner face", zf(V.CB_IN_Z)], ["Case & caseback (flush)", zf(V.CB_BOT_Z)]],
+        }
+        compare = {"Movement": V.MOVEMENT, "Date": "None", "Case size": f"{2*V.CUSHION_A:.1f} mm cushion",
+                   "Thickness": f"{thick:.1f} mm", "Lug to lug": f"{V.L2L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",
+                   "Crystal": f"Ø{V.CRYSTAL_D:.0f} × {V.CRYSTAL_T:.1f} mm sapphire",
+                   "Crown": f"{V.CROWN_D:.1f} mm", "Hand holes": hands.replace(" mm", "")}
+        return figures, tables, compare, thick
     if getattr(V, "STYLE", "round") == "rect":
         thick = V.BRANC_TOP_Z - V.CB_BOT_Z
         figures = [["Length", mm(V.CASE_L, 1), "mm"], ["Width", mm(V.CASE_W, 1), "mm"],
@@ -119,38 +153,44 @@ def build_entry(name):
         shutil.copy(src, p)
         return rel
 
+    style = getattr(V, "STYLE", "round")
+    stem_name = "ANGLE35" if style == "cushion" else "FIELD38"
     # model: GLB file + JS wrapper so the viewer also works when opened from disk
-    cp(os.path.join(out, "assembly_FIELD38.glb"), "model.glb")
-    b64 = base64.b64encode(open(os.path.join(out, "assembly_FIELD38.glb"), "rb").read()).decode()
+    cp(os.path.join(out, f"assembly_{stem_name}.glb"), "model.glb")
+    b64 = base64.b64encode(open(os.path.join(out, f"assembly_{stem_name}.glb"), "rb").read()).decode()
     with open(os.path.join(dst, "model.js"), "w") as f:
         f.write(f'(window.__GLB=window.__GLB||{{}})["{vid}"]="{b64}";')
 
     # drawings: PDF + PNG previews of every sheet
-    pdf = cp(os.path.join(out, "FIELD38_drawings.pdf"), "drawings.pdf")
+    pdf = cp(os.path.join(out, f"{stem_name}_drawings.pdf"), "drawings.pdf")
     subprocess.run(["pdftoppm", "-r", "120", "-png", os.path.join(dst, pdf), os.path.join(dst, "sheet")], check=True)
     sheets = sorted(os.path.basename(p) for p in glob.glob(os.path.join(dst, "sheet-*.png")))
-    sheet_titles = (["Case — general arrangement", "Assembly sections & stack-up", "Caseback, movement shim, crown",
+    sheet_titles = (["Case — general arrangement", "Sections & stack-up", "Casing ring, clamps, fits & checks"]
+                    if style == "cushion" else
+                    ["Case — general arrangement", "Assembly sections & stack-up", "Caseback, movement shim, crown",
                      "Dial artwork & dimensions", "Hands"] if getattr(V, "STYLE", "round") == "rect" else
                     ["Case — general arrangement", "Assembly section & stack-up",
                      f"Caseback, {V.RING_NAME}, crown & tube", "Dial artwork & dimensions", "Hands"])
 
     # artwork
     dials = []
-    order = ["silver", "black", "olive", "khaki", "champagne"]
+    order = ["ivory", "slate", "racing_green", "silver", "black", "olive", "khaki", "champagne"]
     found = [os.path.basename(p)[len("dial_preview_"):-4] for p in glob.glob(os.path.join(out, "dial", "dial_preview_*.svg"))]
     for c in sorted(found, key=lambda n: order.index(n) if n in order else 99):
-        dials.append({"name": c.capitalize(), "src": cp(os.path.join(out, "dial", f"dial_preview_{c}.svg"), f"art/dial_{c}.svg")})
+        dials.append({"name": c.replace("_", " ").capitalize(), "src": cp(os.path.join(out, "dial", f"dial_preview_{c}.svg"), f"art/dial_{c}.svg")})
     art_files = [cp(os.path.join(out, "dial", "dial_print_layer1_primary_1to1.svg"), "art/dial_print_layer1_primary_1to1.svg"),
                  cp(os.path.join(out, "dial", "dial_print_layer2_secondary_1to1.svg"), "art/dial_print_layer2_secondary_1to1.svg"),
                  cp(os.path.join(out, "hands", "hands_profiles_1to1.svg"), "art/hands_profiles_1to1.svg"),
                  cp(os.path.join(out, "hands", "hands_profiles.dxf"), "art/hands_profiles.dxf")]
 
     # CAD
-    ring = V.RING_NAME.replace(" ", "_")
+    ring = "casing_ring" if style == "cushion" else V.RING_NAME.replace(" ", "_")
     stl = [cp(os.path.join(out, f), f"cad/{f}") for f in sorted(os.listdir(out))
-           if f.endswith(".stl") and (f.startswith(("case", "caseback", ring)))]
-    step = [cp(os.path.join(out, f), f"cad/{f}") for f in
-            ("case.step", "caseback.step", f"{ring}.step", "dial_blank.step", "assembly_FIELD38.step")]
+           if f.endswith(".stl") and (f.startswith(("case", "caseback", ring, "clamps")))]
+    step_names = (("case.step", "caseback.step", "casing_ring.step", "clamps.step", "crown.step", "dial.step",
+                   "caseback_gasket.step", "crystal_gasket.step", f"assembly_{stem_name}.step") if style == "cushion" else
+                  ("case.step", "caseback.step", f"{ring}.step", "dial_blank.step", "assembly_FIELD38.step"))
+    step = [cp(os.path.join(out, f), f"cad/{f}") for f in step_names]
     spec_txt = open(os.path.join(ROOT, "variants", V.SPEC_FILE)).read()
     with open(os.path.join(dst, "spec.txt"), "w") as f:
         f.write(spec_txt)
@@ -164,7 +204,8 @@ def build_entry(name):
                 z.write(p, os.path.join(vid, "out", os.path.relpath(p, out)))
         z.write(os.path.join(dst, "spec.txt"), os.path.join(vid, "spec.txt"))
         for fn in ("params.py", "build.py", "drawings.py", "dial_art.py", "hand_art.py", "glb_export.py", "make_all.sh",
-                   "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py"):
+                   "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py",
+                   "build_cushion.py", "drawings_cushion.py", "angle_art.py"):
             z.write(os.path.join(ROOT, fn), os.path.join(vid, "src", fn))
         z.write(os.path.join(ROOT, "variants", f"{name}.py"), os.path.join(vid, "src", "variants", f"{name}.py"))
 
@@ -193,7 +234,7 @@ def build_entry(name):
         "hands": f"watches/{vid}/art/hands_profiles_1to1.svg",
         "spec": spec_txt,
         "downloads": [
-            {"group": "Drawings & spec", "items": [d(pdf, "Drawing set, 5 × A3 (PDF)"), d("spec.txt", "Design spec & build plan (TXT)")]},
+            {"group": "Drawings & spec", "items": [d(pdf, f"Drawing set, {len(sheets)} × A3 (PDF)"), d("spec.txt", "Design spec & build plan (TXT)")]},
             {"group": "For 3D printing (STL)", "items": [d(p, os.path.basename(p)) for p in stl]},
             {"group": "For CNC & CAD (STEP)", "items": [d(p, os.path.basename(p)) for p in step] + [d("model.glb", "assembly preview (GLB)")]},
             {"group": "Dial & hands artwork", "items": [d(p, os.path.basename(p)) for p in art_files]},

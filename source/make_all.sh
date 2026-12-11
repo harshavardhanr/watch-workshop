@@ -1,12 +1,16 @@
 #!/bin/sh
-# Regenerate every variant: models, art, drawings. Round and rectangular styles use their own scripts.
+# Regenerate every variant: models, art, drawings. Round, rectangular and cushion styles use their own scripts.
 set -e
 cd "$(dirname "$0")"
 for v in variants/*.py; do
   n=$(basename "$v" .py); [ "$n" = "__init__" ] && continue
   echo "== $n"
   style=$(WATCH_VARIANT=$n python3 -c "import params; print(getattr(params, 'STYLE', 'round'))")
-  if [ "$style" = "rect" ]; then
+  if [ "$style" = "cushion" ]; then
+    WATCH_VARIANT=$n python3 angle_art.py
+    WATCH_VARIANT=$n python3 build_cushion.py
+    WATCH_VARIANT=$n python3 drawings_cushion.py
+  elif [ "$style" = "rect" ]; then
     WATCH_VARIANT=$n python3 rect_art.py
     WATCH_VARIANT=$n python3 build_rect.py
     WATCH_VARIANT=$n python3 drawings_rect.py

@@ -235,5 +235,5 @@ if __name__ == "__main__":
     for k, (h, _) in hands.items():
         parts.append((f"hand_{k}", h, blue, 1.0, 0.25))
     parts.append(("crystal", crystal, (0.88, 0.94, 1.0, 0.18), 0.0, 0.05))
-    export_glb(parts, os.path.join(OUT, "assembly_FIELD38.glb"))
+    export_glb(parts, os.path.join(OUT, "assembly_FIELD38.glb"), exact=("case", "caseback", "crown", "crystal"))   # smooth-shaded web mesh
     print("done")
