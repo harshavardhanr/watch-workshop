@@ -31,7 +31,8 @@ blackened spade and lance hands with gold fills.
   Opening                Ø34.6 at the shoulder, conical rehaut to Ø35.0
   Caseback               cushion-shaped plate, flush in a recess, 4 x M1.2 screws, one in each corner
                          (the crown-corner screw runs in a short hole under the crown tube), die-cut flat gasket
-  Crown                  Ø6.0 x 3.2 fluted, gently domed, at the top-right corner on a Ø2.5 tube
+  Crown                  cone crown, Ø6.0 x 2.4: a flat cone with 30 flutes out to a short fluted rim with a
+                         flat top, the flutes running through its edge; at the top-right corner on a Ø2.5 tube
   Finish (render)        yellow-gold look. Build in 316L with gold PVD/plating, or 18k for a precious version
   Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed
 

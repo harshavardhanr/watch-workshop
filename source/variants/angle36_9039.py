@@ -98,11 +98,14 @@ CROWN_ANG    = MOV_ROT
 SCALLOP_R    = 0.0
 TUBE_BORE_D  = 2.48    # press fit for a 2.50 tube; 9039 stem thread Ø0.90 (tap 10)
 CROWN_STEM_HOLE_D = 0.75      # blind hole for the Ø0.90 stem thread (thread in, or drill 1.0 and glue)
-CROWN_STEM_HOLE_DEPTH = 2.90  # from the end of the neck; leaves 0.9 under the domed end
-CROWN_D, CROWN_T, CROWN_GAP = 5.40, 1.60, 0.45   # thin coin-edge crown close to the corner (was 5.2 x 2.8, 1.0 off)
+CROWN_STEM_HOLE_DEPTH = 2.90  # from the end of the neck; leaves 0.65 under the flat top
+CROWN_D, CROWN_T, CROWN_GAP = 5.40, 1.90, 0.45   # flat cone crown close to the corner
+CROWN_STYLE  = "cone"   # flat fluted cone from the slim neck to a short fluted rim, flat top
+CROWN_CONE_L = 1.15
+CROWN_CONE_RN = 1.05
 CROWN_NECK_D = 1.90     # slim visible neck across the gap
-CROWN_FLUTES = 40
-CROWN_FLUTE_D = 0.36
+CROWN_FLUTES = 30
+CROWN_FLUTE_D = 0.40
 
 # ---------------- Dial, hands ----------------
 DIAL_STYLE   = "1919"

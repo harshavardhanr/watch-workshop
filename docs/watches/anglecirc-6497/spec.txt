@@ -1,0 +1,105 @@
+ANGLE CIRC / ETA 6497 — DESIGN SPEC AND BUILD PLAN
+Rev A · 2026-12-12 · Prototype
+
+ANGLE CIRC: the ANGLE 40 layout in a 40 mm round steel case, around the same ETA/Unitas 6497-1.
+"ANGLE" on the dial is a placeholder wordmark; no historical maker's name or marks are used.
+ANGLE 40 (the 42 mm cushion) is kept in the source, hidden from the site.
+
+
+1. THE IDEA
+
+Keep the ANGLE 40 layout (the Lépine 6497 turned 45 degrees, crown at 1:30, 12 pointing at the crown and
+the small seconds opposite, big two-tone numerals and spade hands) in a plain 40 mm round case, 2 mm
+smaller than the cushion. The bezel slope runs from the case edge to the crystal, as on ANGLE 36 and
+ANGLE Q.
+
+
+2. CASE
+
+  Diameter               40.0 mm round
+  Lug to lug             48.5 mm
+  Lugs                   solid, 18 mm strap (20 mm would put the top-right lug against the crown on a
+                         40 mm circle), R1.75 tips concentric with the Ø1.10 spring-bar holes (1.2 steel
+                         all round), 1.78 mm spring bars, 1.6 strap gap past the case edge
+  Thickness              9.40 mm (bezel top to caseback), against 9.65 for ANGLE 40
+  Bezel                  one polished slope from the case edge to a 0.6 round lip at the crystal; the
+                         side flows into it over a R0.9 round, no step
+  Crystal                stock flat sapphire Ø35.5 x 1.8, pressed in on a 0.2 gasket
+  Opening                Ø34.6 at the shoulder, conical rehaut to Ø35.0
+  Walls                  1.65 at the movement, 1.20 at the caseback thread, 1.65 along the crown axis
+  Caseback               screw-down: Ø40 flange on a flat gasket, solid floor, thin threaded collar
+                         (M37.6 x 0.5, 1.15 long, modelled plain) rising round the bottom of the movement;
+                         6 spanner notches, engraved rings
+  Crown                  cone crown, Ø6.0 x 2.4: a flat cone with 30 flutes from the Ø2.6 neck out to a
+                         short fluted rim (0.85) with a flat top, the flutes running through its edge;
+                         0.30 off the case at 1:30, on a 2.5 tube; 1.4 clear of the top-right lug
+  Finish (render)        polished steel (316L); numerals and hand fills in blued-steel blue instead of gold
+  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed
+
+
+3. MOVEMENT HOLDING AND ASSEMBLY
+
+  A 36.6 mm movement leaves too little wall in a 40 mm circle for a casing ring, clamps or caseback
+  screws, so:
+  - The movement fits the Ø36.70 case bore directly. Its dial-side rim bears on a 0.25 wide step at Z0;
+    above it, the Ø36.0 dial sits free in a Ø36.1 pocket, 0.05 below the case shoulder.
+  - A 0.30 brass or POM spacer (Ø34.0 / Ø36.5) sits on the caseback floor and presses the
+    movement's back rim, so screwing the caseback down holds the movement against the step.
+  - Stem position: the movement can turn in the bore until the stem is in, so fit the stem last.
+
+  Assembly
+  1. Dial and hands onto the movement.
+  2. Movement into the case from the back, rotated so the stem lines up with the tube; fit the stem
+     and crown.
+  3. Spacer onto the movement back, gasket onto the case bottom, screw the caseback down.
+
+
+4. MOVEMENT: ETA/UNITAS 6497-1
+
+  As ANGLE 40: hand-wound Lépine, 16½ lignes, Ø36.60 x 4.50, 18,000 vph, about 46 h, hands
+  2.00 / 1.15 / 0.27, small seconds opposite the crown (11.00 from centre, VERIFY), stem axis 1.85
+  below the dial side (VERIFY). Rotation: movement 45 degrees in the case; dial −90 degrees on it.
+
+
+5. STACK-UP (Z, mm; Z0 = dial-side face of the movement)
+
+  Bezel top                 +3.80
+  Crystal top               +3.70
+  Case edge                 +2.50   (the bezel slope rises from here)
+  Crystal underside         +1.90   (0.36 over the hand posts)
+  Hand posts top            +1.54   VERIFY
+  Case shoulder             +0.45
+  Dial face                 +0.40
+  Movement dial face / step  0.00
+  Stem axis                 -1.85   VERIFY
+  Top of caseback thread    -3.80
+  Movement back             -4.50
+  Caseback floor / spacer   -4.80
+  Case bottom (gasket)      -4.95
+  Caseback bottom           -5.60
+  Total                      9.40
+
+
+6. DIAL AND HANDS
+
+  As ANGLE 40 (same opening, numerals, track and hands), on a Ø36.0 x 0.40 dial, with the numeral and
+  hand fills in blued-steel blue to go with the steel case. Colourways: white enamel, silver, black.
+
+
+7. FILES (out/anglecirc-6497/)
+
+  case, caseback, casing_ring (the spacer), crown, dial, hands     STEP + STL
+  caseback_gasket, crystal_gasket, crystal_ref                     STEP
+  movement_eta6497_dummy                                           STEP + STL
+  assembly_ANGLECIRC.step / .glb                                    full assembly
+  ANGLECIRC_drawings.pdf                                            3 sheets: GA, sections + stack-up,
+                                                                   edge detail + fits + verify
+  dial/, hands/                                                    print layers, colourway previews, DXF
+
+
+8. BUILD PLAN
+
+  1. Check the 6497's dial-side rim and back rim on a real movement (step and spacer contact).
+  2. SLA print case, caseback and spacer; for the print, the thread can be a light press fit.
+  3. Test-fit the movement, dial, hands, crown and an 18 mm strap.
+  4. Ask a case maker about the M37.6 x 0.5 thread and the 1.2 wall before cutting metal.

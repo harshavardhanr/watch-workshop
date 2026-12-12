@@ -31,7 +31,8 @@ counterweight.
   Case bore              Ø31.6; wall 2.2 at the flats, 4.1 along the crown axis
   Caseback               cushion-shaped plate 0.8 thick, flush in a recess, 4 x M1.0 screws, one in each
                          corner (the crown-corner screw runs in a short hole under the crown tube), flat gasket
-  Crown                  Ø5.4 x 1.6 coin-edge (40 flutes), 0.45 off the corner on a slim Ø1.9 neck,
+  Crown                  cone crown, Ø5.4 x 1.9: a flat cone with 30 flutes out to a short fluted rim with a
+                         flat top, 0.45 off the corner on a slim Ø1.9 neck,
                          at the top-right corner on a Ø2.5 tube
   Finish (render)        yellow-gold look, as ANGLE 40
   Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed

@@ -219,7 +219,7 @@ def hand_outline(name):
     return list(g.simplify(0.003).exterior.coords)[:-1]
 
 
-COLOURWAYS = ({"white enamel": ("#f4f2ec", "#1b1712", "#d7a06a"),
+COLOURWAYS = _g.get("COLOURWAYS") or ({"white enamel": ("#f4f2ec", "#1b1712", "#d7a06a"),
                "silver": ("#e3e3df", "#161616", "#c98f5c"),
                "black": ("#18181a", "#d6b07c", "#f0e2c8")}
               if DIAL_STYLE == "1919" else

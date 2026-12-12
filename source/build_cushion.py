@@ -30,6 +30,8 @@ MOV_FLAT = _g.get("MOV_FLAT")                      # shaped (6.75 x 8 ligne) mov
 MOV_FIT_D = _g.get("MOV_FIT_D", MOV_D)             # case-fitting diameter above the movement rest
 MOV_REST = _g.get("MOV_REST", 0.0)                 # depth of the case-fitting step below the dial side
 MOV_FLAT_AXIS = _g.get("MOV_FLAT_AXIS", "y")       # "x": flats at 3H / 9H (the stem leaves through a flat)
+CB_STYLE = _g.get("CB_STYLE", "screws")            # "thread": screw-down caseback with a threaded collar
+HOLDING = _g.get("HOLDING", "ring")                # "spacer": movement in the case bore, pressed up by a spacer
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", VARIANT_ID)
 os.makedirs(OUT, exist_ok=True)
@@ -136,9 +138,38 @@ def lug(sign_y, sign_x):
     return l
 
 
+def wire_loops():
+    """U-shaped loop lugs swept as one continuous wire: each arm leaves the middle of the case side,
+    eases down in a gentle S to the bar height, then turns through a rounded plan-view bend into the
+    bar and back. No corners anywhere."""
+    r, rc = WIRE_D / 2, WIRE_RC
+    out = None
+    for sy in (1, -1):
+        y0, z0, yb, zb, X = WIRE_ROOT_Y, WIRE_ROOT_Z, WIRE_BAR_Y, WIRE_BAR_Z, WIRE_X
+        ya = yb - rc                       # where each arm reaches bar height and starts its bend
+        V = lambda x, y, z: cq.Vector(x, sy * y, z)
+        k = 0.7071
+        edges = [
+            cq.Edge.makeSpline([V(-X, y0, z0), V(-X, (y0 + ya) / 2, (z0 + zb) / 2), V(-X, ya, zb)],
+                               tangents=[V(0, 1, 0), V(0, 1, 0)]),
+            cq.Edge.makeThreePointArc(V(-X, ya, zb), V(-X + rc * (1 - k), ya + rc * k, zb), V(-X + rc, yb, zb)),
+            cq.Edge.makeLine(V(-X + rc, yb, zb), V(X - rc, yb, zb)),
+            cq.Edge.makeThreePointArc(V(X - rc, yb, zb), V(X - rc * (1 - k), ya + rc * k, zb), V(X, ya, zb)),
+            cq.Edge.makeSpline([V(X, ya, zb), V(X, (y0 + ya) / 2, (z0 + zb) / 2), V(X, y0, z0)],
+                               tangents=[V(0, -1, 0), V(0, -1, 0)]),
+        ]
+        path = cq.Wire.assembleEdges(edges)
+        prof = cq.Wire.makeCircle(r, V(-X, y0, z0), V(0, 1, 0))
+        loop = cq.Workplane("XY").newObject([cq.Solid.sweep(prof, [], path, makeSolid=True, isFrenet=False, transitionMode="round")])
+        out = loop if out is None else out.union(loop)
+    return out
+
+
 def wire_lugs():
     """Fixed wire lugs, period style: two arms leave the case side and hook down to a solid bar.
     The bar is the strap bar (no spring bars). Joints rounded with spheres."""
+    if _g.get("WIRE_RC"):
+        return wire_loops()
     r = WIRE_D / 2
     out = None
     for sy in (1, -1):
@@ -226,8 +257,21 @@ def make_case():
     cone = cq.Solid.makeCone(OPEN_D / 2, REHAUT_D / 2, CRYSTAL_Z - SHOULDER_Z + 0.002,
                              cq.Vector(0, 0, SHOULDER_Z - 0.001), cq.Vector(0, 0, 1))
     case = case.cut(cq.Workplane("XY").newObject([cone]))
-    case = case.cut(cyl(BORE_D / 2, CASE_BOT_Z - 1, SHOULDER_Z))
-    case = case.cut(spline_solid(caseback_poly(extra=0.05), CASE_BOT_Z - 0.5, SEAT_Z))
+    if HOLDING == "spacer":
+        # the movement sits straight in the case bore; its dial-side rim bears on a step at Z0,
+        # the dial sits in a pocket above it
+        case = case.cut(cyl(BORE_D / 2, CASE_BOT_Z - 1, 0.0))
+        case = case.cut(cyl(DIAL_POCKET_D / 2, -0.01, SHOULDER_Z))
+    else:
+        case = case.cut(cyl(BORE_D / 2, CASE_BOT_Z - 1, SHOULDER_Z))
+    if CB_STYLE == "thread":
+        case = case.cut(cyl(THREAD_D / 2, CASE_BOT_Z - 1, THREAD_TOP_Z))
+    elif CB_STYLE == "ears":       # shallow pockets in the lug undersides for the caseback's screw ears
+        case = case.cut(shapely_extrude(ear_pads().buffer(0.05), CASE_BOT_Z - 1, 1 + EAR_POCKET))
+        for x, y in screw_pts():
+            case = case.cut(cyl(SCREW_TAP_D / 2, CASE_BOT_Z, CASE_BOT_Z + EAR_POCKET + SCREW_TAP_DEPTH, x, y))
+    else:
+        case = case.cut(spline_solid(caseback_poly(extra=0.05), CASE_BOT_Z - 0.5, SEAT_Z))
 
     # crown tube, spring-bar holes, caseback screw holes
     case = case.cut(axis_cyl(TUBE_BORE_D, BORE_D / 2 - 0.5, CROWN_R0 + 0.5, STEM_Z))
@@ -237,15 +281,80 @@ def make_case():
     for a in SCREW_ANGS:
         x, y = SCREW_R * math.cos(math.radians(a)), SCREW_R * math.sin(math.radians(a))
         case = case.cut(cyl(SCREW_TAP_D / 2, SEAT_Z - 0.1, SEAT_Z + _g.get("SCREW_TAP_DEPTH", 2.1), x, y))
+    sols = case.solids().vals()
+    if len(sols) > 1:      # drop slivers left by boolean joins (e.g. where a wire lug meets its bar)
+        big = max(sols, key=lambda v: v.Volume())
+        if all(v.Volume() < 0.1 for v in sols if v is not big):
+            case = cq.Workplane("XY").newObject([big])
     return case
 
 
 # ------------------------------------------------------------------ caseback, gasket, crystal, crown
+def ear_shape():
+    """Caseback outline for CB_STYLE "ears": the round plate plus four ears reaching under the lug roots."""
+    from shapely.geometry import Point, box
+    shape = Point(0, 0).buffer(CUSHION_A, 256)
+    w = EAR_W / 2
+    for x, y in screw_pts():
+        y0 = math.copysign(BORE_D / 2 - 1.0, y)
+        shape = shape.union(box(x - w, min(y0, y), x + w, max(y0, y))).union(Point(x, y).buffer(w, 64))
+    return shape.buffer(0.4, 64).buffer(-0.4, 64).buffer(-0.2, 64).buffer(0.2, 64)
+
+
+def ear_pads():
+    """The part of each ear outside the gasket ring, raised into a pocket in the lug underside."""
+    from shapely.geometry import Point
+    return ear_shape().difference(Point(0, 0).buffer(CUSHION_A - 0.3, 256))
+
+
 def screw_pts():
+    if CB_STYLE == "ears":
+        return list(EAR_SCREWS)
     return [(SCREW_R * math.cos(math.radians(a)), SCREW_R * math.sin(math.radians(a))) for a in SCREW_ANGS]
 
 
+def make_caseback_thread():
+    """Screw-down caseback: a flange as wide as the case, a solid floor and a thin threaded collar that
+    rises round the bottom of the movement into the case's threaded bore (thread modelled plain)."""
+    ftop = CASE_BOT_Z - GASKET_T
+    cb = cyl(CUSHION_A, CB_BOT_Z, ftop)
+    cb = try_fillet(cb, lambda o: o.faces("<Z").edges(), (CB_EDGE_R, 0.4))
+    cb = cb.union(cyl(THREAD_D / 2 - 0.02, ftop - 0.01, CB_IN_Z))
+    cb = cb.union(cyl(THREAD_D / 2 - 0.02, CB_IN_Z - 0.01, THREAD_TOP_Z - 0.05).cut(cyl(BORE_D / 2, CB_IN_Z - 0.1, THREAD_TOP_Z)))
+    n = _g.get("CB_NOTCHES", 6)          # spanner notches round the back edge
+    for i in range(n):
+        a = math.radians(i * 360 / n + 30)
+        cb = cb.cut(cq.Workplane("XY").box(1.2, 1.4, 0.6).translate((0, 0, CB_BOT_Z))
+                    .rotate((0, 0, 0), (0, 0, 1), math.degrees(a) - 90)
+                    .translate(((CUSHION_A - 0.35) * math.cos(a), (CUSHION_A - 0.35) * math.sin(a), 0)))
+    for r in (9.0, 8.4):
+        cb = cb.cut(cyl(r + 0.06, CB_BOT_Z - 0.1, CB_BOT_Z + 0.06).cut(cyl(r - 0.06, CB_BOT_Z - 0.2, CB_BOT_Z + 0.2)))
+    return cb
+
+
+def make_caseback_ears():
+    """Flat caseback with four screw ears under the lug roots: a round plate on a flat gasket, a short
+    centring boss into the bore (its top is the floor for the movement spacer), raised pads under the
+    ears that sit in pockets in the lugs, and four M1.0 screws up into the lugs."""
+    ftop = CASE_BOT_Z - GASKET_T
+    cb = shapely_extrude(ear_shape(), CB_BOT_Z, ftop - CB_BOT_Z)
+    cb = try_fillet(cb, lambda o: o.faces("<Z").edges(), (CB_EDGE_R, 0.4, 0.25))
+    pad_top = CASE_BOT_Z + EAR_POCKET - 0.02
+    cb = cb.union(shapely_extrude(ear_pads(), ftop - 0.01, pad_top - ftop + 0.01))
+    cb = cb.union(cyl(BORE_D / 2 - 0.03, ftop - 0.01, CB_IN_Z))
+    for x, y in screw_pts():
+        cb = cb.cut(cyl(SCREW_CLR_D / 2, CB_BOT_Z - 0.1, pad_top + 0.1, x, y))
+        cb = cb.cut(cyl(SCREW_HEAD_D / 2, CB_BOT_Z - 0.1, CB_BOT_Z + SCREW_CB_DEPTH, x, y))
+    for r in (9.0, 8.4):
+        cb = cb.cut(cyl(r + 0.06, CB_BOT_Z - 0.1, CB_BOT_Z + 0.06).cut(cyl(r - 0.06, CB_BOT_Z - 0.2, CB_BOT_Z + 0.2)))
+    return cb
+
+
 def make_caseback():
+    if CB_STYLE == "ears":
+        return make_caseback_ears()
+    if CB_STYLE == "thread":
+        return make_caseback_thread()
     cb = spline_solid(caseback_poly(), CB_BOT_Z, CB_IN_Z)
     cb = try_fillet(cb, lambda o: o.faces("<Z").edges(), (0.25, 0.15))
     for x, y in screw_pts():
@@ -258,6 +367,10 @@ def make_caseback():
 
 
 def make_gasket():
+    if CB_STYLE == "ears":       # flat ring gasket between the plate and the case bottom
+        return cyl(CUSHION_A - 0.4, CASE_BOT_Z - GASKET_T, CASE_BOT_Z).cut(cyl(BORE_D / 2 + 0.05, CASE_BOT_Z - 1, CASE_BOT_Z + 1))
+    if CB_STYLE == "thread":     # flat gasket between the caseback flange and the case bottom
+        return cyl(CUSHION_A - 0.4, CASE_BOT_Z - GASKET_T, CASE_BOT_Z).cut(cyl(THREAD_D / 2 + 0.05, CASE_BOT_Z - 1, CASE_BOT_Z + 1))
     g = spline_solid(caseback_poly(), CB_IN_Z, SEAT_Z)
     g = g.cut(cyl(BORE_D / 2 + 0.05, CB_IN_Z - 0.1, SEAT_Z + 0.1))
     for x, y in screw_pts():
@@ -277,6 +390,9 @@ def make_crystal_gasket():
 def make_crown():
     """Fluted crown with a gently domed end, on the scallop axis."""
     r0, r1 = CROWN_R0, CROWN_R0 + CROWN_T
+    if _g.get("CROWN_STYLE") == "cone":
+        c = cone_crown(r0, r1)
+        return finish_crown(c, r0)
     d_in = _g.get("CROWN_D_IN")      # set: conical crown, Ø d_in at the case side widening to CROWN_D at the end
     if d_in:
         cone = cq.Solid.makeCone(d_in / 2, CROWN_D / 2, CROWN_T, cq.Vector(r0, 0, STEM_Z), cq.Vector(1, 0, 0))
@@ -301,6 +417,33 @@ def make_crown():
             fr = CROWN_D / 2 + off
             y, z = fr * math.cos(a), fr * math.sin(a) + STEM_Z
             c = c.cut(x_cyl(fd, r0 + 0.25, r1 - 0.45, y, z))
+    return finish_crown(c, r0)
+
+
+def cone_crown(r0, r1):
+    """Cone crown: a deep fluted cone from a small neck out to a short fluted rim with a flat top,
+    the flutes running on through the rim's top edge."""
+    R, rn = CROWN_D / 2, _g.get("CROWN_CONE_RN", TUBE_BORE_D / 2 + 0.05)
+    cl, ch = _g.get("CROWN_CONE_L", 0.65 * CROWN_T), 0.22
+    pts = [(r0, STEM_Z), (r0, STEM_Z + rn), (r0 + cl, STEM_Z + R), (r1 - ch, STEM_Z + R), (r1, STEM_Z + R - ch), (r1, STEM_Z)]
+    c = cq.Workplane("XZ").polyline(pts).close().revolve(360, (r0 - 1, STEM_Z), (r1 + 1, STEM_Z))
+    c = try_fillet(c, lambda o: o.edges(cq.selectors.NearestToPointSelector((r0 + cl, 0, STEM_Z + R))), (0.25, 0.15))
+    n, fd = CROWN_FLUTES, _g.get("CROWN_FLUTE_D", 0.45)
+    off = 0.05
+    for i in range(n):
+        a = 2 * math.pi * (i + 0.5) / n
+        ca, sa = math.cos(a), math.sin(a)
+        xa = r0 + 0.25
+        ra = rn + (R - rn) * 0.25 / cl + off
+        p0 = cq.Vector(xa, ra * ca, ra * sa + STEM_Z)
+        p1 = cq.Vector(r0 + cl, (R + off) * ca, (R + off) * sa + STEM_Z)
+        c = c.cut(cq.Workplane("XY").newObject([cq.Solid.makeCylinder(fd / 2, (p1 - p0).Length, p0, (p1 - p0).normalized())]))
+        c = c.cut(cq.Workplane("XY").newObject([cq.Solid.makeSphere(fd / 2, cq.Vector(*p1.toTuple()), angleDegrees1=-90, angleDegrees2=90)]))
+        c = c.cut(x_cyl(fd, r0 + cl, r1 + 0.2, (R + off) * ca, (R + off) * sa + STEM_Z))
+    return c
+
+
+def finish_crown(c, r0):
     nd = _g.get("CROWN_NECK_D")
     if nd:      # slim visible neck spanning the gap, running on into the tube bore
         n0 = r0 - CROWN_GAP - 1.2
@@ -334,6 +477,8 @@ def make_casing_ring():
     and is pressed up by the caseback. The dial sits in its pocket and is never clamped."""
     if MOV_FLAT:
         return make_shaped_ring()
+    if HOLDING == "spacer":      # spacer ring between the caseback floor and the movement's back rim
+        return mrot(cyl(MOV_D / 2 - 0.05, CB_IN_Z, -MOV_H).cut(cyl(SPACER_ID / 2, CB_IN_Z - 1, 1)))
     if CLAMP_GROOVE_H:   # internal groove for the movement's own casing clamps
         g0 = CLAMP_LEDGE_Z - CLAMP_GROOVE_H
         prof = [(RING_ID / 2, 0.0), (RING_DIAL_R, 0.0), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),

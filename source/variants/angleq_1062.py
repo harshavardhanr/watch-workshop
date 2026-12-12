@@ -102,11 +102,13 @@ SCALLOP_R    = 0.0
 TUBE_BORE_D  = 1.60    # press fit for a 1.6 tube; 1062 stem thread Ø0.90 (tap 10)
 CROWN_STEM_HOLE_D = 0.75
 CROWN_STEM_HOLE_DEPTH = 2.20
-CROWN_D, CROWN_T, CROWN_GAP = 3.80, 1.30, 0.20
-CROWN_D_IN   = 3.30    # slightly conical: Ø3.3 at the case side, widening to Ø3.8 at the end (about 11°)
+CROWN_D, CROWN_T, CROWN_GAP = 3.80, 1.50, 0.20
+CROWN_STYLE  = "cone"   # flat fluted cone from the slim neck to a short fluted rim, flat top
+CROWN_CONE_L = 0.90
+CROWN_CONE_RN = 0.75
 CROWN_NECK_D = 1.30
-CROWN_FLUTES = 32
-CROWN_FLUTE_D = 0.28
+CROWN_FLUTES = 24
+CROWN_FLUTE_D = 0.30
 
 # ---------------- Dial, hands ----------------
 DIAL_STYLE   = "1919"

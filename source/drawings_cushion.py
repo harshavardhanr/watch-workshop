@@ -13,6 +13,9 @@ CUSH_BEZEL = B.BEZEL_STYLE == "cushion"
 CROWN_TXT = "at 3" if abs(CROWN_ANG) < 1 else f"at the {'top' if CROWN_ANG > 0 else 'bottom'}-right corner ({abs(CROWN_ANG):.0f}°)"
 WALL_CROWN = cushion_r(CROWN_ANG) - BORE_D / 2
 HAS_CLAMPS = bool(CLAMP_ANGS)
+THREAD = B.CB_STYLE == "thread"
+EARS = B.CB_STYLE == "ears"
+SPACER = B.HOLDING == "spacer"
 SECS = B.SECONDS
 print("building shapes…")
 P = B.all_parts()
@@ -87,7 +90,7 @@ else:
     dim(a, (-BEZEL_R, 6), (BEZEL_R, 6), 0, f"bezel Ø{2*BEZEL_R:.1f}", ext=False, fs=5.8)
 dim(a, (-OPEN_D / 2, 2), (OPEN_D / 2, 2), 0, f"opening Ø{OPEN_D:.2f}", ext=False, fs=5.8)
 cx_, cy_ = (B.CROWN_R0 + 1.0) * B.UX, (B.CROWN_R0 + 1.0) * B.UY
-note(a, (cx_, cy_), (cx_ + 3, cy_ - 9), f"crown {CROWN_TXT}, Ø{CROWN_D:.1f}\n{CROWN_GAP:.2f} off the case")
+note(a, (cx_, cy_), (cx_ + 3, cy_ - 9), ("cone " if B._g.get("CROWN_STYLE") == "cone" else "") + f"crown {CROWN_TXT}, Ø{CROWN_D:.1f}\n{CROWN_GAP:.2f} off the case")
 if WIRE:
     note(a, (WIRE_X, WIRE_BAR_Y), (WIRE_X + 7, WIRE_BAR_Y + 3), f"fixed wire lugs Ø{WIRE_D:.1f},\nbars at ±{WIRE_BAR_Y:.2f}")
 else:
@@ -117,7 +120,12 @@ label(ax, 185, 280, "SIDE VIEW (from the right)")
 a = view(fig, 180, 70, 220, 128, 0, 0, S)
 draw_geom(a, mesh_outline(case.union(crown), lambda p: (-p.x, p.y)))
 from shapely import affinity as _aff
-draw_geom(a, _aff.scale(B.caseback_poly(), -1, 1, origin=(0, 0)), lw=0.45)
+if THREAD:
+    circ(a, CUSHION_A - 0.4, lw=0.25, color="#888")
+elif EARS:
+    draw_geom(a, _aff.scale(B.ear_shape(), -1, 1, origin=(0, 0)), lw=0.45)
+else:
+    draw_geom(a, _aff.scale(B.caseback_poly(), -1, 1, origin=(0, 0)), lw=0.45)
 for (x, y) in B.screw_pts():
     circ(a, SCREW_HEAD_D / 2, lw=0.35, cx=-x, cy=y); circ(a, SCREW_CLR_D / 2, lw=0.25, cx=-x, cy=y)
 for r in (9.0, 8.4):
@@ -125,11 +133,23 @@ for r in (9.0, 8.4):
 for (x, y), ang in zip(B.screw_pts(), SCREW_ANGS):
     a.plot([0, -x], [0, y], color="#c33", lw=0.2, ls="-.")
 from shapely.geometry import Point as _P
-_m = min(B.caseback_poly().exterior.distance(_P(x, y)) - SCREW_HEAD_D / 2 for x, y in B.screw_pts())
-note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (CUSHION_A + 1.5, CUSHION_A + 3.5),
-     f"{len(SCREW_ANGS)} × {_MS} at R{SCREW_R:.2f}, {', '.join(f'{x:.0f}°' for x in SCREW_ANGS)}\n"
-     f"heads ≥{_m:.2f} inside the edge, wall to bore {SCREW_R-SCREW_TAP_D/2-BORE_D/2:.2f}")
-note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), "cushion-shaped caseback,\nflush in a matching recess (0.05 clear)")
+if EARS:
+    _x, _y = B.screw_pts()[0]
+    note(a, (-_x, _y), (CUSHION_A + 1.5, CUSHION_A + 3.5),
+         f"4 × {_MS} into the lug roots at X ±{abs(_x):.2f}, Y ±{abs(_y):.2f}\n"
+         f"tap {SCREW_TAP_D-0.0:.2f} has {math.hypot(_x,_y)-SCREW_TAP_D/2-BORE_D/2:.2f} to the bore, ~0.9 to each lug face")
+    note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), f"round caseback with four ears under the lug roots;\nears sit {B.EAR_POCKET:.2f} up in pockets in the lugs.\nNo screws in the case wall ({CUSHION_A-BORE_D/2:.2f} thick)")
+elif THREAD:
+    note(a, (-(CUSHION_A - 0.35) * 0.866, (CUSHION_A - 0.35) * 0.5), (CUSHION_A + 1.5, CUSHION_A + 3.5),
+         f"screw-down caseback, thread M{B.THREAD_D:.1f} × 0.5 (modelled plain),\n"
+         f"{B._g.get('CB_NOTCHES', 6)} spanner notches; flange Ø{2*CUSHION_A:.1f} on a flat gasket")
+    note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), f"no caseback screws: the case wall is only\n{CUSHION_A-BORE_D/2:.2f} at the movement, {CUSHION_A-B.THREAD_D/2:.2f} at the thread")
+else:
+    _m = min(B.caseback_poly().exterior.distance(_P(x, y)) - SCREW_HEAD_D / 2 for x, y in B.screw_pts())
+    note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (CUSHION_A + 1.5, CUSHION_A + 3.5),
+         f"{len(SCREW_ANGS)} × {_MS} at R{SCREW_R:.2f}, {', '.join(f'{x:.0f}°' for x in SCREW_ANGS)}\n"
+         f"heads ≥{_m:.2f} inside the edge, wall to bore {SCREW_R-SCREW_TAP_D/2-BORE_D/2:.2f}")
+    note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), "cushion-shaped caseback,\nflush in a matching recess (0.05 clear)")
 label(ax, 185, 200, "BACK VIEW (mirrored left to right)")
 pdf.savefig(fig); plt.close(fig)
 
@@ -146,7 +166,9 @@ for obj, fc, ht in [c for c in cols if c[0] is not None]:
     _, rings = section_xz(turned(obj, rot), 0.0); draw_section(a, rings, face=fc, hatch=ht, lw=0.3)
 a.add_patch(plt.Rectangle((MOV_D / 2 - 1, STEM_Z - 0.45), B.CROWN_R0 + 0.8 - MOV_D / 2 + 1, 0.9, fc="#c9a865", ec=INK, lw=0.3, zorder=5))
 a.set_xlim(-1.5, max(21.5, B.CROWN_R0 + CROWN_T + 1.0))
-note(a, (RING_OD / 2 - 0.3, SHOULDER_Z - 0.2), (3.0, TOP + 1.2), "casing ring bears on the case shoulder; dial sits free (0.05 below the shoulder)")
+note(a, (RING_OD / 2 - 0.3, SHOULDER_Z - 0.2), (3.0, TOP + 1.2),
+     "movement rim bears on the case step at Z0; dial sits free in its pocket (0.05 below the shoulder)" if SPACER else
+     "casing ring bears on the case shoulder; dial sits free (0.05 below the shoulder)")
 note(a, (cushion_r(CROWN_ANG) - 0.5, STEM_Z - 1.6), (cushion_r(CROWN_ANG) - 4, CB_BOT_Z - 1.4), f"wall along the crown axis {WALL_CROWN:.2f}")
 note(a, (B.CROWN_R0 + 1.0, STEM_Z), (B.CROWN_R0 - 2, TOP + 1.0), f"stem axis Z {f(STEM_Z)}" + ("" if B._g.get("STEM_CONFIRMED") else " (VERIFY)") + f"\ntube bore Ø{TUBE_BORE_D:.2f}")
 label(ax, 20, 280, "SECTION A–A through the crown axis (half)")
@@ -168,11 +190,16 @@ label(ax, 20, 144, f"SECTION B–B through a lug (X = {xs:.2f})")
 levels = [(TOP, "bezel top"), (CRYSTAL_Z + CRYSTAL_T, "crystal top"), (MID_TOP_Z, "cushion top"),
           (CRYSTAL_Z, "crystal underside"), (POST_TOP_Z, "hand posts top"), (SHOULDER_Z, "case shoulder"),
           (DIAL_T, "dial face"), (0, "Z0 movement dial face"), (STEM_Z, "stem axis"), (-MOV_H, "movement back"),
-          *([(B.CLAMP_LEDGE_Z - CLAMP_T - 0.12, "clamp screw heads")] if HAS_CLAMPS else []), (SEAT_Z, "recess floor (gasket)"),
-          (CB_IN_Z, "caseback inner = ring bottom"), (CB_BOT_Z, "caseback / case bottom")]
+          *([(B.CLAMP_LEDGE_Z - CLAMP_T - 0.12, "clamp screw heads")] if HAS_CLAMPS else []),
+          *([(B.THREAD_TOP_Z, "top of caseback thread"), (CB_IN_Z, "caseback floor = spacer bottom"),
+             (CASE_BOT_Z, "case bottom (gasket)"), (CB_BOT_Z, "caseback bottom")] if THREAD else
+            [(CB_IN_Z, "caseback floor = spacer bottom"), (CASE_BOT_Z, "case bottom (gasket)"),
+             (CB_BOT_Z, "caseback bottom")] if EARS else
+            [(SEAT_Z, "recess floor (gasket)"), (CB_IN_Z, "caseback inner = ring bottom"), (CB_BOT_Z, "caseback / case bottom")])]
 ax.text(298, 272, "\n".join(["STACK-UP (Z, mm)", ""] + [f"{t:<28}{f(z):>7}" for z, t in levels] +
                             ["", f"{'Total thickness':<28}{THICK:>7.2f}", "",
                              (f"Crystal clears the posts by {CRYSTAL_Z-POST_TOP_Z:.2f}." if (SEC_OFF > 0 or not SECS) else f"Crystal clears the seconds hand by {CRYSTAL_Z-SEC_Z-HAND_T:.2f}."),
+                             f"A {(-MOV_H)-CB_IN_Z:.2f} spacer presses the movement up." if SPACER else
                              f"Caseback clears the movement back by {(-MOV_H)-CB_IN_Z:.2f}." if not HAS_CLAMPS else
                              f"Clamp heads clear the caseback by {(B.CLAMP_LEDGE_Z-CLAMP_T-0.12)-CB_IN_Z:.2f}." if B.CLAMP_LEDGE_Z <= -MOV_H else f"Rotor: nothing within {(-MOV_H)-CB_IN_Z:.2f} of the movement back.",
                              "Hand seat heights are estimates:",
@@ -182,56 +209,87 @@ pdf.savefig(fig); plt.close(fig)
 
 # ================================================================== SHEET 3: ring, clamps, fits, verify
 print("sheet 3…")
-fig, ax = sheet("Casing ring, clamps, fits & checks" if HAS_CLAMPS else "Casing ring, fits & checks", "3/3", "scale 6:1")
-a = view(fig, 15, 175, 190, 100, (RING_ID + RING_OD) / 4, (CB_IN_Z + SHOULDER_Z) / 2, 14.0 if MOV_H < 3 else 13.0)
-r0 = turned(ring, -MOV_ROT + 90)             # section away from the stem slot and the clamps
-_, rings = section_xz(r0, 0.0); draw_section(a, rings, face="#c9a865", hatch="", lw=0.4)
-dim(a, (RING_ID / 2, -MOV_H), (RING_OD / 2, -MOV_H), -0.9, f"{(RING_OD-RING_ID)/2:.2f}", fs=5.6)
-_rc = (RING_ID + RING_OD) / 4
-note(a, (RING_ID / 2, -1.2), (_rc - 4.4, CB_IN_Z + 0.4), f"ID Ø{RING_ID:.2f} (movement Ø{MOV_D:.2f}, VERIFY)" if not B.MOV_FLAT else
-     f"bore Ø{B.MOV_FIT_D+0.05:.2f} above the step, Ø{MOV_D+0.05:.2f} below; flats {B.MOV_FLAT+0.05:.2f} apart")
-note(a, (RING_OD / 2, -1.0), (_rc + 2.2, -2.0), f"OD Ø{RING_OD:.2f}\nin bore Ø{BORE_D:.2f}")
-note(a, (RING_DIAL_R, 0.0), (_rc - 4.0, SHOULDER_Z + 1.2), f"dial seat Ø{2*RING_DIAL_R:.2f}, dial Ø{DIAL_D:.2f} sits free")
-label(ax, 20, 280, "CASING RING — half section, 14:1 (brass or POM)")
-
-a = view(fig, 215, 175, 185, 100, 0, 0, 3.0 if RING_OD < 30 else 2.1)
-draw_geom(a, mesh_outline(turned(ring, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.4)
-if HAS_CLAMPS:
+fig, ax = sheet("Casing ring, clamps, fits & checks" if HAS_CLAMPS else "Spacer, fits & checks" if SPACER else "Casing ring, fits & checks", "3/3", "scale 6:1")
+if SPACER:
+    # edge detail: how the movement is held and the caseback closes, section away from the crown
+    a = view(fig, 15, 175, 190, 100, CUSHION_A - 2.6, (CB_BOT_Z + SHOULDER_Z) / 2 + 0.3, 13.0)
+    for obj, fc, ht in ((case, "#cfd3d6", "////"), (cb, "#cfd3d6", "\\\\\\\\"), (gasket, "#222", ""), (ring, "#c9a865", ""),
+                        (mov, "#e6e2d3", ""), (dial, "#f1ead9", "")):
+        _, rings = section_xz(turned(obj, -CROWN_ANG + 180), 0.0); draw_section(a, rings, face=fc, hatch=ht, lw=0.3)
+    a.set_xlim(CUSHION_A - 6.6, CUSHION_A + 1.2)
+    note(a, (B.DIAL_POCKET_D / 2 + 0.12, 0.0), (CUSHION_A - 6.4, SHOULDER_Z + 0.9),
+         f"movement rim on the case step at Z0: {MOV_D/2-B.DIAL_POCKET_D/2:.2f} band (bore Ø{BORE_D:.2f}, pocket Ø{B.DIAL_POCKET_D:.2f})")
+    note(a, (MOV_D / 2 - 0.6, CB_IN_Z + 0.15), (CUSHION_A - 6.4, CB_BOT_Z - 0.55),
+         f"spacer {(-MOV_H)-CB_IN_Z:.2f} thick, Ø{B.SPACER_ID:.1f} / Ø{MOV_D-0.1:.2f}: presses the movement up")
+    if THREAD:
+        note(a, (B.THREAD_D / 2, (B.THREAD_TOP_Z + CASE_BOT_Z) / 2), (CUSHION_A + 0.3, B.THREAD_TOP_Z + 0.9),
+             f"thread M{B.THREAD_D:.1f} × 0.5, {B.THREAD_TOP_Z-CASE_BOT_Z:.2f} long\nwall {CUSHION_A-B.THREAD_D/2:.2f}; collar {(B.THREAD_D-BORE_D)/2:.2f}")
+    else:
+        note(a, (CUSHION_A - 0.8, CASE_BOT_Z - GASKET_T / 2), (CUSHION_A + 0.3, B.CB_BOT_Z + 0.2 if False else CASE_BOT_Z + 1.2),
+             f"caseback plate on a flat gasket ring;\ncentring boss Ø{BORE_D-0.06:.2f}; screws in the lugs")
+    note(a, (CUSHION_A, -1.5), (CUSHION_A + 0.3, -0.6), f"wall {CUSHION_A-BORE_D/2:.2f} at the movement")
+    label(ax, 20, 280, "EDGE DETAIL — half section, 13:1 (holding and caseback)")
+    a = view(fig, 215, 175, 185, 100, 0, 0, 2.1)
+    draw_geom(a, mesh_outline(turned(ring, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.4)
     circ(a, MOV_D / 2, lw=0.3, ls=(0, (3, 2)), color="#666")
-    draw_geom(a, mesh_outline(turned(clamps, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.45)
-    for ang in CLAMP_ANGS:
-        rr = RING_OD / 2 + 1.8
-        a.text(rr * math.cos(math.radians(ang)), -rr * math.sin(math.radians(ang)), f"{ang:.0f}°", fontsize=6, ha="center")
-    a.text(RING_OD / 2 + 2.5, -RING_OD / 2, f"Back of movement, movement frame (stem → right).\nClamp screws M1.0 into the {MOVEMENT}\ncasing-clamp holes — VERIFY positions.", fontsize=5.2)
-    label(ax, 220, 280, "CLAMPS ON THE RING (from the back)")
+    a.text(MOV_D / 2 + 2.5, -MOV_D / 2,
+           f"Spacer from the back (brass or POM).\nIt sits on the caseback floor and bears on the\n{MOVEMENT}'s back rim, r {B.SPACER_ID/2:.1f} to {MOV_D/2-0.05:.2f}: VERIFY\nnothing on the movement back is proud there.\nNo ring, no clamps: the caseback presses the spacer.", fontsize=5.2)
+    label(ax, 220, 280, "SPACER FROM THE BACK")
 else:
-    draw_geom(a, mesh_outline(turned(mov, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.3, color="#666", ls=(0, (3, 2)))
-    a.text(RING_OD / 2 + 2.5, -RING_OD / 2,
-           f"Back of the ring, movement frame (stem → right).\nThe bore follows the {MOVEMENT}'s outline:\n"
-           f"Ø{B.MOV_FIT_D:.2f} / Ø{MOV_D:.2f}, {B.MOV_FLAT:.2f} across the flats,\nso it cannot turn. Step {B.MOV_REST:.2f} below the dial side.\nNo clamps: the caseback presses the ring.",
-           fontsize=5.2)
-    label(ax, 220, 280, "CASING RING FROM THE BACK")
+  a = view(fig, 15, 175, 190, 100, (RING_ID + RING_OD) / 4, (CB_IN_Z + SHOULDER_Z) / 2, 14.0 if MOV_H < 3 else 13.0)
+  r0 = turned(ring, -MOV_ROT + 90)             # section away from the stem slot and the clamps
+  _, rings = section_xz(r0, 0.0); draw_section(a, rings, face="#c9a865", hatch="", lw=0.4)
+  dim(a, (RING_ID / 2, -MOV_H), (RING_OD / 2, -MOV_H), -0.9, f"{(RING_OD-RING_ID)/2:.2f}", fs=5.6)
+  _rc = (RING_ID + RING_OD) / 4
+  note(a, (RING_ID / 2, -1.2), (_rc - 4.4, CB_IN_Z + 0.4), f"ID Ø{RING_ID:.2f} (movement Ø{MOV_D:.2f}, VERIFY)" if not B.MOV_FLAT else
+       f"bore Ø{B.MOV_FIT_D+0.05:.2f} above the step, Ø{MOV_D+0.05:.2f} below; flats {B.MOV_FLAT+0.05:.2f} apart")
+  note(a, (RING_OD / 2, -1.0), (_rc + 2.2, -2.0), f"OD Ø{RING_OD:.2f}\nin bore Ø{BORE_D:.2f}")
+  note(a, (RING_DIAL_R, 0.0), (_rc - 4.0, SHOULDER_Z + 1.2), f"dial seat Ø{2*RING_DIAL_R:.2f}, dial Ø{DIAL_D:.2f} sits free")
+  label(ax, 20, 280, "CASING RING — half section, 14:1 (brass or POM)")
+
+  a = view(fig, 215, 175, 185, 100, 0, 0, 3.0 if RING_OD < 30 else 2.1)
+  draw_geom(a, mesh_outline(turned(ring, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.4)
+  if HAS_CLAMPS:
+      circ(a, MOV_D / 2, lw=0.3, ls=(0, (3, 2)), color="#666")
+      draw_geom(a, mesh_outline(turned(clamps, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.45)
+      for ang in CLAMP_ANGS:
+          rr = RING_OD / 2 + 1.8
+          a.text(rr * math.cos(math.radians(ang)), -rr * math.sin(math.radians(ang)), f"{ang:.0f}°", fontsize=6, ha="center")
+      a.text(RING_OD / 2 + 2.5, -RING_OD / 2, f"Back of movement, movement frame (stem → right).\nClamp screws M1.0 into the {MOVEMENT}\ncasing-clamp holes — VERIFY positions.", fontsize=5.2)
+      label(ax, 220, 280, "CLAMPS ON THE RING (from the back)")
+  else:
+      draw_geom(a, mesh_outline(turned(mov, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.3, color="#666", ls=(0, (3, 2)))
+      a.text(RING_OD / 2 + 2.5, -RING_OD / 2,
+             f"Back of the ring, movement frame (stem → right).\nThe bore follows the {MOVEMENT}'s outline:\n"
+             f"Ø{B.MOV_FIT_D:.2f} / Ø{MOV_D:.2f}, {B.MOV_FLAT:.2f} across the flats,\nso it cannot turn. Step {B.MOV_REST:.2f} below the dial side.\nNo clamps: the caseback presses the ring.",
+             fontsize=5.2)
+      label(ax, 220, 280, "CASING RING FROM THE BACK")
 
 ax.text(20, 165, "\n".join([
     "FITS AND TOLERANCES (to confirm with the case maker)",
-    f"  Back bore            Ø{BORE_D:.2f}  +0.02 / 0     casing ring Ø{RING_OD:.2f}  0 / −0.02",
+    (f"  Movement bore        Ø{BORE_D:.2f}  +0.02 / 0     movement Ø{MOV_D:.2f}; dial pocket Ø{B.DIAL_POCKET_D:.2f}" if SPACER else
+     f"  Back bore            Ø{BORE_D:.2f}  +0.02 / 0     casing ring Ø{RING_OD:.2f}  0 / −0.02"),
     f"  Crystal bore         Ø{CRYSTAL_BORE_D:.2f}  +0.01 / 0     stock sapphire Ø{CRYSTAL_D:.2f} × {CRYSTAL_T:.2f} + 0.20 gasket",
     f"  Conical rehaut       Ø{OPEN_D:.2f} → Ø{REHAUT_D:.2f}, Z {f(SHOULDER_Z)} → {f(CRYSTAL_Z)}",
     f"  Crown tube bore      Ø{TUBE_BORE_D:.2f}  +0.01 / 0     press fit, tube Ø{TUBE_BORE_D+0.02:.2f} (supplier part)",
     (f"  Wire lugs            Ø{WIRE_D:.2f} round, fixed bar; laser-welded wire or machined integral" if WIRE else
      f"  Spring-bar holes     Ø{BAR_HOLE_D:.2f}  +0.03 / 0     drilled through both lugs, one setup"),
-    f"  Caseback recess      outline +0.05, floor Z {f(SEAT_Z)} ±0.01",
-    f"  Screw holes          {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {min(1.6, B._g.get('SCREW_TAP_DEPTH', 2.1)):.1f} deep, {len(SCREW_ANGS)} places",
+    *([f"  Caseback thread      M{B.THREAD_D:.1f} × 0.5, 6H / 6g, {B.THREAD_TOP_Z-CASE_BOT_Z:.2f} long; flat gasket {GASKET_T:.2f}"] if THREAD else
+      [f"  Caseback screws      {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {B._g.get('SCREW_TAP_DEPTH', 1.3):.1f} deep, 4 places in the lug roots",
+       f"  Ear pockets          {B.EAR_POCKET:.2f} deep in the lug undersides, outline +0.05; flat gasket {GASKET_T:.2f}"] if EARS else
+      [f"  Caseback recess      outline +0.05, floor Z {f(SEAT_Z)} ±0.01",
+       f"  Screw holes          {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {min(1.6, B._g.get('SCREW_TAP_DEPTH', 2.1)):.1f} deep, {len(SCREW_ANGS)} places"]),
     "  Edges                break 0.05 unless a radius is modelled",
     "",
     "FINISH",
     ("  Bezel, case and wire lugs polished all over. Caseback: circular brush with engraved rings." if WIRE else
-     "  Cushion top: radial brush. Bezel, sides, lugs: polished. Caseback: circular brush with engraved rings."),
+     ("  Bezel slope, sides and lugs polished. Caseback: circular brush with engraved rings." if B._g.get("BEZEL_TO_EDGE") else
+      "  Cushion top: radial brush. Bezel, sides, lugs: polished. Caseback: circular brush with engraved rings.")),
     "",
     "MATERIAL",
     ("  Case and caseback 316L (gold PVD or plating for the gold look), or 18k for a precious version."
      if WIRE else "  Case and caseback 316L.") + "",
-    "  Casing ring brass (CuZn39Pb3) or POM." + (" Clamps stainless." if HAS_CLAMPS else ""),
+    ("  Spacer brass (CuZn39Pb3) or POM." if SPACER else "  Casing ring brass (CuZn39Pb3) or POM.") + (" Clamps stainless." if HAS_CLAMPS else ""),
 ]), fontsize=6.8, va="top", family="DejaVu Sans Mono")
 ax.text(225, 165, "\n".join([
     *(B._g.get("VERIFY_ITEMS") or [

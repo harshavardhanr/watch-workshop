@@ -14,9 +14,9 @@ SITE_META = {
     "intro": "Watch designs, drawings and build files. Each design is a parametric CAD model: "
              "3D-print the prototype, then CNC the case in steel.",
 }
-ORDER = ["forme36_7001", "field38_9039", "angle40_6497"]   # catalogue order; new variants not listed go first
+ORDER = ["forme36_7001", "field38_9039", "angle40_6497", "anglecirc_6497"]   # catalogue order; new variants not listed go first
 SHOW = set(filter(None, os.environ.get("SITE_SHOW", "").split(",")))   # e.g. SITE_SHOW=angle36_9039 for a private preview
-HIDDEN = {"field38_nh36"}   # kept in source/variants but not shown on the site
+HIDDEN = {"field38_nh36", "angle40_6497"}   # kept in source/variants but not shown on the site
 
 
 def size(p):
@@ -46,10 +46,12 @@ def info(V):
     if getattr(V, "STYLE", "round") == "cushion":
         thick = V.BEZEL_TOP_Z - V.CB_BOT_Z
         corner = 2 * V.cushion_r(45)
-        figures = [["Cushion", mm(2 * V.CUSHION_A, 1), "mm"], ["Thickness", mm(thick, 1), "mm"],
+        rnd = abs(V.CUSHION_N - 2.0) < 1e-6
+        figures = [["Diameter" if rnd else "Cushion", mm(2 * V.CUSHION_A, 1), "mm"], ["Thickness", mm(thick, 1), "mm"],
                    ["Lug to lug", mm(V.L2L, 1), "mm"], ["Strap", mm(V.LUG_W, 0), "mm"]]
         tables = {
-            "Case": [["Cushion", f"{2*V.CUSHION_A:.1f} mm across the flats, {corner:.1f} across the corners"],
+            "Case": [(["Diameter", f"{2*V.CUSHION_A:.1f} mm round"] if rnd else
+                      ["Cushion", f"{2*V.CUSHION_A:.1f} mm across the flats, {corner:.1f} across the corners"]),
                      (["Bezel", "Sloped, one polished band from the case edge to a round lip at the crystal"]
                       if getattr(V, "BEZEL_STYLE", "round") == "slope" else
                       ["Bezel", f"Stepped cushion bezel, {V.BEZEL_INSET:.1f} mm in, polished"]
@@ -61,9 +63,13 @@ def info(V):
                       ["Lug width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}, {V.LUG_TIP_R-V.BAR_HOLE_D/2:.2f} steel round the hole"]),
                      ["Total thickness", f"{thick:.2f} mm"],
                      ["Crystal", f"Stock flat sapphire Ø{V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm, pressed on a gasket"],
-                     ["Caseback", f"Flush cushion plate, {len(V.SCREW_ANGS)} × {'M1.0' if V.SCREW_TAP_D < 0.85 else 'M1.2'} screws in the corners, flat gasket"
-                      + (", notched round the crown scallop" if V.SCALLOP_R > 0 else "")],
-                     ["Crown", f"Ø{V.CROWN_D:.1f} × {V.CROWN_T:.1f} mm " + (("slightly conical, Ø" + f"{V.CROWN_D_IN:.1f} to Ø{V.CROWN_D:.1f}, on a slim neck, ") if getattr(V, "CROWN_D_IN", None) else "coin-edge on a slim neck, " if getattr(V, "CROWN_NECK_D", None) else "fluted, ") + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
+                     (["Caseback", f"Screw-down, thread M{V.THREAD_D:.1f} × 0.5, flange Ø{2*V.CUSHION_A:.0f} mm on a flat gasket, spanner notches"]
+                      if getattr(V, "CB_STYLE", "screws") == "thread" else
+                      ["Caseback", "Round plate on a flat gasket, with four ears under the lug roots: 4 × M1.0 screws into the lugs"]
+                      if getattr(V, "CB_STYLE", "screws") == "ears" else
+                      ["Caseback", f"Flush cushion plate, {len(V.SCREW_ANGS)} × {'M1.0' if V.SCREW_TAP_D < 0.85 else 'M1.2'} screws in the corners, flat gasket"
+                      + (", notched round the crown scallop" if V.SCALLOP_R > 0 else "")]),
+                     ["Crown", f"Ø{V.CROWN_D:.1f} × {V.CROWN_T:.1f} mm " + ("cone crown: a deep fluted cone from the neck to a short fluted rim, " if getattr(V, "CROWN_STYLE", "") == "cone" else ("slightly conical, Ø" + f"{V.CROWN_D_IN:.1f} to Ø{V.CROWN_D:.1f}, on a slim neck, ") if getattr(V, "CROWN_D_IN", None) else "coin-edge on a slim neck, " if getattr(V, "CROWN_NECK_D", None) else "fluted, ") + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
                                                                    else "push-pull at 3" if abs(V.CROWN_ANG) < 1
                                                                    else f"push-pull at the top-right corner ({abs(V.CROWN_ANG):.0f}°)")]],
             "Movement interface": [["Movement", V.MOVEMENT]] + ([["Rotation in the case", f"{abs(V.MOV_ROT):.0f}°"]] if V.MOV_ROT else []) + [
@@ -75,8 +81,10 @@ def info(V):
                      (["Casing ring", f"Ø{V.RING_ID:.2f} / Ø{V.RING_OD:.2f} mm, with 2 clamps"
                       + (" at the movement rim (verify)" if getattr(V, "CLAMP_LEDGE_Z", -V.MOV_H) > -V.MOV_H else "")]
                       if V.CLAMP_ANGS else
+                      ["Holding", f"Movement straight in the Ø{V.BORE_D:.2f} case bore, rim on a step; {(-V.MOV_H)-V.CB_IN_Z:.2f} mm spacer behind, no clamps"]
+                      if getattr(V, "HOLDING", "ring") == "spacer" else
                       ["Casing ring", f"Ø{V.RING_OD:.2f} mm spacer; shaped bore locks the movement, no clamps"]),
-                     ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, centred by the ring; dial feet to be added"],
+                     ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, " + ("in a pocket above the movement" if getattr(V, "HOLDING", "ring") == "spacer" else "centred by the ring") + "; dial feet to be added"],
                      ["Hand holes H / M / S" if getattr(V, "SECONDS", True) else "Hand holes H / M", hands]],
             "Stack-up (Z from dial-side face)": [
                      ["Bezel top", zf(V.BEZEL_TOP_Z)], ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)],

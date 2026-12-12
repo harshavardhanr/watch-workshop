@@ -144,7 +144,7 @@ window.WORKSHOP = {
      ],
      [
       "Crown",
-      "Ø5.4 × 1.6 mm coin-edge on a slim neck, push-pull at the top-right corner (45°)"
+      "Ø5.4 × 1.9 mm cone crown: a deep fluted cone from the neck to a short fluted rim, push-pull at the top-right corner (45°)"
      ]
     ],
     "Movement interface": [
@@ -277,7 +277,7 @@ window.WORKSHOP = {
     }
    ],
    "hands": "watches/angle36-9039/art/hands_profiles_1to1.svg",
-   "spec": "ANGLE 36 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN\nRev A · 2026-12-12 · Prototype\n\nANGLE 40 brought down to a 36 mm cushion. \"ANGLE\" on the dial is a placeholder wordmark; no historical\nmaker's name or marks are used.\n\n\n1. THE IDEA\n\nKeep ANGLE 40's look (cushion case, stepped cushion bezel, crown at the top-right corner with 12 pointing\nat it, big two-tone numerals, spade and lance hands) at a size that suits more wrists. The Miyota 9039\n(26 mm, 3.9 mm, automatic, hand-windable, hacking, true no-date) is turned 45 degrees so its stem points\nto the corner, and the dial is turned so 12 sits over the crown. The 9039 has central seconds, so the\nsmall seconds goes: the 6 returns to the dial and the seconds hand is a fine needle with a round\ncounterweight.\n\n\n2. CASE\n\n  Cushion                36.0 mm across the flats (superellipse, n = 3.4: squarer, after the 1921 case), 41.5 across the corners\n  Lug to lug             44.1 mm\n  Lugs                   solid, 18 mm strap, straight flank into a R1.70 tip concentric with the\n                         Ø1.00 spring-bar hole (1.2 steel all round), edges R0.45; 1.5 mm spring bars,\n                         1.6 strap gap past the cushion bulge\n  Thickness              8.92 mm (bezel top to caseback, caseback flush)\n  Bezel                  one broad polished slope that starts at the case edge itself and rises 1.9 to a\n                         0.7 round lip at the crystal; the side flows into it over a R0.9 round, no step.\n                         Narrow at the flats, wide at the corners, as on the 1919/1921 cases\n  Crystal                stock flat sapphire Ø30.0 x 1.5, pressed in on a 0.2 gasket\n  Opening                Ø28.8 at the shoulder, conical rehaut to Ø29.2\n  Case bore              Ø31.6; wall 2.2 at the flats, 4.1 along the crown axis\n  Caseback               cushion-shaped plate 0.8 thick, flush in a recess, 4 x M1.0 screws, one in each\n                         corner (the crown-corner screw runs in a short hole under the crown tube), flat gasket\n  Crown                  Ø5.4 x 1.6 coin-edge (40 flutes), 0.45 off the corner on a slim Ø1.9 neck,\n                         at the top-right corner on a Ø2.5 tube\n  Finish (render)        yellow-gold look, as ANGLE 40\n  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed\n\n\n3. ROTOR CLEARANCE, MOVEMENT HOLDING AND ASSEMBLY\n\n  Rotor\n  - The 9039's rotor turns inside the 3.9 mm movement height on the back. Nothing sits within 0.40 of the\n    movement back across its full Ø26 (Miyota's stated minimum clearance): the caseback inner face is\n    0.40 behind it, and a check of the model finds no part in that space.\n  - Radially, the ring's bore opens to Ø28.1 below the clamp ledge, 1.0 clear of the movement's edge.\n  - The casing clamps are nowhere near the rotor. Miyota's case drawing (903900C0) puts the two clamp\n    screws (CS1, CS2) at R11.80, 20° below 3H and at about 10 o'clock, with the clamp tabs 1.18 behind\n    the dial side; they hook into a 0.45 groove inside the ring, 2.3 in front of the movement back.\n\n  Holding\n  - Brass spacer ring (wall 2.72): locates the movement, carries the 30.4 dial on its top face, bears on\n    the case shoulder and is pressed up by the caseback.\n  - The dial has two Ø0.70 feet (DH11 / DH12, Miyota dial drawing 903900D0), fixed by Miyota's side\n    screws DS1 / DS2. The dial resting on the ring stops the movement moving back; the clamps in the\n    ring groove stop it moving forward.\n  - The ring has a relief at 15° from 12H toward 3H, where Miyota's drawing says \"avoid casing holder\"\n    (a 2.5 wide feature on the movement rim).\n\n  Assembly\n  1. Dial onto the movement, dial screws tight (before the ring, as the ring covers the movement side).\n  2. Hands on.\n  3. Movement drops into the ring from the dial side until the dial seats in the ring's pocket.\n  4. Clamps from the back: swing each into the ring groove and tighten.\n  5. Ring and movement into the case from the back; stem and crown through the tube and ring window.\n  6. Turn the watch over and shake it gently: the rotor must spin freely before the back goes on, and\n     again with the back on.\n  7. Gasket, caseback, four M1.0 screws.\n\n\n4. MOVEMENT: MIYOTA 9039\n\n  Automatic with hand winding and hacking, no date, 24 jewels, 28,800 vph, about 42 h, 11.5 lignes.\n  Diameter               26.00 overall, 25.60 case-fitting (Miyota drawing 903900C0)\n  Height                 3.90; 5.64 with the hand posts (Miyota)\n  Stem axis              1.53 below the dial side (Miyota drawing); stem thread S0.9 x 0.225\n  Seconds                central\n  Hand holes H/M/S       1.52 / 1.00 / 0.17 (Miyota)\n  Casing clamps          082-060 with screws 924-752, at R11.80: 20° below 3H and at 152°; tabs 1.18 behind the dial side\n  Dial fixing            feet Ø0.70 at (+11.85, +2.83) and (-11.60, -3.76) from centre (3H = +x, 12H = +y); side screws S0.6\n  Rotation               movement 45 degrees in the case; dial -90 degrees on the movement (12 over the crown)\n\n\n5. STACK-UP (Z, mm; Z0 = dial-side face of the main plate)\n\n  Bezel top                 +3.82\n  Crystal top               +3.72\n  Middle case top           +1.90   (the bezel slope rises from here)\n  Crystal underside         +2.22   (0.40 over the seconds hand, Miyota minimum)\n  Seconds hand top          +1.82\n  Hand posts top            +1.74\n  Case shoulder             +0.45\n  Dial face                 +0.40\n  Movement dial face         0.00\n  Stem axis                 -1.53   VERIFY\n  Clamp groove (ring)       -1.18 to -1.63\n  Movement back             -3.90\n  Recess floor              -4.15\n  Caseback inner / ring     -4.30   (0.40 behind the rotor)\n  Caseback / case bottom    -5.10\n  Total                      8.92\n\n\n6. DIAL AND HANDS\n\n  Dial Ø30.4 x 0.40, carried by the movement and the ring's top face, 0.05 below the case shoulder.\n  Two Ø0.70 x 1.6 feet at Miyota's positions; centre hole Ø2.00 (Miyota).\n  Railway track r13.3-14.1 with diamonds at 12, 3, 6 and 9; numerals 1-12 at r10.64, 3.07 mm high,\n  Bitter ExtraBold condensed to 80%, dark outline with a 0.15 gold fill inset. \"ANGLE / AUTOMATIC\".\n  Colourways: white enamel, silver, black.\n  Hands: spade hour (8.9), lance minute (12.9), needle seconds (13.0 with a 3.0 counterweight tail),\n  blackened steel with gold fills on hour and minute. Seats 0.50 / 0.92 / 1.62 (Miyota low stack).\n\n\n7. FILES (out/angle36-9039/)\n\n  case, caseback, casing_ring, clamps, crown, dial, hand_*      STEP + STL\n  caseback_gasket, crystal_gasket, crystal_ref                  STEP\n  movement_miyota9039_dummy                                     STEP + STL\n  assembly_ANGLE36.step / .glb                                  full assembly\n  ANGLE36_drawings.pdf                                          3 sheets: GA, sections + stack-up,\n                                                                ring/clamps + fits + verify list\n  dial/, hands/                                                 print layers, colourway previews, DXF\n\n\n8. BUILD PLAN\n\n  1. Buy a 9039; confirm the hand seats with the hand supplier (the rest is from Miyota's drawings).\n  2. Stock parts: Ø30.0 x 1.5 sapphire and gasket, 2.5 tube, Ø5.2 crown (tap 10), Miyota 9039 hands.\n  3. SLA print case, caseback and ring; test-fit the movement, check the rotor spins freely with the back\n     closed, fit dial, hands, crown and an 18 mm strap.\n  4. Rev B with measured values.\n",
+   "spec": "ANGLE 36 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN\nRev A · 2026-12-12 · Prototype\n\nANGLE 40 brought down to a 36 mm cushion. \"ANGLE\" on the dial is a placeholder wordmark; no historical\nmaker's name or marks are used.\n\n\n1. THE IDEA\n\nKeep ANGLE 40's look (cushion case, stepped cushion bezel, crown at the top-right corner with 12 pointing\nat it, big two-tone numerals, spade and lance hands) at a size that suits more wrists. The Miyota 9039\n(26 mm, 3.9 mm, automatic, hand-windable, hacking, true no-date) is turned 45 degrees so its stem points\nto the corner, and the dial is turned so 12 sits over the crown. The 9039 has central seconds, so the\nsmall seconds goes: the 6 returns to the dial and the seconds hand is a fine needle with a round\ncounterweight.\n\n\n2. CASE\n\n  Cushion                36.0 mm across the flats (superellipse, n = 3.4: squarer, after the 1921 case), 41.5 across the corners\n  Lug to lug             44.1 mm\n  Lugs                   solid, 18 mm strap, straight flank into a R1.70 tip concentric with the\n                         Ø1.00 spring-bar hole (1.2 steel all round), edges R0.45; 1.5 mm spring bars,\n                         1.6 strap gap past the cushion bulge\n  Thickness              8.92 mm (bezel top to caseback, caseback flush)\n  Bezel                  one broad polished slope that starts at the case edge itself and rises 1.9 to a\n                         0.7 round lip at the crystal; the side flows into it over a R0.9 round, no step.\n                         Narrow at the flats, wide at the corners, as on the 1919/1921 cases\n  Crystal                stock flat sapphire Ø30.0 x 1.5, pressed in on a 0.2 gasket\n  Opening                Ø28.8 at the shoulder, conical rehaut to Ø29.2\n  Case bore              Ø31.6; wall 2.2 at the flats, 4.1 along the crown axis\n  Caseback               cushion-shaped plate 0.8 thick, flush in a recess, 4 x M1.0 screws, one in each\n                         corner (the crown-corner screw runs in a short hole under the crown tube), flat gasket\n  Crown                  cone crown, Ø5.4 x 1.9: a flat cone with 30 flutes out to a short fluted rim with a\n                         flat top, 0.45 off the corner on a slim Ø1.9 neck,\n                         at the top-right corner on a Ø2.5 tube\n  Finish (render)        yellow-gold look, as ANGLE 40\n  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed\n\n\n3. ROTOR CLEARANCE, MOVEMENT HOLDING AND ASSEMBLY\n\n  Rotor\n  - The 9039's rotor turns inside the 3.9 mm movement height on the back. Nothing sits within 0.40 of the\n    movement back across its full Ø26 (Miyota's stated minimum clearance): the caseback inner face is\n    0.40 behind it, and a check of the model finds no part in that space.\n  - Radially, the ring's bore opens to Ø28.1 below the clamp ledge, 1.0 clear of the movement's edge.\n  - The casing clamps are nowhere near the rotor. Miyota's case drawing (903900C0) puts the two clamp\n    screws (CS1, CS2) at R11.80, 20° below 3H and at about 10 o'clock, with the clamp tabs 1.18 behind\n    the dial side; they hook into a 0.45 groove inside the ring, 2.3 in front of the movement back.\n\n  Holding\n  - Brass spacer ring (wall 2.72): locates the movement, carries the 30.4 dial on its top face, bears on\n    the case shoulder and is pressed up by the caseback.\n  - The dial has two Ø0.70 feet (DH11 / DH12, Miyota dial drawing 903900D0), fixed by Miyota's side\n    screws DS1 / DS2. The dial resting on the ring stops the movement moving back; the clamps in the\n    ring groove stop it moving forward.\n  - The ring has a relief at 15° from 12H toward 3H, where Miyota's drawing says \"avoid casing holder\"\n    (a 2.5 wide feature on the movement rim).\n\n  Assembly\n  1. Dial onto the movement, dial screws tight (before the ring, as the ring covers the movement side).\n  2. Hands on.\n  3. Movement drops into the ring from the dial side until the dial seats in the ring's pocket.\n  4. Clamps from the back: swing each into the ring groove and tighten.\n  5. Ring and movement into the case from the back; stem and crown through the tube and ring window.\n  6. Turn the watch over and shake it gently: the rotor must spin freely before the back goes on, and\n     again with the back on.\n  7. Gasket, caseback, four M1.0 screws.\n\n\n4. MOVEMENT: MIYOTA 9039\n\n  Automatic with hand winding and hacking, no date, 24 jewels, 28,800 vph, about 42 h, 11.5 lignes.\n  Diameter               26.00 overall, 25.60 case-fitting (Miyota drawing 903900C0)\n  Height                 3.90; 5.64 with the hand posts (Miyota)\n  Stem axis              1.53 below the dial side (Miyota drawing); stem thread S0.9 x 0.225\n  Seconds                central\n  Hand holes H/M/S       1.52 / 1.00 / 0.17 (Miyota)\n  Casing clamps          082-060 with screws 924-752, at R11.80: 20° below 3H and at 152°; tabs 1.18 behind the dial side\n  Dial fixing            feet Ø0.70 at (+11.85, +2.83) and (-11.60, -3.76) from centre (3H = +x, 12H = +y); side screws S0.6\n  Rotation               movement 45 degrees in the case; dial -90 degrees on the movement (12 over the crown)\n\n\n5. STACK-UP (Z, mm; Z0 = dial-side face of the main plate)\n\n  Bezel top                 +3.82\n  Crystal top               +3.72\n  Middle case top           +1.90   (the bezel slope rises from here)\n  Crystal underside         +2.22   (0.40 over the seconds hand, Miyota minimum)\n  Seconds hand top          +1.82\n  Hand posts top            +1.74\n  Case shoulder             +0.45\n  Dial face                 +0.40\n  Movement dial face         0.00\n  Stem axis                 -1.53   VERIFY\n  Clamp groove (ring)       -1.18 to -1.63\n  Movement back             -3.90\n  Recess floor              -4.15\n  Caseback inner / ring     -4.30   (0.40 behind the rotor)\n  Caseback / case bottom    -5.10\n  Total                      8.92\n\n\n6. DIAL AND HANDS\n\n  Dial Ø30.4 x 0.40, carried by the movement and the ring's top face, 0.05 below the case shoulder.\n  Two Ø0.70 x 1.6 feet at Miyota's positions; centre hole Ø2.00 (Miyota).\n  Railway track r13.3-14.1 with diamonds at 12, 3, 6 and 9; numerals 1-12 at r10.64, 3.07 mm high,\n  Bitter ExtraBold condensed to 80%, dark outline with a 0.15 gold fill inset. \"ANGLE / AUTOMATIC\".\n  Colourways: white enamel, silver, black.\n  Hands: spade hour (8.9), lance minute (12.9), needle seconds (13.0 with a 3.0 counterweight tail),\n  blackened steel with gold fills on hour and minute. Seats 0.50 / 0.92 / 1.62 (Miyota low stack).\n\n\n7. FILES (out/angle36-9039/)\n\n  case, caseback, casing_ring, clamps, crown, dial, hand_*      STEP + STL\n  caseback_gasket, crystal_gasket, crystal_ref                  STEP\n  movement_miyota9039_dummy                                     STEP + STL\n  assembly_ANGLE36.step / .glb                                  full assembly\n  ANGLE36_drawings.pdf                                          3 sheets: GA, sections + stack-up,\n                                                                ring/clamps + fits + verify list\n  dial/, hands/                                                 print layers, colourway previews, DXF\n\n\n8. BUILD PLAN\n\n  1. Buy a 9039; confirm the hand seats with the hand supplier (the rest is from Miyota's drawings).\n  2. Stock parts: Ø30.0 x 1.5 sapphire and gasket, 2.5 tube, Ø5.2 crown (tap 10), Miyota 9039 hands.\n  3. SLA print case, caseback and ring; test-fit the movement, check the rotor spins freely with the back\n     closed, fit dial, hands, crown and an 18 mm strap.\n  4. Rev B with measured values.\n",
    "downloads": [
     {
      "group": "Drawings & spec",
@@ -285,12 +285,12 @@ window.WORKSHOP = {
       {
        "href": "watches/angle36-9039/drawings.pdf",
        "label": "Drawing set, 3 × A3 (PDF)",
-       "size": "115 KB"
+       "size": "114 KB"
       },
       {
        "href": "watches/angle36-9039/spec.txt",
        "label": "Design spec & build plan (TXT)",
-       "size": "7 KB"
+       "size": "8 KB"
       }
      ]
     },
@@ -345,7 +345,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angle36-9039/cad/crown.step",
        "label": "crown.step",
-       "size": "446 KB"
+       "size": "1.1 MB"
       },
       {
        "href": "watches/angle36-9039/cad/dial.step",
@@ -365,12 +365,12 @@ window.WORKSHOP = {
       {
        "href": "watches/angle36-9039/cad/assembly_ANGLE36.step",
        "label": "assembly_ANGLE36.step",
-       "size": "13.1 MB"
+       "size": "13.8 MB"
       },
       {
        "href": "watches/angle36-9039/model.glb",
        "label": "assembly preview (GLB)",
-       "size": "5.6 MB"
+       "size": "5.2 MB"
       }
      ]
     },
@@ -405,7 +405,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angle36-9039/angle36-9039_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "10.8 MB"
+       "size": "10.6 MB"
       }
      ]
     }
@@ -539,7 +539,7 @@ window.WORKSHOP = {
      ],
      [
       "Crown",
-      "Ø3.8 × 1.3 mm slightly conical, Ø3.3 to Ø3.8, on a slim neck, push-pull at the top-right corner (45°)"
+      "Ø3.8 × 1.5 mm cone crown: a deep fluted cone from the neck to a short fluted rim, push-pull at the top-right corner (45°)"
      ]
     ],
     "Movement interface": [
@@ -672,7 +672,7 @@ window.WORKSHOP = {
     }
    ],
    "hands": "watches/angleq-1062/art/hands_profiles_1to1.svg",
-   "spec": "ANGLE Q / RONDA 1062 — DESIGN SPEC AND BUILD PLAN\nRev A · 2026-12-12 · Prototype\n\nANGLE Q (Q for quartz): the ANGLE cushion at its smallest and slimmest, around a Swiss Slimtech\nquartz. \"ANGLE\" on the dial is a placeholder wordmark; no historical maker's name or marks are used.\n\n\n1. THE IDEA\n\nKeep the ANGLE look (squarer cushion, one broad sloped bezel, crown at the top-right corner with 12\npointing at it, big two-tone numerals, spade and lance hands) and take it down as far as it will go.\nA quartz movement removes the rotor and its clearance, and the Ronda 1062 is only 1.90 mm high, so the\ncase closes up to about 5.8 mm, against 8.9 mm for ANGLE 36. Two hands only: no seconds hand to tick,\nand the dial keeps all twelve numerals.\n\n\n2. CASE\n\n  Cushion                33.0 mm across the flats (superellipse, n = 3.4, as ANGLE 36), 38.1 across the corners\n  Lug to lug             40.5 mm\n  Lugs                   solid, 18 mm strap, straight flank into a R1.50 tip concentric with the\n                         Ø1.00 spring-bar hole (1.0 steel all round), edges R0.40; 1.5 mm spring bars,\n                         1.5 strap gap past the cushion bulge\n  Thickness              5.78 mm (bezel top to caseback, caseback flush)\n  Bezel                  one broad polished slope that starts at the case edge itself and rises 1.7 to a\n                         0.6 round lip at the crystal; the side flows into it over a R0.9 round, no step\n  Crystal                stock flat sapphire Ø27.0 x 1.0, pressed in on a 0.2 gasket\n  Opening                Ø25.8 at the shoulder, conical rehaut to Ø26.2\n  Case bore              Ø28.6; wall 2.2 at the flats, 4.7 along the crown axis\n  Caseback               cushion-shaped plate 0.7 thick, flush in a recess, 4 x M1.0 screws near the\n                         corners, each 8° off the diagonal so the crown corner stays clear of the tube;\n                         flat gasket. The battery is changed through the back.\n  Crown                  slightly conical, Ø3.3 at the case side widening to Ø3.8 at the end, 1.3 long,\n                         32 flutes following the cone, 0.20 off the corner on a slim Ø1.3 neck,\n                         at the top-right corner on a Ø1.6 tube\n  Finish (render)        yellow-gold look, as ANGLE 36\n  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed\n\n\n3. MOVEMENT HOLDING AND ASSEMBLY\n\n  Holding\n  - Spacer ring (brass or POM), Ø28.5: its bore follows the 1062's outline (Ø17.80 above the movement\n    rest, Ø18.20 below, flats 15.30 apart), so the movement cannot turn in it. The movement's\n    case-fitting step bears on the ring's ledge 0.40 below the dial side. The flats are at 3 and 9\n    (the stem leaves through one), the 17.80 length runs 12-6.\n  - The 27.4 x 0.30 dial sits on the movement and the ring's top face, inside a 0.5 lip; the ring's rim bears on\n    the case shoulder and the caseback presses the ring from behind. No clamps.\n  - The caseback is 0.05 behind the battery. If the movement can rattle, add a 0.1 Mylar shim.\n\n  Assembly\n  1. Dial onto the movement (dial feet at Ronda's positions, or dial dots until those are confirmed).\n  2. Hands on, hour then minute, with the movement supported (Ronda: 25 N max pressing force).\n  3. Movement into the ring from the back, until its step seats on the ledge.\n  4. Ring and movement into the case from the back; stem and crown through the tube and ring slot.\n  5. Battery (SR616SW / 321), gasket, caseback, four M1.0 screws.\n\n\n4. MOVEMENT: RONDA 1062 SLIMTECH\n\n  Swiss analogue quartz, hours and minutes, 6¾ x 8 lignes. Swiss Made (4 jewels) or Swiss Parts (1 jewel).\n  Order the H0 version (hand fitting height 0): Cousins UK 1062M0S.\n  Size                   15.30 x 18.20 total, 15.30 x 17.80 case fitting (Ronda); flats at 3 / 9\n  Height                 1.90; 1.95 over the battery; movement rest 0.40 (Ronda)\n  Stem                   thread Ø0.90 (tap 10), 0.35 travel; height of stem 0.75 (Ronda) — datum VERIFY\n  Hand holes H/M         1.20 / 0.70 (Ronda 120/70); H0: hour wheel 0.60 over the dial seat, 0.30 dial\n  Battery                SR616SW (321); motor stops with the crown pulled (about 70% less consumption)\n  Rate                   −10 / +20 s per month (Ronda)\n  Rotation               movement 45 degrees in the case; dial −90 degrees on the movement (12 over the crown)\n  Alternatives           Ronda 1063 (same size, central seconds); Miyota GL22 (6¾ x 8''', 2.28 high,\n                         cheaper, Japanese); Ronda 762 (2.50 high, very common)\n\n\n5. STACK-UP (Z, mm; Z0 = dial seat, the dial-side face of the movement)\n\n  Bezel top                 +3.08\n  Crystal top               +2.98\n  Crystal underside         +1.98   (0.30 over the cannon pinion)\n  Hand posts top            +1.68   VERIFY (H0)\n  Minute hand               +1.43 to +1.58\n  Case edge                 +1.35   (the bezel slope rises from here)\n  Hour hand                 +0.60 to +0.75\n  Case shoulder             +0.35\n  Dial face                 +0.30\n  Movement dial face         0.00\n  Movement rest (ring ledge) -0.40\n  Stem axis                 -0.75   VERIFY\n  Recess floor              -1.85\n  Movement back / battery   -1.95\n  Caseback inner / ring     -2.00\n  Caseback / case bottom    -2.70\n  Total                      5.78\n\n\n6. DIAL AND HANDS\n\n  Dial Ø27.4 x 0.30, carried by the movement and the ring's top face, 0.05 below the case shoulder.\n  Centre hole Ø1.60 (VERIFY against Ronda's dial drawing). Dial feet to Ronda's dial drawing, or dial dots for the prototype.\n  Railway track with diamonds at 12, 3, 6 and 9; numerals 1-12 at r9.53, 2.75 mm high, Bitter ExtraBold\n  condensed to 80%, dark outline with a gold fill inset. \"ANGLE / QUARTZ\". Colourways: white enamel,\n  silver, black.\n  Hands: spade hour (7.95), lance minute (11.55), blackened steel with gold fills. No seconds hand.\n  Keep the hands light (0.15 thick): small quartz motors have little torque — check Ronda's hand limits.\n\n\n7. FILES (out/angleq-1062/)\n\n  case, caseback, casing_ring, crown, dial, hand_hour, hand_minute     STEP + STL\n  caseback_gasket, crystal_gasket, crystal_ref                         STEP\n  movement_ronda1062_dummy                                             STEP + STL\n  assembly_ANGLEQ.step / .glb                                           full assembly\n  ANGLEQ_drawings.pdf                                                   3 sheets: GA, sections + stack-up,\n                                                                       ring + fits + verify\n  dial/, hands/                                                        print layers, colourway previews, DXF\n\n\n8. BUILD PLAN\n\n  1. Buy a 1062 H0 and Ronda's drawings (dial, hand fitting, casing); confirm the stem height and\n     cannon pinion height, and update the model.\n  2. Stock parts: Ø27.0 x 1.0 sapphire and gasket, 1.6 tube, conical Ø3.8 crown (tap 10), 120/70 hands,\n     SR616SW (321) battery.\n  3. SLA print case, caseback and ring; test-fit the movement, dial, hands, crown and an 18 mm strap.\n  4. Rev B with measured values.\n",
+   "spec": "ANGLE Q / RONDA 1062 — DESIGN SPEC AND BUILD PLAN\nRev A · 2026-12-12 · Prototype\n\nANGLE Q (Q for quartz): the ANGLE cushion at its smallest and slimmest, around a Swiss Slimtech\nquartz. \"ANGLE\" on the dial is a placeholder wordmark; no historical maker's name or marks are used.\n\n\n1. THE IDEA\n\nKeep the ANGLE look (squarer cushion, one broad sloped bezel, crown at the top-right corner with 12\npointing at it, big two-tone numerals, spade and lance hands) and take it down as far as it will go.\nA quartz movement removes the rotor and its clearance, and the Ronda 1062 is only 1.90 mm high, so the\ncase closes up to about 5.8 mm, against 8.9 mm for ANGLE 36. Two hands only: no seconds hand to tick,\nand the dial keeps all twelve numerals.\n\n\n2. CASE\n\n  Cushion                33.0 mm across the flats (superellipse, n = 3.4, as ANGLE 36), 38.1 across the corners\n  Lug to lug             40.5 mm\n  Lugs                   solid, 18 mm strap, straight flank into a R1.50 tip concentric with the\n                         Ø1.00 spring-bar hole (1.0 steel all round), edges R0.40; 1.5 mm spring bars,\n                         1.5 strap gap past the cushion bulge\n  Thickness              5.78 mm (bezel top to caseback, caseback flush)\n  Bezel                  one broad polished slope that starts at the case edge itself and rises 1.7 to a\n                         0.6 round lip at the crystal; the side flows into it over a R0.9 round, no step\n  Crystal                stock flat sapphire Ø27.0 x 1.0, pressed in on a 0.2 gasket\n  Opening                Ø25.8 at the shoulder, conical rehaut to Ø26.2\n  Case bore              Ø28.6; wall 2.2 at the flats, 4.7 along the crown axis\n  Caseback               cushion-shaped plate 0.7 thick, flush in a recess, 4 x M1.0 screws near the\n                         corners, each 8° off the diagonal so the crown corner stays clear of the tube;\n                         flat gasket. The battery is changed through the back.\n  Crown                  cone crown, Ø3.8 x 1.5: a flat cone with 24 flutes out to a short fluted rim with\n                         a flat top, 0.20 off the corner on a slim Ø1.3 neck,\n                         at the top-right corner on a Ø1.6 tube\n  Finish (render)        yellow-gold look, as ANGLE 36\n  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed\n\n\n3. MOVEMENT HOLDING AND ASSEMBLY\n\n  Holding\n  - Spacer ring (brass or POM), Ø28.5: its bore follows the 1062's outline (Ø17.80 above the movement\n    rest, Ø18.20 below, flats 15.30 apart), so the movement cannot turn in it. The movement's\n    case-fitting step bears on the ring's ledge 0.40 below the dial side. The flats are at 3 and 9\n    (the stem leaves through one), the 17.80 length runs 12-6.\n  - The 27.4 x 0.30 dial sits on the movement and the ring's top face, inside a 0.5 lip; the ring's rim bears on\n    the case shoulder and the caseback presses the ring from behind. No clamps.\n  - The caseback is 0.05 behind the battery. If the movement can rattle, add a 0.1 Mylar shim.\n\n  Assembly\n  1. Dial onto the movement (dial feet at Ronda's positions, or dial dots until those are confirmed).\n  2. Hands on, hour then minute, with the movement supported (Ronda: 25 N max pressing force).\n  3. Movement into the ring from the back, until its step seats on the ledge.\n  4. Ring and movement into the case from the back; stem and crown through the tube and ring slot.\n  5. Battery (SR616SW / 321), gasket, caseback, four M1.0 screws.\n\n\n4. MOVEMENT: RONDA 1062 SLIMTECH\n\n  Swiss analogue quartz, hours and minutes, 6¾ x 8 lignes. Swiss Made (4 jewels) or Swiss Parts (1 jewel).\n  Order the H0 version (hand fitting height 0): Cousins UK 1062M0S.\n  Size                   15.30 x 18.20 total, 15.30 x 17.80 case fitting (Ronda); flats at 3 / 9\n  Height                 1.90; 1.95 over the battery; movement rest 0.40 (Ronda)\n  Stem                   thread Ø0.90 (tap 10), 0.35 travel; height of stem 0.75 (Ronda) — datum VERIFY\n  Hand holes H/M         1.20 / 0.70 (Ronda 120/70); H0: hour wheel 0.60 over the dial seat, 0.30 dial\n  Battery                SR616SW (321); motor stops with the crown pulled (about 70% less consumption)\n  Rate                   −10 / +20 s per month (Ronda)\n  Rotation               movement 45 degrees in the case; dial −90 degrees on the movement (12 over the crown)\n  Alternatives           Ronda 1063 (same size, central seconds); Miyota GL22 (6¾ x 8''', 2.28 high,\n                         cheaper, Japanese); Ronda 762 (2.50 high, very common)\n\n\n5. STACK-UP (Z, mm; Z0 = dial seat, the dial-side face of the movement)\n\n  Bezel top                 +3.08\n  Crystal top               +2.98\n  Crystal underside         +1.98   (0.30 over the cannon pinion)\n  Hand posts top            +1.68   VERIFY (H0)\n  Minute hand               +1.43 to +1.58\n  Case edge                 +1.35   (the bezel slope rises from here)\n  Hour hand                 +0.60 to +0.75\n  Case shoulder             +0.35\n  Dial face                 +0.30\n  Movement dial face         0.00\n  Movement rest (ring ledge) -0.40\n  Stem axis                 -0.75   VERIFY\n  Recess floor              -1.85\n  Movement back / battery   -1.95\n  Caseback inner / ring     -2.00\n  Caseback / case bottom    -2.70\n  Total                      5.78\n\n\n6. DIAL AND HANDS\n\n  Dial Ø27.4 x 0.30, carried by the movement and the ring's top face, 0.05 below the case shoulder.\n  Centre hole Ø1.60 (VERIFY against Ronda's dial drawing). Dial feet to Ronda's dial drawing, or dial dots for the prototype.\n  Railway track with diamonds at 12, 3, 6 and 9; numerals 1-12 at r9.53, 2.75 mm high, Bitter ExtraBold\n  condensed to 80%, dark outline with a gold fill inset. \"ANGLE / QUARTZ\". Colourways: white enamel,\n  silver, black.\n  Hands: spade hour (7.95), lance minute (11.55), blackened steel with gold fills. No seconds hand.\n  Keep the hands light (0.15 thick): small quartz motors have little torque — check Ronda's hand limits.\n\n\n7. FILES (out/angleq-1062/)\n\n  case, caseback, casing_ring, crown, dial, hand_hour, hand_minute     STEP + STL\n  caseback_gasket, crystal_gasket, crystal_ref                         STEP\n  movement_ronda1062_dummy                                             STEP + STL\n  assembly_ANGLEQ.step / .glb                                           full assembly\n  ANGLEQ_drawings.pdf                                                   3 sheets: GA, sections + stack-up,\n                                                                       ring + fits + verify\n  dial/, hands/                                                        print layers, colourway previews, DXF\n\n\n8. BUILD PLAN\n\n  1. Buy a 1062 H0 and Ronda's drawings (dial, hand fitting, casing); confirm the stem height and\n     cannon pinion height, and update the model.\n  2. Stock parts: Ø27.0 x 1.0 sapphire and gasket, 1.6 tube, cone crown Ø3.8 (tap 10), 120/70 hands,\n     SR616SW (321) battery.\n  3. SLA print case, caseback and ring; test-fit the movement, dial, hands, crown and an 18 mm strap.\n  4. Rev B with measured values.\n",
    "downloads": [
     {
      "group": "Drawings & spec",
@@ -680,7 +680,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angleq-1062/drawings.pdf",
        "label": "Drawing set, 3 × A3 (PDF)",
-       "size": "112 KB"
+       "size": "111 KB"
       },
       {
        "href": "watches/angleq-1062/spec.txt",
@@ -730,7 +730,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angleq-1062/cad/crown.step",
        "label": "crown.step",
-       "size": "790 KB"
+       "size": "912 KB"
       },
       {
        "href": "watches/angleq-1062/cad/dial.step",
@@ -750,12 +750,12 @@ window.WORKSHOP = {
       {
        "href": "watches/angleq-1062/cad/assembly_ANGLEQ.step",
        "label": "assembly_ANGLEQ.step",
-       "size": "13.0 MB"
+       "size": "13.2 MB"
       },
       {
        "href": "watches/angleq-1062/model.glb",
        "label": "assembly preview (GLB)",
-       "size": "5.6 MB"
+       "size": "5.2 MB"
       }
      ]
     },
@@ -790,7 +790,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angleq-1062/angleq-1062_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "11.1 MB"
+       "size": "10.6 MB"
       }
      ]
     }
@@ -1953,26 +1953,26 @@ window.WORKSHOP = {
    ]
   },
   {
-   "id": "angle40-6497",
-   "name": "ANGLE 40",
+   "id": "anglecirc-6497",
+   "name": "ANGLE CIRC",
    "variant": "ETA 6497",
    "rev": "Rev A",
-   "date": "2026-12-11",
-   "status": "Concept",
-   "tagline": "1919-style driver's cushion: crown at the top-right corner, 12 and seconds on the diagonal. Hand-wound, 9.7 mm.",
+   "date": "2026-12-12",
+   "status": "Prototype",
+   "tagline": "The ANGLE layout in a 40 mm round steel case: crown at 1:30, 12 and seconds on the diagonal. Hand-wound, 9.4 mm.",
    "movement_line": "ETA/Unitas 6497-1 · hand-wound · Lépine · 18,000 vph · about 46 h · small seconds opposite the crown",
-   "changes": "A variation on CUSHION 35 after the 1919 cushion watches: the Lépine 6497 turned 45°, a stepped cushion bezel, solid lugs with 20 mm spring bars, big two-tone numerals and spade hands.",
-   "base": "watches/angle40-6497/",
-   "thumb": "watches/angle40-6497/thumb.png",
-   "model_js": "watches/angle40-6497/model.js",
-   "view_scale": 1.148,
+   "changes": "ANGLE 40 taken into a 40 mm round steel case, with a cone crown: the movement straight in the case bore on a spacer, a screw-down caseback, and a bezel slope from the case edge to the crystal.",
+   "base": "watches/anglecirc-6497/",
+   "thumb": "watches/anglecirc-6497/thumb.png",
+   "model_js": "watches/anglecirc-6497/model.js",
+   "view_scale": 1.102,
    "movement": {
     "name": "ETA/Unitas 6497-1",
     "maker": "Unitas, Tramelan, then ETA (Swatch Group) · Switzerland",
     "story": [
      "Unitas began in Tramelan, in the Swiss Jura, and became part of the A. Reymond group before joining what is now ETA. Its calibre 6497 dates from about 1950 and was built as a pocket-watch movement: 16½ lignes, 36.6 mm across, hand-wound.",
      "The 6497 is the Lépine (open-face) version: crown at 12, small seconds at 6. Its twin, the 6498, is the hunter version with the seconds at 90 degrees to the crown. Large wristwatches made the pair popular again from the 1990s, and the 6497 is also the standard teaching movement in watchmaking schools.",
-     "That Lépine layout is what makes ANGLE 40 possible. The 1919 cushion watches used a small pocket movement turned in the case, so the crown, the 12 and the seconds line up on a diagonal. The 6497 does the same thing at wristwatch scale."
+     "That Lépine layout is what makes the ANGLE 40 watches possible. The 1919 cushion watches used a small pocket movement turned in the case, so the crown, the 12 and the seconds line up on a diagonal. The 6497 does the same thing at wristwatch scale."
     ],
     "facts": [
      [
@@ -2030,48 +2030,48 @@ window.WORKSHOP = {
    },
    "figures": [
     [
-     "Cushion",
-     "42",
+     "Diameter",
+     "40",
      "mm"
     ],
     [
      "Thickness",
-     "9.7",
+     "9.4",
      "mm"
     ],
     [
      "Lug to lug",
-     "50.5",
+     "48.5",
      "mm"
     ],
     [
      "Strap",
-     "20",
+     "18",
      "mm"
     ]
    ],
-   "thickness": 9.65,
+   "thickness": 9.4,
    "tables": {
     "Case": [
      [
-      "Cushion",
-      "42.0 mm across the flats, 46.4 across the corners"
+      "Diameter",
+      "40.0 mm round"
      ],
      [
       "Bezel",
-      "Stepped cushion bezel, 0.9 mm in, polished"
+      "Sloped, one polished band from the case edge to a round lip at the crystal"
      ],
      [
       "Lug to lug",
-      "50.5 mm"
+      "48.5 mm"
      ],
      [
       "Lug width",
-      "20 mm, drilled Ø1.10, 1.20 steel round the hole"
+      "18 mm, drilled Ø1.10, 1.20 steel round the hole"
      ],
      [
       "Total thickness",
-      "9.65 mm"
+      "9.40 mm"
      ],
      [
       "Crystal",
@@ -2079,11 +2079,11 @@ window.WORKSHOP = {
      ],
      [
       "Caseback",
-      "Flush cushion plate, 4 × M1.2 screws in the corners, flat gasket"
+      "Screw-down, thread M37.6 × 0.5, flange Ø40 mm on a flat gasket, spanner notches"
      ],
      [
       "Crown",
-      "Ø6.0 × 3.2 mm fluted, push-pull at the top-right corner (45°)"
+      "Ø6.0 × 2.4 mm cone crown: a deep fluted cone from the neck to a short fluted rim, push-pull at the top-right corner (45°)"
      ]
     ],
     "Movement interface": [
@@ -2116,12 +2116,12 @@ window.WORKSHOP = {
       "11.00 mm from centre (verify)"
      ],
      [
-      "Casing ring",
-      "Ø36.66 / Ø37.90 mm, with 2 clamps"
+      "Holding",
+      "Movement straight in the Ø36.70 case bore, rim on a step; 0.30 mm spacer behind, no clamps"
      ],
      [
       "Dial",
-      "Ø36.5 × 0.40 mm, centred by the ring; dial feet to be added"
+      "Ø36.0 × 0.40 mm, in a pocket above the movement; dial feet to be added"
      ],
      [
       "Hand holes H / M / S",
@@ -2167,69 +2167,69 @@ window.WORKSHOP = {
      ],
      [
       "Caseback inner face",
-      "−4.95"
+      "−4.80"
      ],
      [
       "Case & caseback (flush)",
-      "−5.85"
+      "−5.60"
      ]
     ]
    },
    "compare": {
     "Movement": "ETA/Unitas 6497-1",
     "Date": "None",
-    "Case size": "42.0 mm cushion",
-    "Thickness": "9.7 mm",
-    "Lug to lug": "50.5 mm",
-    "Lug width": "20 mm",
+    "Case size": "40.0 mm cushion",
+    "Thickness": "9.4 mm",
+    "Lug to lug": "48.5 mm",
+    "Lug width": "18 mm",
     "Crystal": "Ø36 × 1.8 mm sapphire",
     "Crown": "6.0 mm",
     "Hand holes": "2.00 / 1.15 / 0.27",
-    "Revision": "Rev A · 2026-12-11"
+    "Revision": "Rev A · 2026-12-12"
    },
    "sheets": [
     {
-     "src": "watches/angle40-6497/sheet-1.png",
+     "src": "watches/anglecirc-6497/sheet-1.png",
      "title": "Case — general arrangement"
     },
     {
-     "src": "watches/angle40-6497/sheet-2.png",
+     "src": "watches/anglecirc-6497/sheet-2.png",
      "title": "Sections & stack-up"
     },
     {
-     "src": "watches/angle40-6497/sheet-3.png",
-     "title": "Casing ring, clamps, fits & checks"
+     "src": "watches/anglecirc-6497/sheet-3.png",
+     "title": "Casing ring, fits & checks"
     }
    ],
    "dials": [
     {
      "name": "White enamel",
-     "src": "watches/angle40-6497/art/dial_white_enamel.svg"
+     "src": "watches/anglecirc-6497/art/dial_white_enamel.svg"
     },
     {
      "name": "Silver",
-     "src": "watches/angle40-6497/art/dial_silver.svg"
+     "src": "watches/anglecirc-6497/art/dial_silver.svg"
     },
     {
      "name": "Black",
-     "src": "watches/angle40-6497/art/dial_black.svg"
+     "src": "watches/anglecirc-6497/art/dial_black.svg"
     }
    ],
-   "hands": "watches/angle40-6497/art/hands_profiles_1to1.svg",
-   "spec": "ANGLE 40 / ETA 6497 — DESIGN SPEC AND BUILD PLAN\nRev A · 2026-12-11 · Concept\n\nA modification of CUSHION 35, after the 1919 cushion driver's watches. \"ANGLE\" on the dial is a\nplaceholder wordmark; no historical maker's name or marks are used.\n\n\n1. THE IDEA\n\nThe 1919 cushion watches used a small pocket-watch movement turned 45 degrees in the case, so the crown\nsat at a top corner and the crown, the 12 and the small seconds lined up on one diagonal. The ETA/Unitas\n6497-1 is a Lépine pocket calibre with exactly that layout (crown at 12, seconds at 6), so ANGLE 40\nturns it 45 degrees: crown at the top-right corner, 12 pointing at the crown, seconds at the lower left.\n\nThe details follow the period: a cushion case with a stepped cushion bezel, solid lugs that sweep down\nto a round tip, a large fluted crown, a white dial with big two-tone numerals (dark outline, gold fill; the 5 and 7 tucked\nbehind the seconds), a railway track with diamonds at the quarters, numbered small seconds, and\nblackened spade and lance hands with gold fills.\n\n\n2. CASE\n\n  Cushion                42.0 mm across the flats (superellipse, n = 2.8), 46.4 across the corners\n  Lug to lug             50.5 mm\n  Lugs                   solid, 20 mm strap, straight flank into a R1.75 tip concentric with the\n                         Ø1.10 spring-bar hole (1.2 steel all round), edges R0.5; 1.78 mm spring bars,\n                         1.6 strap gap past the cushion bulge\n  Thickness              9.65 mm (bezel top to caseback, caseback flush)\n  Bezel                  stepped cushion tier, 0.9 inside the case, R1.1 top edge; polished\n  Crystal                stock flat sapphire Ø35.5 x 1.8, pressed in on a 0.2 gasket\n  Opening                Ø34.6 at the shoulder, conical rehaut to Ø35.0\n  Caseback               cushion-shaped plate, flush in a recess, 4 x M1.2 screws, one in each corner\n                         (the crown-corner screw runs in a short hole under the crown tube), die-cut flat gasket\n  Crown                  Ø6.0 x 3.2 fluted, gently domed, at the top-right corner on a Ø2.5 tube\n  Finish (render)        yellow-gold look. Build in 316L with gold PVD/plating, or 18k for a precious version\n  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed\n\n\n3. WHAT CARRIED OVER FROM THE EARLIER DESIGNS\n\n  - Flush cushion caseback with the screws where the steel is: one screw per corner, heads at least\n    0.89 inside the caseback edge, 0.92 wall from the tap holes to the bore. The crown-corner hole sits\n    under the crown tube, so all four are drilled 1.3 deep (about 1.0 of thread), leaving 0.41 of steel\n    between that hole and the tube bore.\n  - CUSHION 35's lug: straight flank tangent to a round tip, hole centred in the tip, flank meeting the\n    case side below the rounded top edge.\n  - Movement held in a casing ring with two clamps; the ring bears on a case shoulder and the dial\n    sits free 0.05 below it.\n  - Stock round sapphire, softened edges throughout, smooth-shaded web model.\n\n\n4. MOVEMENT: ETA/UNITAS 6497-1\n\n  Hand-wound, Lépine, 17 jewels, 18,000 vph, about 46 h, 16.5 lignes.\n  Diameter               36.60\n  Height                 4.50; 6.04 with the hand posts (supplier data)\n  Stem height            1.85 from the dial-side plate face   VERIFY reference face\n  Small seconds          11.00 from centre, opposite the crown   VERIFY (not published; measure)\n  Hand holes H/M/S       2.00 / 1.15 / 0.27 (supplier data)\n  Casing clamps          positions assumed at 90 and 270 degrees from the stem   VERIFY\n  Rotation               movement 45 degrees in the case; dial -90 degrees on the movement (Lépine)\n\n\n5. STACK-UP (Z, mm; Z0 = dial-side face of the main plate)\n\n  Bezel top                 +3.80\n  Crystal top               +3.70\n  Middle case top           +2.50\n  Crystal underside         +1.90   (0.36 over the hand posts)\n  Hand posts top            +1.54\n  Case shoulder             +0.45\n  Dial face                 +0.40\n  Movement dial face         0.00\n  Stem axis                 -1.85   VERIFY\n  Movement back             -4.50\n  Clamp screw heads         -4.87   (0.08 clear of the caseback)\n  Recess floor              -4.80\n  Caseback inner / ring     -4.95\n  Caseback / case bottom    -5.85\n  Total                      9.65\n\n\n6. DIAL AND HANDS\n\n  Dial Ø36.5 x 0.40, centred by the casing ring and sitting 0.05 below the case shoulder. Dial feet (two, Ø1.0)\n  are not modelled yet: their positions on the 6497 are to be measured. For prototypes, use dial dots.\n  Railway track r16.2-17.0 with diamonds at 12, 3 and 9; numerals 1-12 (no 6) at r12.45, 4.4 mm high,\n  Bitter ExtraBold condensed to 80%, dark outline with a 0.2 gold fill inset; small seconds r4.7 with\n  10-60. Colourways: white enamel, silver, black.\n  Hands: spade hour (10.2), lance minute (15.7), needle seconds (3.9), blackened steel with gold fills.\n\n\n7. FILES (out/angle40-6497/)\n\n  case, caseback, casing_ring, clamps, crown, dial, hand_*      STEP + STL\n  caseback_gasket, crystal_gasket, crystal_ref                  STEP\n  movement_eta6497_dummy                                        STEP + STL\n  assembly_ANGLE40.step / .glb                                  full assembly\n  ANGLE40_drawings.pdf                                          3 sheets: GA, sections + stack-up,\n                                                                ring/clamps + fits + verify list\n  dial/, hands/                                                 print layers, colourway previews, DXF\n\n\n8. BUILD PLAN\n\n  1. Buy a 6497-1; confirm stem height, seconds offset, dial feet, clamp positions, hand seats.\n  2. Choose stock parts: Ø35.5 x 1.8 sapphire and gasket, 2.5 tube, Ø6 crown, 6497 hands.\n  3. SLA print case, caseback and casing ring; test-fit movement, dial, hands, crown and a 20 mm strap.\n  4. Rev B with measured values.\n  5. Send STEP + drawings to a watch case maker for a DFM review.\n",
+   "hands": "watches/anglecirc-6497/art/hands_profiles_1to1.svg",
+   "spec": "ANGLE CIRC / ETA 6497 — DESIGN SPEC AND BUILD PLAN\nRev A · 2026-12-12 · Prototype\n\nANGLE CIRC: the ANGLE 40 layout in a 40 mm round steel case, around the same ETA/Unitas 6497-1.\n\"ANGLE\" on the dial is a placeholder wordmark; no historical maker's name or marks are used.\nANGLE 40 (the 42 mm cushion) is kept in the source, hidden from the site.\n\n\n1. THE IDEA\n\nKeep the ANGLE 40 layout (the Lépine 6497 turned 45 degrees, crown at 1:30, 12 pointing at the crown and\nthe small seconds opposite, big two-tone numerals and spade hands) in a plain 40 mm round case, 2 mm\nsmaller than the cushion. The bezel slope runs from the case edge to the crystal, as on ANGLE 36 and\nANGLE Q.\n\n\n2. CASE\n\n  Diameter               40.0 mm round\n  Lug to lug             48.5 mm\n  Lugs                   solid, 18 mm strap (20 mm would put the top-right lug against the crown on a\n                         40 mm circle), R1.75 tips concentric with the Ø1.10 spring-bar holes (1.2 steel\n                         all round), 1.78 mm spring bars, 1.6 strap gap past the case edge\n  Thickness              9.40 mm (bezel top to caseback), against 9.65 for ANGLE 40\n  Bezel                  one polished slope from the case edge to a 0.6 round lip at the crystal; the\n                         side flows into it over a R0.9 round, no step\n  Crystal                stock flat sapphire Ø35.5 x 1.8, pressed in on a 0.2 gasket\n  Opening                Ø34.6 at the shoulder, conical rehaut to Ø35.0\n  Walls                  1.65 at the movement, 1.20 at the caseback thread, 1.65 along the crown axis\n  Caseback               screw-down: Ø40 flange on a flat gasket, solid floor, thin threaded collar\n                         (M37.6 x 0.5, 1.15 long, modelled plain) rising round the bottom of the movement;\n                         6 spanner notches, engraved rings\n  Crown                  cone crown, Ø6.0 x 2.4: a flat cone with 30 flutes from the Ø2.6 neck out to a\n                         short fluted rim (0.85) with a flat top, the flutes running through its edge;\n                         0.30 off the case at 1:30, on a 2.5 tube; 1.4 clear of the top-right lug\n  Finish (render)        polished steel (316L); numerals and hand fills in blued-steel blue instead of gold\n  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed\n\n\n3. MOVEMENT HOLDING AND ASSEMBLY\n\n  A 36.6 mm movement leaves too little wall in a 40 mm circle for a casing ring, clamps or caseback\n  screws, so:\n  - The movement fits the Ø36.70 case bore directly. Its dial-side rim bears on a 0.25 wide step at Z0;\n    above it, the Ø36.0 dial sits free in a Ø36.1 pocket, 0.05 below the case shoulder.\n  - A 0.30 brass or POM spacer (Ø34.0 / Ø36.5) sits on the caseback floor and presses the\n    movement's back rim, so screwing the caseback down holds the movement against the step.\n  - Stem position: the movement can turn in the bore until the stem is in, so fit the stem last.\n\n  Assembly\n  1. Dial and hands onto the movement.\n  2. Movement into the case from the back, rotated so the stem lines up with the tube; fit the stem\n     and crown.\n  3. Spacer onto the movement back, gasket onto the case bottom, screw the caseback down.\n\n\n4. MOVEMENT: ETA/UNITAS 6497-1\n\n  As ANGLE 40: hand-wound Lépine, 16½ lignes, Ø36.60 x 4.50, 18,000 vph, about 46 h, hands\n  2.00 / 1.15 / 0.27, small seconds opposite the crown (11.00 from centre, VERIFY), stem axis 1.85\n  below the dial side (VERIFY). Rotation: movement 45 degrees in the case; dial −90 degrees on it.\n\n\n5. STACK-UP (Z, mm; Z0 = dial-side face of the movement)\n\n  Bezel top                 +3.80\n  Crystal top               +3.70\n  Case edge                 +2.50   (the bezel slope rises from here)\n  Crystal underside         +1.90   (0.36 over the hand posts)\n  Hand posts top            +1.54   VERIFY\n  Case shoulder             +0.45\n  Dial face                 +0.40\n  Movement dial face / step  0.00\n  Stem axis                 -1.85   VERIFY\n  Top of caseback thread    -3.80\n  Movement back             -4.50\n  Caseback floor / spacer   -4.80\n  Case bottom (gasket)      -4.95\n  Caseback bottom           -5.60\n  Total                      9.40\n\n\n6. DIAL AND HANDS\n\n  As ANGLE 40 (same opening, numerals, track and hands), on a Ø36.0 x 0.40 dial, with the numeral and\n  hand fills in blued-steel blue to go with the steel case. Colourways: white enamel, silver, black.\n\n\n7. FILES (out/anglecirc-6497/)\n\n  case, caseback, casing_ring (the spacer), crown, dial, hands     STEP + STL\n  caseback_gasket, crystal_gasket, crystal_ref                     STEP\n  movement_eta6497_dummy                                           STEP + STL\n  assembly_ANGLECIRC.step / .glb                                    full assembly\n  ANGLECIRC_drawings.pdf                                            3 sheets: GA, sections + stack-up,\n                                                                   edge detail + fits + verify\n  dial/, hands/                                                    print layers, colourway previews, DXF\n\n\n8. BUILD PLAN\n\n  1. Check the 6497's dial-side rim and back rim on a real movement (step and spacer contact).\n  2. SLA print case, caseback and spacer; for the print, the thread can be a light press fit.\n  3. Test-fit the movement, dial, hands, crown and an 18 mm strap.\n  4. Ask a case maker about the M37.6 x 0.5 thread and the 1.2 wall before cutting metal.\n",
    "downloads": [
     {
      "group": "Drawings & spec",
      "items": [
       {
-       "href": "watches/angle40-6497/drawings.pdf",
+       "href": "watches/anglecirc-6497/drawings.pdf",
        "label": "Drawing set, 3 × A3 (PDF)",
-       "size": "114 KB"
+       "size": "113 KB"
       },
       {
-       "href": "watches/angle40-6497/spec.txt",
+       "href": "watches/anglecirc-6497/spec.txt",
        "label": "Design spec & build plan (TXT)",
-       "size": "6 KB"
+       "size": "5 KB"
       }
      ]
     },
@@ -2237,24 +2237,19 @@ window.WORKSHOP = {
      "group": "For 3D printing (STL)",
      "items": [
       {
-       "href": "watches/angle40-6497/cad/case.stl",
+       "href": "watches/anglecirc-6497/cad/case.stl",
        "label": "case.stl",
-       "size": "9.0 MB"
+       "size": "7.7 MB"
       },
       {
-       "href": "watches/angle40-6497/cad/caseback.stl",
+       "href": "watches/anglecirc-6497/cad/caseback.stl",
        "label": "caseback.stl",
-       "size": "5.0 MB"
+       "size": "1.5 MB"
       },
       {
-       "href": "watches/angle40-6497/cad/casing_ring.stl",
+       "href": "watches/anglecirc-6497/cad/casing_ring.stl",
        "label": "casing_ring.stl",
-       "size": "129 KB"
-      },
-      {
-       "href": "watches/angle40-6497/cad/clamps.stl",
-       "label": "clamps.stl",
-       "size": "129 KB"
+       "size": "63 KB"
       }
      ]
     },
@@ -2262,54 +2257,49 @@ window.WORKSHOP = {
      "group": "For CNC & CAD (STEP)",
      "items": [
       {
-       "href": "watches/angle40-6497/cad/case.step",
+       "href": "watches/anglecirc-6497/cad/case.step",
        "label": "case.step",
-       "size": "1.5 MB"
+       "size": "942 KB"
       },
       {
-       "href": "watches/angle40-6497/cad/caseback.step",
+       "href": "watches/anglecirc-6497/cad/caseback.step",
        "label": "caseback.step",
-       "size": "254 KB"
+       "size": "169 KB"
       },
       {
-       "href": "watches/angle40-6497/cad/casing_ring.step",
+       "href": "watches/anglecirc-6497/cad/casing_ring.step",
        "label": "casing_ring.step",
-       "size": "41 KB"
+       "size": "11 KB"
       },
       {
-       "href": "watches/angle40-6497/cad/clamps.step",
-       "label": "clamps.step",
-       "size": "123 KB"
-      },
-      {
-       "href": "watches/angle40-6497/cad/crown.step",
+       "href": "watches/anglecirc-6497/cad/crown.step",
        "label": "crown.step",
-       "size": "276 KB"
+       "size": "1.2 MB"
       },
       {
-       "href": "watches/angle40-6497/cad/dial.step",
+       "href": "watches/anglecirc-6497/cad/dial.step",
        "label": "dial.step",
        "size": "16 KB"
       },
       {
-       "href": "watches/angle40-6497/cad/caseback_gasket.step",
+       "href": "watches/anglecirc-6497/cad/caseback_gasket.step",
        "label": "caseback_gasket.step",
-       "size": "135 KB"
+       "size": "11 KB"
       },
       {
-       "href": "watches/angle40-6497/cad/crystal_gasket.step",
+       "href": "watches/anglecirc-6497/cad/crystal_gasket.step",
        "label": "crystal_gasket.step",
        "size": "11 KB"
       },
       {
-       "href": "watches/angle40-6497/cad/assembly_ANGLE40.step",
-       "label": "assembly_ANGLE40.step",
+       "href": "watches/anglecirc-6497/cad/assembly_ANGLECIRC.step",
+       "label": "assembly_ANGLECIRC.step",
        "size": "18.0 MB"
       },
       {
-       "href": "watches/angle40-6497/model.glb",
+       "href": "watches/anglecirc-6497/model.glb",
        "label": "assembly preview (GLB)",
-       "size": "6.4 MB"
+       "size": "4.5 MB"
       }
      ]
     },
@@ -2317,22 +2307,22 @@ window.WORKSHOP = {
      "group": "Dial & hands artwork",
      "items": [
       {
-       "href": "watches/angle40-6497/art/dial_print_layer1_primary_1to1.svg",
+       "href": "watches/anglecirc-6497/art/dial_print_layer1_primary_1to1.svg",
        "label": "dial_print_layer1_primary_1to1.svg",
        "size": "157 KB"
       },
       {
-       "href": "watches/angle40-6497/art/dial_print_layer2_secondary_1to1.svg",
+       "href": "watches/anglecirc-6497/art/dial_print_layer2_secondary_1to1.svg",
        "label": "dial_print_layer2_secondary_1to1.svg",
        "size": "34 KB"
       },
       {
-       "href": "watches/angle40-6497/art/hands_profiles_1to1.svg",
+       "href": "watches/anglecirc-6497/art/hands_profiles_1to1.svg",
        "label": "hands_profiles_1to1.svg",
        "size": "22 KB"
       },
       {
-       "href": "watches/angle40-6497/art/hands_profiles.dxf",
+       "href": "watches/anglecirc-6497/art/hands_profiles.dxf",
        "label": "hands_profiles.dxf",
        "size": "74 KB"
       }
@@ -2342,9 +2332,9 @@ window.WORKSHOP = {
      "group": "Everything",
      "items": [
       {
-       "href": "watches/angle40-6497/angle40-6497_package.zip",
+       "href": "watches/anglecirc-6497/anglecirc-6497_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "13.1 MB"
+       "size": "10.0 MB"
       }
      ]
     }

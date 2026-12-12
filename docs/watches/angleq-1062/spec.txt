@@ -30,8 +30,8 @@ and the dial keeps all twelve numerals.
   Caseback               cushion-shaped plate 0.7 thick, flush in a recess, 4 x M1.0 screws near the
                          corners, each 8° off the diagonal so the crown corner stays clear of the tube;
                          flat gasket. The battery is changed through the back.
-  Crown                  slightly conical, Ø3.3 at the case side widening to Ø3.8 at the end, 1.3 long,
-                         32 flutes following the cone, 0.20 off the corner on a slim Ø1.3 neck,
+  Crown                  cone crown, Ø3.8 x 1.5: a flat cone with 24 flutes out to a short fluted rim with
+                         a flat top, 0.20 off the corner on a slim Ø1.3 neck,
                          at the top-right corner on a Ø1.6 tube
   Finish (render)        yellow-gold look, as ANGLE 36
   Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed
@@ -118,7 +118,7 @@ and the dial keeps all twelve numerals.
 
   1. Buy a 1062 H0 and Ronda's drawings (dial, hand fitting, casing); confirm the stem height and
      cannon pinion height, and update the model.
-  2. Stock parts: Ø27.0 x 1.0 sapphire and gasket, 1.6 tube, conical Ø3.8 crown (tap 10), 120/70 hands,
+  2. Stock parts: Ø27.0 x 1.0 sapphire and gasket, 1.6 tube, cone crown Ø3.8 (tap 10), 120/70 hands,
      SR616SW (321) battery.
   3. SLA print case, caseback and ring; test-fit the movement, dial, hands, crown and an 18 mm strap.
   4. Rev B with measured values.
