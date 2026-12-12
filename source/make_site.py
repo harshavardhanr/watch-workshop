@@ -14,7 +14,7 @@ SITE_META = {
     "intro": "Watch designs, drawings and build files. Each design is a parametric CAD model: "
              "3D-print the prototype, then CNC the case in steel.",
 }
-ORDER = ["forme36_7001", "field38_9039"]   # catalogue order; new variants not listed go first
+ORDER = ["forme36_7001", "field38_9039", "angle40_6497"]   # catalogue order; new variants not listed go first
 SHOW = set(filter(None, os.environ.get("SITE_SHOW", "").split(",")))   # e.g. SITE_SHOW=angle36_9039 for a private preview
 HIDDEN = {"field38_nh36"}   # kept in source/variants but not shown on the site
 
