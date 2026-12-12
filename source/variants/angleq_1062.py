@@ -107,8 +107,8 @@ CROWN_STEM_HOLE_DEPTH = 2.20
 CROWN_D, CROWN_T, CROWN_GAP = 3.80, 1.50, 0.20
 CROWN_STYLE  = "cone"   # flat fluted cone from the slim neck to a short fluted rim, flat top
 CROWN_CONE_L = 0.90
-CROWN_CONE_RN = 0.75
-CROWN_NECK_D = 1.30
+CROWN_CONE_RN = 0.80
+CROWN_NECK_D = 1.50     # 1.5 neck in the 1.6 tube bore: leaves 0.37 round the stem hole
 CROWN_FLUTES = 24
 CROWN_FLUTE_D = 0.30
 

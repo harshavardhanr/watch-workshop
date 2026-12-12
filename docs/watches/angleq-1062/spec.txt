@@ -32,7 +32,7 @@ and the dial keeps all twelve numerals.
                          corners, each 8° off the diagonal so the crown corner stays clear of the tube;
                          flat gasket. The battery is changed through the back.
   Crown                  cone crown, Ø3.8 x 1.5: a flat cone with 24 flutes out to a short fluted rim with
-                         a flat top, 0.20 off the corner on a slim Ø1.3 neck,
+                         a flat top, 0.20 off the corner on a slim Ø1.5 neck,
                          at the top-right corner on a Ø1.6 tube
   Finish (render)        yellow-gold look, as ANGLE 36
   Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed

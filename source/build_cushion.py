@@ -523,9 +523,11 @@ def make_shaped_ring():
     c = _g.get("RING_FIT_CLEAR", 0.05)
     ring = ring.cut(shaped(MOV_FIT_D + c, MOV_FLAT + c, -MOV_REST - 0.001, 0.5))
     ring = ring.cut(shaped(MOV_D + c, MOV_FLAT + c, CB_IN_Z - 0.5, -MOV_REST))
-    # stem slot (movement frame +X), from the movement edge out through the rim
+    # stem slot (movement frame +X), from the movement edge out through the rim, open at the top so no
+    # thin bridge is left over the stem (the dial covers it)
     x0, x1 = (MOV_FLAT if MOV_FLAT_AXIS == "x" else MOV_FIT_D) / 2 - 0.5, RING_OD / 2 + 0.5
-    ring = ring.cut(cq.Workplane("XY").box(x1 - x0, 1.3, 1.2).translate(((x0 + x1) / 2, 0, STEM_Z)))
+    z0, z1 = STEM_Z - 0.6, SHOULDER_Z + 0.5
+    ring = ring.cut(cq.Workplane("XY").box(x1 - x0, 1.3, z1 - z0).translate(((x0 + x1) / 2, 0, (z0 + z1) / 2)))
     return mrot(ring)
 
 
