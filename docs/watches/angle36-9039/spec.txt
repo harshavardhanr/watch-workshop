@@ -21,7 +21,8 @@ counterweight.
   Lug to lug             44.1 mm
   Lugs                   solid, 18 mm strap, straight flank into a R1.70 tip concentric with the
                          Ø1.00 spring-bar hole (1.2 steel all round), edges R0.45; 1.5 mm spring bars,
-                         1.6 strap gap past the cushion bulge
+                         1.6 strap gap past the cushion bulge; turned down 10° at the case edge so the
+                         tips reach the caseback plane and the watch sits into the wrist
   Thickness              8.92 mm (bezel top to caseback, caseback flush)
   Bezel                  one broad polished slope that starts at the case edge itself and rises 1.9 to a
                          0.7 round lip at the crystal; the side flows into it over a R0.9 round, no step.

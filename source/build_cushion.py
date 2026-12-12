@@ -110,6 +110,12 @@ def lug(sign_y, sign_x):
     r = LUG_TIP_R
     cy, cz = BAR_Y, BAR_Z
     qy, qz = _g.get("LUG_ROOT_Y", 14.0), LUG_JOIN_Z   # inside the cushion for every lug face
+    droop = _g.get("LUG_DROOP", 0.0)    # degrees the lug turns down from the case edge; BAR_Y / BAR_Z are final
+    if droop:
+        py, pz = LUG_PIVOT_Y, LUG_PIVOT_Z
+        a0 = math.radians(droop)           # undo the turn to get the straight lug's bar position
+        du, dz0 = cy - py, cz - pz
+        cy, cz = py + du * math.cos(a0) - dz0 * math.sin(a0), pz + du * math.sin(a0) + dz0 * math.cos(a0)
     # upper tangent point from Q to the tip circle (local frame u = s*y)
     du, dz = qy - cy, qz - cz
     d = math.hypot(du, dz)
@@ -132,9 +138,12 @@ def lug(sign_y, sign_x):
         try:
             f = l.faces(">X").edges().fillet(rr).faces("<X").edges().fillet(rr)
             if f.val().isValid():
-                return f
+                l = f
+                break
         except Exception:
             pass
+    if droop:      # turn the lug down about a line across it at the case edge
+        l = l.rotate((0, s * LUG_PIVOT_Y, LUG_PIVOT_Z), (1, s * LUG_PIVOT_Y, LUG_PIVOT_Z), -s * droop)
     return l
 
 

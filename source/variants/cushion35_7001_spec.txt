@@ -18,7 +18,8 @@ it up: no rotation, no scallop, no caseback notch, and the caseback screws move 
 
   Cushion                35.0 mm across the flats (superellipse, n = 2.8), 38.6 mm across the corners
   Lug to lug             43.2 mm
-  Lug width              18 mm
+  Lug width              18 mm; lugs turned down 10° at the case edge so the tips reach the caseback plane
+                         and the watch sits into the wrist
   Thickness              7.00 mm (bezel top to caseback, caseback flush)
   Bezel                  round, Ø31.0, raised 1.0 mm above the cushion top, polished
   Crystal                stock flat sapphire Ø28.0 x 1.5, pressed in on a 0.2 gasket (no custom cut, no glue)

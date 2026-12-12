@@ -23,10 +23,22 @@ def x_cyl(d, x0, x1, y=0.0, z=0.0):
 
 # ------------------------------------------------------------------ case
 def make_lug(sign):
+    """make_lug_straight, then turned down LUG_DROOP degrees about a line across the lug at the case
+    edge (LUG_PIVOT_Y / _Z), and trimmed so nothing rises above the middle case inside the case edge."""
+    lug = make_lug_straight(sign)
+    droop = globals().get("LUG_DROOP", 0.0)
+    if droop:
+        s = sign
+        lug = lug.rotate((0, s * LUG_PIVOT_Y, LUG_PIVOT_Z), (1, s * LUG_PIVOT_Y, LUG_PIVOT_Z), -s * droop)
+        lug = lug.cut(cq.Workplane("XY").workplane(offset=MIDCASE_TOP_Z - LUG_DROP).circle(CASE_D / 2).extrude(10))
+    return lug
+
+
+def make_lug_straight(sign):
     """One lug in the original Rev A/B silhouette; only the tip is changed: its two corners are
     rounded (LUG_TIP_R) so the end reads as a soft round instead of a square edge.
     sign=+1 for the 12 o'clock side, -1 for 6 o'clock (built at +X)."""
-    tip = L2L / 2
+    tip = globals().get("L2L_STRAIGHT", L2L) / 2
     s = sign
     # the lug top runs down into the case side below its top edge, so the rim stays unbroken
     join_z = MIDCASE_TOP_Z - LUG_DROP

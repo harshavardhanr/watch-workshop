@@ -29,12 +29,28 @@ def brancard(sign):
     r = (top - bot) / 2
     zc = (top + bot) / 2
     x0 = LUG_W / 2 if sign > 0 else -(LUG_W / 2 + BRANC_W)
-    wp = (cq.Workplane("YZ").workplane(offset=x0)
-          .moveTo(-(tip - r), top).lineTo(tip - r, top)
-          .threePointArc((tip, zc), (tip - r, bot))
-          .lineTo(-(tip - r), bot)
-          .threePointArc((-tip, zc), (-(tip - r), top))
-          .close())
+    droop = globals().get("LUG_DROOP", 0.0)
+    if droop:
+        # ends turned down about a line across the rail just past the body end, at mid-height
+        L0, a = globals().get("BRANC_BEND_Y", BODY_HALF_L + 0.6), math.radians(droop)
+        rot = lambda y, z: (L0 + (y - L0) * math.cos(a) + (z - zc) * math.sin(a),
+                            zc - (y - L0) * math.sin(a) + (z - zc) * math.cos(a))
+        T, M, Bt = rot(tip - r, top), rot(tip, zc), rot(tip - r, bot)
+        yt, yb = L0 + r * math.tan(a / 2), L0 - r * math.tan(a / 2)
+        m = lambda p: (-p[0], p[1])
+        wp = (cq.Workplane("YZ").workplane(offset=x0)
+              .moveTo(*m(T)).lineTo(-yt, top).lineTo(yt, top).lineTo(*T)
+              .threePointArc(M, Bt)
+              .lineTo(yb, bot).lineTo(-yb, bot).lineTo(*m(Bt))
+              .threePointArc(m(M), m(T))
+              .close())
+    else:
+        wp = (cq.Workplane("YZ").workplane(offset=x0)
+              .moveTo(-(tip - r), top).lineTo(tip - r, top)
+              .threePointArc((tip, zc), (tip - r, bot))
+              .lineTo(-(tip - r), bot)
+              .threePointArc((-tip, zc), (-(tip - r), top))
+              .close())
     b = wp.extrude(BRANC_W)
     outer, inner = (">X", "<X") if sign > 0 else ("<X", ">X")
     for ro in (BRANC_EDGE_R, 0.8, 0.6):
@@ -64,9 +80,9 @@ def make_case():
     # crown tube bore at 3
     case = case.cut(x_cyl(TUBE_BORE_D, MOV_BORE_D / 2 - 0.4, CASE_W / 2 + 1, 0, STEM_Z))
     # spring-bar holes through the brancards
-    zb = bar_z()
+    yb, zb = bar_pos()
     for sy in (1, -1):
-        case = case.cut(x_cyl(BAR_HOLE_D, -CASE_W / 2 - 1, CASE_W / 2 + 1, sy * BAR_Y, zb))
+        case = case.cut(x_cyl(BAR_HOLE_D, -CASE_W / 2 - 1, CASE_W / 2 + 1, sy * yb, zb))
     # caseback screw holes
     for (x, y) in CB_SCREW_PTS:
         case = case.cut(cq.Workplane("XY").workplane(offset=SHELF_Z - 0.1).center(x, y)
@@ -74,8 +90,19 @@ def make_case():
     return case
 
 
+def bar_pos():
+    """Spring-bar centre (Y, Z): mid-height of the rail, moved with the turned-down end if LUG_DROOP."""
+    zc = (BRANC_TOP_Z + CASE_BOT_Z) / 2
+    droop = globals().get("LUG_DROOP", 0.0)
+    if not droop:
+        return BAR_Y, round(zc, 3)
+    L0 = globals().get("BRANC_BEND_Y", BODY_HALF_L + 0.6)
+    a, d = math.radians(droop), BAR_Y - L0
+    return round(L0 + d * math.cos(a), 3), round(zc - d * math.sin(a), 3)
+
+
 def bar_z():
-    return round((BRANC_TOP_Z + CASE_BOT_Z) / 2, 3)
+    return bar_pos()[1]
 
 
 def opening_2d(off=0.0):

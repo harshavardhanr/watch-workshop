@@ -55,7 +55,9 @@ CRYSTAL_BORE_D = 28.40 # 0.2 radial crystal gasket (press fit)
 BEZEL_TOP_Z  = CRYSTAL_Z + CRYSTAL_T + 0.10    # 3.20, crystal sits 0.1 below the bezel top
 MID_TOP_Z    = 2.20    # cushion top surface
 LUG_JOIN_Z   = MID_TOP_Z - TOP_EDGE_R - 0.20    # lug top meets the case side below the rounded top edge
-BAR_Z        = -1.75
+BAR_Z        = -2.05   # lug tips turned down 10° so the watch sits into the wrist (tip bottom at the case back)
+LUG_DROOP    = 10.0
+LUG_PIVOT_Y, LUG_PIVOT_Z = 16.00, 1.00   # the turn happens at the case edge, at the lug-top join
 CB_IN_Z      = -2.95   # caseback inner face = casing ring bottom
 GASKET_T     = 0.15
 SEAT_Z       = CB_IN_Z + GASKET_T                # -2.80 recess floor

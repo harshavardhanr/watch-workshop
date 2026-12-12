@@ -17,6 +17,7 @@ BRANC_W      = 3.50    # each brancard (side bar) width
 LUG_W        = CASE_W - 2 * BRANC_W        # 20 mm strap between the brancards
 BODY_HALF_L  = 14.50   # body between the brancards ends here (bezel ends)
 BAR_Y        = 16.60   # spring bar position
+LUG_DROOP    = 10.0    # brancard ends turned down 10° at the body ends so the watch sits into the wrist
 BAR_HOLE_D   = 0.90
 BRANC_EDGE_R = 0.50    # rounding on every outer edge of the side bars
 

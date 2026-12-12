@@ -8,6 +8,7 @@ Coordinate system (all mm):
 Edit values here and re-run build.py and drawings.py. Values marked VERIFY
 should be measured on your actual movement / bought parts before the first print.
 """
+import math
 
 MOVEMENT     = "Miyota 9039"
 
@@ -98,6 +99,23 @@ SCREW_CB_DEPTH = 0.35
 LUG_TIP_BOT  = CASE_BOT_Z + 1.00
 LUG_TIP_TOP  = -0.35
 BAR_Z        = round((LUG_TIP_BOT + LUG_TIP_TOP) / 2, 2)
+
+# Lugs turned down 10° at the case edge so the watch sits into the wrist. The lug is drawn straight
+# (L2L_STRAIGHT, bar at the straight position) and turned about a line at the case edge, level with
+# the bar; BAR_Y / BAR_Z / L2L below are the final, turned values.
+LUG_DROOP    = 10.0
+LUG_PIVOT_Y, LUG_PIVOT_Z = CASE_D / 2, BAR_Z
+L2L_STRAIGHT = L2L
+
+
+def _turn(y, z, a=-LUG_DROOP):
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    dy, dz = y - LUG_PIVOT_Y, z - LUG_PIVOT_Z
+    return LUG_PIVOT_Y + dy * c - dz * s, LUG_PIVOT_Z + dy * s + dz * c
+
+
+BAR_Y, BAR_Z = (round(v, 3) for v in _turn(BAR_Y, BAR_Z))
+L2L          = round(2 * _turn(L2L_STRAIGHT / 2, LUG_TIP_TOP)[0], 2)
 
 
 # ---------------- Variant identity, site metadata, variant-specific text ----------------

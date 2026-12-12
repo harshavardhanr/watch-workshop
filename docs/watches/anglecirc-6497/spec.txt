@@ -21,6 +21,7 @@ ANGLE Q.
   Lugs                   solid, 18 mm strap (20 mm would put the top-right lug against the crown on a
                          40 mm circle), R1.75 tips concentric with the Ø1.10 spring-bar holes (1.2 steel
                          all round), 1.78 mm spring bars, 1.6 strap gap past the case edge
+                         Turned down 10° at the case edge so the watch sits into the wrist.
   Thickness              9.40 mm (bezel top to caseback), against 9.65 for ANGLE 40
   Bezel                  one polished slope from the case edge to a 0.6 round lip at the crystal; the
                          side flows into it over a R0.9 round, no step

@@ -15,7 +15,7 @@ Switching from the Seiko NH36 to the Miyota 9039 took the watch from 11.8 mm to 
 
 Headline numbers
   Case diameter          38.0 mm (bezel ring 36.4 mm)
-  Lug to lug             46.0 mm
+  Lug to lug             46.3 mm (lugs turned down 10° at the case edge so the watch sits into the wrist)
   Lug width              20 mm, drilled through; rounded tips (R1.2), softened edges; lug tops run into the case side 0.7 below the rim
   Thickness              8.7 mm, crystal to caseback
   Case side height       7.7 mm (the caseback steps in below this)

@@ -20,7 +20,8 @@ and the dial keeps all twelve numerals.
   Lug to lug             40.5 mm
   Lugs                   solid, 18 mm strap, straight flank into a R1.50 tip concentric with the
                          Ø1.00 spring-bar hole (1.0 steel all round), edges R0.40; 1.5 mm spring bars,
-                         1.5 strap gap past the cushion bulge
+                         1.5 strap gap past the cushion bulge; turned down 10° at the case edge so the
+                         tips sit 0.15 below the caseback and the watch sits into the wrist
   Thickness              5.78 mm (bezel top to caseback, caseback flush)
   Bezel                  one broad polished slope that starts at the case edge itself and rises 1.7 to a
                          0.6 round lip at the crystal; the side flows into it over a R0.9 round, no step
