@@ -134,6 +134,21 @@ DIAL_RGBA    = (0.86, 0.85, 0.82, 1)
 PRINT2_RGBA  = (0.66, 0.36, 0.13, 1)
 HAND_RGBA    = (0.012, 0.014, 0.022, 1)
 
+# Alternate finish for the 3D view (a tab at the top right of the viewer): parts recoloured in the
+# browser, linear RGB. Steel case and crown, ivory dial, black numerals, blued hands, red seconds,
+# as on CUSHION 35.
+FINISH_NAME  = "Gold"
+_ST, _BLUE, _IVORY, _INK = (0.80, 0.81, 0.82), (0.03, 0.05, 0.22), (0.78, 0.72, 0.60), (0.006, 0.007, 0.010)
+FINISHES     = {"Steel": {"case": _ST, "caseback": _ST, "crown": _ST, "dial": _IVORY,
+                          "dial_print_primary": _INK, "dial_print_secondary": _INK,
+                          "hand_hour": _BLUE, "hand_minute": _BLUE, "hand_hour_fill": _BLUE, "hand_minute_fill": _BLUE,
+                          "hand_seconds": (0.42, 0.02, 0.02), "hand_seconds_fill": (0.42, 0.02, 0.02)}}
+# The Steel finish swaps in CUSHION 35's blued leaf hands (built as hand_hour_alt / hand_minute_alt,
+# exported as hand_*_leaf), leaf widths scaled to this watch's hand lengths.
+ALT_LEAF_W   = (1.43, 0.93)
+FINISH_VIS   = {"Gold": {"hand_hour_alt": False, "hand_minute_alt": False},
+                "Steel": {"hand_hour": False, "hand_minute": False, "hand_hour_fill": False, "hand_minute_fill": False}}
+
 FILE_TAG     = "ANGLEQ"
 VERIFY_ITEMS = [
     "FROM RONDA'S TECHNICAL INSTRUCTIONS (1062/1063/1064/1069)",

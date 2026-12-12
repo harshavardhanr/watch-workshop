@@ -98,6 +98,10 @@ thead th{font:400 22px/1.2 "Playfair Display",serif;border-bottom:1px solid var(
 .view{position:relative;height:min(68vh,660px);min-height:320px;background:var(--stage);overflow:hidden}
 .view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
 .vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#aaa;padding:20px;text-align:center}
+.ftabs{position:absolute;top:14px;right:14px;z-index:2;display:flex;background:rgba(255,255,255,.92)}
+.ftabs button{min-height:36px;padding:0 14px}
+.ftabs button+button{border-left:0}
+.ftabs button[aria-selected=true]{background:var(--ink);color:#fff}
 .hint{position:absolute;left:16px;bottom:12px;font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#999;pointer-events:none}
 .cap{font-size:13px;color:var(--mute);margin:10px 0 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0 0}
@@ -258,7 +262,7 @@ function detail(w){
   app.innerHTML = `
   <div class="wrap"><a class="back" href="#">← All designs</a>
   <header class="ahead">${kick(w)}<h1>${esc(w.name)}</h1><p class="dek">${esc(w.tagline)}</p>${byline(w)}</header>
-  <div class="view" id="view"><div class="vmsg" id="vmsg">Loading 3D model…</div><div class="hint">Drag to orbit · scroll or pinch to zoom</div></div>
+  <div class="view" id="view"><div class="vmsg" id="vmsg">Loading 3D model…</div>${w.finishes?`<div class="ftabs" role="tablist" aria-label="Finish">${w.finishes.map((f,i)=>`<button role="tab" aria-selected="${i===0}" data-f="${i}">${esc(f.name)}</button>`).join('')}</div>`:''}<div class="hint">Drag to orbit · scroll or pinch to zoom</div></div>
   <div class="bar">
     <label for="ex">Explode <input id="ex" type="range" min="0" max="1" step="0.01" value="0"></label>
     <button id="sec" aria-pressed="false">Section</button>
@@ -312,7 +316,7 @@ function detail(w){
 }
 
 // ---------------------------------------------------------------- 3D viewer
-const OFF={crystal:[0,12],crystal_gasket:[0,10],hand_seconds:[0,7.6],lume_seconds:[0,7.6],hand_minute:[0,6.5],lume_minute:[0,6.5],hand_hour:[0,5.4],lume_hour:[0,5.4],dial:[0,3.8],dial_print_primary:[0,3.8],dial_print_secondary:[0,3.8],movement:[0,-7],dial_spacer:[0,-7],posts_stem:[0,-7],movement_ring:[0,-11],caseback_oring:[0,-14],caseback:[0,-16.5],crown:[8,0],cabochon:[8,0]};
+const OFF={crystal:[0,12],crystal_gasket:[0,10],hand_seconds:[0,7.6],lume_seconds:[0,7.6],hand_minute:[0,6.5],lume_minute:[0,6.5],hand_hour:[0,5.4],lume_hour:[0,5.4],hand_hour_fill:[0,5.4],hand_minute_fill:[0,6.5],hand_hour_alt:[0,5.4],hand_minute_alt:[0,6.5],hand_seconds_fill:[0,7.6],dial:[0,3.8],dial_print_primary:[0,3.8],dial_print_secondary:[0,3.8],movement:[0,-7],dial_spacer:[0,-7],posts_stem:[0,-7],movement_ring:[0,-11],caseback_oring:[0,-14],caseback:[0,-16.5],crown:[8,0],cabochon:[8,0]};
 let T=null;
 async function three(){
   if(T) return T;
@@ -353,10 +357,16 @@ async function startViewer(w){
     const parts={};
     const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
     new GLTFLoader().parse(bin.buffer,'',g=>{
-      g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();o.material.side=THREE.DoubleSide;
+      g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();o.material=o.material.clone();o.userData.c0=o.material.color.clone();o.material.side=THREE.DoubleSide;
         if(o.name==='crystal'){o.material.transparent=true;o.material.opacity=0.05;o.material.depthWrite=false;o.material.metalness=0;o.material.roughness=0}}});
-      scene.add(g.scene);msg.remove();
+      scene.add(g.scene);msg.remove();setFinish(finish);
     },e=>{msg.textContent='Model failed to load: '+e.message});
+    let finish=0;
+    const setFinish=i=>{finish=i;const F=w.finishes&&w.finishes[i],c=(F&&F.colors)||{},vis=(F&&F.visible)||{};
+      for(const n in parts){const o=parts[n];if(c[n])o.material.color.setRGB(c[n][0],c[n][1],c[n][2]);else o.material.color.copy(o.userData.c0);
+        if(n in vis)o.visible=vis[n];else if(/^hand_/.test(n))o.visible=true}
+      view.querySelectorAll('.ftabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.f===i))};
+    view.querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>setFinish(+b.dataset.f));
     const ex=$('#ex');
     const place=()=>{const t=+ex.value;for(const n in parts){const o=parts[n],d=OFF[n]||[0,0];o.position.set(o.userData.base.x+d[0]*t,o.userData.base.y+d[1]*t,o.userData.base.z)}};
     ex.oninput=place;

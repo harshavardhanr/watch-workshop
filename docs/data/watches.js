@@ -18,6 +18,86 @@ window.WORKSHOP = {
    "thumb": "watches/angle36-9039/thumb.png",
    "model_js": "watches/angle36-9039/model.js",
    "view_scale": 1.002,
+   "finishes": [
+    {
+     "name": "Gold",
+     "visible": {
+      "hand_hour_alt": false,
+      "hand_minute_alt": false
+     }
+    },
+    {
+     "name": "Steel",
+     "colors": {
+      "case": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "caseback": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "crown": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "dial": [
+       0.78,
+       0.72,
+       0.6
+      ],
+      "dial_print_primary": [
+       0.006,
+       0.007,
+       0.01
+      ],
+      "dial_print_secondary": [
+       0.006,
+       0.007,
+       0.01
+      ],
+      "hand_hour": [
+       0.03,
+       0.05,
+       0.22
+      ],
+      "hand_minute": [
+       0.03,
+       0.05,
+       0.22
+      ],
+      "hand_hour_fill": [
+       0.03,
+       0.05,
+       0.22
+      ],
+      "hand_minute_fill": [
+       0.03,
+       0.05,
+       0.22
+      ],
+      "hand_seconds": [
+       0.42,
+       0.02,
+       0.02
+      ],
+      "hand_seconds_fill": [
+       0.42,
+       0.02,
+       0.02
+      ]
+     },
+     "visible": {
+      "hand_hour": false,
+      "hand_minute": false,
+      "hand_hour_fill": false,
+      "hand_minute_fill": false
+     }
+    }
+   ],
    "movement": {
     "name": "Miyota 9039",
     "maker": "Miyota, part of Citizen Watch Co. · Japan",
@@ -370,7 +450,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angle36-9039/model.glb",
        "label": "assembly preview (GLB)",
-       "size": "5.2 MB"
+       "size": "5.3 MB"
       }
      ]
     },
@@ -405,7 +485,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angle36-9039/angle36-9039_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "10.8 MB"
+       "size": "11.1 MB"
       }
      ]
     }
@@ -425,6 +505,86 @@ window.WORKSHOP = {
    "thumb": "watches/angleq-1062/thumb.png",
    "model_js": "watches/angleq-1062/model.js",
    "view_scale": 1.0,
+   "finishes": [
+    {
+     "name": "Gold",
+     "visible": {
+      "hand_hour_alt": false,
+      "hand_minute_alt": false
+     }
+    },
+    {
+     "name": "Steel",
+     "colors": {
+      "case": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "caseback": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "crown": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "dial": [
+       0.78,
+       0.72,
+       0.6
+      ],
+      "dial_print_primary": [
+       0.006,
+       0.007,
+       0.01
+      ],
+      "dial_print_secondary": [
+       0.006,
+       0.007,
+       0.01
+      ],
+      "hand_hour": [
+       0.03,
+       0.05,
+       0.22
+      ],
+      "hand_minute": [
+       0.03,
+       0.05,
+       0.22
+      ],
+      "hand_hour_fill": [
+       0.03,
+       0.05,
+       0.22
+      ],
+      "hand_minute_fill": [
+       0.03,
+       0.05,
+       0.22
+      ],
+      "hand_seconds": [
+       0.42,
+       0.02,
+       0.02
+      ],
+      "hand_seconds_fill": [
+       0.42,
+       0.02,
+       0.02
+      ]
+     },
+     "visible": {
+      "hand_hour": false,
+      "hand_minute": false,
+      "hand_hour_fill": false,
+      "hand_minute_fill": false
+     }
+    }
+   ],
    "movement": {
     "name": "Ronda 1062",
     "maker": "Ronda AG · Lausen, Switzerland",
@@ -755,7 +915,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angleq-1062/model.glb",
        "label": "assembly preview (GLB)",
-       "size": "5.2 MB"
+       "size": "5.3 MB"
       }
      ]
     },
@@ -790,7 +950,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angleq-1062/angleq-1062_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "10.9 MB"
+       "size": "11.2 MB"
       }
      ]
     }
@@ -810,6 +970,7 @@ window.WORKSHOP = {
    "thumb": "watches/cushion35-7001/thumb.png",
    "model_js": "watches/cushion35-7001/model.js",
    "view_scale": 1.0,
+   "finishes": null,
    "movement": {
     "name": "ETA/Peseux 7001",
     "maker": "Peseux, then ETA (Swatch Group) · Switzerland",
@@ -1204,6 +1365,7 @@ window.WORKSHOP = {
    "thumb": "watches/forme36-7001/thumb.png",
    "model_js": "watches/forme36-7001/model.js",
    "view_scale": 1.0,
+   "finishes": null,
    "movement": {
     "name": "ETA/Peseux 7001",
     "maker": "Peseux, then ETA (Swatch Group) · Switzerland",
@@ -1583,6 +1745,7 @@ window.WORKSHOP = {
    "thumb": "watches/field38-9039/thumb.png",
    "model_js": "watches/field38-9039/model.js",
    "view_scale": 1.053,
+   "finishes": null,
    "movement": {
     "name": "Miyota 9039",
     "maker": "Miyota, part of Citizen Watch Co. · Japan",
@@ -1966,6 +2129,7 @@ window.WORKSHOP = {
    "thumb": "watches/anglecirc-6497/thumb.png",
    "model_js": "watches/anglecirc-6497/model.js",
    "view_scale": 1.102,
+   "finishes": null,
    "movement": {
     "name": "ETA/Unitas 6497-1",
     "maker": "Unitas, Tramelan, then ETA (Swatch Group) · Switzerland",

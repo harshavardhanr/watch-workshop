@@ -627,6 +627,20 @@ def make_hands():
     return out
 
 
+def make_alt_hands():
+    """Leaf hands (as on CUSHION 35) for the alternate finish in the web viewer: same seats and bosses,
+    shown in place of the spade and lance when that finish is selected."""
+    import cushion_art
+    wh, wm = _g["ALT_LEAF_W"]
+    out = {}
+    for name, z, hole, boss in (("hour", HOUR_Z, HAND_HOLE_H, 1.90), ("minute", MIN_Z, HAND_HOLE_M, 1.40)):
+        g, _ = cushion_art.hand_geom_leaf(name, wh, wm)
+        plate = cq.Workplane("XY").polyline(list(g.simplify(0.003).exterior.coords)[:-1]).close().extrude(HAND_T)
+        hand = plate.union(cyl(boss / 2, HAND_T, HAND_T + 0.10)).cut(cyl(hole / 2, -2, 3))
+        out[f"hand_{name}_alt"] = drot(hand.rotate((0, 0, 0), (0, 0, 1), HAND_POSE[name]).translate((0, 0, z)))
+    return out
+
+
 def export(obj, name, stl=True):
     cq.exporters.export(obj, os.path.join(OUT, f"{name}.step"))
     if stl:
@@ -652,6 +666,9 @@ if __name__ == "__main__":
     for name in ("caseback_gasket", "crystal", "crystal_gasket"):
         export(P[name], name + ("_ref" if name == "crystal" else ""), stl=False)
     export(P["movement"].union(P["posts_stem"]), MOVEMENT_DUMMY_NAME)
+    ALT = make_alt_hands() if _g.get("ALT_LEAF_W") else {}
+    for k, v in ALT.items():
+        export(v, k.replace("_alt", "_leaf"))
 
     C = cq.Color
     steel = C(0.80, 0.81, 0.82)
@@ -679,7 +696,9 @@ if __name__ == "__main__":
                 dial_print_secondary=(red, 0.0, 0.6),
                 hand_hour=(blued, 1.0, 0.22), hand_minute=(blued, 1.0, 0.22), hand_seconds=(sec_rgba, 0.6, 0.3),
                 hand_hour_fill=(red, 0.3, 0.45), hand_minute_fill=(red, 0.3, 0.45), hand_seconds_fill=(red, 0.3, 0.45),
-                crystal=((0.88, 0.94, 1.0, 0.18), 0.0, 0.05))
+                crystal=((0.88, 0.94, 1.0, 0.18), 0.0, 0.05),
+                hand_hour_alt=((0.03, 0.05, 0.22, 1), 1.0, 0.22), hand_minute_alt=((0.03, 0.05, 0.22, 1), 1.0, 0.22))
+    P = {**P, **ALT}
     order = [k for k in P if k != "crystal"] + ["crystal"]
     export_glb([(k, P[k], *mats[k]) for k in order], os.path.join(OUT, f"assembly_{FILE_TAG}.glb"),
                exact={"case": (0.008, 0.10), "crown": (0.008, 0.10), "caseback": (0.02, 0.2)})

@@ -250,6 +250,11 @@ def build_entry(name):
         "thumb": f"watches/{vid}/thumb.png" if os.path.exists(thumb) else None,
         "model_js": f"watches/{vid}/model.js",
         "view_scale": round(max(1.0, float(getattr(V, "L2L", getattr(V, "CASE_L", 44.0))) / 44.0), 3),
+        "finishes": ([{"name": getattr(V, "FINISH_NAME", "Gold"),
+                       "visible": getattr(V, "FINISH_VIS", {}).get(getattr(V, "FINISH_NAME", "Gold"), {})}] +
+                     [{"name": k, "colors": {p: [round(c, 4) for c in rgb[:3]] for p, rgb in cols.items()},
+                       "visible": getattr(V, "FINISH_VIS", {}).get(k, {})}
+                      for k, cols in V.FINISHES.items()]) if getattr(V, "FINISHES", None) else None,
         "movement": getattr(V, "MOVEMENT_INFO", None),
         "figures": figures,
         "thickness": round(thick, 2),

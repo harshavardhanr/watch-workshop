@@ -200,6 +200,13 @@ def hand_geom_1919(name):
     return g, HAND_HOLE_M
 
 
+def hand_geom_leaf(name, w_hour, w_min):
+    """CUSHION 35's leaf (feuille) hands drawn at this watch's hand lengths, for an alternate finish."""
+    if name == "hour":
+        return unary_union([leaf(0.55, HOUR_LEN, w_hour), Point(0, 0).buffer(0.95, 96), seg((0, 0), (0, 1.2), 0.42)]), HAND_HOLE_H
+    return unary_union([leaf(0.50, MIN_LEN, w_min), Point(0, 0).buffer(0.70, 96), seg((0, 0), (0, 1.2), 0.32)]), HAND_HOLE_M
+
+
 def hand_fill(name):
     """Gold 'lume' fill inside the dark hand outline (1919 style only)."""
     if HAND_STYLE != "heart" or name == "seconds":
