@@ -5,6 +5,413 @@ window.WORKSHOP = {
  },
  "watches": [
   {
+   "id": "angle36-9039",
+   "name": "ANGLE 36",
+   "variant": "Miyota 9039",
+   "rev": "Rev A",
+   "date": "2026-12-12",
+   "status": "Prototype",
+   "tagline": "ANGLE 40 at 36 mm: crown and 12 on the top-right corner, central seconds. About 9 mm.",
+   "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",
+   "changes": "ANGLE 40 brought down to a 36 mm cushion around the Miyota 9039: central seconds instead of the small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.0 caseback screws.",
+   "base": "watches/angle36-9039/",
+   "thumb": "watches/angle36-9039/thumb.png",
+   "model_js": "watches/angle36-9039/model.js",
+   "view_scale": 1.002,
+   "movement": {
+    "name": "Miyota 9039",
+    "maker": "Miyota, part of Citizen Watch Co. · Japan",
+    "story": [
+     "Miyota is named after the town of Miyota in Nagano, where Citizen opened a movement factory in 1959. It became a separate brand selling movements to other watchmakers in 1980, and today it powers a large share of the world's independent and microbrand watches.",
+     "The 9000 family arrived in 2009 with the calibre 9015. Miyota describes it as its first new mechanical movement in about 30 years, and it was a slimmer, faster-beating step up from the long-running 8200 series.",
+     "The 9039 is the no-date member of the family, added around 2018. It keeps the 9015's 3.9 mm height and 4 Hz beat, but has no date wheel at all, so there's no phantom crown position, and it uses a lower hand stack. That lower stack is what lets ANGLE 36 stay under 9 mm with a 0.40 mm air gap behind the rotor.",
+     "Miyota supplies the 9000 family with a plastic or metal movement holder and offers a pair of casing clamps (082-060) as an option. The dial is fixed by two screws in the side of the movement. ANGLE 36 uses its own brass spacer ring with the optional clamps."
+    ],
+    "facts": [
+     [
+      "Introduced",
+      "About 2018 (9015 base: 2009)"
+     ],
+     [
+      "Type",
+      "Automatic, hand-winding, hacking"
+     ],
+     [
+      "Size",
+      "11½ lignes · Ø26.0 mm"
+     ],
+     [
+      "Height",
+      "3.90 mm"
+     ],
+     [
+      "Beat",
+      "28,800 vph (4 Hz)"
+     ],
+     [
+      "Power reserve",
+      "About 42 h"
+     ],
+     [
+      "Jewels",
+      "24"
+     ],
+     [
+      "Crown positions",
+      "2 (wind, set)"
+     ],
+     [
+      "Clearance",
+      "0.40 mm min. behind the movement and above the hands (Miyota)"
+     ]
+    ],
+    "used_by": "Baltic, Traska, Aquascaphe and many other independent brands.",
+    "sources": [
+     [
+      "Miyota: Caliber 90 series",
+      "https://miyotamovement.com/cal90series/"
+     ],
+     [
+      "Caliber Corner: Miyota 9039",
+      "https://calibercorner.com/miyota-caliber-9039/"
+     ],
+     [
+      "Fratello: Miyota and its movements",
+      "https://www.fratellowatches.com/a-closer-look-at-miyota-and-its-movements-for-microbrands/"
+     ],
+     [
+      "Miyota: 9015 parts list (casing clamps 082-060)",
+      "https://miyotamovement.com/uploads/product/product_nMFuXZt6GLmVRPN9j3.pdf"
+     ],
+     [
+      "Monochrome: Miyota 9015 deconstructed",
+      "https://monochrome-watches.com/miyota-9015-automatic-movement-deconstruction-history-miyota-manufacture-technical-perspective"
+     ]
+    ]
+   },
+   "figures": [
+    [
+     "Cushion",
+     "36",
+     "mm"
+    ],
+    [
+     "Thickness",
+     "8.9",
+     "mm"
+    ],
+    [
+     "Lug to lug",
+     "44.1",
+     "mm"
+    ],
+    [
+     "Strap",
+     "18",
+     "mm"
+    ]
+   ],
+   "thickness": 8.92,
+   "tables": {
+    "Case": [
+     [
+      "Cushion",
+      "36.0 mm across the flats, 41.5 across the corners"
+     ],
+     [
+      "Bezel",
+      "Sloped, one polished band from the case edge to a round lip at the crystal"
+     ],
+     [
+      "Lug to lug",
+      "44.1 mm"
+     ],
+     [
+      "Lug width",
+      "18 mm, drilled Ø1.00, 1.20 steel round the hole"
+     ],
+     [
+      "Total thickness",
+      "8.92 mm"
+     ],
+     [
+      "Crystal",
+      "Stock flat sapphire Ø30.0 × 1.5 mm, pressed on a gasket"
+     ],
+     [
+      "Caseback",
+      "Flush cushion plate, 4 × M1.0 screws in the corners, flat gasket"
+     ],
+     [
+      "Crown",
+      "Ø5.4 × 1.6 mm coin-edge on a slim neck, push-pull at the top-right corner (45°)"
+     ]
+    ],
+    "Movement interface": [
+     [
+      "Movement",
+      "Miyota 9039"
+     ],
+     [
+      "Rotation in the case",
+      "45°"
+     ],
+     [
+      "Movement Ø",
+      "26.00 mm"
+     ],
+     [
+      "Movement height",
+      "3.90 mm"
+     ],
+     [
+      "Hand posts",
+      "1.74 mm above dial face"
+     ],
+     [
+      "Stem axis",
+      "1.53 mm below dial face (verify)"
+     ],
+     [
+      "Seconds",
+      "Central"
+     ],
+     [
+      "Casing ring",
+      "Ø26.06 / Ø31.50 mm, with 2 clamps at the movement rim (verify)"
+     ],
+     [
+      "Dial",
+      "Ø30.4 × 0.40 mm, centred by the ring; dial feet to be added"
+     ],
+     [
+      "Hand holes H / M / S",
+      "1.52 / 1.00 / 0.17 mm"
+     ]
+    ],
+    "Stack-up (Z from dial-side face)": [
+     [
+      "Bezel top",
+      "+3.82"
+     ],
+     [
+      "Crystal top",
+      "+3.72"
+     ],
+     [
+      "Cushion top",
+      "+1.90"
+     ],
+     [
+      "Crystal underside",
+      "+2.22"
+     ],
+     [
+      "Hand posts top",
+      "+1.74"
+     ],
+     [
+      "Case shoulder",
+      "+0.45"
+     ],
+     [
+      "Dial face",
+      "+0.40"
+     ],
+     [
+      "Stem axis",
+      "−1.53"
+     ],
+     [
+      "Movement back",
+      "−3.90"
+     ],
+     [
+      "Caseback inner face",
+      "−4.30 (rotor gap 0.40)"
+     ],
+     [
+      "Case & caseback (flush)",
+      "−5.10"
+     ]
+    ]
+   },
+   "compare": {
+    "Movement": "Miyota 9039",
+    "Date": "None",
+    "Case size": "36.0 mm cushion",
+    "Thickness": "8.9 mm",
+    "Lug to lug": "44.1 mm",
+    "Lug width": "18 mm",
+    "Crystal": "Ø30 × 1.5 mm sapphire",
+    "Crown": "5.4 mm",
+    "Hand holes": "1.52 / 1.00 / 0.17",
+    "Revision": "Rev A · 2026-12-12"
+   },
+   "sheets": [
+    {
+     "src": "watches/angle36-9039/sheet-1.png",
+     "title": "Case — general arrangement"
+    },
+    {
+     "src": "watches/angle36-9039/sheet-2.png",
+     "title": "Sections & stack-up"
+    },
+    {
+     "src": "watches/angle36-9039/sheet-3.png",
+     "title": "Casing ring, clamps, fits & checks"
+    }
+   ],
+   "dials": [
+    {
+     "name": "White enamel",
+     "src": "watches/angle36-9039/art/dial_white_enamel.svg"
+    },
+    {
+     "name": "Silver",
+     "src": "watches/angle36-9039/art/dial_silver.svg"
+    },
+    {
+     "name": "Black",
+     "src": "watches/angle36-9039/art/dial_black.svg"
+    }
+   ],
+   "hands": "watches/angle36-9039/art/hands_profiles_1to1.svg",
+   "spec": "ANGLE 36 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN\nRev A · 2026-12-12 · Prototype\n\nANGLE 40 brought down to a 36 mm cushion. \"ANGLE\" on the dial is a placeholder wordmark; no historical\nmaker's name or marks are used.\n\n\n1. THE IDEA\n\nKeep ANGLE 40's look (cushion case, stepped cushion bezel, crown at the top-right corner with 12 pointing\nat it, big two-tone numerals, spade and lance hands) at a size that suits more wrists. The Miyota 9039\n(26 mm, 3.9 mm, automatic, hand-windable, hacking, true no-date) is turned 45 degrees so its stem points\nto the corner, and the dial is turned so 12 sits over the crown. The 9039 has central seconds, so the\nsmall seconds goes: the 6 returns to the dial and the seconds hand is a fine needle with a round\ncounterweight.\n\n\n2. CASE\n\n  Cushion                36.0 mm across the flats (superellipse, n = 3.4: squarer, after the 1921 case), 41.5 across the corners\n  Lug to lug             44.1 mm\n  Lugs                   solid, 18 mm strap, straight flank into a R1.70 tip concentric with the\n                         Ø1.00 spring-bar hole (1.2 steel all round), edges R0.45; 1.5 mm spring bars,\n                         1.6 strap gap past the cushion bulge\n  Thickness              8.92 mm (bezel top to caseback, caseback flush)\n  Bezel                  one broad polished slope rising 1.9 from the case edge to a 0.7 round lip at the\n                         crystal: narrow at the flats, wide at the corners, as on the 1919/1921 cases\n  Crystal                stock flat sapphire Ø30.0 x 1.5, pressed in on a 0.2 gasket\n  Opening                Ø28.8 at the shoulder, conical rehaut to Ø29.2\n  Case bore              Ø31.6; wall 2.2 at the flats, 4.1 along the crown axis\n  Caseback               cushion-shaped plate 0.8 thick, flush in a recess, 4 x M1.0 screws, one in each\n                         corner (the crown-corner screw runs in a short hole under the crown tube), flat gasket\n  Crown                  Ø5.4 x 1.6 coin-edge (40 flutes), 0.45 off the corner on a slim Ø1.9 neck,\n                         at the top-right corner on a Ø2.5 tube\n  Finish (render)        yellow-gold look, as ANGLE 40\n  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed\n\n\n3. ROTOR CLEARANCE, MOVEMENT HOLDING AND ASSEMBLY\n\n  Rotor\n  - The 9039's rotor turns inside the 3.9 mm movement height on the back. Nothing sits within 0.40 of the\n    movement back across its full Ø26 (Miyota's stated minimum clearance): the caseback inner face is\n    0.40 behind it, and a check of the model finds no part in that space.\n  - Radially, the ring's bore opens to Ø28.1 below the clamp ledge, 1.0 clear of the movement's edge.\n  - The casing clamps are nowhere near the rotor. Miyota's case drawing (903900C0) puts the two clamp\n    screws (CS1, CS2) at R11.80, 20° below 3H and at about 10 o'clock, with the clamp tabs 1.18 behind\n    the dial side; they hook into a 0.45 groove inside the ring, 2.3 in front of the movement back.\n\n  Holding\n  - Brass spacer ring (wall 2.72): locates the movement, carries the 30.4 dial on its top face, bears on\n    the case shoulder and is pressed up by the caseback.\n  - The dial has two Ø0.70 feet (DH11 / DH12, Miyota dial drawing 903900D0), fixed by Miyota's side\n    screws DS1 / DS2. The dial resting on the ring stops the movement moving back; the clamps in the\n    ring groove stop it moving forward.\n  - The ring has a relief at 15° from 12H toward 3H, where Miyota's drawing says \"avoid casing holder\"\n    (a 2.5 wide feature on the movement rim).\n\n  Assembly\n  1. Dial onto the movement, dial screws tight (before the ring, as the ring covers the movement side).\n  2. Hands on.\n  3. Movement drops into the ring from the dial side until the dial seats in the ring's pocket.\n  4. Clamps from the back: swing each into the ring groove and tighten.\n  5. Ring and movement into the case from the back; stem and crown through the tube and ring window.\n  6. Turn the watch over and shake it gently: the rotor must spin freely before the back goes on, and\n     again with the back on.\n  7. Gasket, caseback, four M1.0 screws.\n\n\n4. MOVEMENT: MIYOTA 9039\n\n  Automatic with hand winding and hacking, no date, 24 jewels, 28,800 vph, about 42 h, 11.5 lignes.\n  Diameter               26.00 overall, 25.60 case-fitting (Miyota drawing 903900C0)\n  Height                 3.90; 5.64 with the hand posts (Miyota)\n  Stem axis              1.53 below the dial side (Miyota drawing); stem thread S0.9 x 0.225\n  Seconds                central\n  Hand holes H/M/S       1.52 / 1.00 / 0.17 (Miyota)\n  Casing clamps          082-060 with screws 924-752, at R11.80: 20° below 3H and at 152°; tabs 1.18 behind the dial side\n  Dial fixing            feet Ø0.70 at (+11.85, +2.83) and (-11.60, -3.76) from centre (3H = +x, 12H = +y); side screws S0.6\n  Rotation               movement 45 degrees in the case; dial -90 degrees on the movement (12 over the crown)\n\n\n5. STACK-UP (Z, mm; Z0 = dial-side face of the main plate)\n\n  Bezel top                 +3.82\n  Crystal top               +3.72\n  Middle case top           +1.90   (the bezel slope rises from here)\n  Crystal underside         +2.22   (0.40 over the seconds hand, Miyota minimum)\n  Seconds hand top          +1.82\n  Hand posts top            +1.74\n  Case shoulder             +0.45\n  Dial face                 +0.40\n  Movement dial face         0.00\n  Stem axis                 -1.53   VERIFY\n  Clamp groove (ring)       -1.18 to -1.63\n  Movement back             -3.90\n  Recess floor              -4.15\n  Caseback inner / ring     -4.30   (0.40 behind the rotor)\n  Caseback / case bottom    -5.10\n  Total                      8.92\n\n\n6. DIAL AND HANDS\n\n  Dial Ø30.4 x 0.40, carried by the movement and the ring's top face, 0.05 below the case shoulder.\n  Two Ø0.70 x 1.6 feet at Miyota's positions; centre hole Ø2.00 (Miyota).\n  Railway track r13.3-14.1 with diamonds at 12, 3, 6 and 9; numerals 1-12 at r10.64, 3.07 mm high,\n  Bitter ExtraBold condensed to 80%, dark outline with a 0.15 gold fill inset. \"ANGLE / AUTOMATIC\".\n  Colourways: white enamel, silver, black.\n  Hands: spade hour (8.9), lance minute (12.9), needle seconds (13.0 with a 3.0 counterweight tail),\n  blackened steel with gold fills on hour and minute. Seats 0.50 / 0.92 / 1.62 (Miyota low stack).\n\n\n7. FILES (out/angle36-9039/)\n\n  case, caseback, casing_ring, clamps, crown, dial, hand_*      STEP + STL\n  caseback_gasket, crystal_gasket, crystal_ref                  STEP\n  movement_miyota9039_dummy                                     STEP + STL\n  assembly_ANGLE36.step / .glb                                  full assembly\n  ANGLE36_drawings.pdf                                          3 sheets: GA, sections + stack-up,\n                                                                ring/clamps + fits + verify list\n  dial/, hands/                                                 print layers, colourway previews, DXF\n\n\n8. BUILD PLAN\n\n  1. Buy a 9039; confirm the hand seats with the hand supplier (the rest is from Miyota's drawings).\n  2. Stock parts: Ø30.0 x 1.5 sapphire and gasket, 2.5 tube, Ø5.2 crown (tap 10), Miyota 9039 hands.\n  3. SLA print case, caseback and ring; test-fit the movement, check the rotor spins freely with the back\n     closed, fit dial, hands, crown and an 18 mm strap.\n  4. Rev B with measured values.\n",
+   "downloads": [
+    {
+     "group": "Drawings & spec",
+     "items": [
+      {
+       "href": "watches/angle36-9039/drawings.pdf",
+       "label": "Drawing set, 3 × A3 (PDF)",
+       "size": "115 KB"
+      },
+      {
+       "href": "watches/angle36-9039/spec.txt",
+       "label": "Design spec & build plan (TXT)",
+       "size": "7 KB"
+      }
+     ]
+    },
+    {
+     "group": "For 3D printing (STL)",
+     "items": [
+      {
+       "href": "watches/angle36-9039/cad/case.stl",
+       "label": "case.stl",
+       "size": "9.1 MB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/caseback.stl",
+       "label": "caseback.stl",
+       "size": "4.2 MB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/casing_ring.stl",
+       "label": "casing_ring.stl",
+       "size": "158 KB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/clamps.stl",
+       "label": "clamps.stl",
+       "size": "129 KB"
+      }
+     ]
+    },
+    {
+     "group": "For CNC & CAD (STEP)",
+     "items": [
+      {
+       "href": "watches/angle36-9039/cad/case.step",
+       "label": "case.step",
+       "size": "1.7 MB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/caseback.step",
+       "label": "caseback.step",
+       "size": "236 KB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/casing_ring.step",
+       "label": "casing_ring.step",
+       "size": "77 KB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/clamps.step",
+       "label": "clamps.step",
+       "size": "122 KB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/crown.step",
+       "label": "crown.step",
+       "size": "446 KB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/dial.step",
+       "label": "dial.step",
+       "size": "20 KB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/caseback_gasket.step",
+       "label": "caseback_gasket.step",
+       "size": "135 KB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/crystal_gasket.step",
+       "label": "crystal_gasket.step",
+       "size": "11 KB"
+      },
+      {
+       "href": "watches/angle36-9039/cad/assembly_ANGLE36.step",
+       "label": "assembly_ANGLE36.step",
+       "size": "13.4 MB"
+      },
+      {
+       "href": "watches/angle36-9039/model.glb",
+       "label": "assembly preview (GLB)",
+       "size": "6.4 MB"
+      }
+     ]
+    },
+    {
+     "group": "Dial & hands artwork",
+     "items": [
+      {
+       "href": "watches/angle36-9039/art/dial_print_layer1_primary_1to1.svg",
+       "label": "dial_print_layer1_primary_1to1.svg",
+       "size": "119 KB"
+      },
+      {
+       "href": "watches/angle36-9039/art/dial_print_layer2_secondary_1to1.svg",
+       "label": "dial_print_layer2_secondary_1to1.svg",
+       "size": "33 KB"
+      },
+      {
+       "href": "watches/angle36-9039/art/hands_profiles_1to1.svg",
+       "label": "hands_profiles_1to1.svg",
+       "size": "22 KB"
+      },
+      {
+       "href": "watches/angle36-9039/art/hands_profiles.dxf",
+       "label": "hands_profiles.dxf",
+       "size": "77 KB"
+      }
+     ]
+    },
+    {
+     "group": "Everything",
+     "items": [
+      {
+       "href": "watches/angle36-9039/angle36-9039_package.zip",
+       "label": "Complete package incl. source (ZIP)",
+       "size": "12.3 MB"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "angle40-6497",
    "name": "ANGLE 40",
    "variant": "ETA 6497",
@@ -135,7 +542,7 @@ window.WORKSHOP = {
      ],
      [
       "Crown",
-      "Ø6.0 mm fluted, push-pull at the top-right corner (45°)"
+      "Ø6.0 × 3.2 mm fluted, push-pull at the top-right corner (45°)"
      ]
     ],
     "Movement interface": [
@@ -336,7 +743,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angle40-6497/cad/crown.step",
        "label": "crown.step",
-       "size": "271 KB"
+       "size": "276 KB"
       },
       {
        "href": "watches/angle40-6497/cad/dial.step",
@@ -533,7 +940,7 @@ window.WORKSHOP = {
      ],
      [
       "Crown",
-      "Ø4.2 mm fluted, push-pull at 3"
+      "Ø4.2 × 2.3 mm fluted, push-pull at 3"
      ]
     ],
     "Movement interface": [

@@ -15,6 +15,7 @@ SITE_META = {
              "3D-print the prototype, then CNC the case in steel.",
 }
 ORDER = ["forme36_7001", "field38_9039"]   # catalogue order; new variants not listed go first
+SHOW = set(filter(None, os.environ.get("SITE_SHOW", "").split(",")))   # e.g. SITE_SHOW=angle36_9039 for a private preview
 HIDDEN = {"field38_nh36"}   # kept in source/variants but not shown on the site
 
 
@@ -33,7 +34,8 @@ def zf(v):
 
 def variant_names():
     names = [os.path.basename(p)[:-3] for p in glob.glob(os.path.join(ROOT, "variants", "*.py"))
-             if not p.endswith("__init__.py") and os.path.basename(p)[:-3] not in HIDDEN]
+             if not p.endswith("__init__.py")
+             and (os.path.basename(p)[:-3] not in HIDDEN or os.path.basename(p)[:-3] in SHOW)]
     return sorted(names, key=lambda n: (ORDER.index(n) if n in ORDER else -1, n))
 
 
@@ -47,7 +49,9 @@ def info(V):
                    ["Lug to lug", mm(V.L2L, 1), "mm"], ["Strap", mm(V.LUG_W, 0), "mm"]]
         tables = {
             "Case": [["Cushion", f"{2*V.CUSHION_A:.1f} mm across the flats, {corner:.1f} across the corners"],
-                     (["Bezel", f"Stepped cushion bezel, {V.BEZEL_INSET:.1f} mm in, polished"]
+                     (["Bezel", "Sloped, one polished band from the case edge to a round lip at the crystal"]
+                      if getattr(V, "BEZEL_STYLE", "round") == "slope" else
+                      ["Bezel", f"Stepped cushion bezel, {V.BEZEL_INSET:.1f} mm in, polished"]
                       if getattr(V, "BEZEL_STYLE", "round") == "cushion" else
                       ["Bezel", f"Round, Ø{2*V.BEZEL_R:.1f} mm, raised"]),
                      ["Lug to lug", f"{V.L2L:.1f} mm"],
@@ -56,17 +60,19 @@ def info(V):
                       ["Lug width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}, {V.LUG_TIP_R-V.BAR_HOLE_D/2:.2f} steel round the hole"]),
                      ["Total thickness", f"{thick:.2f} mm"],
                      ["Crystal", f"Stock flat sapphire Ø{V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm, pressed on a gasket"],
-                     ["Caseback", f"Flush cushion plate, {len(V.SCREW_ANGS)} × M1.2 screws in the corners, flat gasket"
+                     ["Caseback", f"Flush cushion plate, {len(V.SCREW_ANGS)} × {'M1.0' if V.SCREW_TAP_D < 0.85 else 'M1.2'} screws in the corners, flat gasket"
                       + (", notched round the crown scallop" if V.SCALLOP_R > 0 else "")],
-                     ["Crown", f"Ø{V.CROWN_D:.1f} mm fluted, " + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
+                     ["Crown", f"Ø{V.CROWN_D:.1f} × {V.CROWN_T:.1f} mm " + ("coin-edge on a slim neck, " if getattr(V, "CROWN_NECK_D", None) else "fluted, ") + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
                                                                    else "push-pull at 3" if abs(V.CROWN_ANG) < 1
                                                                    else f"push-pull at the top-right corner ({abs(V.CROWN_ANG):.0f}°)")]],
             "Movement interface": [["Movement", V.MOVEMENT]] + ([["Rotation in the case", f"{abs(V.MOV_ROT):.0f}°"]] if V.MOV_ROT else []) + [
                      ["Movement Ø", f"{V.MOV_D:.2f} mm" + ("" if getattr(V, "MOV_D_CONFIRMED", False) else " (verify)")], ["Movement height", f"{V.MOV_H:.2f} mm"],
                      ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
                      ["Stem axis", f"{abs(V.STEM_Z):.2f} mm below dial face (verify)"],
-                     ["Small seconds", f"{V.SEC_OFF:.2f} mm from centre (verify)"],
-                     ["Casing ring", f"Ø{V.RING_ID:.2f} / Ø{V.RING_OD:.2f} mm, with 2 clamps"],
+                     (["Small seconds", f"{V.SEC_OFF:.2f} mm from centre (verify)"] if V.SEC_OFF > 0 else
+                      ["Seconds", "Central"]),
+                     ["Casing ring", f"Ø{V.RING_ID:.2f} / Ø{V.RING_OD:.2f} mm, with 2 clamps"
+                      + (" at the movement rim (verify)" if getattr(V, "CLAMP_LEDGE_Z", -V.MOV_H) > -V.MOV_H else "")],
                      ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, centred by the ring; dial feet to be added"],
                      ["Hand holes H / M / S", hands]],
             "Stack-up (Z from dial-side face)": [
@@ -74,7 +80,8 @@ def info(V):
                      ["Cushion top", zf(V.MID_TOP_Z)], ["Crystal underside", zf(V.CRYSTAL_Z)],
                      ["Hand posts top", zf(V.POST_TOP_Z)], ["Case shoulder", zf(V.SHOULDER_Z)],
                      ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)], ["Movement back", zf(-V.MOV_H)],
-                     ["Caseback inner face", zf(V.CB_IN_Z)], ["Case & caseback (flush)", zf(V.CB_BOT_Z)]],
+                     ["Caseback inner face", zf(V.CB_IN_Z) + (f" (rotor gap {-V.MOV_H - V.CB_IN_Z:.2f})" if hasattr(V, "ROTOR_GAP") else "")],
+                     ["Case & caseback (flush)", zf(V.CB_BOT_Z)]],
         }
         compare = {"Movement": V.MOVEMENT, "Date": "None", "Case size": f"{2*V.CUSHION_A:.1f} mm cushion",
                    "Thickness": f"{thick:.1f} mm", "Lug to lug": f"{V.L2L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",

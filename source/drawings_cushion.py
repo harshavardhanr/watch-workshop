@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from drawlib import *
 import build_cushion as B
+_MS = "M1.0" if SCREW_TAP_D < 0.85 else "M1.2"
 
 pdf_path = os.path.join(B.OUT, f"{B.FILE_TAG}_drawings.pdf")
 WIRE = B.LUG_STYLE == "wire"
@@ -89,7 +90,7 @@ if WIRE:
     note(a, (WIRE_X, WIRE_BAR_Y), (WIRE_X + 7, WIRE_BAR_Y + 3), f"fixed wire lugs Ø{WIRE_D:.1f},\nbars at ±{WIRE_BAR_Y:.2f}")
 else:
     note(a, (LUG_W / 2 + LUG_T, BAR_Y), (LUG_W / 2 + LUG_T + 6, BAR_Y + 2.5), f"bars ±{BAR_Y:.2f}\nØ{BAR_HOLE_D:.2f} drilled")
-a.text(-CUSHION_A - 3.5, L2L / 2 + 3.5, ("movement turned 45°: crown, 12 and small seconds on one diagonal" if MOV_ROT
+a.text(-CUSHION_A - 3.5, L2L / 2 + 3.5, (("movement turned 45°: crown, 12 and small seconds on one diagonal" if SEC_OFF > 0 else "movement turned 45°: crown and 12 on one diagonal, central seconds") if MOV_ROT
                                          else "12 at the top, crown at 3, small seconds at 6"), fontsize=6)
 for xx, yy in ((-(CUSHION_A + 1.5) * B.UX, -(CUSHION_A + 1.5) * B.UY), ((B.CROWN_R0 + CROWN_T + 1.5) * B.UX, (B.CROWN_R0 + CROWN_T + 1.5) * B.UY)):
     a.text(xx, yy, "A", fontsize=9, weight="bold", color="#c33", ha="center", va="center")
@@ -124,7 +125,7 @@ for (x, y), ang in zip(B.screw_pts(), SCREW_ANGS):
 from shapely.geometry import Point as _P
 _m = min(B.caseback_poly().exterior.distance(_P(x, y)) - SCREW_HEAD_D / 2 for x, y in B.screw_pts())
 note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (CUSHION_A + 1.5, CUSHION_A + 3.5),
-     f"{len(SCREW_ANGS)} × M1.2 at R{SCREW_R:.2f}, {', '.join(f'{x:.0f}°' for x in SCREW_ANGS)}\n"
+     f"{len(SCREW_ANGS)} × {_MS} at R{SCREW_R:.2f}, {', '.join(f'{x:.0f}°' for x in SCREW_ANGS)}\n"
      f"heads ≥{_m:.2f} inside the edge, wall to bore {SCREW_R-SCREW_TAP_D/2-BORE_D/2:.2f}")
 note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), "cushion-shaped caseback,\nflush in a matching recess (0.05 clear)")
 label(ax, 185, 200, "BACK VIEW (mirrored left to right)")
@@ -145,7 +146,7 @@ a.add_patch(plt.Rectangle((MOV_D / 2 - 1, STEM_Z - 0.45), B.CROWN_R0 + 0.8 - MOV
 a.set_xlim(-1.5, max(21.5, B.CROWN_R0 + CROWN_T + 1.0))
 note(a, (RING_OD / 2 - 0.3, SHOULDER_Z - 0.2), (3.0, TOP + 1.2), "casing ring bears on the case shoulder; dial sits free (0.05 below the shoulder)")
 note(a, (cushion_r(CROWN_ANG) - 0.5, STEM_Z - 1.6), (cushion_r(CROWN_ANG) - 4, CB_BOT_Z - 1.4), f"wall along the crown axis {WALL_CROWN:.2f}")
-note(a, (B.CROWN_R0 + 1.0, STEM_Z), (B.CROWN_R0 - 2, TOP + 1.0), f"stem axis Z {f(STEM_Z)} (VERIFY)\ntube bore Ø{TUBE_BORE_D:.2f}")
+note(a, (B.CROWN_R0 + 1.0, STEM_Z), (B.CROWN_R0 - 2, TOP + 1.0), f"stem axis Z {f(STEM_Z)}" + ("" if B._g.get("STEM_CONFIRMED") else " (VERIFY)") + f"\ntube bore Ø{TUBE_BORE_D:.2f}")
 label(ax, 20, 280, "SECTION A–A through the crown axis (half)")
 
 a = view(fig, 15, 30, 270, 112, 0.0, -0.6, 5.0)
@@ -165,12 +166,12 @@ label(ax, 20, 144, f"SECTION B–B through a lug (X = {xs:.2f})")
 levels = [(TOP, "bezel top"), (CRYSTAL_Z + CRYSTAL_T, "crystal top"), (MID_TOP_Z, "cushion top"),
           (CRYSTAL_Z, "crystal underside"), (POST_TOP_Z, "hand posts top"), (SHOULDER_Z, "case shoulder"),
           (DIAL_T, "dial face"), (0, "Z0 movement dial face"), (STEM_Z, "stem axis"), (-MOV_H, "movement back"),
-          (-MOV_H - CLAMP_T - 0.12, "clamp screw heads"), (SEAT_Z, "recess floor (gasket)"),
+          (B.CLAMP_LEDGE_Z - CLAMP_T - 0.12, "clamp screw heads"), (SEAT_Z, "recess floor (gasket)"),
           (CB_IN_Z, "caseback inner = ring bottom"), (CB_BOT_Z, "caseback / case bottom")]
 ax.text(298, 272, "\n".join(["STACK-UP (Z, mm)", ""] + [f"{t:<28}{f(z):>7}" for z, t in levels] +
                             ["", f"{'Total thickness':<28}{THICK:>7.2f}", "",
-                             f"Crystal clears the posts by {CRYSTAL_Z-POST_TOP_Z:.2f}.",
-                             f"Clamp heads clear the caseback by {(-MOV_H-CLAMP_T-0.12)-CB_IN_Z:.2f}.",
+                             (f"Crystal clears the posts by {CRYSTAL_Z-POST_TOP_Z:.2f}." if SEC_OFF > 0 else f"Crystal clears the seconds hand by {CRYSTAL_Z-SEC_Z-HAND_T:.2f}."),
+                             f"Clamp heads clear the caseback by {(B.CLAMP_LEDGE_Z-CLAMP_T-0.12)-CB_IN_Z:.2f}." if B.CLAMP_LEDGE_Z <= -MOV_H else f"Rotor: nothing within {(-MOV_H)-CB_IN_Z:.2f} of the movement back.",
                              "Hand seat heights are estimates:",
                              "confirm with the hand supplier."]),
         fontsize=6.8, va="top", family="DejaVu Sans Mono")
@@ -208,7 +209,7 @@ ax.text(20, 165, "\n".join([
     (f"  Wire lugs            Ø{WIRE_D:.2f} round, fixed bar; laser-welded wire or machined integral" if WIRE else
      f"  Spring-bar holes     Ø{BAR_HOLE_D:.2f}  +0.03 / 0     drilled through both lugs, one setup"),
     f"  Caseback recess      outline +0.05, floor Z {f(SEAT_Z)} ±0.01",
-    f"  Screw holes          M1.2 × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {min(1.6, B._g.get('SCREW_TAP_DEPTH', 2.1)):.1f} deep, {len(SCREW_ANGS)} places",
+    f"  Screw holes          {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {min(1.6, B._g.get('SCREW_TAP_DEPTH', 2.1)):.1f} deep, {len(SCREW_ANGS)} places",
     "  Edges                break 0.05 unless a radius is modelled",
     "",
     "FINISH",
@@ -221,14 +222,16 @@ ax.text(20, 165, "\n".join([
     "  Casing ring brass (CuZn39Pb3) or POM. Clamps stainless.",
 ]), fontsize=6.8, va="top", family="DejaVu Sans Mono")
 ax.text(225, 165, "\n".join([
-    f"VERIFY ON A REAL {MOVEMENT} / ETA DATA SHEET BEFORE CUTTING METAL",
-    f"  [ ] Mounting diameter {MOV_D:.2f}" + (" (sources also quote 23.7)" if MOV_D < 30 else ""),
+    *(B._g.get("VERIFY_ITEMS") or [
+    f"VERIFY ON A REAL {MOVEMENT} / {MOVEMENT.split()[0].split('/')[0].upper()} DATA SHEET BEFORE CUTTING METAL",
+    f"  [ ] Mounting diameter {MOV_D:.2f}" + (" (sources also quote 23.7)" if abs(MOV_D - 23.3) < 0.5 else ""),
     f"  [ ] Stem axis {abs(STEM_Z):.2f} below the dial-side plate face",
-    f"  [ ] Small seconds {SEC_OFF:.2f} from centre" + (" (opposite the crown)" if B.DIAL_ROT else " (below centre)"),
+    (f"  [ ] Small seconds {SEC_OFF:.2f} from centre" + (" (opposite the crown)" if B.DIAL_ROT else " (below centre)")
+     if SEC_OFF > 0 else "  [ ] Clamp positions and rim-step height (rotor must clear)"),
     f"  [ ] Hand holes {HAND_HOLE_H:.2f} / {HAND_HOLE_M:.2f} / {HAND_HOLE_S:.2f} and seat heights",
     "  [ ] Casing-clamp screw positions and thread",
     f"  [ ] Dial-foot positions (dial Ø{DIAL_D:.1f})",
-    f"  [ ] Stem length for a {WALL_CROWN:.1f} mm wall + tube + crown gap",
+    f"  [ ] Stem length for a {WALL_CROWN:.1f} mm wall + tube + crown gap"]),
     "",
     "THEN",
     "  1. SLA print the case, ring and caseback; fit movement, dial, hands, crown.",

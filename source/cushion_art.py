@@ -19,6 +19,10 @@ _g = globals()
 DIAL_STYLE = _g.get("DIAL_STYLE", "classic")
 HAND_STYLE = _g.get("HAND_STYLE", "leaf")
 WORDMARK = _g.get("WORDMARK", "CUSHION")
+LEGEND = _g.get("LEGEND", "HAND WOUND")
+SMALL_SEC = _g.get("SEC_OFF", 0) > 0          # False: central seconds, no sub-dial
+S19 = OPEN_D / 34.60                            # 1919 dial drawn for ANGLE 40; scaled for smaller dials
+HS19 = HOUR_LEN / 10.20                         # 1919 hands drawn for ANGLE 40
 
 R_TRACK_OUT, R_TRACK_IN = 12.85, 12.05     # railway minute track (visible dial is r 13.1)
 R_NUM = 10.25
@@ -97,13 +101,13 @@ def geometry_1919():
     for q in (0, 15, 30, 45):
         x, y = polar(rm, 90 - 6 * q)
         a_ = math.radians(90 - 6 * q)
-        d = Polygon([(0.48, 0), (0, 0.24), (-0.48, 0), (0, -0.24)])
+        d = affinity.scale(Polygon([(0.48, 0), (0, 0.24), (-0.48, 0), (0, -0.24)]), S19, S19, origin=(0, 0))
         prim.append(affinity.translate(affinity.rotate(d, a_, origin=(0, 0), use_radians=True), x, y))
     sub_c = (0.0, -SEC_OFF)
-    sub_keep = Point(*sub_c).buffer(SUB_R_1919 + 0.45, 128)
+    sub_keep = Point(*sub_c).buffer(SUB_R_1919 + 0.45, 128) if SMALL_SEC else Point(0, 0).buffer(0)
     numerals = []
     for h in range(1, 13):
-        if h == 6:
+        if h == 6 and SMALL_SEC:
             continue
         ang = 90 - 30 * h
         t = text_poly(str(h), NUM_SIZE_1919, F_BOLD)
@@ -115,25 +119,26 @@ def geometry_1919():
     sec.append(num.buffer(-NUM_OUTLINE_1919, join_style=2))  # gold fill printed on top
     # small seconds: ring, ticks, 10..60
     cx, cy = sub_c
-    prim.append(Point(cx, cy).buffer(SUB_R_1919 + 0.04, 128).difference(Point(cx, cy).buffer(SUB_R_1919 - 0.04, 128)))
-    for s in range(60):
-        ang = 90 - 6 * s
-        r0 = SUB_R_1919 - (0.55 if s % 10 == 0 else 0.38 if s % 5 == 0 else 0.22)
-        prim.append(seg(polar(r0, ang, cx, cy), polar(SUB_R_1919, ang, cx, cy), 0.12 if s % 5 == 0 else 0.05))
-    for s in range(10, 61, 10):
-        ang = 90 - 6 * (s % 60)
-        x, y = polar(SUB_R_1919 - 1.45, ang, cx, cy)
-        prim.append(affinity.translate(text_poly(str(s), 0.95, F_NUM), x, y))
+    if SMALL_SEC:
+        prim.append(Point(cx, cy).buffer(SUB_R_1919 + 0.04, 128).difference(Point(cx, cy).buffer(SUB_R_1919 - 0.04, 128)))
+        for s in range(60):
+            ang = 90 - 6 * s
+            r0 = SUB_R_1919 - (0.55 if s % 10 == 0 else 0.38 if s % 5 == 0 else 0.22)
+            prim.append(seg(polar(r0, ang, cx, cy), polar(SUB_R_1919, ang, cx, cy), 0.12 if s % 5 == 0 else 0.05))
+        for s in range(10, 61, 10):
+            ang = 90 - 6 * (s % 60)
+            x, y = polar(SUB_R_1919 - 1.45, ang, cx, cy)
+            prim.append(affinity.translate(text_poly(str(s), 0.95, F_NUM), x, y))
     if WORDMARK:
-        prim.append(affinity.translate(text_poly(WORDMARK, 0.80, F_NUM, spacing=0.30), 0, 5.2))
-        prim.append(affinity.translate(text_poly("HAND WOUND", 0.40, F_SMALL, spacing=0.18), 0, 4.2))
+        prim.append(affinity.translate(text_poly(WORDMARK, 0.80 * S19, F_NUM, spacing=0.30 * S19), 0, 5.2 * S19))
+        prim.append(affinity.translate(text_poly(LEGEND, 0.40 * S19, F_SMALL, spacing=0.18 * S19), 0, 4.2 * S19))
     vis = Point(0, 0).buffer(DIAL_D / 2, 256)
     return {"primary": unary_union(prim).intersection(vis), "secondary": unary_union(sec).intersection(vis), "overlay": True}
 
 
 def dial_base():
-    return (Point(0, 0).buffer(DIAL_D / 2, 256).difference(Point(0, 0).buffer(DIAL_HOLE_D / 2, 48))
-            .difference(Point(0, -SEC_OFF).buffer(SEC_HOLE_D / 2, 32)))
+    base = Point(0, 0).buffer(DIAL_D / 2, 256).difference(Point(0, 0).buffer(DIAL_HOLE_D / 2, 48))
+    return base.difference(Point(0, -SEC_OFF).buffer(SEC_HOLE_D / 2, 32)) if SMALL_SEC else base
 
 
 # ------------------------------------------------------------------ hands: feuille (leaf) hands
@@ -170,6 +175,11 @@ def hand_geom(name):
 
 
 def hand_geom_1919(name):
+    if name == "seconds" and not SMALL_SEC:
+        L, T = SEC_LEN, SEC_TAIL          # central sweep seconds: fine needle, round counterweight
+        g = unary_union([Polygon([(0.08, -T), (0.08, 0), (0.035, L), (-0.035, L), (-0.08, 0), (-0.08, -T)]),
+                         Point(0, 0).buffer(0.34, 48), Point(0, -T + 0.45).buffer(0.42, 48)])
+        return g, HAND_HOLE_S
     if name == "seconds":
         L, T = SEC_LEN, SEC_TAIL
         g = unary_union([Polygon([(0.07, -T), (0.07, 0), (0.035, L), (-0.035, L), (-0.07, 0), (-0.07, -T)]),
@@ -177,12 +187,15 @@ def hand_geom_1919(name):
         return g, HAND_HOLE_S
     if name == "hour":
         L = HOUR_LEN
-        head = spade(L - 2.55, 2.30, 2.55)
-        g = unary_union([Point(0, 0).buffer(1.55, 96), seg((0, 0), (0, L - 2.6), 0.62), head])
+        k = HS19
+        head = spade(L - 2.55 * k, 2.30 * k, 2.55 * k)
+        g = unary_union([Point(0, 0).buffer(max(1.55 * k, HAND_HOLE_H / 2 + 0.45), 96), seg((0, 0), (0, L - 2.6 * k), 0.62 * k), head])
         return g, HAND_HOLE_H
     L = MIN_LEN
-    lance = Polygon([(0, L), (0.62, L - 2.4), (0.30, L - 3.1), (-0.30, L - 3.1), (-0.62, L - 2.4)])
-    g = unary_union([Point(0, 0).buffer(1.15, 96), Polygon([(0.34, 0), (0.28, L - 3.0), (-0.28, L - 3.0), (-0.34, 0)]), lance])
+    k = HS19
+    lance = Polygon([(0, L), (0.62 * k, L - 2.4 * k), (0.30 * k, L - 3.1 * k), (-0.30 * k, L - 3.1 * k), (-0.62 * k, L - 2.4 * k)])
+    g = unary_union([Point(0, 0).buffer(max(1.15 * k, HAND_HOLE_M / 2 + 0.40), 96),
+                     Polygon([(0.34 * k, 0), (0.28 * k, L - 3.0 * k), (-0.28 * k, L - 3.0 * k), (-0.34 * k, 0)]), lance])
     return g, HAND_HOLE_M
 
 
@@ -191,7 +204,7 @@ def hand_fill(name):
     if HAND_STYLE != "heart" or name == "seconds":
         return None
     g, _ = hand_geom_1919(name)
-    hub = Point(0, 0).buffer(2.0 if name == "hour" else 1.6, 64)
+    hub = Point(0, 0).buffer((2.0 if name == "hour" else 1.6) * HS19, 64)
     f = g.buffer(-0.15, join_style=2).difference(hub)
     if f.is_empty:
         return None
@@ -248,16 +261,17 @@ if __name__ == "__main__":
         x += 6.0
     doc.saveas(f"{oh}/hands_profiles.dxf")
     parts, x, tops = [], -6.0, []
+    ly = max(2.4, max(-hand_geom(n)[0].bounds[1] for n in ("hour", "minute", "seconds")) + 0.8)   # labels clear the tails
     for name in ("hour", "minute", "seconds"):
         geom, hd = hand_geom(name)
         p = affinity.translate(geom, x, 0)      # geom_d flips y for SVG, so the tip points up
         tops.append(geom.bounds[3])
         parts.append(f'<path d="{geom_d(p)}" fill="#1c2e6e" stroke="#000" stroke-width="0.02"/>')
         parts.append(f'<circle cx="{x}" cy="0" r="{hd/2}" fill="#fff" stroke="#00f" stroke-width="0.02"/>')
-        parts.append(f'<text x="{x}" y="2.4" font-size="0.6" text-anchor="middle" font-family="sans-serif">'
+        parts.append(f'<text x="{x}" y="{ly:.2f}" font-size="0.6" text-anchor="middle" font-family="sans-serif">'
                      f'<tspan x="{x}">{name.upper()}</tspan><tspan x="{x}" dy="0.8">Ø{hd:.2f}</tspan></text>')
         x += 6.0
     open(f"{oh}/hands_profiles_1to1.svg", "w").write(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="19mm" height="{max(tops) + 5.0:.1f}mm" '
-        f'viewBox="-9.5 {-(max(tops) + 1.0):.2f} 19 {max(tops) + 5.0:.2f}">' + "".join(parts) + "</svg>")
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="19mm" height="{max(tops) + ly + 2.6:.1f}mm" '
+        f'viewBox="-9.5 {-(max(tops) + 1.0):.2f} 19 {max(tops) + ly + 2.6:.2f}">' + "".join(parts) + "</svg>")
     print("angle art written")
