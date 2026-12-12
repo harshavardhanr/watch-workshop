@@ -10,7 +10,7 @@ quartz. "ANGLE" on the dial is a placeholder wordmark; no historical maker's nam
 Keep the ANGLE look (squarer cushion, one broad sloped bezel, crown at the top-right corner with 12
 pointing at it, big two-tone numerals, spade and lance hands) and take it down as far as it will go.
 A quartz movement removes the rotor and its clearance, and the Ronda 1062 is only 1.90 mm high, so the
-case closes up to about 5.8 mm, against 8.9 mm for ANGLE 36. Two hands only: no seconds hand to tick,
+case closes up to about 5.9 mm, against 8.9 mm for ANGLE 36. Two hands only: no seconds hand to tick,
 and the dial keeps all twelve numerals.
 
 
@@ -21,8 +21,8 @@ and the dial keeps all twelve numerals.
   Lugs                   solid, 18 mm strap, straight flank into a R1.50 tip concentric with the
                          Ø1.00 spring-bar hole (1.0 steel all round), edges R0.40; 1.5 mm spring bars,
                          1.5 strap gap past the cushion bulge; turned down 10° at the case edge so the
-                         tips sit 0.15 below the caseback and the watch sits into the wrist
-  Thickness              5.78 mm (bezel top to caseback, caseback flush)
+                         tips reach the caseback plane and the watch sits into the wrist
+  Thickness              5.93 mm (bezel top to caseback, caseback flush)
   Bezel                  one broad polished slope that starts at the case edge itself and rises 1.7 to a
                          0.6 round lip at the crystal; the side flows into it over a R0.9 round, no step
   Crystal                stock flat sapphire Ø27.0 x 1.0, pressed in on a 0.2 gasket
@@ -41,29 +41,33 @@ and the dial keeps all twelve numerals.
 3. MOVEMENT HOLDING AND ASSEMBLY
 
   Holding
-  - Spacer ring (brass or POM), Ø28.5: its bore follows the 1062's outline (Ø17.80 above the movement
-    rest, Ø18.20 below, flats 15.30 apart), so the movement cannot turn in it. The movement's
-    case-fitting step bears on the ring's ledge 0.40 below the dial side. The flats are at 3 and 9
-    (the stem leaves through one), the 17.80 length runs 12-6.
+  - Spacer ring (brass or POM), Ø28.5: its bore follows the 1062's outline from Ronda's case drawing
+    (15.30 wide with R7.65 sides at 3 and 9, flanks tangent to them, capped ends at 12 and 6), so the
+    movement cannot turn in it. The dial-side plate (18.20 long, 0.40 thick) is larger than the body
+    below it (17.80): it sits in a 0.40 pocket at the top of the ring, on a ledge that is 0.20 wide at
+    12 and 6. The movement goes into the ring from the dial side.
   - The 27.4 x 0.30 dial sits on the movement and the ring's top face, inside a 0.5 lip; the ring's rim bears on
     the case shoulder and the caseback presses the ring from behind. No clamps.
-  - The caseback is 0.05 behind the battery. If the movement can rattle, add a 0.1 Mylar shim.
+  - The caseback is 0.15 clear of the movement back even at Ronda's maximum height (1.90 +0.10), as
+    Ronda requires; 0.25 at the nominal height.
 
   Assembly
-  1. Dial onto the movement (dial feet at Ronda's positions, or dial dots until those are confirmed).
-  2. Hands on, hour then minute, with the movement supported (Ronda: 25 N max pressing force).
-  3. Movement into the ring from the back, until its step seats on the ledge.
-  4. Ring and movement into the case from the back; stem and crown through the tube and ring slot.
-  5. Battery (SR616SW / 321), gasket, caseback, four M1.0 screws.
+  1. Movement into the ring from the dial side, until its plate sits on the ledge.
+  2. Dial onto the movement (two feet at Ronda's positions), then the hands, hour then minute, with the
+     movement supported (Ronda: 25 N max pressing force).
+  3. Ring and movement into the case from the back; stem and crown through the tube and ring slot.
+  4. Battery (SR616SW / 321), gasket, caseback, four M1.0 screws.
 
 
 4. MOVEMENT: RONDA 1062 SLIMTECH
 
   Swiss analogue quartz, hours and minutes, 6¾ x 8 lignes. Swiss Made (4 jewels) or Swiss Parts (1 jewel).
   Order the H0 version (hand fitting height 0): Cousins UK 1062M0S.
-  Size                   15.30 x 18.20 total, 15.30 x 17.80 case fitting (Ronda); flats at 3 / 9
-  Height                 1.90; 1.95 over the battery; movement rest 0.40 (Ronda)
-  Stem                   thread Ø0.90 (tap 10), 0.35 travel; height of stem 0.75 (Ronda) — datum VERIFY
+  Size                   Ronda case drawing: 15.30 wide (R7.65 sides at 3 / 9); dial-side plate 18.20
+                         long x 0.40 thick, body 17.80 long; ends capped flat (3.32) with R9.25 / R9.05
+  Height                 1.90 +0.10, battery flush with the back; 0.15 min clearance to the caseback
+  Stem                   Ø0.90 (tap 10) in a Ø0.92 hole, 0.75 below the dial side; 0.35 travel
+  Dial feet              (-1.90, +8.23) and (-3.00, -7.90) from the centre, dial side, 12 up, stem at 3
   Hand holes H/M         1.20 / 0.70 (Ronda 120/70); H0: hour wheel 0.60 over the dial seat, 0.30 dial
   Battery                SR616SW (321); motor stops with the crown pulled (about 70% less consumption)
   Rate                   −10 / +20 s per month (Ronda)
@@ -85,18 +89,19 @@ and the dial keeps all twelve numerals.
   Dial face                 +0.30
   Movement dial face         0.00
   Movement rest (ring ledge) -0.40
-  Stem axis                 -0.75   VERIFY
-  Recess floor              -1.85
-  Movement back / battery   -1.95
-  Caseback inner / ring     -2.00
-  Caseback / case bottom    -2.70
-  Total                      5.78
+  Stem axis                 -0.75   (Ronda)
+  Movement back / battery   -1.90   (-2.00 at Ronda's maximum)
+  Recess floor              -2.00
+  Caseback inner / ring     -2.15   (0.15 min clearance, Ronda)
+  Caseback / case bottom    -2.85
+  Total                      5.93
 
 
 6. DIAL AND HANDS
 
   Dial Ø27.4 x 0.30, carried by the movement and the ring's top face, 0.05 below the case shoulder.
-  Centre hole Ø1.60 (VERIFY against Ronda's dial drawing). Dial feet to Ronda's dial drawing, or dial dots for the prototype.
+  Centre hole Ø1.60 (VERIFY against Ronda's dial drawing). Two dial feet at Ronda's positions, modelled
+  Ø0.50 x 1.0 (foot size VERIFY); dial dots will also do for the prototype.
   Railway track with diamonds at 12, 3, 6 and 9; numerals 1-12 at r9.53, 2.75 mm high, Bitter ExtraBold
   condensed to 80%, dark outline with a gold fill inset. "ANGLE / QUARTZ". Colourways: white enamel,
   silver, black.

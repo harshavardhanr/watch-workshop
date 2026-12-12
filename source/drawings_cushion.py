@@ -242,7 +242,9 @@ else:
   dim(a, (RING_ID / 2, -MOV_H), (RING_OD / 2, -MOV_H), -0.9, f"{(RING_OD-RING_ID)/2:.2f}", fs=5.6)
   _rc = (RING_ID + RING_OD) / 4
   note(a, (RING_ID / 2, -1.2), (_rc - 4.4, CB_IN_Z + 0.4), f"ID Ø{RING_ID:.2f} (movement Ø{MOV_D:.2f}, VERIFY)" if not B.MOV_FLAT else
-       f"bore Ø{B.MOV_FIT_D+0.05:.2f} above the step, Ø{MOV_D+0.05:.2f} below; flats {B.MOV_FLAT+0.05:.2f} apart")
+       (f"bore follows the Ronda outline: {MOV_D:.2f} plate in a {B.MOV_REST:.2f} pocket, {B.MOV_FIT_D:.2f} body below (+0.05)"
+        if B._g.get("MOV_OUTLINE") == "ronda" else
+        f"bore Ø{B.MOV_FIT_D+0.05:.2f} above the step, Ø{MOV_D+0.05:.2f} below; flats {B.MOV_FLAT+0.05:.2f} apart"))
   note(a, (RING_OD / 2, -1.0), (_rc + 2.2, -2.0), f"OD Ø{RING_OD:.2f}\nin bore Ø{BORE_D:.2f}")
   note(a, (RING_DIAL_R, 0.0), (_rc - 4.0, SHOULDER_Z + 1.2), f"dial seat Ø{2*RING_DIAL_R:.2f}, dial Ø{DIAL_D:.2f} sits free")
   label(ax, 20, 280, "CASING RING — half section, 14:1 (brass or POM)")
@@ -260,8 +262,9 @@ else:
   else:
       draw_geom(a, mesh_outline(turned(mov, -MOV_ROT), lambda p: (p.x, -p.y)), lw=0.3, color="#666", ls=(0, (3, 2)))
       a.text(RING_OD / 2 + 2.5, -RING_OD / 2,
-             f"Back of the ring, movement frame (stem → right).\nThe bore follows the {MOVEMENT}'s outline:\n"
-             f"Ø{B.MOV_FIT_D:.2f} / Ø{MOV_D:.2f}, {B.MOV_FLAT:.2f} across the flats,\nso it cannot turn. Step {B.MOV_REST:.2f} below the dial side.\nNo clamps: the caseback presses the ring.",
+             f"Back of the ring, movement frame\n(stem → right). The bore follows\nthe {MOVEMENT}'s outline:\n" +
+             (f"15.30 wide (R7.65 sides);\n{MOV_D:.2f} long at the dial-side plate,\n{B.MOV_FIT_D:.2f} below it: it cannot turn.\nThe plate sits on a ledge {B.MOV_REST:.2f}\nbelow the dial side; the movement\ngoes in from the dial side.\nNo clamps: the caseback\npresses the ring." if B._g.get("MOV_OUTLINE") == "ronda" else
+              f"Ø{B.MOV_FIT_D:.2f} / Ø{MOV_D:.2f}, {B.MOV_FLAT:.2f} across the flats,\nso it cannot turn. Step {B.MOV_REST:.2f} below the dial side.\nNo clamps: the caseback presses the ring."),
              fontsize=5.2)
       label(ax, 220, 280, "CASING RING FROM THE BACK")
 

@@ -513,6 +513,25 @@ def shaped(d, flat, z0, z1):
     return cyl(d / 2, z0, z1).intersect(cq.Workplane("XY").box(bx, by, z1 - z0).translate((0, 0, (z0 + z1) / 2)))
 
 
+def ronda_outline(part):
+    """Ronda 6.75 x 8 ligne outline (technical drawing 1062/1063), movement frame, 12H = +Y, stem at +X:
+    round sides R7.65 at 3 and 9 (15.30 wide), straight flanks tangent to them, and flat-topped arcs at
+    12 and 6 - R9.25 / 9.10 for the dial-side plate (18.20 long, part="flange"), R9.05 / 8.90 for the
+    body below it (17.80 long, part="body")."""
+    from shapely.geometry import Point, box
+    from shapely.ops import unary_union
+    rs = RONDA_R_SIDE
+    rc, half = RONDA_CAP[part]
+    cx = RONDA_CORNER_X
+    caps = [Point(0, 0).buffer(rc, 512).intersection(box(-cx, 5.0, cx, half)),
+            Point(0, 0).buffer(rc, 512).intersection(box(-cx, -half, cx, -5.0))]
+    return unary_union([Point(0, 0).buffer(rs, 512)] + caps).convex_hull
+
+
+def outline_solid(poly, z0, z1):
+    return shapely_extrude(poly, z0, z1 - z0)
+
+
 def make_shaped_ring():
     """Spacer ring for a small shaped quartz movement: the bore follows the movement's flats, so it cannot turn.
     The movement goes in from the back; its case-fitting step bears on the ledge at -MOV_REST. The dial sits
@@ -521,11 +540,19 @@ def make_shaped_ring():
             (RING_OD / 2, CB_IN_Z), (0.0, CB_IN_Z)]
     ring = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0))
     c = _g.get("RING_FIT_CLEAR", 0.05)
-    ring = ring.cut(shaped(MOV_FIT_D + c, MOV_FLAT + c, -MOV_REST - 0.001, 0.5))
-    ring = ring.cut(shaped(MOV_D + c, MOV_FLAT + c, CB_IN_Z - 0.5, -MOV_REST))
+    if _g.get("MOV_OUTLINE") == "ronda":
+        # the dial-side plate (flange) is the larger outline: it sits in a pocket at the top of the ring,
+        # on a ledge at -MOV_REST; the movement drops into the ring from the dial side
+        ring = ring.cut(outline_solid(ronda_outline("flange").buffer(c / 2, 64), -MOV_REST - 0.001, 0.5))
+        ring = ring.cut(outline_solid(ronda_outline("body").buffer(c / 2, 64), CB_IN_Z - 0.5, -MOV_REST + 0.001))
+    else:
+        ring = ring.cut(shaped(MOV_FIT_D + c, MOV_FLAT + c, -MOV_REST - 0.001, 0.5))
+        ring = ring.cut(shaped(MOV_D + c, MOV_FLAT + c, CB_IN_Z - 0.5, -MOV_REST))
     # stem slot (movement frame +X), from the movement edge out through the rim, open at the top so no
     # thin bridge is left over the stem (the dial covers it)
     x0, x1 = (MOV_FLAT if MOV_FLAT_AXIS == "x" else MOV_FIT_D) / 2 - 0.5, RING_OD / 2 + 0.5
+    if _g.get("MOV_OUTLINE") == "ronda":
+        x0 = RONDA_R_SIDE - 0.5
     z0, z1 = STEM_Z - 0.6, SHOULDER_Z + 0.5
     ring = ring.cut(cq.Workplane("XY").box(x1 - x0, 1.3, z1 - z0).translate(((x0 + x1) / 2, 0, (z0 + z1) / 2)))
     return mrot(ring)
@@ -548,7 +575,9 @@ def make_clamps():
 
 
 def make_movement():
-    if MOV_FLAT:
+    if _g.get("MOV_OUTLINE") == "ronda":
+        m = outline_solid(ronda_outline("flange"), -MOV_REST, 0.0).union(outline_solid(ronda_outline("body"), -MOV_H, -MOV_REST + 0.001))
+    elif MOV_FLAT:
         m = shaped(MOV_FIT_D, MOV_FLAT, -MOV_REST, 0.0).union(shaped(MOV_D, MOV_FLAT, -MOV_H, -MOV_REST))
     else:
         m = cyl(MOV_D / 2, -MOV_H, 0.0)
@@ -562,6 +591,8 @@ def make_movement():
         posts = posts.union(cyl(HAND_HOLE_M / 2 - 0.01, 0, MIN_Z + HAND_T + 0.08))
         posts = posts.union(cyl(HAND_HOLE_S / 2 - 0.005, 0, POST_TOP_Z))
     edge = MOV_FLAT / 2 if (MOV_FLAT and MOV_FLAT_AXIS == "x") else MOV_D / 2
+    if _g.get("MOV_OUTLINE") == "ronda":
+        edge = RONDA_R_SIDE
     stem = x_cyl(0.9, edge - 1.0, CROWN_R0 + 0.8, 0, STEM_Z)
     for (fx, fy) in DIAL_FEET:     # dial-foot holes in the dummy
         m = m.cut(cyl(_g.get("DIAL_FOOT_D", 0.7) / 2 + 0.05, -_g.get("DIAL_FOOT_L", 1.6) - 0.2, 0.01, fx, fy))

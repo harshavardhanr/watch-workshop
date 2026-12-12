@@ -1,12 +1,12 @@
 """ANGLE Q — the ANGLE cushion at its smallest and slimmest, around the Ronda 1062 Slimtech quartz.
 
-The 1062 is a Swiss two-hand quartz, 6¾ x 8 lignes (Ø18.20 with flats 15.30 apart) and only 1.90 mm high.
+The 1062 is a Swiss two-hand quartz, 6¾ x 8 lignes (15.30 x 18.20) and only 1.90 mm high.
 As on ANGLE 36 it is turned 45 degrees so its stem points to the top-right corner, and the dial is turned so
 12 sits over the crown. No seconds hand at all: hours and minutes only, so the dial keeps its 6 and the
-watch never ticks visibly. With no rotor and a thin movement the case closes up to about 5.8 mm.
+watch never ticks visibly. With no rotor and a thin movement the case closes up to about 5.9 mm.
 
 A brass or POM spacer ring carries the 27.4 mm dial; its bore follows the movement's outline, so the
-movement cannot turn, and its case-fitting step sits on a ledge in the ring. No clamps: the caseback
+movement cannot turn, and its dial-side plate sits on a ledge in the ring. No clamps: the caseback
 presses the ring. The battery (SR616SW / 321) is changed through the caseback.
 
 Prototype. Every figure marked VERIFY must be checked against Ronda's drawings and a real 1062.
@@ -19,15 +19,22 @@ MOV_ROT      = 45.0    # movement turned so its stem points to the top-right cor
 DIAL_ROT     = -90.0   # dial 12 sits over the stem (crown and 12 on one diagonal, like ANGLE 36)
 
 # ---------------- Movement: Ronda 1062 Slimtech (movement frame: stem along +X) ----------------
-MOV_D_CONFIRMED = True   # Ronda technical instructions 312: total 15.30 x 18.20, case fitting 15.30 x 17.80
-MOV_D        = 18.20   # total, below the movement rest
-MOV_FIT_D    = 17.80   # case fitting, above the movement rest
-MOV_FLAT     = 15.30   # across the flats
-MOV_FLAT_AXIS = "x"    # flats at 3H / 9H: the 17.80 length runs 12-6, the stem leaves through a flat (Cousins photo)
-MOV_REST     = 0.40    # movement rest (Ronda)
-MOV_H        = 1.95    # 1.90 movement, 1.95 over the battery (Ronda)
-POST_TOP_Z   = 1.68    # hand fitting height 0 (H0): cannon pinion top above the dial seat — VERIFY on Ronda drawing
-STEM_Z       = -0.75   # Ronda "height of stem" 0.75 — VERIFY the datum on the casing drawing
+MOV_D_CONFIRMED = True   # Ronda case drawing 1062/1063 (6.75 x 8 ligne)
+MOV_OUTLINE  = "ronda"   # true Ronda outline, not a circle with flats: R7.65 sides, tangent flanks, capped ends
+RONDA_R_SIDE = 7.65      # round sides at 3 and 9: 15.30 wide
+RONDA_CAP    = {"flange": (9.25, 9.10),   # dial-side plate, 0.40 thick: R9.25 ends cut flat at 9.10 -> 18.20 long
+                "body":   (9.05, 8.90)}   # body below it: R9.05 / 8.90 -> 17.80 long
+RONDA_CORNER_X = 3.65    # where the end arcs meet the flanks (7.30 across)
+MOV_D        = 18.20   # dial-side plate, 12-6 (Ø18.20 -0.40)
+MOV_FIT_D    = 17.80   # body below the plate, 12-6 (Ø17.80 -0.30)
+MOV_FLAT     = 15.30   # width at 3 / 9 (round sides R7.65)
+MOV_FLAT_AXIS = "x"    # the 15.30 width runs 3-9; the stem leaves at 3
+MOV_REST     = 0.40    # the dial-side plate is 0.40 thick; it sits on a ledge in the ring
+MOV_H        = 1.90    # Ronda: 1.90 +0.10/0 (battery flush with the back)
+MOV_H_MAX    = 2.00
+POST_TOP_Z   = 1.68    # hand fitting height 0 (H0): cannon pinion top above the dial seat — VERIFY (Ronda hand-height table)
+STEM_Z       = -0.75   # Ronda case drawing: stem axis 0.75 below the dial side, stem Ø0.90 in a Ø0.92 hole
+STEM_CONFIRMED = True
 SEC_OFF      = 0.0
 SECONDS      = False   # two hands
 CLAMP_ANGS   = ()      # no clamps: the ring locates the movement, the caseback holds it
@@ -75,17 +82,17 @@ LUG_JOIN_Z   = MID_TOP_Z - TOP_EDGE_R - 0.20
 BAR_Z        = -1.35   # lug tips turned down 10° so the watch sits into the wrist
 LUG_DROOP    = 10.0
 LUG_PIVOT_Y, LUG_PIVOT_Z = 15.50, 0.80   # the turn happens at the case edge, at the lug-top join
-CB_IN_Z      = -2.00   # 0.05 behind the battery: no rotor, nothing to clear
+CB_IN_Z      = -2.15   # Ronda: 0.15 min from the movement back to the caseback, on a movement up to 2.00 high
 GASKET_T     = 0.15
-SEAT_Z       = CB_IN_Z + GASKET_T              # -1.85
+SEAT_Z       = CB_IN_Z + GASKET_T              # -2.00
 CB_T         = 0.70
-CB_BOT_Z     = CB_IN_Z - CB_T                  # -2.70
+CB_BOT_Z     = CB_IN_Z - CB_T                  # -2.85
 CASE_BOT_Z   = CB_BOT_Z
 BORE_D       = 28.60
 
 # ---------------- Casing ring (spacer) ----------------
 RING_FIT_CLEAR = 0.05
-RING_ID      = MOV_FIT_D + RING_FIT_CLEAR      # 12-6 across the bore (the bore is shaped: flats at 3 / 9)
+RING_ID      = MOV_FLAT + RING_FIT_CLEAR       # 3-9 across the bore (the bore follows the Ronda outline)
 RING_OD      = BORE_D - 0.10
 RING_DIAL_R  = DIAL_D / 2 + 0.05
 RING_STEP_R  = RING_ID / 2
@@ -119,7 +126,8 @@ WORDMARK     = "ANGLE"
 LEGEND       = "QUARTZ"
 DIAL_HOLE_D  = 1.60    # clears the Ø1.20 hour wheel
 SEC_HOLE_D   = 0.0
-DIAL_FEET    = ()      # Ronda dial drawing gives the foot positions; until then, dial dots — VERIFY
+DIAL_FEET    = ((-1.90, 8.234), (-3.00, -7.90))   # Ronda case drawing, dial side (12 = +Y, stem = +X)
+DIAL_FOOT_D, DIAL_FOOT_L = 0.50, 1.00             # foot size not on the drawing — VERIFY
 HAND_HOLE_H, HAND_HOLE_M, HAND_HOLE_S = 1.20, 0.70, 0.20   # Ronda 120 / 70
 HOUR_LEN, MIN_LEN, SEC_LEN, SEC_TAIL = 7.95, 11.55, 11.6, 2.6
 SUB_R_1919   = 0.0
@@ -151,16 +159,16 @@ FINISH_VIS   = {"Gold": {"hand_hour_alt": False, "hand_minute_alt": False},
 
 FILE_TAG     = "ANGLEQ"
 VERIFY_ITEMS = [
-    "FROM RONDA'S TECHNICAL INSTRUCTIONS (1062/1063/1064/1069)",
-    "  [x] 15.30 x 18.20 total, 15.30 x 17.80 case fitting",
-    "  [x] 1.90 high, 1.95 over the battery; movement rest 0.40",
-    "  [x] Hands 1.20 / 0.70; stem thread Ø0.90",
-    "STILL TO CONFIRM (Ronda drawings + a real 1062)",
-    "  [x] Flats at 3H / 9H, stem through a flat (Cousins photo)",
-    "  [x] H0: hour wheel 0.60 over the dial seat; battery 321",
-    "  [ ] Stem axis datum and height (modelled 0.75 below dial seat)",
+    "FROM RONDA'S CASE DRAWING (1062/1063)",
+    "  [x] Outline: R7.65 sides, 15.30 x 18.20 plate, 17.80 body",
+    "  [x] 1.90 +0.10 high; 0.40 plate; 0.15 min to the back",
+    "  [x] Stem Ø0.90 at 0.75 below the dial side",
+    "  [x] Dial feet at (-1.90, 8.23) and (-3.00, -7.90)",
+    "  [x] Hands 1.20 / 0.70; battery 6.80 x 1.65 (321)",
+    "  [x] H0: hour wheel 0.60 over the dial seat (Cousins)",
+    "STILL TO CONFIRM (Ronda hand-height table + a real 1062)",
     "  [ ] Cannon pinion top for H0 (modelled 1.68); dial 0.30",
-    "  [ ] Dial-foot positions (or dial dots); centre hole Ø1.60",
+    "  [ ] Dial-foot diameter (modelled 0.50); centre hole Ø1.60",
     "  [ ] Max hand size for the 1062 (11.6 mm minute hand)",
     "  [ ] Stem length for the wall + tube + crown gap"]
 MOVEMENT_DUMMY_NAME = "movement_ronda1062_dummy"
@@ -180,10 +188,10 @@ HAS_DATE     = False
 META = {
     "id": VARIANT_ID, "name": "ANGLE Q", "variant": "Ronda 1062", "rev": "Rev A", "date": "2026-12-12",
     "status": "Prototype",
-    "tagline": "The ANGLE cushion at 33 mm around a 1.9 mm Swiss quartz: crown and 12 on the corner, two hands. About 5.8 mm.",
+    "tagline": "The ANGLE cushion at 33 mm around a 1.9 mm Swiss quartz: crown and 12 on the corner, two hands. About 5.9 mm.",
     "movement_line": "Ronda 1062 Slimtech · Swiss quartz · 2 hands · 1.90 mm · battery SR616SW (321)",
     "changes": "ANGLE 36 taken down to a 33 mm cushion around the Ronda 1062 quartz: two hands, a shaped spacer "
-               "ring and no clamps, 18 mm lugs, about 5.8 mm thick.",
+               "ring and no clamps, 18 mm lugs, about 5.9 mm thick.",
 }
 
 
@@ -197,7 +205,7 @@ MOVEMENT_INFO = {
         "Slimtech is Ronda's line of extra-small and slim movements. The 1062 is the two-hand member of the "
         "6¾ x 8''' family, alongside the 1063 (central seconds), 1064 and 1069 (small seconds at 6.3 mm).",
         "At 1.90 mm it is about half the height of the Miyota 9039, and there is no rotor to clear, which is what "
-        "lets ANGLE Q close up to about 5.8 mm. It is a repairable metal movement and cuts its consumption by about 70% "
+        "lets ANGLE Q close up to about 5.9 mm. It is a repairable metal movement and cuts its consumption by about 70% "
         "when the crown is pulled out, which saves the battery while it sits in a drawer.",
         "It comes as 'Swiss Made' (gold plated, 4 jewels) or 'Swiss Parts' (nickel, 1 jewel) and is sold in the UK "
         "through material houses such as Cousins.",
@@ -205,7 +213,7 @@ MOVEMENT_INFO = {
     "facts": [
         ["Type", "Analogue quartz, hours and minutes"],
         ["Size", "6¾ x 8 lignes · 15.30 x 18.20 mm"],
-        ["Height", "1.90 mm (1.95 over the battery)"],
+        ["Height", "1.90 mm (+0.10)"],
         ["Hands", "Hour 1.20 · minute 0.70"],
         ["Battery", "SR616SW (321)"],
         ["Crown positions", "2 (run, set)"],
