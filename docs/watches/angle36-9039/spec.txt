@@ -23,8 +23,9 @@ counterweight.
                          Ø1.00 spring-bar hole (1.2 steel all round), edges R0.45; 1.5 mm spring bars,
                          1.6 strap gap past the cushion bulge
   Thickness              8.92 mm (bezel top to caseback, caseback flush)
-  Bezel                  one broad polished slope rising 1.9 from the case edge to a 0.7 round lip at the
-                         crystal: narrow at the flats, wide at the corners, as on the 1919/1921 cases
+  Bezel                  one broad polished slope that starts at the case edge itself and rises 1.9 to a
+                         0.7 round lip at the crystal; the side flows into it over a R0.9 round, no step.
+                         Narrow at the flats, wide at the corners, as on the 1919/1921 cases
   Crystal                stock flat sapphire Ø30.0 x 1.5, pressed in on a 0.2 gasket
   Opening                Ø28.8 at the shoulder, conical rehaut to Ø29.2
   Case bore              Ø31.6; wall 2.2 at the flats, 4.1 along the crown axis

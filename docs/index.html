@@ -219,8 +219,8 @@ function home(){
   </section>`;
 }
 
-const KEEP=new Set(['CNC','STL','STEP','SLA','TMI','NH36','NH35','NH36A','316L','UK','PDF','DXF','SVG','GLB','O-RING','ETA']);
-const PROPER={MIYOTA:'Miyota',SEIKO:'Seiko',SELLITA:'Sellita',PESEUX:'Peseux',UNITAS:'Unitas',LÉPINE:'Lépine',CARTIER:'Cartier',TANK:'Tank'};
+const KEEP=new Set(['CNC','STL','STEP','SLA','TMI','NH36','NH35','NH36A','316L','UK','PDF','DXF','SVG','GLB','O-RING','ETA','Q']);
+const PROPER={MIYOTA:'Miyota',SEIKO:'Seiko',SELLITA:'Sellita',PESEUX:'Peseux',UNITAS:'Unitas',LÉPINE:'Lépine',CARTIER:'Cartier',TANK:'Tank',RONDA:'Ronda',SLIMTECH:'Slimtech'};
 function headCase(t){
   return t.split(/(\s+|[(),/])/).map((w,i)=>{const u=w.toUpperCase();
     if(KEEP.has(u)||/\d/.test(w))return w; if(PROPER[u])return PROPER[u]; return w.toLowerCase();}).join('').replace(/^\s*\w/,c=>c.toUpperCase());

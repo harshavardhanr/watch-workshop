@@ -25,6 +25,11 @@ CLAMP_LEDGE_Z = _g.get("CLAMP_LEDGE_Z", -MOV_H)   # ring ledge the clamps hook u
 CLAMP_GROOVE_H = _g.get("CLAMP_GROOVE_H")          # set: clamps hook into an internal groove in the ring (Miyota)
 RING_RELIEF = _g.get("RING_RELIEF")                # (angle in movement frame, width, outer radius): bore relief
 DIAL_FEET = _g.get("DIAL_FEET", ())                # dial-foot positions in the movement frame (12H = +Y, stem = +X)
+SECONDS = _g.get("SECONDS", True)                  # False: two hands, no seconds hand or arbor
+MOV_FLAT = _g.get("MOV_FLAT")                      # shaped (6.75 x 8 ligne) movement: width across the flats (along Y)
+MOV_FIT_D = _g.get("MOV_FIT_D", MOV_D)             # case-fitting diameter above the movement rest
+MOV_REST = _g.get("MOV_REST", 0.0)                 # depth of the case-fitting step below the dial side
+MOV_FLAT_AXIS = _g.get("MOV_FLAT_AXIS", "y")       # "x": flats at 3H / 9H (the stem leaves through a flat)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", VARIANT_ID)
 os.makedirs(OUT, exist_ok=True)
@@ -159,9 +164,28 @@ def wire_lugs():
 
 def make_case():
     body = spline_solid(cushion_poly(), CASE_BOT_Z, MID_TOP_Z)
-    body = try_fillet(body, lambda o: o.faces(">Z").edges(), (TOP_EDGE_R, 0.8, 0.6))
+    to_edge = BEZEL_STYLE == "slope" and _g.get("BEZEL_TO_EDGE")
+    if not to_edge:
+        body = try_fillet(body, lambda o: o.faces(">Z").edges(), (TOP_EDGE_R, 0.8, 0.6))
     body = try_fillet(body, lambda o: o.faces("<Z").edges(), (CB_EDGE_R, 0.4))
-    if BEZEL_STYLE == "slope":
+    if to_edge:
+        # the slope starts at the case edge itself: one surface from the side up to the crystal lip,
+        # the side-to-slope edge rounded so the side flows straight into the slope
+        pts = [cq.Vector(x, y, MID_TOP_Z) for x, y in resample(cushion_poly(), 240)]
+        w0 = cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)])
+        rl = CRYSTAL_BORE_D / 2 + _g.get("BEZEL_LIP", 0.8)
+        w1 = cq.Wire.makeCircle(rl, cq.Vector(0, 0, BEZEL_TOP_Z), cq.Vector(0, 0, 1))
+        bezel = cq.Workplane("XY").newObject([cq.Solid.makeLoft([w0, w1], True)])
+        bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (BEZEL_EDGE_R, 0.25, 0.15))
+        case = body.union(bezel).clean()
+
+        def seam(o):
+            keep = [e for e in o.edges().vals() if e.geomType() != "LINE" and abs(e.Center().z - MID_TOP_Z) < 0.05
+                    and math.hypot(e.Center().x, e.Center().y) < 1.0 and e.Length() > 50]
+            return o.newObject(keep)
+        case = try_fillet(case, seam, _g.get("BEZEL_EDGE_BLEND", (0.9, 0.7, 0.5, 0.35)))
+        bezel = None
+    elif BEZEL_STYLE == "slope":
         # 1919-style sloped bezel: one polished band lofted from the cushion edge up to a round lip at the crystal
         z0 = MID_TOP_Z - _g.get("BEZEL_BASE_DROP", 0.3)     # base edge buried in the case side, below its top fillet
         pts = [cq.Vector(x, y, z0) for x, y in resample(cushion_poly(a=CUSHION_A - BEZEL_INSET), 240)]
@@ -177,7 +201,8 @@ def make_case():
     else:
         bezel = cyl(BEZEL_R, MID_TOP_Z - 0.3, BEZEL_TOP_Z)
         bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (0.55, 0.4))
-    case = body.union(bezel)
+    if bezel is not None:
+        case = body.union(bezel)
     if LUG_STYLE == "wire":
         case = case.union(wire_lugs())
     else:
@@ -252,15 +277,30 @@ def make_crystal_gasket():
 def make_crown():
     """Fluted crown with a gently domed end, on the scallop axis."""
     r0, r1 = CROWN_R0, CROWN_R0 + CROWN_T
-    c = cq.Workplane("YZ").workplane(offset=r0).center(0, STEM_Z).circle(CROWN_D / 2).extrude(CROWN_T)
+    d_in = _g.get("CROWN_D_IN")      # set: conical crown, Ø d_in at the case side widening to CROWN_D at the end
+    if d_in:
+        cone = cq.Solid.makeCone(d_in / 2, CROWN_D / 2, CROWN_T, cq.Vector(r0, 0, STEM_Z), cq.Vector(1, 0, 0))
+        c = cq.Workplane("XY").newObject([cone])
+    else:
+        c = cq.Workplane("YZ").workplane(offset=r0).center(0, STEM_Z).circle(CROWN_D / 2).extrude(CROWN_T)
     c = try_fillet(c, lambda o: o.faces(">X").edges(), (0.45, 0.3))
     c = try_fillet(c, lambda o: o.faces("<X").edges(), (0.2,))
     n = CROWN_FLUTES
+    fd = _g.get("CROWN_FLUTE_D", min(0.6, CROWN_D * 0.1))
+    off = 0.1 if "CROWN_FLUTE_D" not in _g else _g["CROWN_FLUTE_D"] * 0.2
     for i in range(n):
         a = 2 * math.pi * (i + 0.5) / n
-        fr = CROWN_D / 2 + (0.1 if "CROWN_FLUTE_D" not in _g else _g["CROWN_FLUTE_D"] * 0.2)
-        y, z = fr * math.cos(a), fr * math.sin(a) + STEM_Z
-        c = c.cut(x_cyl(_g.get("CROWN_FLUTE_D", min(0.6, CROWN_D * 0.1)), r0 + 0.25, r1 - 0.45, y, z))
+        if d_in:   # flutes follow the cone
+            x0, x1 = r0 + 0.25, r1 - 0.45
+            fr0 = d_in / 2 + (CROWN_D - d_in) / 2 * (x0 - r0) / CROWN_T + off
+            fr1 = d_in / 2 + (CROWN_D - d_in) / 2 * (x1 - r0) / CROWN_T + off
+            p0 = cq.Vector(x0, fr0 * math.cos(a), fr0 * math.sin(a) + STEM_Z)
+            p1 = cq.Vector(x1, fr1 * math.cos(a), fr1 * math.sin(a) + STEM_Z)
+            c = c.cut(cq.Workplane("XY").newObject([cq.Solid.makeCylinder(fd / 2, (p1 - p0).Length, p0, (p1 - p0).normalized())]))
+        else:
+            fr = CROWN_D / 2 + off
+            y, z = fr * math.cos(a), fr * math.sin(a) + STEM_Z
+            c = c.cut(x_cyl(fd, r0 + 0.25, r1 - 0.45, y, z))
     nd = _g.get("CROWN_NECK_D")
     if nd:      # slim visible neck spanning the gap, running on into the tube bore
         n0 = r0 - CROWN_GAP - 1.2
@@ -292,6 +332,8 @@ SEC_MOV = (SEC_OFF * math.sin(_a), -SEC_OFF * math.cos(_a))   # seconds pivot in
 def make_casing_ring():
     """Movement holder: locates the 7001 radially, carries the dial edge, bears on the case shoulder,
     and is pressed up by the caseback. The dial sits in its pocket and is never clamped."""
+    if MOV_FLAT:
+        return make_shaped_ring()
     if CLAMP_GROOVE_H:   # internal groove for the movement's own casing clamps
         g0 = CLAMP_LEDGE_Z - CLAMP_GROOVE_H
         prof = [(RING_ID / 2, 0.0), (RING_DIAL_R, 0.0), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
@@ -311,8 +353,32 @@ def make_casing_ring():
     return mrot(ring)
 
 
+def shaped(d, flat, z0, z1):
+    """Round outline of diameter d with two flats `flat` apart: at 12H / 6H, or at 3H / 9H if MOV_FLAT_AXIS is "x"."""
+    bx, by = (flat, d + 1) if MOV_FLAT_AXIS == "x" else (d + 1, flat)
+    return cyl(d / 2, z0, z1).intersect(cq.Workplane("XY").box(bx, by, z1 - z0).translate((0, 0, (z0 + z1) / 2)))
+
+
+def make_shaped_ring():
+    """Spacer ring for a small shaped quartz movement: the bore follows the movement's flats, so it cannot turn.
+    The movement goes in from the back; its case-fitting step bears on the ledge at -MOV_REST. The dial sits
+    on the movement and the ring's top face, inside its lip; the ring's rim bears on the case shoulder."""
+    prof = [(0.0, 0.0), (RING_DIAL_R, 0.0), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
+            (RING_OD / 2, CB_IN_Z), (0.0, CB_IN_Z)]
+    ring = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0))
+    c = _g.get("RING_FIT_CLEAR", 0.05)
+    ring = ring.cut(shaped(MOV_FIT_D + c, MOV_FLAT + c, -MOV_REST - 0.001, 0.5))
+    ring = ring.cut(shaped(MOV_D + c, MOV_FLAT + c, CB_IN_Z - 0.5, -MOV_REST))
+    # stem slot (movement frame +X), from the movement edge out through the rim
+    x0, x1 = (MOV_FLAT if MOV_FLAT_AXIS == "x" else MOV_FIT_D) / 2 - 0.5, RING_OD / 2 + 0.5
+    ring = ring.cut(cq.Workplane("XY").box(x1 - x0, 1.3, 1.2).translate(((x0 + x1) / 2, 0, STEM_Z)))
+    return mrot(ring)
+
+
 def make_clamps():
     """Two casing clamps screwed to the movement back, hooking over the ring's back face."""
+    if not CLAMP_ANGS:
+        return None
     out = None
     for a in CLAMP_ANGS:
         tab = (cq.Workplane("XY").workplane(offset=CLAMP_LEDGE_Z - CLAMP_T).center(CLAMP_TAB_R, 0)
@@ -326,15 +392,21 @@ def make_clamps():
 
 
 def make_movement():
-    m = cyl(MOV_D / 2, -MOV_H, 0.0)
+    if MOV_FLAT:
+        m = shaped(MOV_FIT_D, MOV_FLAT, -MOV_REST, 0.0).union(shaped(MOV_D, MOV_FLAT, -MOV_H, -MOV_REST))
+    else:
+        m = cyl(MOV_D / 2, -MOV_H, 0.0)
     posts = cyl(HAND_HOLE_H / 2 - 0.01, 0, HOUR_Z + HAND_T + 0.08)
-    if SEC_OFF > 0:      # small seconds: the cannon pinion is the top post
+    if not SECONDS:      # two hands: the cannon pinion is the top post
+        posts = posts.union(cyl(HAND_HOLE_M / 2 - 0.01, 0, POST_TOP_Z))
+    elif SEC_OFF > 0:      # small seconds: the cannon pinion is the top post
         posts = posts.union(cyl(HAND_HOLE_M / 2 - 0.01, 0, POST_TOP_Z))
         posts = posts.union(cyl(HAND_HOLE_S / 2 - 0.005, 0, SEC_Z + HAND_T, *SEC_MOV))
     else:                # central seconds: the seconds arbor runs up through the cannon pinion
         posts = posts.union(cyl(HAND_HOLE_M / 2 - 0.01, 0, MIN_Z + HAND_T + 0.08))
         posts = posts.union(cyl(HAND_HOLE_S / 2 - 0.005, 0, POST_TOP_Z))
-    stem = x_cyl(0.9, MOV_D / 2 - 1.0, CROWN_R0 + 0.8, 0, STEM_Z)
+    edge = MOV_FLAT / 2 if (MOV_FLAT and MOV_FLAT_AXIS == "x") else MOV_D / 2
+    stem = x_cyl(0.9, edge - 1.0, CROWN_R0 + 0.8, 0, STEM_Z)
     for (fx, fy) in DIAL_FEET:     # dial-foot holes in the dummy
         m = m.cut(cyl(_g.get("DIAL_FOOT_D", 0.7) / 2 + 0.05, -_g.get("DIAL_FOOT_L", 1.6) - 0.2, 0.01, fx, fy))
     return mrot(m), mrot(posts.union(stem))
@@ -382,6 +454,8 @@ def make_hands():
         ("minute", MIN_Z, HAND_HOLE_M, 1.40, 0.10, (0, 0)),
         ("seconds", SEC_Z, HAND_HOLE_S, 0.50, -0.18 if SEC_OFF > 0 else -_g.get("SEC_PIPE_H", 0.18), (0, -SEC_OFF)),
     ):
+        if name == "seconds" and not SECONDS:
+            continue
         outline = cushion_art.hand_outline(name)
         plate = cq.Workplane("XY").polyline(outline).close().extrude(HAND_T)
         if h > 0:
@@ -417,8 +491,10 @@ def all_parts():
 
 if __name__ == "__main__":
     P = all_parts()
+    P = {k: v for k, v in P.items() if v is not None}
     for name in ("case", "caseback", "casing_ring", "clamps", "crown", "dial", "hand_hour", "hand_minute", "hand_seconds"):
-        export(P[name], name)
+        if name in P:
+            export(P[name], name)
     for name in ("caseback_gasket", "crystal", "crystal_gasket"):
         export(P[name], name + ("_ref" if name == "crystal" else ""), stl=False)
     export(P["movement"].union(P["posts_stem"]), MOVEMENT_DUMMY_NAME)

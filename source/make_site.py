@@ -41,7 +41,8 @@ def variant_names():
 
 def info(V):
     """Headline figures, spec tables and comparison row for one variant."""
-    hands = f"{V.HAND_HOLE_H:.2f} / {V.HAND_HOLE_M:.2f} / {V.HAND_HOLE_S:.2f} mm"
+    hands = (f"{V.HAND_HOLE_H:.2f} / {V.HAND_HOLE_M:.2f} / {V.HAND_HOLE_S:.2f} mm" if getattr(V, "SECONDS", True)
+             else f"{V.HAND_HOLE_H:.2f} / {V.HAND_HOLE_M:.2f} mm")
     if getattr(V, "STYLE", "round") == "cushion":
         thick = V.BEZEL_TOP_Z - V.CB_BOT_Z
         corner = 2 * V.cushion_r(45)
@@ -62,7 +63,7 @@ def info(V):
                      ["Crystal", f"Stock flat sapphire Ø{V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm, pressed on a gasket"],
                      ["Caseback", f"Flush cushion plate, {len(V.SCREW_ANGS)} × {'M1.0' if V.SCREW_TAP_D < 0.85 else 'M1.2'} screws in the corners, flat gasket"
                       + (", notched round the crown scallop" if V.SCALLOP_R > 0 else "")],
-                     ["Crown", f"Ø{V.CROWN_D:.1f} × {V.CROWN_T:.1f} mm " + ("coin-edge on a slim neck, " if getattr(V, "CROWN_NECK_D", None) else "fluted, ") + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
+                     ["Crown", f"Ø{V.CROWN_D:.1f} × {V.CROWN_T:.1f} mm " + (("slightly conical, Ø" + f"{V.CROWN_D_IN:.1f} to Ø{V.CROWN_D:.1f}, on a slim neck, ") if getattr(V, "CROWN_D_IN", None) else "coin-edge on a slim neck, " if getattr(V, "CROWN_NECK_D", None) else "fluted, ") + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
                                                                    else "push-pull at 3" if abs(V.CROWN_ANG) < 1
                                                                    else f"push-pull at the top-right corner ({abs(V.CROWN_ANG):.0f}°)")]],
             "Movement interface": [["Movement", V.MOVEMENT]] + ([["Rotation in the case", f"{abs(V.MOV_ROT):.0f}°"]] if V.MOV_ROT else []) + [
@@ -70,11 +71,13 @@ def info(V):
                      ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
                      ["Stem axis", f"{abs(V.STEM_Z):.2f} mm below dial face (verify)"],
                      (["Small seconds", f"{V.SEC_OFF:.2f} mm from centre (verify)"] if V.SEC_OFF > 0 else
-                      ["Seconds", "Central"]),
-                     ["Casing ring", f"Ø{V.RING_ID:.2f} / Ø{V.RING_OD:.2f} mm, with 2 clamps"
-                      + (" at the movement rim (verify)" if getattr(V, "CLAMP_LEDGE_Z", -V.MOV_H) > -V.MOV_H else "")],
+                      ["Seconds", "Central"] if getattr(V, "SECONDS", True) else ["Seconds", "None (two hands)"]),
+                     (["Casing ring", f"Ø{V.RING_ID:.2f} / Ø{V.RING_OD:.2f} mm, with 2 clamps"
+                      + (" at the movement rim (verify)" if getattr(V, "CLAMP_LEDGE_Z", -V.MOV_H) > -V.MOV_H else "")]
+                      if V.CLAMP_ANGS else
+                      ["Casing ring", f"Ø{V.RING_OD:.2f} mm spacer; shaped bore locks the movement, no clamps"]),
                      ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, centred by the ring; dial feet to be added"],
-                     ["Hand holes H / M / S", hands]],
+                     ["Hand holes H / M / S" if getattr(V, "SECONDS", True) else "Hand holes H / M", hands]],
             "Stack-up (Z from dial-side face)": [
                      ["Bezel top", zf(V.BEZEL_TOP_Z)], ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)],
                      ["Cushion top", zf(V.MID_TOP_Z)], ["Crystal underside", zf(V.CRYSTAL_Z)],
@@ -105,7 +108,7 @@ def info(V):
                      ["Small seconds", f"at 6, {V.SEC_OFF:.2f} mm from centre (verify)"],
                      ["Case bore", f"{V.MOV_BORE_D:.2f} mm"],
                      ["Dial", f"{V.DIAL_W:.1f} × {V.DIAL_L:.1f} × {V.DIAL_T:.2f} mm"],
-                     ["Hand holes H / M / S", hands]],
+                     ["Hand holes H / M / S" if getattr(V, "SECONDS", True) else "Hand holes H / M", hands]],
             "Stack-up (Z from dial-side face)": [
                      ["Brancard top", zf(V.BRANC_TOP_Z)], ["Crystal / bezel top", zf(V.BEZEL_TOP_Z)],
                      ["Crystal underside", zf(V.CRYSTAL_Z)], ["Hand posts top", zf(V.POST_TOP_Z)],
@@ -135,7 +138,7 @@ def info(V):
                  ["Case bore", f"{V.MOV_BORE_D:.2f} mm"],
                  [V.RING_NAME.capitalize(), f"Ø{V.MRING_ID:.2f} / Ø{V.MRING_OD:.2f} × {V.MRING_H:.2f} mm"],
                  ["Dial", f"{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm" + (", day-date window" if V.HAS_DATE else ", no date")],
-                 ["Hand holes H / M / S", hands]],
+                 ["Hand holes H / M / S" if getattr(V, "SECONDS", True) else "Hand holes H / M", hands]],
         "Stack-up (Z from dial-side face)": [
                  ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)], ["Bezel top", zf(V.BEZEL_TOP_Z)],
                  ["Crystal underside", zf(V.CRYSTAL_Z)], ["Seconds hand top ≈", zf(V.SEC_Z + V.HAND_T)],
@@ -179,7 +182,8 @@ def build_entry(name):
     pdf = cp(os.path.join(out, f"{stem_name}_drawings.pdf"), "drawings.pdf")
     subprocess.run(["pdftoppm", "-r", "120", "-png", os.path.join(dst, pdf), os.path.join(dst, "sheet")], check=True)
     sheets = sorted(os.path.basename(p) for p in glob.glob(os.path.join(dst, "sheet-*.png")))
-    sheet_titles = (["Case — general arrangement", "Sections & stack-up", "Casing ring, clamps, fits & checks"]
+    sheet_titles = (["Case — general arrangement", "Sections & stack-up",
+                     "Casing ring, clamps, fits & checks" if V.CLAMP_ANGS else "Casing ring, fits & checks"]
                     if style == "cushion" else
                     ["Case — general arrangement", "Assembly sections & stack-up", "Caseback, movement shim, crown",
                      "Dial artwork & dimensions", "Hands"] if getattr(V, "STYLE", "round") == "rect" else
@@ -204,7 +208,7 @@ def build_entry(name):
     step_names = (("case.step", "caseback.step", "casing_ring.step", "clamps.step", "crown.step", "dial.step",
                    "caseback_gasket.step", "crystal_gasket.step", f"assembly_{stem_name}.step") if style == "cushion" else
                   ("case.step", "caseback.step", f"{ring}.step", "dial_blank.step", "assembly_FIELD38.step"))
-    step = [cp(os.path.join(out, f), f"cad/{f}") for f in step_names]
+    step = [cp(os.path.join(out, f), f"cad/{f}") for f in step_names if os.path.exists(os.path.join(out, f))]
     spec_txt = open(os.path.join(ROOT, "variants", V.SPEC_FILE)).read()
     with open(os.path.join(dst, "spec.txt"), "w") as f:
         f.write(spec_txt)

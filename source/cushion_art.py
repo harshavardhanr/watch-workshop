@@ -21,6 +21,7 @@ HAND_STYLE = _g.get("HAND_STYLE", "leaf")
 WORDMARK = _g.get("WORDMARK", "CUSHION")
 LEGEND = _g.get("LEGEND", "HAND WOUND")
 SMALL_SEC = _g.get("SEC_OFF", 0) > 0          # False: central seconds, no sub-dial
+HANDS = ("hour", "minute", "seconds") if _g.get("SECONDS", True) else ("hour", "minute")
 S19 = OPEN_D / 34.60                            # 1919 dial drawn for ANGLE 40; scaled for smaller dials
 HS19 = HOUR_LEN / 10.20                         # 1919 hands drawn for ANGLE 40
 
@@ -254,15 +255,15 @@ if __name__ == "__main__":
     doc = ezdxf.new(); msp = doc.modelspace()
     doc.layers.add("CUT", color=1); doc.layers.add("HOLE", color=5)
     x = -6.0
-    for name in ("hour", "minute", "seconds"):
+    for name in HANDS:
         geom, hd = hand_geom(name)
         msp.add_lwpolyline(list(affinity.translate(geom, x, 0).exterior.coords), close=True, dxfattribs={"layer": "CUT"})
         msp.add_circle((x, 0), hd / 2, dxfattribs={"layer": "HOLE"})
         x += 6.0
     doc.saveas(f"{oh}/hands_profiles.dxf")
     parts, x, tops = [], -6.0, []
-    ly = max(2.4, max(-hand_geom(n)[0].bounds[1] for n in ("hour", "minute", "seconds")) + 0.8)   # labels clear the tails
-    for name in ("hour", "minute", "seconds"):
+    ly = max(2.4, max(-hand_geom(n)[0].bounds[1] for n in HANDS) + 0.8)   # labels clear the tails
+    for name in HANDS:
         geom, hd = hand_geom(name)
         p = affinity.translate(geom, x, 0)      # geom_d flips y for SVG, so the tip points up
         tops.append(geom.bounds[3])

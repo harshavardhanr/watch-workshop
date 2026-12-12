@@ -45,6 +45,7 @@ BEZEL_INSET  = 0.12     # slope base just inside the case side
 BEZEL_BASE_DROP = 0.70  # ...and 0.7 below the case top, so it emerges just inside the rounded edge
 BEZEL_LIP    = 0.70     # flat lip round the crystal
 BEZEL_EDGE_R = 0.30
+BEZEL_TO_EDGE = True   # the slope starts at the case edge: side flows straight into the slope
 BEZEL_R      = CUSHION_A - BEZEL_INSET
 
 # ---------------- Heights (Z0 = dial-side face of the 9039 main plate) ----------------

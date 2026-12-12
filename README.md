@@ -7,6 +7,7 @@ Watch designs, drawings and build files. Each design is a parametric CAD model: 
 | Design | Movement | Thickness | Status |
 |---|---|---|---|
 | ANGLE 36 · Miyota 9039 | Miyota 9039, automatic, hand-windable, central seconds | 8.92 mm (36 mm cushion, sloped bezel) | Prototype (Rev A) |
+| ANGLE Q · Ronda 1062 | Ronda 1062 Slimtech, Swiss quartz, hours and minutes | 5.78 mm (33 mm cushion, sloped bezel) | Prototype (Rev A) |
 | ANGLE 40 · ETA 6497 | ETA/Unitas 6497, hand-wound, small seconds | 9.65 mm (42 mm cushion, dial turned 45°) | Concept (Rev A) |
 | CUSHION 35 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 7.0 mm (35 mm cushion) | Concept (Rev B) |
 | FORME 36 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 6.4 mm (37 × 27 mm rectangular) | Concept (Rev A) |
