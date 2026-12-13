@@ -114,6 +114,17 @@ window.WORKSHOP = {
      "The 9039 is the no-date member of the family, added around 2018. It keeps the 9015's 3.9 mm height and 4 Hz beat, but has no date wheel at all, so there's no phantom crown position, and it uses a lower hand stack. That lower stack is what lets ANGLE 36 stay under 9 mm with a 0.40 mm air gap behind the rotor.",
      "Miyota supplies the 9000 family with a plastic or metal movement holder and offers a pair of casing clamps (082-060) as an option. The dial is fixed by two screws in the side of the movement. ANGLE 36 uses its own brass spacer ring with the optional clamps."
     ],
+    "photos": [
+     [
+      "movements/miyota-9039-dial-side.jpg",
+      "Dial side: the hand posts and the plate the dial sits on"
+     ],
+     [
+      "movements/miyota-9039-rotor-side.jpg",
+      "Back: the rotor, balance and the Miyota 9039 engraving"
+     ]
+    ],
+    "photo_credit": "Photos: Miyota",
     "facts": [
      [
       "Introduced",
@@ -1803,6 +1814,17 @@ window.WORKSHOP = {
      "The 9000 family arrived in 2009 with the calibre 9015. Miyota describes it as its first new mechanical movement in about 30 years, and it was a slimmer, faster-beating step up from the long-running 8200 series.",
      "The 9039 is the no-date member of the family, added around 2018. It keeps the 9015's 3.9 mm height and 4 Hz beat, but has no date wheel at all, so there's no phantom crown position, and it uses a lower hand stack. That lower stack is the main reason the FIELD 38 gets down to 8.7 mm."
     ],
+    "photos": [
+     [
+      "movements/miyota-9039-dial-side.jpg",
+      "Dial side: the hand posts and the plate the dial sits on"
+     ],
+     [
+      "movements/miyota-9039-rotor-side.jpg",
+      "Back: the rotor, balance and the Miyota 9039 engraving"
+     ]
+    ],
+    "photo_credit": "Photos: Miyota",
     "facts": [
      [
       "Introduced",

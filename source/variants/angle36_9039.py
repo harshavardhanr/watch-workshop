@@ -203,6 +203,11 @@ MOVEMENT_INFO = {
         "(082-060) as an option. The dial is fixed by two screws in the side of the movement. ANGLE 36 uses its own "
         "brass spacer ring with the optional clamps.",
     ],
+    "photos": [
+        ["movements/miyota-9039-dial-side.jpg", "Dial side: the hand posts and the plate the dial sits on"],
+        ["movements/miyota-9039-rotor-side.jpg", "Back: the rotor, balance and the Miyota 9039 engraving"],
+    ],
+    "photo_credit": "Photos: Miyota",
     "facts": [
         ["Introduced", "About 2018 (9015 base: 2009)"],
         ["Type", "Automatic, hand-winding, hacking"],

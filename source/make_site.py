@@ -250,6 +250,10 @@ def build_entry(name):
         x, y = off * math.sin(a), -off * math.cos(a)          # (0, -SEC_OFF) turned by the dial and movement
         return {"pivot": [round(x, 4), round(-y, 4)], "bps": int(m.group(1).replace(",", "")) // 3600}
 
+    for ph in (getattr(V, "MOVEMENT_INFO", None) or {}).get("photos", []):     # shared movement photos
+        os.makedirs(os.path.join(SITE, os.path.dirname(ph[0])), exist_ok=True)
+        shutil.copy2(os.path.join(ROOT, ph[0]), os.path.join(SITE, ph[0]))
+
     thumb = os.path.join(ROOT, "thumbs", f"{vid}.png")
     if os.path.exists(thumb):
         cp(thumb, "thumb.png")

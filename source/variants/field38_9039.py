@@ -164,6 +164,11 @@ MOVEMENT_INFO = {
         "4 Hz beat, but has no date wheel at all, so there's no phantom crown position, and it uses a lower hand "
         "stack. That lower stack is the main reason the FIELD 38 gets down to 8.7 mm.",
     ],
+    "photos": [
+        ["movements/miyota-9039-dial-side.jpg", "Dial side: the hand posts and the plate the dial sits on"],
+        ["movements/miyota-9039-rotor-side.jpg", "Back: the rotor, balance and the Miyota 9039 engraving"],
+    ],
+    "photo_credit": "Photos: Miyota",
     "facts": [
         ["Introduced", "About 2018 (9015 base: 2009)"],
         ["Type", "Automatic, hand-winding, hacking"],

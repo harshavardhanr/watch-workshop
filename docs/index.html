@@ -125,6 +125,12 @@ thead th{font:400 22px/1.2 "Playfair Display",serif;border-bottom:1px solid var(
 .mov{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:860px){.mov{grid-template-columns:1fr}}
 .movtext p{font:400 18px/1.65 "Playfair Display",Georgia,serif;margin:0 0 16px}
+.movpics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:0 0 clamp(28px,4vw,48px)}
+.movpics figure{margin:0}
+.movpics img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#0b0b0b}
+.movpics figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.movpics .credit{grid-column:1/-1;font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:-4px}
+@media(max-width:520px){.movpics{grid-template-columns:1fr}}
 .facts{border-top:1px solid var(--ink)}
 .facts td:first-child{font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:14px;white-space:nowrap}
 .facts td+td{text-align:right;padding-right:0}
@@ -242,6 +248,7 @@ function planHTML(txt){
 function movementHTML(w){
   const m=w.movement;
   return `<section class="sec" id="movement"><div class="kicker">The movement</div><h2>${esc(m.name)}</h2>
+    ${m.photos&&m.photos.length?`<div class="movpics">${m.photos.map(ph=>`<figure><img src="${esc(ph[0])}" alt="${esc(m.name)}: ${esc(ph[1])}" loading="lazy"><figcaption>${esc(ph[1])}</figcaption></figure>`).join('')}${m.photo_credit?`<div class="credit">${esc(m.photo_credit)}</div>`:''}</div>`:''}
     <div class="mov">
       <div class="movtext">
         <div class="by" style="margin-bottom:18px">${esc(m.maker)}</div>
