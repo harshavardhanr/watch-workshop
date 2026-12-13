@@ -112,6 +112,10 @@ counterweight.
   Colourways: white enamel, silver, black.
   Hands: spade hour (8.9), lance minute (12.9), needle seconds (13.0 with a 3.0 counterweight tail),
   blackened steel with gold fills on hour and minute. Seats 0.50 / 0.92 / 1.62 (Miyota low stack).
+  Hand-paint dial (dial_handpaint.stl): the same dial with all the print sunk 0.10 into the face, leaving
+  0.30 under it; the numerals' gold fills are sunk 0.05, so each numeral is a deep dark outline groove
+  round a raised fill. Hairlines widened 0.03 per side so they print. Paint the grooves dark, wipe the
+  face, then the fills gold.
 
 
 7. FILES (out/angle36-9039/)

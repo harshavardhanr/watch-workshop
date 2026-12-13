@@ -135,6 +135,9 @@ R_NUM_1919   = 9.53
 NUM_SIZE_1919 = 2.75
 NUM_CONDENSE_1919 = 0.80
 NUM_OUTLINE_1919 = 0.14
+DIAL_HANDPAINT = True   # extra dial with the print sunk in, for hand painting
+PAINT_DEPTH  = 0.10     # recess depth (numeral fills half this); 0.20 left under it
+PAINT_WIDEN  = 0.03     # hairlines widened by this per side so they print
 
 # ---------------- Look (linear RGBA for the web model) ----------------
 CASE_RGBA    = (0.95, 0.68, 0.34, 1)

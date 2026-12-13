@@ -107,6 +107,10 @@ and the dial keeps all twelve numerals.
   silver, black.
   Hands: spade hour (7.95), lance minute (11.55), blackened steel with gold fills. No seconds hand.
   Keep the hands light (0.15 thick): small quartz motors have little torque — check Ronda's hand limits.
+  Hand-paint dial (dial_handpaint.stl): the same dial with all the print sunk 0.10 into the face, leaving
+  0.20 under it; the numerals' gold fills are sunk 0.05, so each numeral is a deep dark outline groove
+  round a raised fill. Hairlines widened 0.03 per side so they print. Paint the grooves dark, wipe the
+  face, then the fills gold.
 
 
 7. FILES (out/angleq-1062/)

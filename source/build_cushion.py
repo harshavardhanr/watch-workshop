@@ -630,6 +630,28 @@ def make_dial_print():
     return drot(shapely_extrude(g["primary"], DIAL_T, 0.03)), drot(shapely_extrude(g["secondary"], z2, 0.025))
 
 
+def make_dial_handpaint():
+    """Alternative dial for hand painting: everything that is printed is sunk into the dial face instead.
+    Where a second colour is printed over the first (the numerals' fill), that area is sunk half as deep,
+    so the dark outline is a deeper groove round a raised fill and the step marks where one colour meets
+    the other. Hairlines are widened slightly (PAINT_WIDEN per side) so they print and take paint."""
+    import cushion_art
+    from shapely.ops import unary_union
+    depth = _g.get("PAINT_DEPTH", round(DIAL_T / 2, 2))
+    widen = _g.get("PAINT_WIDEN", 0.03)
+    g = cushion_art.geometry()
+    prim, sec = g["primary"], g["secondary"]
+    shallow = prim.intersection(sec).buffer(-0.05).buffer(0.03) if g.get("overlay") else Polygon()   # never touches the face
+    deep = unary_union([prim, sec]).buffer(widen, join_style=2, mitre_limit=2.0).difference(shallow)
+    face = Point(0, 0).buffer(DIAL_D / 2 - 0.05, 256)
+    deep, shallow = deep.intersection(face), shallow.intersection(face)
+    d = make_dial().cut(drot(shapely_extrude(deep, DIAL_T - depth, depth + 0.2)))
+    if not shallow.is_empty:
+        # cut a touch wider than the fill so it overlaps the deeper groove (no slivers left between them)
+        d = d.cut(drot(shapely_extrude(shallow.buffer(0.015), DIAL_T - round(depth / 2, 2), depth + 0.2)))
+    return d
+
+
 HAND_POSE = {"hour": -52.0, "minute": 58.0, "seconds": 140.0}   # about 10:10 on the dial
 
 
@@ -699,6 +721,8 @@ if __name__ == "__main__":
     for name in ("caseback_gasket", "crystal", "crystal_gasket"):
         export(P[name], name + ("_ref" if name == "crystal" else ""), stl=False)
     export(P["movement"].union(P["posts_stem"]), MOVEMENT_DUMMY_NAME)
+    if _g.get("DIAL_HANDPAINT"):
+        export(make_dial_handpaint(), "dial_handpaint")
     ALT = make_alt_hands() if _g.get("ALT_LEAF_W") else {}
     for k, v in ALT.items():
         export(v, k.replace("_alt", "_leaf"))

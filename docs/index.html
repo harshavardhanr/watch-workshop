@@ -357,7 +357,7 @@ async function startViewer(w){
     const parts={};
     const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
     new GLTFLoader().parse(bin.buffer,'',g=>{
-      g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();o.material=o.material.clone();o.userData.c0=o.material.color.clone();o.material.side=THREE.DoubleSide;
+      g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();o.userData.q0=o.quaternion.clone();o.material=o.material.clone();o.userData.c0=o.material.color.clone();o.material.side=THREE.DoubleSide;
         if(o.name==='crystal'){o.material.transparent=true;o.material.opacity=0.05;o.material.depthWrite=false;o.material.metalness=0;o.material.roughness=0}}});
       scene.add(g.scene);msg.remove();setFinish(finish);
     },e=>{msg.textContent='Model failed to load: '+e.message});
@@ -368,7 +368,15 @@ async function startViewer(w){
       view.querySelectorAll('.ftabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.f===i))};
     view.querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>setFinish(+b.dataset.f));
     const ex=$('#ex');
-    const place=()=>{const t=+ex.value;for(const n in parts){const o=parts[n],d=OFF[n]||[0,0];o.position.set(o.userData.base.x+d[0]*t,o.userData.base.y+d[1]*t,o.userData.base.z)}};
+    // ticking seconds: the hand steps at the movement's beat rate, clockwise about its own pivot
+    const S=w.seconds,isSec=n=>/^(hand|lume)_seconds/.test(n),Y=new THREE.Vector3(0,1,0),rq=new THREE.Quaternion(),v=new THREE.Vector3();
+    const still=matchMedia('(prefers-reduced-motion: reduce)');let secA=0,secStep=-1;
+    const place=()=>{const t=+ex.value;for(const n in parts){const o=parts[n],d=OFF[n]||[0,0],b0=o.userData.base;
+      if(S&&isSec(n)){rq.setFromAxisAngle(Y,secA);v.set(b0.x-S.pivot[0],0,b0.z-S.pivot[1]).applyQuaternion(rq);
+        o.position.set(S.pivot[0]+v.x+d[0]*t,b0.y+d[1]*t,S.pivot[1]+v.z);o.quaternion.copy(rq).multiply(o.userData.q0)}
+      else o.position.set(b0.x+d[0]*t,b0.y+d[1]*t,b0.z)}};
+    const tick=()=>{if(!S||still.matches)return;const k=Math.floor(performance.now()/1000*S.bps);
+      if(k!==secStep){secStep=k;secA=-(k/S.bps)*Math.PI/30;place()}};
     ex.oninput=place;
     const tog=(id,fn)=>{const bt=$('#'+id);bt.onclick=()=>{const on=bt.getAttribute('aria-pressed')!=='true';bt.setAttribute('aria-pressed',on);fn(on)}};
     tog('sec',on=>{for(const n in parts)parts[n].material.clippingPlanes=on?[clip]:[];if(on){cam.position.set(0,3,60);ctl.target.set(0,-1,0);ctl.update()}});
@@ -377,7 +385,7 @@ async function startViewer(w){
     $('#reset').onclick=()=>{ex.value=0;place();home()};
     const size=()=>{const W_=view.clientWidth,H_=view.clientHeight;if(!W_)return;renderer.setSize(W_,H_,false);cam.aspect=W_/H_;cam.zoom=Math.min(1,cam.aspect/1.35);cam.updateProjectionMatrix()};
     const ro=new ResizeObserver(size);ro.observe(view);size();
-    renderer.setAnimationLoop(()=>{ctl.update();renderer.render(scene,cam)});
+    renderer.setAnimationLoop(()=>{tick();ctl.update();renderer.render(scene,cam)});
     viewer={dispose(){renderer.setAnimationLoop(null);ro.disconnect();renderer.dispose()}};
     window.__ready=()=>Object.keys(parts).length;
   }catch(e){msg.textContent='3D view unavailable: '+e.message}

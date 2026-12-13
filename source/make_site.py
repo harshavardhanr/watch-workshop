@@ -4,7 +4,7 @@ Build the static site from every variant in variants/.
   2. python make_site.py      (copies outputs into site/ and writes site/data/watches.js)
 Then host the site/ folder anywhere static (GitHub Pages, Netlify, Cloudflare Pages, S3…).
 """
-import os, sys, json, shutil, base64, zipfile, importlib, subprocess, glob
+import os, sys, json, re, math, shutil, base64, zipfile, importlib, subprocess, glob
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.environ.get("SITE_DIR") or (os.path.join(os.path.dirname(ROOT), "docs")
@@ -212,7 +212,10 @@ def build_entry(name):
     # CAD
     ring = "casing_ring" if style == "cushion" else V.RING_NAME.replace(" ", "_")
     stl = [cp(os.path.join(out, f), f"cad/{f}") for f in sorted(os.listdir(out))
-           if f.endswith(".stl") and (f.startswith(("case", "caseback", ring, "clamps")))]
+           if f.endswith(".stl") and (f.startswith(("case", "caseback", ring, "clamps"))
+                                      or (f in ("dial.stl", "dial_handpaint.stl") and getattr(V, "DIAL_HANDPAINT", False)))]
+    STL_LABEL = {"dial.stl": "dial.stl — plain dial, for printed artwork",
+                 "dial_handpaint.stl": "dial_handpaint.stl — dial with the artwork sunk in, to hand paint"}
     step_names = (("case.step", "caseback.step", "casing_ring.step", "clamps.step", "crown.step", "dial.step",
                    "caseback_gasket.step", "crystal_gasket.step", f"assembly_{stem_name}.step") if style == "cushion" else
                   ("case.step", "caseback.step", f"{ring}.step", "dial_blank.step", "assembly_FIELD38.step"))
@@ -235,6 +238,18 @@ def build_entry(name):
             z.write(os.path.join(ROOT, fn), os.path.join(vid, "src", fn))
         z.write(os.path.join(ROOT, "variants", f"{name}.py"), os.path.join(vid, "src", "variants", f"{name}.py"))
 
+    def seconds_info(V):
+        """Seconds pivot in viewer coordinates (Y-up: x, -y of the case) and beats per second, for the ticking hand."""
+        if not getattr(V, "SECONDS", True):
+            return None
+        m = re.search(r"([\d,]+)\s*vph", json.dumps(V.META) + str(getattr(V, "MOVEMENT_INFO", "")))
+        if not m:
+            return None
+        off = float(getattr(V, "SEC_OFF", 0.0) or 0.0)
+        a = math.radians(float(getattr(V, "DIAL_ROT", 0.0)) + float(getattr(V, "MOV_ROT", 0.0)))
+        x, y = off * math.sin(a), -off * math.cos(a)          # (0, -SEC_OFF) turned by the dial and movement
+        return {"pivot": [round(x, 4), round(-y, 4)], "bps": int(m.group(1).replace(",", "")) // 3600}
+
     thumb = os.path.join(ROOT, "thumbs", f"{vid}.png")
     if os.path.exists(thumb):
         cp(thumb, "thumb.png")
@@ -255,6 +270,7 @@ def build_entry(name):
                      [{"name": k, "colors": {p: [round(c, 4) for c in rgb[:3]] for p, rgb in cols.items()},
                        "visible": getattr(V, "FINISH_VIS", {}).get(k, {})}
                       for k, cols in V.FINISHES.items()]) if getattr(V, "FINISHES", None) else None,
+        "seconds": seconds_info(V),
         "movement": getattr(V, "MOVEMENT_INFO", None),
         "figures": figures,
         "thickness": round(thick, 2),
@@ -267,7 +283,7 @@ def build_entry(name):
         "spec": spec_txt,
         "downloads": [
             {"group": "Drawings & spec", "items": [d(pdf, f"Drawing set, {len(sheets)} × A3 (PDF)"), d("spec.txt", "Design spec & build plan (TXT)")]},
-            {"group": "For 3D printing (STL)", "items": [d(p, os.path.basename(p)) for p in stl]},
+            {"group": "For 3D printing (STL)", "items": [d(p, STL_LABEL.get(os.path.basename(p), os.path.basename(p))) for p in stl]},
             {"group": "For CNC & CAD (STEP)", "items": [d(p, os.path.basename(p)) for p in step] + [d("model.glb", "assembly preview (GLB)")]},
             {"group": "Dial & hands artwork", "items": [d(p, os.path.basename(p)) for p in art_files]},
             {"group": "Everything", "items": [d(os.path.basename(zpath), "Complete package incl. source (ZIP)")]},
