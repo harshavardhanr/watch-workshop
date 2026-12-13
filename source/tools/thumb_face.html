@@ -9,6 +9,6 @@ r.setSize(W,H);r.setClearColor(0,0);r.toneMapping=THREE.NeutralToneMapping;r.ton
 const s=new THREE.Scene();s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
 const l=new THREE.DirectionalLight(0xffffff,1.6);l.position.set(40,80,60);s.add(l);
 const c=new THREE.PerspectiveCamera(25,W/H,1,2000);c.position.set(0,118,10);c.lookAt(0,0,0.5);
-new GLTFLoader().load(location.hash.slice(1),g=>{g.scene.traverse(o=>{if(o.isMesh&&o.name==='crystal'){o.material.transparent=true;o.material.opacity=0.05;o.material.depthWrite=false;o.material.metalness=0;o.material.roughness=0}});
+new GLTFLoader().load(location.hash.slice(1),g=>{g.scene.traverse(o=>{if(/_alt$/.test(o.name))o.visible=false;if(o.isMesh&&o.name==='crystal'){o.material.transparent=true;o.material.opacity=0.05;o.material.depthWrite=false;o.material.metalness=0;o.material.roughness=0}});
  s.add(g.scene);r.render(s,c);window.__done=true});
 </script></body></html>
