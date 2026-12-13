@@ -77,7 +77,10 @@ SEAT_Z       = CASE_BOT_Z
 CB_BOT_Z     = -5.60
 CB_T         = CB_IN_Z - CB_BOT_Z
 BORE_D       = 36.70   # the movement fits the case bore directly
-THREAD_D     = 37.60   # caseback thread M37.6 x 0.5 (modelled plain), 1.15 long
+THREAD_D     = 38.20   # caseback thread M38.2 x 0.5, modelled, 1.15 long (about 2.3 turns)
+THREAD_PITCH = 0.50
+THREAD_CLR   = 0.04    # radial clearance on each part (0.08 total)
+CASE_BOT_EDGE_R = 0.30 # smaller round on the case's bottom edge: keeps wall outside the thread
 THREAD_TOP_Z = -3.80
 SPACER_ID    = 34.00
 
@@ -122,6 +125,9 @@ R_NUM_1919   = 12.45
 NUM_SIZE_1919 = 4.40   # cap height
 NUM_CONDENSE_1919 = 0.80
 NUM_OUTLINE_1919 = 0.20
+DIAL_HANDPAINT = True   # extra dial with the print sunk in, for hand painting
+PAINT_DEPTH  = 0.10     # recess depth (numeral fills half this); 0.30 left under it
+PAINT_WIDEN  = 0.03     # hairlines widened by this per side so they print
 
 # ---------------- Look (linear RGBA for the web model) ----------------
 CASE_RGBA    = (0.80, 0.81, 0.82, 1)    # polished steel (render)
@@ -145,7 +151,7 @@ VERIFY_ITEMS = [
     "  [ ] Movement back flat for the spacer (r 17.0 to 18.25)",
     "  [ ] Dial-foot positions (dial Ø36.0)",
     "  [ ] Stem length for a 1.65 mm wall + tube + crown gap",
-    "  [ ] Caseback thread with the case maker (M37.6 x 0.5)"]
+    "  [ ] Caseback thread with the case maker (M38.2 x 0.5)"]
 
 # compatibility names used by the shared dial_art helpers
 DIAL_OPEN_D, WIN_CX, WIN_W, WIN_H = OPEN_D, 0.0, 0.0, 0.0

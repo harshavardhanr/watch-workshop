@@ -141,9 +141,9 @@ if EARS:
     note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), f"round caseback with four ears under the lug roots;\nears sit {B.EAR_POCKET:.2f} up in pockets in the lugs.\nNo screws in the case wall ({CUSHION_A-BORE_D/2:.2f} thick)")
 elif THREAD:
     note(a, (-(CUSHION_A - 0.35) * 0.866, (CUSHION_A - 0.35) * 0.5), (CUSHION_A + 1.5, CUSHION_A + 3.5),
-         f"screw-down caseback, thread M{B.THREAD_D:.1f} × 0.5 (modelled plain),\n"
+         f"screw-down caseback, thread M{B.THREAD_D:.1f} × {B._g.get('THREAD_PITCH', 0.5):.1f} (modelled),\n"
          f"{B._g.get('CB_NOTCHES', 6)} spanner notches; flange Ø{2*CUSHION_A:.1f} on a flat gasket")
-    note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), f"no caseback screws: the case wall is only\n{CUSHION_A-BORE_D/2:.2f} at the movement, {CUSHION_A-B.THREAD_D/2:.2f} at the thread")
+    note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), f"no caseback screws: the case wall is only\n{CUSHION_A-BORE_D/2:.2f} at the movement, {CUSHION_A-B.thread_radii()[1]:.2f} at the thread")
 else:
     _m = min(B.caseback_poly().exterior.distance(_P(x, y)) - SCREW_HEAD_D / 2 for x, y in B.screw_pts())
     note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (CUSHION_A + 1.5, CUSHION_A + 3.5),
@@ -223,7 +223,7 @@ if SPACER:
          f"spacer {(-MOV_H)-CB_IN_Z:.2f} thick, Ø{B.SPACER_ID:.1f} / Ø{MOV_D-0.1:.2f}: presses the movement up")
     if THREAD:
         note(a, (B.THREAD_D / 2, (B.THREAD_TOP_Z + CASE_BOT_Z) / 2), (CUSHION_A + 0.3, B.THREAD_TOP_Z + 0.9),
-             f"thread M{B.THREAD_D:.1f} × 0.5, {B.THREAD_TOP_Z-CASE_BOT_Z:.2f} long\nwall {CUSHION_A-B.THREAD_D/2:.2f}; collar {(B.THREAD_D-BORE_D)/2:.2f}")
+             f"thread M{B.THREAD_D:.1f} × {B._g.get('THREAD_PITCH', 0.5):.1f}, {B.THREAD_TOP_Z-CASE_BOT_Z:.2f} long\nwall {CUSHION_A-B.thread_radii()[1]:.2f}; collar {B.thread_radii()[2]-BORE_D/2:.2f} at the root")
     else:
         note(a, (CUSHION_A - 0.8, CASE_BOT_Z - GASKET_T / 2), (CUSHION_A + 0.3, B.CB_BOT_Z + 0.2 if False else CASE_BOT_Z + 1.2),
              f"caseback plate on a flat gasket ring;\ncentring boss Ø{BORE_D-0.06:.2f}; screws in the lugs")
@@ -277,7 +277,7 @@ ax.text(20, 165, "\n".join([
     f"  Crown tube bore      Ø{TUBE_BORE_D:.2f}  +0.01 / 0     press fit, tube Ø{TUBE_BORE_D+0.02:.2f} (supplier part)",
     (f"  Wire lugs            Ø{WIRE_D:.2f} round, fixed bar; laser-welded wire or machined integral" if WIRE else
      f"  Spring-bar holes     Ø{BAR_HOLE_D:.2f}  +0.03 / 0     drilled through both lugs, one setup"),
-    *([f"  Caseback thread      M{B.THREAD_D:.1f} × 0.5, 6H / 6g, {B.THREAD_TOP_Z-CASE_BOT_Z:.2f} long; flat gasket {GASKET_T:.2f}"] if THREAD else
+    *([f"  Caseback thread      M{B.THREAD_D:.1f} × {B._g.get('THREAD_PITCH', 0.5):.1f}, modelled, 0.04 clearance per side, {B.THREAD_TOP_Z-CASE_BOT_Z:.2f} long; flat gasket {GASKET_T:.2f}"] if THREAD else
       [f"  Caseback screws      {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {B._g.get('SCREW_TAP_DEPTH', 1.3):.1f} deep, 4 places in the lug roots",
        f"  Ear pockets          {B.EAR_POCKET:.2f} deep in the lug undersides, outline +0.05; flat gasket {GASKET_T:.2f}"] if EARS else
       [f"  Caseback recess      outline +0.05, floor Z {f(SEAT_Z)} ±0.01",

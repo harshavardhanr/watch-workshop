@@ -80,6 +80,29 @@ def cyl(r, z0, z1, x=0.0, y=0.0):
     return cq.Workplane("XY").workplane(offset=z0).center(x, y).circle(r).extrude(z1 - z0)
 
 
+def thread_ridge(r_root, r_crest, z0, z1, pitch=None):
+    """Right-hand 60-degree thread ridge on the Z axis between r_root and r_crest, trimmed to z0..z1.
+    Every helix starts at angle 0 at the same base height, so the case's groove and the caseback's ridge
+    are in phase and screw together."""
+    pitch = pitch or _g.get("THREAD_PITCH", 0.5)
+    zb = CASE_BOT_Z - 2 * pitch * math.ceil(2.0 / pitch / 2)      # common start, a whole number of turns below
+    h = z1 - zb + pitch
+    helix = cq.Wire.makeHelix(pitch, h, r_root, center=cq.Vector(0, 0, zb))
+    w_crest = pitch / 8
+    w_root = w_crest + 2 * (r_crest - r_root) * math.tan(math.radians(30))
+    pts = [(r_root, zb - w_root / 2), (r_crest, zb - w_crest / 2), (r_crest, zb + w_crest / 2), (r_root, zb + w_root / 2)]
+    prof = cq.Wire.makePolygon([cq.Vector(x, 0, z) for x, z in pts], close=True)
+    ridge = cq.Solid.sweep(prof, [], helix, makeSolid=True, isFrenet=True)
+    return cq.Workplane("XY").newObject([ridge]).intersect(cyl(r_crest + 0.2, z0, z1)).cut(cyl(r_root - 0.5, z0 - 1, z1 + 1))
+
+
+def thread_radii():
+    """(case bore, case groove crest, caseback core, caseback crest) for the screw-down caseback."""
+    p, c = _g.get("THREAD_PITCH", 0.5), _g.get("THREAD_CLR", 0.04)
+    D2 = THREAD_D / 2
+    return D2 - 0.5413 * p + c, D2 + c, D2 - 0.6134 * p - c, D2 - c
+
+
 def axis_cyl(d, r0, r1, z, ux=UX, uy=UY):
     """Cylinder along the radial direction (ux, uy) from radius r0 to r1 at height z."""
     c = cq.Workplane("YZ").workplane(offset=r0).center(0, z).circle(d / 2).extrude(r1 - r0)
@@ -207,7 +230,7 @@ def make_case():
     to_edge = BEZEL_STYLE == "slope" and _g.get("BEZEL_TO_EDGE")
     if not to_edge:
         body = try_fillet(body, lambda o: o.faces(">Z").edges(), (TOP_EDGE_R, 0.8, 0.6))
-    body = try_fillet(body, lambda o: o.faces("<Z").edges(), (CB_EDGE_R, 0.4))
+    body = try_fillet(body, lambda o: o.faces("<Z").edges(), (_g.get("CASE_BOT_EDGE_R", CB_EDGE_R), 0.4))
     if to_edge:
         # the slope starts at the case edge itself: one surface from the side up to the crystal lip,
         # the side-to-slope edge rounded so the side flows straight into the slope
@@ -274,7 +297,9 @@ def make_case():
     else:
         case = case.cut(cyl(BORE_D / 2, CASE_BOT_Z - 1, SHOULDER_Z))
     if CB_STYLE == "thread":
-        case = case.cut(cyl(THREAD_D / 2, CASE_BOT_Z - 1, THREAD_TOP_Z))
+        r_bore, r_groove, _, _ = thread_radii()        # internal thread, modelled
+        case = case.cut(cyl(r_bore, CASE_BOT_Z - 1, THREAD_TOP_Z))
+        case = case.cut(thread_ridge(r_bore - 0.02, r_groove, CASE_BOT_Z - 0.3, THREAD_TOP_Z))
     elif CB_STYLE == "ears":       # shallow pockets in the lug undersides for the caseback's screw ears
         case = case.cut(shapely_extrude(ear_pads().buffer(0.05), CASE_BOT_Z - 1, 1 + EAR_POCKET))
         for x, y in screw_pts():
@@ -328,8 +353,12 @@ def make_caseback_thread():
     ftop = CASE_BOT_Z - GASKET_T
     cb = cyl(CUSHION_A, CB_BOT_Z, ftop)
     cb = try_fillet(cb, lambda o: o.faces("<Z").edges(), (CB_EDGE_R, 0.4))
-    cb = cb.union(cyl(THREAD_D / 2 - 0.02, ftop - 0.01, CB_IN_Z))
-    cb = cb.union(cyl(THREAD_D / 2 - 0.02, CB_IN_Z - 0.01, THREAD_TOP_Z - 0.05).cut(cyl(BORE_D / 2, CB_IN_Z - 0.1, THREAD_TOP_Z)))
+    _, _, r_core, r_crest = thread_radii()
+    top = THREAD_TOP_Z - 0.05
+    cb = cb.union(cyl(r_core, ftop - 0.01, CB_IN_Z))
+    cb = cb.union(cyl(r_core, CB_IN_Z - 0.01, top).cut(cyl(BORE_D / 2, CB_IN_Z - 0.1, THREAD_TOP_Z)))
+    # external thread, modelled; a short plain relief above the flange so it screws fully home
+    cb = cb.union(thread_ridge(r_core - 0.02, r_crest, ftop + 0.20, top))
     n = _g.get("CB_NOTCHES", 6)          # spanner notches round the back edge
     for i in range(n):
         a = math.radians(i * 360 / n + 30)
@@ -379,7 +408,7 @@ def make_gasket():
     if CB_STYLE == "ears":       # flat ring gasket between the plate and the case bottom
         return cyl(CUSHION_A - 0.4, CASE_BOT_Z - GASKET_T, CASE_BOT_Z).cut(cyl(BORE_D / 2 + 0.05, CASE_BOT_Z - 1, CASE_BOT_Z + 1))
     if CB_STYLE == "thread":     # flat gasket between the caseback flange and the case bottom
-        return cyl(CUSHION_A - 0.4, CASE_BOT_Z - GASKET_T, CASE_BOT_Z).cut(cyl(THREAD_D / 2 + 0.05, CASE_BOT_Z - 1, CASE_BOT_Z + 1))
+        return cyl(CUSHION_A - 0.4, CASE_BOT_Z - GASKET_T, CASE_BOT_Z).cut(cyl(thread_radii()[1] + 0.05, CASE_BOT_Z - 1, CASE_BOT_Z + 1))
     g = spline_solid(caseback_poly(), CB_IN_Z, SEAT_Z)
     g = g.cut(cyl(BORE_D / 2 + 0.05, CB_IN_Z - 0.1, SEAT_Z + 0.1))
     for x, y in screw_pts():

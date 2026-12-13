@@ -27,9 +27,10 @@ ANGLE Q.
                          side flows into it over a R0.9 round, no step
   Crystal                stock flat sapphire Ø35.5 x 1.8, pressed in on a 0.2 gasket
   Opening                Ø34.6 at the shoulder, conical rehaut to Ø35.0
-  Walls                  1.65 at the movement, 1.20 at the caseback thread, 1.65 along the crown axis
-  Caseback               screw-down: Ø40 flange on a flat gasket, solid floor, thin threaded collar
-                         (M37.6 x 0.5, 1.15 long, modelled plain) rising round the bottom of the movement;
+  Walls                  1.65 at the movement, 0.86 outside the caseback thread, 1.65 along the crown axis
+  Caseback               screw-down: Ø40 flange on a flat gasket, solid floor, threaded collar rising round
+                         the bottom of the movement. Thread M38.2 x 0.5, 1.15 long (about 2.3 turns),
+                         modelled on both parts with 0.04 clearance each; collar 0.40 thick at the root;
                          6 spanner notches, engraved rings
   Crown                  cone crown, Ø6.0 x 2.4: a flat cone with 30 flutes from the Ø2.6 neck out to a
                          short fluted rim (0.85) with a flat top, the flutes running through its edge;
@@ -85,6 +86,10 @@ ANGLE Q.
 
   As ANGLE 40 (same opening, numerals, track and hands), on a Ø36.0 x 0.40 dial, with the numeral and
   hand fills in blued-steel blue to go with the steel case. Colourways: white enamel, silver, black.
+  Hand-paint dial (dial_handpaint.stl): the same dial with all the print sunk 0.10 into the face,
+  small seconds included, leaving 0.30 under it; the numerals' fills are sunk 0.05, so each numeral
+  is a deep dark outline groove round a raised fill. Hairlines widened 0.03 per side so they print.
+  Paint the grooves dark, wipe the face, then the fills blue.
 
 
 7. FILES (out/anglecirc-6497/)
@@ -101,6 +106,7 @@ ANGLE Q.
 8. BUILD PLAN
 
   1. Check the 6497's dial-side rim and back rim on a real movement (step and spacer contact).
-  2. SLA print case, caseback and spacer; for the print, the thread can be a light press fit.
+  2. SLA print case, caseback and spacer. The threads are modelled and screw together; print at 0.025
+     layers, both parts upright, and run the caseback in and out a few times to ease the thread.
   3. Test-fit the movement, dial, hands, crown and an 18 mm strap.
-  4. Ask a case maker about the M37.6 x 0.5 thread and the 1.2 wall before cutting metal.
+  4. Ask a case maker about the M38.2 x 0.5 thread and the 0.86 wall before cutting metal.
