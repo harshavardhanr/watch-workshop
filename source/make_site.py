@@ -213,9 +213,14 @@ def build_entry(name):
     ring = "casing_ring" if style == "cushion" else V.RING_NAME.replace(" ", "_")
     stl = [cp(os.path.join(out, f), f"cad/{f}") for f in sorted(os.listdir(out))
            if f.endswith(".stl") and (f.startswith(("case", "caseback", ring, "clamps"))
-                                      or (f in ("dial.stl", "dial_handpaint.stl") and getattr(V, "DIAL_HANDPAINT", False)))]
+                                      or (f in ("dial.stl", "dial_handpaint.stl") and getattr(V, "DIAL_HANDPAINT", False))
+                                      or (f.startswith(("dial_practice_", "dial_handpaint_practice_")) and f.endswith(".stl")))]
     STL_LABEL = {"dial.stl": "dial.stl — plain dial, for printed artwork",
                  "dial_handpaint.stl": "dial_handpaint.stl — dial with the artwork sunk in, to hand paint"}
+    for f in os.listdir(out):
+        m = re.match(r"dial_(handpaint_)?practice_([\d.]+)mm\.stl$", f)
+        if m:
+            STL_LABEL[f] = f"{f} — {m.group(2)} mm practice {'hand-paint ' if m.group(1) else ''}dial, does not fit the watch"
     step_names = (("case.step", "caseback.step", "casing_ring.step", "clamps.step", "crown.step", "dial.step",
                    "caseback_gasket.step", "crystal_gasket.step", f"assembly_{stem_name}.step") if style == "cushion" else
                   ("case.step", "caseback.step", f"{ring}.step", "dial_blank.step", "assembly_FIELD38.step"))
@@ -274,6 +279,7 @@ def build_entry(name):
                      [{"name": k, "colors": {p: [round(c, 4) for c in rgb[:3]] for p, rgb in cols.items()},
                        "visible": getattr(V, "FINISH_VIS", {}).get(k, {})}
                       for k, cols in V.FINISHES.items()]) if getattr(V, "FINISHES", None) else None,
+        "finish_label": getattr(V, "FINISH_LABEL", "Finish"),
         "seconds": seconds_info(V),
         "movement": getattr(V, "MOVEMENT_INFO", None),
         "figures": figures,

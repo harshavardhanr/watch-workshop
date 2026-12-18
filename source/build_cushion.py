@@ -421,6 +421,36 @@ def make_crystal():
     return try_fillet(c, lambda o: o.faces(">Z").edges(), (0.15,))
 
 
+def dome_profile():
+    """Domed acrylic (snap-in, no gasket): outer radius R (the bore; the stock crystal is ~0.1 larger and
+    is compressed in), a straight edge E high, a spherical dome to H above the seat, constant wall T,
+    and a flat ring W wide underneath that sits on the crystal ledge. Returns the two sphere fits."""
+    d = _g["CRYSTAL_DOME"]
+    R, z0 = CRYSTAL_BORE_D / 2, CRYSTAL_Z
+    zt, zE = z0 + d["H"], z0 + d["E"]
+    zc = (zt ** 2 - zE ** 2 - R ** 2) / (2 * (zt - zE)); Ro = zt - zc          # outer sphere through apex and rim
+    ri, zi = R - d["W"], z0
+    zti = zt - d["T"]
+    zci = (zti ** 2 - zi ** 2 - ri ** 2) / (2 * (zti - zi)); Ri = zti - zci    # inner sphere through the seat ring and apex - T
+    return R, z0, zE, zt, zc, Ro, ri, zti, zci, Ri
+
+
+def dome_underside_z(r):
+    R, z0, zE, zt, zc, Ro, ri, zti, zci, Ri = dome_profile()
+    return z0 if r >= ri else zci + math.sqrt(Ri ** 2 - r ** 2)
+
+
+def make_crystal_dome():
+    if not _g.get("CRYSTAL_DOME"):
+        return None
+    R, z0, zE, zt, zc, Ro, ri, zti, zci, Ri = dome_profile()
+    mo = (R / 2, zc + math.sqrt(Ro ** 2 - (R / 2) ** 2))
+    mi = (ri / 2, zci + math.sqrt(Ri ** 2 - (ri / 2) ** 2))
+    prof = (cq.Workplane("XZ").moveTo(0, zt).threePointArc(mo, (R, zE)).lineTo(R, z0).lineTo(ri, z0)
+            .threePointArc(mi, (0, zti)).close())
+    return prof.revolve(360, (0, 0, 0), (0, 1, 0))
+
+
 def make_crystal_gasket():
     return cyl(CRYSTAL_BORE_D / 2, CRYSTAL_Z, CRYSTAL_Z + CRYSTAL_T - 0.1).cut(cyl(CRYSTAL_D / 2, CRYSTAL_Z - 0.1, CRYSTAL_Z + 2))
 
@@ -681,6 +711,25 @@ def make_dial_handpaint():
     return d
 
 
+def make_practice_dials():
+    """Thicker copies of the plain and hand-paint dials (PRACTICE_DIAL_T) for printing and painting practice.
+    They do NOT fit the watch: the extra thickness would hit the hour hand and the case shoulder.
+    No feet, so they print flat."""
+    t = _g.get("PRACTICE_DIAL_T")
+    if not t:
+        return {}
+    global DIAL_T, DIAL_FEET
+    keep = DIAL_T, DIAL_FEET
+    DIAL_T, DIAL_FEET = t, ()
+    try:
+        out = {f"dial_practice_{t:.1f}mm": make_dial()}
+        if _g.get("DIAL_HANDPAINT"):
+            out[f"dial_handpaint_practice_{t:.1f}mm"] = make_dial_handpaint()
+    finally:
+        DIAL_T, DIAL_FEET = keep
+    return out
+
+
 HAND_POSE = {"hour": -52.0, "minute": 58.0, "seconds": 140.0}   # about 10:10 on the dial
 
 
@@ -712,13 +761,17 @@ def make_hands():
 
 
 def make_alt_hands():
-    """Leaf hands (as on CUSHION 35) for the alternate finish in the web viewer: same seats and bosses,
-    shown in place of the spade and lance when that finish is selected."""
+    """Hands for the alternate finish in the web viewer, shown in place of the spade and lance when that
+    finish is selected: straight batons (ALT_BATON_W) or CUSHION 35's leaf hands (ALT_LEAF_W)."""
     import cushion_art
-    wh, wm = _g["ALT_LEAF_W"]
+    baton = _g.get("ALT_BATON_W")
     out = {}
     for name, z, hole, boss in (("hour", HOUR_Z, HAND_HOLE_H, 1.90), ("minute", MIN_Z, HAND_HOLE_M, 1.40)):
-        g, _ = cushion_art.hand_geom_leaf(name, wh, wm)
+        if baton:
+            g, _ = cushion_art.hand_geom_baton(name, baton)
+            boss = hole + 0.9
+        else:
+            g, _ = cushion_art.hand_geom_leaf(name, *_g["ALT_LEAF_W"])
         plate = cq.Workplane("XY").polyline(list(g.simplify(0.003).exterior.coords)[:-1]).close().extrude(HAND_T)
         hand = plate.union(cyl(boss / 2, HAND_T, HAND_T + 0.10)).cut(cyl(hole / 2, -2, 3))
         out[f"hand_{name}_alt"] = drot(hand.rotate((0, 0, 0), (0, 0, 1), HAND_POSE[name]).translate((0, 0, z)))
@@ -734,8 +787,10 @@ def export(obj, name, stl=True):
 def all_parts():
     case = make_case(); cb = make_caseback(); ring = make_casing_ring(); clamps = make_clamps()
     gasket = make_gasket(); crystal = make_crystal(); cgasket = make_crystal_gasket(); crown = make_crown()
+    dome = make_crystal_dome()
     mov, posts = make_movement(); dial = make_dial(); art = make_dial_print(); hands = make_hands()
     return dict(case=case, caseback=cb, casing_ring=ring, clamps=clamps, caseback_gasket=gasket, crystal=crystal,
+                crystal_dome=dome,
                 crystal_gasket=cgasket, crown=crown, movement=mov, posts_stem=posts, dial=dial,
                 dial_print_primary=art[0], dial_print_secondary=art[1],
                 **{f"hand_{k}": v for k, v in hands.items()})
@@ -749,12 +804,16 @@ if __name__ == "__main__":
             export(P[name], name)
     for name in ("caseback_gasket", "crystal", "crystal_gasket"):
         export(P[name], name + ("_ref" if name == "crystal" else ""), stl=False)
+    if "crystal_dome" in P:
+        export(P["crystal_dome"], "crystal_dome_acrylic_ref", stl=False)
     export(P["movement"].union(P["posts_stem"]), MOVEMENT_DUMMY_NAME)
     if _g.get("DIAL_HANDPAINT"):
         export(make_dial_handpaint(), "dial_handpaint")
-    ALT = make_alt_hands() if _g.get("ALT_LEAF_W") else {}
+    for k, v in make_practice_dials().items():
+        export(v, k)
+    ALT = make_alt_hands() if (_g.get("ALT_LEAF_W") or _g.get("ALT_BATON_W")) else {}
     for k, v in ALT.items():
-        export(v, k.replace("_alt", "_leaf"))
+        export(v, k.replace("_alt", "_baton" if _g.get("ALT_BATON_W") else "_leaf"))
 
     C = cq.Color
     steel = C(0.80, 0.81, 0.82)
@@ -782,10 +841,11 @@ if __name__ == "__main__":
                 dial_print_secondary=(red, 0.0, 0.6),
                 hand_hour=(blued, 1.0, 0.22), hand_minute=(blued, 1.0, 0.22), hand_seconds=(sec_rgba, 0.6, 0.3),
                 hand_hour_fill=(red, 0.3, 0.45), hand_minute_fill=(red, 0.3, 0.45), hand_seconds_fill=(red, 0.3, 0.45),
-                crystal=((0.88, 0.94, 1.0, 0.18), 0.0, 0.05),
+                crystal=((0.88, 0.94, 1.0, 0.18), 0.0, 0.05), crystal_dome=((0.90, 0.95, 1.0, 0.18), 0.0, 0.03),
                 hand_hour_alt=((0.03, 0.05, 0.22, 1), 1.0, 0.22), hand_minute_alt=((0.03, 0.05, 0.22, 1), 1.0, 0.22))
     P = {**P, **ALT}
-    order = [k for k in P if k != "crystal"] + ["crystal"]
+    glass = [k for k in ("crystal", "crystal_dome") if k in P]
+    order = [k for k in P if k not in glass] + glass
     export_glb([(k, P[k], *mats[k]) for k in order], os.path.join(OUT, f"assembly_{FILE_TAG}.glb"),
                exact={"case": (0.008, 0.10), "crown": (0.008, 0.10), "caseback": (0.02, 0.2)})
     print("done")

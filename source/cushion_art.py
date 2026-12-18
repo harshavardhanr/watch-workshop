@@ -207,6 +207,17 @@ def hand_geom_leaf(name, w_hour, w_min):
     return unary_union([leaf(0.50, MIN_LEN, w_min), Point(0, 0).buffer(0.70, 96), seg((0, 0), (0, 1.2), 0.32)]), HAND_HOLE_M
 
 
+def hand_geom_baton(name, w):
+    """Straight baton hand (stock 'Baton Straight' pairs): a ring boss round the hole, a straight bar of
+    width w and a short pointed tip, at this watch's hand lengths."""
+    L = HOUR_LEN if name == "hour" else MIN_LEN
+    hole = HAND_HOLE_H if name == "hour" else HAND_HOLE_M
+    boss = Point(0, 0).buffer(hole / 2 + 0.45, 128)
+    tip = 1.0 * w
+    bar = Polygon([(-w / 2, 0), (w / 2, 0), (w / 2, L - tip), (0, L), (-w / 2, L - tip)])
+    return unary_union([boss, bar]), hole
+
+
 def hand_fill(name):
     """Gold 'lume' fill inside the dark hand outline (1919 style only)."""
     if HAND_STYLE != "heart" or name == "seconds":

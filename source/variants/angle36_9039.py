@@ -145,9 +145,9 @@ FINISHES     = {"Steel": {"case": _ST, "caseback": _ST, "crown": _ST, "dial": _I
                           "dial_print_primary": _INK, "dial_print_secondary": _INK,
                           "hand_hour": _BLUE, "hand_minute": _BLUE, "hand_hour_fill": _BLUE, "hand_minute_fill": _BLUE,
                           "hand_seconds": (0.42, 0.02, 0.02), "hand_seconds_fill": (0.42, 0.02, 0.02)}}
-# The Steel finish swaps in CUSHION 35's blued leaf hands (built as hand_hour_alt / hand_minute_alt,
-# exported as hand_*_leaf), leaf widths scaled to this watch's hand lengths.
-ALT_LEAF_W   = (1.60, 1.04)
+# The Steel finish swaps in blued straight baton hands (stock "Baton Straight" pairs, slim 0.50 width),
+# at this watch's hand lengths and holes; built as hand_hour_alt / hand_minute_alt, exported as hand_*_baton.
+ALT_BATON_W  = 0.50
 FINISH_VIS   = {"Gold": {"hand_hour_alt": False, "hand_minute_alt": False},
                 "Steel": {"hand_hour": False, "hand_minute": False, "hand_hour_fill": False, "hand_minute_fill": False}}
 

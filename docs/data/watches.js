@@ -98,6 +98,7 @@ window.WORKSHOP = {
      }
     }
    ],
+   "finish_label": "Finish",
    "seconds": {
     "pivot": [
      -0.0,
@@ -513,7 +514,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angle36-9039/angle36-9039_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "13.1 MB"
+       "size": "13.0 MB"
       }
      ]
     }
@@ -613,6 +614,7 @@ window.WORKSHOP = {
      }
     }
    ],
+   "finish_label": "Finish",
    "seconds": null,
    "movement": {
     "name": "Ronda 1062",
@@ -1010,6 +1012,7 @@ window.WORKSHOP = {
    "model_js": "watches/cushion35-7001/model.js",
    "view_scale": 1.0,
    "finishes": null,
+   "finish_label": "Finish",
    "seconds": {
     "pivot": [
      0.0,
@@ -1412,6 +1415,7 @@ window.WORKSHOP = {
    "model_js": "watches/forme36-7001/model.js",
    "view_scale": 1.0,
    "finishes": null,
+   "finish_label": "Finish",
    "seconds": {
     "pivot": [
      0.0,
@@ -1799,6 +1803,7 @@ window.WORKSHOP = {
    "model_js": "watches/field38-9039/model.js",
    "view_scale": 1.053,
    "finishes": null,
+   "finish_label": "Finish",
    "seconds": {
     "pivot": [
      0.0,
