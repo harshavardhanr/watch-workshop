@@ -527,7 +527,7 @@ window.WORKSHOP = {
    "rev": "Rev A",
    "date": "2026-12-18",
    "status": "Prototype",
-   "tagline": "ANGLE 36 with a domed acrylic: the case drops to a ledge round the crystal, so its sides are 0.8 mm lower.",
+   "tagline": "ANGLE 36 with a domed acrylic: a long bezel slope above and a chamfered underside below, so the side reads as a slim band.",
    "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",
    "changes": "ANGLE 40 brought down to a 36 mm cushion around the Miyota 9039: central seconds instead of the small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.0 caseback screws.",
    "base": "watches/angle36dome-9039/",
