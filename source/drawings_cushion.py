@@ -15,6 +15,7 @@ WALL_CROWN = cushion_r(CROWN_ANG) - BORE_D / 2
 HAS_CLAMPS = bool(CLAMP_ANGS)
 THREAD = B.CB_STYLE == "thread"
 EARS = B.CB_STYLE == "ears"
+PLUG = B.CB_STYLE == "plug"
 SPACER = B.HOLDING == "spacer"
 SECS = B.SECONDS
 print("building shapes…")
@@ -23,7 +24,7 @@ case, cb, ring, clamps = P["case"], P["caseback"], P["casing_ring"], P["clamps"]
 gasket, crystal, cgasket, crown = P["caseback_gasket"], P["crystal"], P["crystal_gasket"], P["crown"]
 mov, dial = P["movement"], P["dial"]
 TOP = BEZEL_TOP_Z
-THICK = TOP - CB_BOT_Z
+THICK = max(TOP, CRYSTAL_Z + CRYSTAL_T) - CB_BOT_Z      # a domed crystal can stand above the bezel
 f = lambda v: f"{v:+.2f}".replace("-", "−")
 pdf = PdfPages(pdf_path)
 
@@ -124,6 +125,9 @@ if THREAD:
     circ(a, CUSHION_A - 0.4, lw=0.25, color="#888")
 elif EARS:
     draw_geom(a, _aff.scale(B.ear_shape(), -1, 1, origin=(0, 0)), lw=0.45)
+elif PLUG:
+    _foot = B.cushion_poly().buffer(-B.UNDERCUT, 128)
+    draw_geom(a, _aff.scale(_foot, -1, 1, origin=(0, 0)), lw=0.45)
 else:
     draw_geom(a, _aff.scale(B.caseback_poly(), -1, 1, origin=(0, 0)), lw=0.45)
 for (x, y) in B.screw_pts():
@@ -144,6 +148,14 @@ elif THREAD:
          f"screw-down caseback, thread M{B.THREAD_D:.1f} × {B._g.get('THREAD_PITCH', 0.5):.1f} (modelled),\n"
          f"{B._g.get('CB_NOTCHES', 6)} spanner notches; flange Ø{2*CUSHION_A:.1f} on a flat gasket")
     note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), f"no caseback screws: the case wall is only\n{CUSHION_A-BORE_D/2:.2f} at the movement, {CUSHION_A-B.thread_radii()[1]:.2f} at the thread")
+elif PLUG:
+    _m = min(_foot.exterior.distance(_P(x, y)) - SCREW_HEAD_D / 2 for x, y in B.screw_pts())
+    note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (CUSHION_A + 1.5, CUSHION_A + 3.5),
+         f"{len(SCREW_ANGS)} × {_MS} at R{SCREW_R:.2f} through the flange into the case corners\n"
+         f"heads ≥{_m:.2f} inside the flange edge, tap to bore {SCREW_R-SCREW_TAP_D/2-BORE_D/2:.2f}")
+    note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5),
+         f"plug-in caseback: its flange is the bottom of the {'chamfered' if B.UNDERCUT_SHAPE == 'chamfer' else 'curved'}\nunderside (side pulled in {B.UNDERCUT:.1f} over the lowest {B.UNDERCUT_H:.2f});\n"
+         f"collar into the Ø{BORE_D:.2f} bore with a {B.ORING_CS:.1f} O-ring")
 else:
     _m = min(B.caseback_poly().exterior.distance(_P(x, y)) - SCREW_HEAD_D / 2 for x, y in B.screw_pts())
     note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (CUSHION_A + 1.5, CUSHION_A + 3.5),
@@ -187,18 +199,23 @@ else:
     note(a, (BAR_Y, BAR_Z), (BAR_Y + 0.6, TOP), f"bar Ø{BAR_HOLE_D:.2f} at Y {BAR_Y:.2f}, Z {f(BAR_Z)}\nstrap gap past the cushion bulge {BAR_Y-CUSHION_A-B._g.get('SPRING_BAR_D', 1.5)/2:.2f} (Ø{B._g.get('SPRING_BAR_D', 1.5):.2f} bars)")
 label(ax, 20, 144, f"SECTION B–B through a lug (X = {xs:.2f})")
 
-levels = [(TOP, "bezel top"), (CRYSTAL_Z + CRYSTAL_T, "crystal top"), (MID_TOP_Z, "cushion top"),
-          (CRYSTAL_Z, "crystal underside"), (POST_TOP_Z, "hand posts top"), (SHOULDER_Z, "case shoulder"),
+DOME = B._g.get("CRYSTAL_STYLE") == "dome"
+levels = [*([(CRYSTAL_Z + CRYSTAL_T, "dome top (acrylic)"), (B.BEZEL_TOP_Z, "bezel top")] if DOME else
+            [(TOP, "bezel top"), (CRYSTAL_Z + CRYSTAL_T, "crystal top")]), (MID_TOP_Z, "cushion top"),
+          (CRYSTAL_Z, "crystal ledge (acrylic seat)" if DOME else "crystal underside"), (POST_TOP_Z, "hand posts top"), (SHOULDER_Z, "case shoulder"),
           (DIAL_T, "dial face"), (0, "Z0 movement dial face"), (STEM_Z, "stem axis"), (-MOV_H, "movement back"),
           *([(B.CLAMP_LEDGE_Z - CLAMP_T - 0.12, "clamp screw heads")] if HAS_CLAMPS else []),
           *([(B.THREAD_TOP_Z, "top of caseback thread"), (CB_IN_Z, "caseback floor = spacer bottom"),
              (CASE_BOT_Z, "case bottom (gasket)"), (CB_BOT_Z, "caseback bottom")] if THREAD else
             [(CB_IN_Z, "caseback floor = spacer bottom"), (CASE_BOT_Z, "case bottom (gasket)"),
              (CB_BOT_Z, "caseback bottom")] if EARS else
+            [(B.RING_BOT_Z, "collar top = ring bottom"), (CB_IN_Z, "caseback floor (rotor gap)"),
+             (B.PLUG_SPLIT_Z, "case bottom = flange top"), (CB_BOT_Z, "caseback bottom")] if PLUG else
             [(SEAT_Z, "recess floor (gasket)"), (CB_IN_Z, "caseback inner = ring bottom"), (CB_BOT_Z, "caseback / case bottom")])]
 ax.text(298, 272, "\n".join(["STACK-UP (Z, mm)", ""] + [f"{t:<28}{f(z):>7}" for z, t in levels] +
                             ["", f"{'Total thickness':<28}{THICK:>7.2f}", "",
-                             (f"Crystal clears the posts by {CRYSTAL_Z-POST_TOP_Z:.2f}." if (SEC_OFF > 0 or not SECS) else f"Crystal clears the seconds hand by {CRYSTAL_Z-SEC_Z-HAND_T:.2f}."),
+                             (f"Dome clears the seconds-hand tip by {B.dome_underside_z(B.SEC_LEN)-SEC_Z-HAND_T:.2f}." if DOME and SECS and not SEC_OFF > 0 else
+                             f"Crystal clears the posts by {CRYSTAL_Z-POST_TOP_Z:.2f}." if (SEC_OFF > 0 or not SECS) else f"Crystal clears the seconds hand by {CRYSTAL_Z-SEC_Z-HAND_T:.2f}."),
                              f"A {(-MOV_H)-CB_IN_Z:.2f} spacer presses the movement up." if SPACER else
                              f"Caseback clears the movement back by {(-MOV_H)-CB_IN_Z:.2f}." if not HAS_CLAMPS else
                              f"Clamp heads clear the caseback by {(B.CLAMP_LEDGE_Z-CLAMP_T-0.12)-CB_IN_Z:.2f}." if B.CLAMP_LEDGE_Z <= -MOV_H else f"Rotor: nothing within {(-MOV_H)-CB_IN_Z:.2f} of the movement back.",
@@ -272,7 +289,8 @@ ax.text(20, 165, "\n".join([
     "FITS AND TOLERANCES (to confirm with the case maker)",
     (f"  Movement bore        Ø{BORE_D:.2f}  +0.02 / 0     movement Ø{MOV_D:.2f}; dial pocket Ø{B.DIAL_POCKET_D:.2f}" if SPACER else
      f"  Back bore            Ø{BORE_D:.2f}  +0.02 / 0     casing ring Ø{RING_OD:.2f}  0 / −0.02"),
-    f"  Crystal bore         Ø{CRYSTAL_BORE_D:.2f}  +0.01 / 0     stock sapphire Ø{CRYSTAL_D:.2f} × {CRYSTAL_T:.2f} + 0.20 gasket",
+    (f"  Crystal bore         Ø{CRYSTAL_BORE_D:.2f}  +0.01 / 0     domed acrylic Ø{B._g['CRYSTAL_DOME']['D']:.1f} snap-in, no gasket" if B._g.get("CRYSTAL_STYLE") == "dome" else
+     f"  Crystal bore         Ø{CRYSTAL_BORE_D:.2f}  +0.01 / 0     stock sapphire Ø{CRYSTAL_D:.2f} × {CRYSTAL_T:.2f} + 0.20 gasket"),
     f"  Conical rehaut       Ø{OPEN_D:.2f} → Ø{REHAUT_D:.2f}, Z {f(SHOULDER_Z)} → {f(CRYSTAL_Z)}",
     f"  Crown tube bore      Ø{TUBE_BORE_D:.2f}  +0.01 / 0     press fit, tube Ø{TUBE_BORE_D+0.02:.2f} (supplier part)",
     (f"  Wire lugs            Ø{WIRE_D:.2f} round, fixed bar; laser-welded wire or machined integral" if WIRE else
@@ -280,6 +298,9 @@ ax.text(20, 165, "\n".join([
     *([f"  Caseback thread      M{B.THREAD_D:.1f} × {B._g.get('THREAD_PITCH', 0.5):.1f}, modelled, 0.04 clearance per side, {B.THREAD_TOP_Z-CASE_BOT_Z:.2f} long; flat gasket {GASKET_T:.2f}"] if THREAD else
       [f"  Caseback screws      {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {B._g.get('SCREW_TAP_DEPTH', 1.3):.1f} deep, 4 places in the lug roots",
        f"  Ear pockets          {B.EAR_POCKET:.2f} deep in the lug undersides, outline +0.05; flat gasket {GASKET_T:.2f}"] if EARS else
+      [f"  Caseback collar      Ø{BORE_D-0.06:.2f} -0.02 in the Ø{BORE_D:.2f} bore; O-ring {B.ORING_CS:.2f} section, groove {B.ORING_GROOVE_D:.2f} deep",
+       f"  Screw holes          {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {B._g.get('SCREW_TAP_DEPTH', 1.0):.1f} deep from Z {f(B.PLUG_SPLIT_Z)}, {len(SCREW_ANGS)} places",
+       (f"  Underside            straight chamfer {B.UNDERCUT:.2f} in over the lowest {B.UNDERCUT_H:.2f}, sharp edges broken 0.05; flange and case cut as one" if B.UNDERCUT_SHAPE == "chamfer" else f"  Underside            side curves in {B.UNDERCUT:.2f} over the lowest {B.UNDERCUT_H:.2f} (quarter ellipse), flange and case cut as one")] if PLUG else
       [f"  Caseback recess      outline +0.05, floor Z {f(SEAT_Z)} ±0.01",
        f"  Screw holes          {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {min(1.6, B._g.get('SCREW_TAP_DEPTH', 2.1)):.1f} deep, {len(SCREW_ANGS)} places"]),
     "  Edges                break 0.05 unless a radius is modelled",

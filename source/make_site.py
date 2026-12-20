@@ -44,7 +44,8 @@ def info(V):
     hands = (f"{V.HAND_HOLE_H:.2f} / {V.HAND_HOLE_M:.2f} / {V.HAND_HOLE_S:.2f} mm" if getattr(V, "SECONDS", True)
              else f"{V.HAND_HOLE_H:.2f} / {V.HAND_HOLE_M:.2f} mm")
     if getattr(V, "STYLE", "round") == "cushion":
-        thick = V.BEZEL_TOP_Z - V.CB_BOT_Z
+        dome = getattr(V, "CRYSTAL_STYLE", "flat") == "dome"
+        thick = max(V.BEZEL_TOP_Z, V.CRYSTAL_Z + V.CRYSTAL_T) - V.CB_BOT_Z      # a dome can stand above the bezel
         corner = 2 * V.cushion_r(45)
         rnd = abs(V.CUSHION_N - 2.0) < 1e-6
         figures = [["Diameter" if rnd else "Cushion", mm(2 * V.CUSHION_A, 1), "mm"], ["Thickness", mm(thick, 1), "mm"],
@@ -61,12 +62,16 @@ def info(V):
                      (["Lugs", f"Fixed wire lugs Ø{V.WIRE_D:.1f} mm, {2*V.WIRE_X-V.WIRE_D:.0f} mm between the arms, fixed bar"]
                       if getattr(V, "LUG_STYLE", "solid") == "wire" else
                       ["Lug width", f"{V.LUG_W:.0f} mm, drilled Ø{V.BAR_HOLE_D:.2f}, {V.LUG_TIP_R-V.BAR_HOLE_D/2:.2f} steel round the hole"]),
-                     ["Total thickness", f"{thick:.2f} mm"],
-                     ["Crystal", f"Stock flat sapphire Ø{V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm, pressed on a gasket"],
+                     (["Total thickness", f"{thick:.2f} mm at the top of the dome; case {V.BEZEL_TOP_Z - V.CB_BOT_Z:.2f} mm to the bezel"]
+                      if dome else ["Total thickness", f"{thick:.2f} mm"]),
+                     (["Crystal", f"Domed acrylic Ø{V.CRYSTAL_DOME['D']:.1f}, snap-in, no gasket; {V.CRYSTAL_DOME['H']:.1f} mm high from its ledge"]
+                      if dome else ["Crystal", f"Stock flat sapphire Ø{V.CRYSTAL_D:.1f} × {V.CRYSTAL_T:.1f} mm, pressed on a gasket"]),
                      (["Caseback", f"Screw-down, thread M{V.THREAD_D:.1f} × 0.5, flange Ø{2*V.CUSHION_A:.0f} mm on a flat gasket, spanner notches"]
                       if getattr(V, "CB_STYLE", "screws") == "thread" else
                       ["Caseback", "Round plate on a flat gasket, with four ears under the lug roots: 4 × M1.0 screws into the lugs"]
                       if getattr(V, "CB_STYLE", "screws") == "ears" else
+                      ["Caseback", f"Plugs into the bore with a {V.ORING_CS:.1f} mm O-ring; its flange forms the bottom of the {'chamfered' if getattr(V, 'UNDERCUT_SHAPE', '') == 'chamfer' else 'curved'} underside ({V.UNDERCUT:.1f} mm in over the lowest {V.UNDERCUT_H:.2f} mm); {len(V.SCREW_ANGS)} × M1.0 screws in the corners"]
+                      if getattr(V, "CB_STYLE", "screws") == "plug" else
                       ["Caseback", f"Flush cushion plate, {len(V.SCREW_ANGS)} × {'M1.0' if V.SCREW_TAP_D < 0.85 else 'M1.2'} screws in the corners, flat gasket"
                       + (", notched round the crown scallop" if V.SCALLOP_R > 0 else "")]),
                      ["Crown", f"Ø{V.CROWN_D:.1f} × {V.CROWN_T:.1f} mm " + ("cone crown: a deep fluted cone from the neck to a short fluted rim, " if getattr(V, "CROWN_STYLE", "") == "cone" else ("slightly conical, Ø" + f"{V.CROWN_D_IN:.1f} to Ø{V.CROWN_D:.1f}, on a slim neck, ") if getattr(V, "CROWN_D_IN", None) else "coin-edge on a slim neck, " if getattr(V, "CROWN_NECK_D", None) else "fluted, ") + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
@@ -87,12 +92,15 @@ def info(V):
                      ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, " + ("in a pocket above the movement" if getattr(V, "HOLDING", "ring") == "spacer" else "centred by the ring") + "; dial feet to be added"],
                      ["Hand holes H / M / S" if getattr(V, "SECONDS", True) else "Hand holes H / M", hands]],
             "Stack-up (Z from dial-side face)": [
-                     ["Bezel top", zf(V.BEZEL_TOP_Z)], ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)],
-                     ["Cushion top", zf(V.MID_TOP_Z)], ["Crystal underside", zf(V.CRYSTAL_Z)],
+                     *([["Dome top (acrylic)", zf(V.CRYSTAL_Z + V.CRYSTAL_T)], ["Bezel top", zf(V.BEZEL_TOP_Z)]] if dome else
+                       [["Bezel top", zf(V.BEZEL_TOP_Z)], ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)]]),
+                     ["Cushion top", zf(V.MID_TOP_Z)], ["Crystal ledge (acrylic seat)" if dome else "Crystal underside", zf(V.CRYSTAL_Z)],
                      ["Hand posts top", zf(V.POST_TOP_Z)], ["Case shoulder", zf(V.SHOULDER_Z)],
                      ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)], ["Movement back", zf(-V.MOV_H)],
+                     *([["Caseback collar top (ring bottom)", zf(V.RING_BOT_Z)]] if getattr(V, "CB_STYLE", "") == "plug" else []),
                      ["Caseback inner face", zf(V.CB_IN_Z) + (f" (rotor gap {-V.MOV_H - V.CB_IN_Z:.2f})" if hasattr(V, "ROTOR_GAP") else "")],
-                     ["Case & caseback (flush)", zf(V.CB_BOT_Z)]],
+                     *([["Case bottom (flange top)", zf(V.PLUG_SPLIT_Z)]] if getattr(V, "CB_STYLE", "") == "plug" else []),
+                     ["Case & caseback (flush)" if getattr(V, "CB_STYLE", "") != "plug" else "Caseback bottom", zf(V.CB_BOT_Z)]],
         }
         compare = {"Movement": V.MOVEMENT, "Date": "None", "Case size": f"{2*V.CUSHION_A:.1f} mm cushion",
                    "Thickness": f"{thick:.1f} mm", "Lug to lug": f"{V.L2L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",

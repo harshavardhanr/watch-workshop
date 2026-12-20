@@ -32,6 +32,13 @@ MOV_REST = _g.get("MOV_REST", 0.0)                 # depth of the case-fitting s
 MOV_FLAT_AXIS = _g.get("MOV_FLAT_AXIS", "y")       # "x": flats at 3H / 9H (the stem leaves through a flat)
 CB_STYLE = _g.get("CB_STYLE", "screws")            # "thread": screw-down caseback with a threaded collar
 HOLDING = _g.get("HOLDING", "ring")                # "spacer": movement in the case bore, pressed up by a spacer
+UNDERCUT = _g.get("UNDERCUT", 0.0)                 # the case side curves in by this much at the very bottom...
+UNDERCUT_H = _g.get("UNDERCUT_H", 2.6)             # ...over this height
+UNDERCUT_SHAPE = _g.get("UNDERCUT_SHAPE", "curve") # "curve": quarter ellipse tangent to the side; "chamfer": straight bevel
+PLUG_SPLIT_Z = _g.get("PLUG_SPLIT_Z", -4.40)       # CB_STYLE "plug": case bottom face = top of the caseback flange
+PLUG_IN_R = _g.get("PLUG_IN_R", 13.60)             # inner radius of the caseback's collar (clear of the rotor)
+RING_BOT_Z = _g.get("RING_BOT_Z", CB_IN_Z)         # bottom of the casing ring (it sits on the collar for "plug")
+ORING_CS, ORING_GROOVE_D = _g.get("ORING_CS", 0.50), _g.get("ORING_GROOVE_D", 0.40)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", VARIANT_ID)
 os.makedirs(OUT, exist_ok=True)
@@ -67,6 +74,49 @@ def resample(poly, n=240):
     ring = poly.exterior
     L = ring.length
     return [ring.interpolate(L * i / n).coords[0] for i in range(n)]
+
+
+def resample_aligned(poly, n=240):
+    """Like resample, but every outline starts on the +X axis and runs anticlockwise, so lofted sections line up."""
+    from shapely.geometry import LinearRing, LineString
+    ring = LinearRing(poly.exterior.coords)
+    if not ring.is_ccw:
+        ring = LinearRing(list(ring.coords)[::-1])
+    L = ring.length
+    s0 = ring.project(Point(ring.bounds[2] + 1.0, 0.0))
+    return [ring.interpolate((s0 + L * i / n) % L).coords[0] for i in range(n)]
+
+
+def undercut_offset(z):
+    """How far the outline is pulled in at height z: 0 above the undercut, UNDERCUT at the case bottom."""
+    if not UNDERCUT:
+        return 0.0
+    s_ = (CB_BOT_Z + UNDERCUT_H - z) / UNDERCUT_H
+    if s_ <= 0:
+        return 0.0
+    s_ = min(s_, 1.0)
+    if UNDERCUT_SHAPE == "chamfer":
+        return UNDERCUT * s_
+    return UNDERCUT * (1 - math.sqrt(max(0.0, 1 - s_ * s_)))
+
+
+def undercut_body(z1, n=240):
+    """Case body with the lower side curved in: lofted cushion sections below CB_BOT_Z + UNDERCUT_H, straight above."""
+    zt = CB_BOT_Z + UNDERCUT_H
+    fr = ([1.0, 0.0] if UNDERCUT_SHAPE == "chamfer" else
+          [1.0, 0.995, 0.98, 0.955, 0.92, 0.87, 0.80, 0.71, 0.60, 0.47, 0.33, 0.18, 0.0])
+    wires = []
+    for f_ in fr:
+        z = zt - f_ * UNDERCUT_H
+        d = undercut_offset(z) if f_ < 1.0 else UNDERCUT
+        poly = cushion_poly().buffer(-d, 128) if d > 1e-6 else cushion_poly()
+        pts = [cq.Vector(x, y, z) for x, y in resample_aligned(poly, n)]
+        wires.append(cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)]))
+    low = cq.Solid.makeLoft(wires, UNDERCUT_SHAPE == "chamfer")
+    pts = [cq.Vector(x, y, zt) for x, y in resample_aligned(cushion_poly(), n)]
+    face = cq.Face.makeFromWires(cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)]))
+    up = cq.Solid.extrudeLinear(face, cq.Vector(0, 0, z1 - zt))
+    return cq.Workplane("XY").newObject([low]).union(cq.Workplane("XY").newObject([up])).clean()
 
 
 def spline_solid(poly, z0, z1, n=240):
@@ -113,11 +163,16 @@ def x_cyl(d, x0, x1, y=0.0, z=0.0):
     return cq.Workplane("YZ").workplane(offset=x0).center(y, z).circle(d / 2).extrude(x1 - x0)
 
 
-def try_fillet(obj, sel, radii):
+FILLET_USED = {}
+
+
+def try_fillet(obj, sel, radii, tag=None):
     for r in radii:
         try:
             f = sel(obj).fillet(r)
             if f.val().isValid():
+                if tag:
+                    FILLET_USED[tag] = r
                 return f
         except Exception:
             pass
@@ -226,11 +281,21 @@ def wire_lugs():
 
 
 def make_case():
-    body = spline_solid(cushion_poly(), CASE_BOT_Z, MID_TOP_Z)
+    body = undercut_body(MID_TOP_Z) if UNDERCUT else spline_solid(cushion_poly(), CASE_BOT_Z, MID_TOP_Z)
     to_edge = BEZEL_STYLE == "slope" and _g.get("BEZEL_TO_EDGE")
     if not to_edge:
         body = try_fillet(body, lambda o: o.faces(">Z").edges(), (TOP_EDGE_R, 0.8, 0.6))
-    body = try_fillet(body, lambda o: o.faces("<Z").edges(), (_g.get("CASE_BOT_EDGE_R", CB_EDGE_R), 0.4))
+    if not UNDERCUT:
+        body = try_fillet(body, lambda o: o.faces("<Z").edges(), (_g.get("CASE_BOT_EDGE_R", CB_EDGE_R), 0.4))
+    elif UNDERCUT_SHAPE == "chamfer":
+        # side-to-chamfer edge blended with the same radius as the side-to-slope edge at the top
+        zt = CB_BOT_Z + UNDERCUT_H
+
+        def lower_seam(o):
+            keep = [e for e in o.edges().vals() if e.geomType() != "LINE" and abs(e.Center().z - zt) < 0.05
+                    and math.hypot(e.Center().x, e.Center().y) < 1.0 and e.Length() > 50]
+            return o.newObject(keep)
+        body = try_fillet(body, lower_seam, _g.get("BEZEL_EDGE_BLEND", (0.9, 0.7, 0.5, 0.35)), tag="bottom_seam")
     if to_edge:
         # the slope starts at the case edge itself: one surface from the side up to the crystal lip,
         # the side-to-slope edge rounded so the side flows straight into the slope
@@ -246,7 +311,7 @@ def make_case():
             keep = [e for e in o.edges().vals() if e.geomType() != "LINE" and abs(e.Center().z - MID_TOP_Z) < 0.05
                     and math.hypot(e.Center().x, e.Center().y) < 1.0 and e.Length() > 50]
             return o.newObject(keep)
-        case = try_fillet(case, seam, _g.get("BEZEL_EDGE_BLEND", (0.9, 0.7, 0.5, 0.35)))
+        case = try_fillet(case, seam, _g.get("BEZEL_EDGE_BLEND", (0.9, 0.7, 0.5, 0.35)), tag="top_seam")
         bezel = None
     elif BEZEL_STYLE == "slope":
         # 1919-style sloped bezel: one polished band lofted from the cushion edge up to a round lip at the crystal
@@ -304,6 +369,8 @@ def make_case():
         case = case.cut(shapely_extrude(ear_pads().buffer(0.05), CASE_BOT_Z - 1, 1 + EAR_POCKET))
         for x, y in screw_pts():
             case = case.cut(cyl(SCREW_TAP_D / 2, CASE_BOT_Z, CASE_BOT_Z + EAR_POCKET + SCREW_TAP_DEPTH, x, y))
+    elif CB_STYLE == "plug":       # the caseback's flange takes the bottom of the curve: remove it from the case
+        case = case.cut(plug_flange_zone())
     else:
         case = case.cut(spline_solid(caseback_poly(extra=0.05), CASE_BOT_Z - 0.5, SEAT_Z))
 
@@ -314,7 +381,8 @@ def make_case():
             case = case.cut(x_cyl(BAR_HOLE_D, -(LUG_W / 2 + LUG_T + 1), LUG_W / 2 + LUG_T + 1, sy * BAR_Y, BAR_Z))
     for a in SCREW_ANGS:
         x, y = SCREW_R * math.cos(math.radians(a)), SCREW_R * math.sin(math.radians(a))
-        case = case.cut(cyl(SCREW_TAP_D / 2, SEAT_Z - 0.1, SEAT_Z + _g.get("SCREW_TAP_DEPTH", 2.1), x, y))
+        z_tap = PLUG_SPLIT_Z if CB_STYLE == "plug" else SEAT_Z
+        case = case.cut(cyl(SCREW_TAP_D / 2, z_tap - 0.1, z_tap + _g.get("SCREW_TAP_DEPTH", 2.1), x, y))
     sols = case.solids().vals()
     if len(sols) > 1:      # drop slivers left by boolean joins (e.g. where a wire lug meets its bar)
         big = max(sols, key=lambda v: v.Volume())
@@ -388,7 +456,43 @@ def make_caseback_ears():
     return cb
 
 
+def plug_flange_zone():
+    """Everything below the split inside the undercut outline (lug parts outside it stay with the case)."""
+    return undercut_body(CB_BOT_Z + UNDERCUT_H + 0.5).intersect(cq.Workplane("XY").box(80, 80, 20).translate((0, 0, PLUG_SPLIT_Z - 10)))
+
+
+def oring_groove_z():
+    return (PLUG_SPLIT_Z + RING_BOT_Z) / 2
+
+
+def make_caseback_plug():
+    """Caseback that plugs into the bore: a flange that finishes the curved underside, a floor under the rotor,
+    and a collar up the bore carrying an O-ring (radial seal) with the casing ring sitting on its top.
+    Four M1.0 screws through the flange into the case corners."""
+    flange = undercut_body(CB_BOT_Z + UNDERCUT_H + 0.5).intersect(
+        cq.Workplane("XY").box(80, 80, 20).translate((0, 0, PLUG_SPLIT_Z - 10)))
+    land = _g.get("PLUG_EDGE_LAND", 0.0)
+    if land:     # vertical land at the flange edge instead of a knife edge: a small shadow line at the joint
+        zl = PLUG_SPLIT_Z - land
+        keep = spline_solid(cushion_poly().buffer(-undercut_offset(zl), 128), zl - 0.01, PLUG_SPLIT_Z + 0.1)
+        band = cq.Workplane("XY").box(80, 80, land + 0.01).translate((0, 0, zl + land / 2 + 0.005))
+        flange = flange.cut(band.cut(keep))
+    cb = flange.union(cyl(PLUG_IN_R + 0.01, PLUG_SPLIT_Z - 0.01, CB_IN_Z))
+    r_out = BORE_D / 2 - 0.03
+    cb = cb.union(cyl(r_out, PLUG_SPLIT_Z - 0.01, RING_BOT_Z).cut(cyl(PLUG_IN_R, PLUG_SPLIT_Z - 1, RING_BOT_Z + 1)))
+    zg, w = oring_groove_z(), ORING_CS + 0.08
+    cb = cb.cut(cyl(r_out + 0.1, zg - w / 2, zg + w / 2).cut(cyl(r_out - ORING_GROOVE_D, zg - 1, zg + 1)))
+    for x, y in screw_pts():
+        cb = cb.cut(cyl(SCREW_CLR_D / 2, CB_BOT_Z - 0.1, PLUG_SPLIT_Z + 0.1, x, y))
+        cb = cb.cut(cyl(SCREW_HEAD_D / 2, CB_BOT_Z - 0.1, CB_BOT_Z + SCREW_CB_DEPTH, x, y))
+    for r in (9.0, 8.4):
+        cb = cb.cut(cyl(r + 0.06, CB_BOT_Z - 0.1, CB_BOT_Z + 0.06).cut(cyl(r - 0.06, CB_BOT_Z - 0.2, CB_BOT_Z + 0.2)))
+    return cb
+
+
 def make_caseback():
+    if CB_STYLE == "plug":
+        return make_caseback_plug()
     if CB_STYLE == "ears":
         return make_caseback_ears()
     if CB_STYLE == "thread":
@@ -405,6 +509,9 @@ def make_caseback():
 
 
 def make_gasket():
+    if CB_STYLE == "plug":       # O-ring in the collar groove, sealing against the bore
+        zg, r_out = oring_groove_z(), BORE_D / 2 - 0.01
+        return cyl(r_out, zg - ORING_CS / 2, zg + ORING_CS / 2).cut(cyl(r_out - ORING_CS, zg - 1, zg + 1))
     if CB_STYLE == "ears":       # flat ring gasket between the plate and the case bottom
         return cyl(CUSHION_A - 0.4, CASE_BOT_Z - GASKET_T, CASE_BOT_Z).cut(cyl(BORE_D / 2 + 0.05, CASE_BOT_Z - 1, CASE_BOT_Z + 1))
     if CB_STYLE == "thread":     # flat gasket between the caseback flange and the case bottom
@@ -417,6 +524,8 @@ def make_gasket():
 
 
 def make_crystal():
+    if _g.get("CRYSTAL_STYLE") == "dome":          # the domed acrylic is the watch's own crystal
+        return _dome_solid()
     c = cyl(CRYSTAL_D / 2, CRYSTAL_Z, CRYSTAL_Z + CRYSTAL_T)
     return try_fillet(c, lambda o: o.faces(">Z").edges(), (0.15,))
 
@@ -441,8 +550,13 @@ def dome_underside_z(r):
 
 
 def make_crystal_dome():
-    if not _g.get("CRYSTAL_DOME"):
+    """The domed acrylic as an alternative to a flat crystal (shown by a viewer tab)."""
+    if not _g.get("CRYSTAL_DOME") or _g.get("CRYSTAL_STYLE") == "dome":
         return None
+    return _dome_solid()
+
+
+def _dome_solid():
     R, z0, zE, zt, zc, Ro, ri, zti, zci, Ri = dome_profile()
     mo = (R / 2, zc + math.sqrt(Ro ** 2 - (R / 2) ** 2))
     mi = (ri / 2, zci + math.sqrt(Ri ** 2 - (ri / 2) ** 2))
@@ -452,6 +566,8 @@ def make_crystal_dome():
 
 
 def make_crystal_gasket():
+    if _g.get("CRYSTAL_STYLE") == "dome":          # snap-in acrylic: no gasket
+        return None
     return cyl(CRYSTAL_BORE_D / 2, CRYSTAL_Z, CRYSTAL_Z + CRYSTAL_T - 0.1).cut(cyl(CRYSTAL_D / 2, CRYSTAL_Z - 0.1, CRYSTAL_Z + 2))
 
 
@@ -550,7 +666,7 @@ def make_casing_ring():
     if CLAMP_GROOVE_H:   # internal groove for the movement's own casing clamps
         g0 = CLAMP_LEDGE_Z - CLAMP_GROOVE_H
         prof = [(RING_ID / 2, 0.0), (RING_DIAL_R, 0.0), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
-                (RING_OD / 2, CB_IN_Z), (RING_ID / 2, CB_IN_Z), (RING_ID / 2, g0), (RING_STEP_R, g0),
+                (RING_OD / 2, RING_BOT_Z), (RING_ID / 2, RING_BOT_Z), (RING_ID / 2, g0), (RING_STEP_R, g0),
                 (RING_STEP_R, CLAMP_LEDGE_Z), (RING_ID / 2, CLAMP_LEDGE_Z)]
     else:
         prof = [(RING_ID / 2, 0.0), (RING_DIAL_R, 0.0), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
@@ -803,7 +919,8 @@ if __name__ == "__main__":
         if name in P:
             export(P[name], name)
     for name in ("caseback_gasket", "crystal", "crystal_gasket"):
-        export(P[name], name + ("_ref" if name == "crystal" else ""), stl=False)
+        if P.get(name) is not None:
+            export(P[name], name + ("_ref" if name == "crystal" else ""), stl=False)
     if "crystal_dome" in P:
         export(P["crystal_dome"], "crystal_dome_acrylic_ref", stl=False)
     export(P["movement"].union(P["posts_stem"]), MOVEMENT_DUMMY_NAME)

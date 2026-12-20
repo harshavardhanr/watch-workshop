@@ -1,0 +1,163 @@
+ANGLE 36 DOME / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
+Rev A · 2026-12-18 · Prototype
+
+ANGLE 36 with a domed acrylic crystal in place of the flat sapphire. Because the acrylic only needs a
+ledge to sit on and a short wall to grip its edge, the case stops 0.75 mm lower; the dome rises above it.
+To make the side read thinner, the upright side stops low (Z +0.80) under a long polished slope, and the
+bottom of the side is cut back by a 2.3 mm chamfer, finished by a smaller plug-in caseback. Movement, dial, hands, lugs
+and crown are as ANGLE 36; the ring is 0.7 shorter and the caseback is new.
+ANGLE 40 brought down to a 36 mm cushion. "ANGLE" on the dial is a placeholder wordmark; no historical
+maker's name or marks are used.
+
+
+1. THE IDEA
+
+Keep ANGLE 40's look (cushion case, stepped cushion bezel, crown at the top-right corner with 12 pointing
+at it, big two-tone numerals, spade and lance hands) at a size that suits more wrists. The Miyota 9039
+(26 mm, 3.9 mm, automatic, hand-windable, hacking, true no-date) is turned 45 degrees so its stem points
+to the corner, and the dial is turned so 12 sits over the crown. The 9039 has central seconds, so the
+small seconds goes: the 6 returns to the dial and the seconds hand is a fine needle with a round
+counterweight.
+
+
+2. CASE
+
+  Cushion                36.0 mm across the flats (superellipse, n = 3.4: squarer, after the 1921 case), 41.5 across the corners
+  Lug to lug             43.7 mm
+  Lugs                   solid, 18 mm strap, straight flank into a R1.70 tip concentric with the
+                         Ø1.00 spring-bar hole (1.2 steel all round), edges R0.45; 1.5 mm spring bars,
+                         1.41 strap gap past the cushion bulge; turned down 13° at the case edge. Raised
+                         0.5 against ANGLE 36 so the lug top meets the side at the top edge; the tips
+                         end 0.34 above the caseback plane
+  Thickness              9.12 mm at the top of the dome; the case itself is 8.17 mm to the bezel top
+                         (ANGLE 36: 8.92 to the bezel, its flat crystal sitting inside it)
+  Bezel                  one broad polished slope that starts at the case edge itself and rises 1.2 to a
+                         0.7 round lip at the crystal (1.9 on ANGLE 36); the side flows into it over a R0.9 round, no step.
+                         Narrow at the flats, wide at the corners, as on the 1919/1921 cases
+  Crystal                domed acrylic, snap-in, no gasket: buy Ø30.5 (0.1 over the Ø30.40 bore) and press it
+                         in with a crystal press. Modelled: 1.0 wall, 1.0 straight edge, 2.0 high from the
+                         ledge, flat 0.6 seat ring. The ledge is at +2.02, the lowest that keeps the dome's
+                         underside 0.40 over the seconds-hand tip (the dome rises towards the centre).
+                         A higher dome lifts the centre but cannot lower the ledge much: the long central
+                         seconds hand sets it.
+  Opening                Ø28.4, a straight wall from the shoulder up to the crystal ledge; the acrylic sits on a
+                         1.0 ledge (Ø28.4 to the Ø30.40 bore). Dial print scaled 1.4% smaller to suit
+  Case bore              Ø31.6; wall 2.2 at the flats, 4.1 along the crown axis
+  Side profile           upright side from the curve up to Z +0.80, then one polished slope rising 2.3 to
+                         the crystal lip; below, a straight chamfer takes the bottom in 2.3 mm over the lowest
+                         1.75 mm (about 37° off the horizontal), so the upright band of the side is 4.15 mm
+                         and the caseback is 31.4 across the flats. Both edges of the upright band (into the
+                         slope above, into the chamfer below) are blended R0.5, so they match
+  Caseback               plugs into the bore: a 0.7 flange that is the bottom of the chamfer (cut as one with the
+                         case), a 0.8 floor under the rotor, and a collar up the Ø31.6 bore carrying a 0.5 mm
+                         O-ring (radial seal; no flat gasket). 4 x M1.0 screws through the flange into the case
+                         corners (blind 0.85 deep, so 0.78 is left under the crown tube). The flange edge has a
+                         0.3 upright land rather than running the chamfer to a knife edge, which leaves a
+                         fine shadow line at the joint. The case
+                         keeps a 0.82 lip round the bore at the flange joint (flats).
+  Crown                  cone crown, Ø5.4 x 1.9: a flat cone with 30 flutes out to a short fluted rim with a
+                         flat top, 0.45 off the corner on a slim Ø1.9 neck,
+                         at the top-right corner on a Ø2.5 tube
+  Finish (render)        yellow-gold look, as ANGLE 40
+  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed
+
+
+3. ROTOR CLEARANCE, MOVEMENT HOLDING AND ASSEMBLY
+
+  Rotor
+  - The 9039's rotor turns inside the 3.9 mm movement height on the back. Nothing sits within 0.40 of the
+    movement back across its full Ø26 (Miyota's stated minimum clearance): the caseback inner face is
+    0.40 behind it, and a check of the model finds no part in that space.
+  - Radially, the ring's bore opens to Ø28.1 below the clamp ledge, 1.0 clear of the movement's edge.
+  - The casing clamps are nowhere near the rotor. Miyota's case drawing (903900C0) puts the two clamp
+    screws (CS1, CS2) at R11.80, 20° below 3H and at about 10 o'clock, with the clamp tabs 1.18 behind
+    the dial side; they hook into a 0.45 groove inside the ring, 2.3 in front of the movement back.
+
+  Holding
+  - Brass spacer ring (wall 2.72): locates the movement, carries the 30.4 dial on its top face, bears on
+    the case shoulder and is pressed up by the caseback's collar (its bottom is at -3.60, 0.7 shorter
+    than ANGLE 36's).
+  - The dial has two Ø0.70 feet (DH11 / DH12, Miyota dial drawing 903900D0), fixed by Miyota's side
+    screws DS1 / DS2. The dial resting on the ring stops the movement moving back; the clamps in the
+    ring groove stop it moving forward.
+  - The ring has a relief at 15° from 12H toward 3H, where Miyota's drawing says "avoid casing holder"
+    (a 2.5 wide feature on the movement rim).
+
+  Assembly
+  1. Dial onto the movement, dial screws tight (before the ring, as the ring covers the movement side).
+  2. Hands on.
+  3. Movement drops into the ring from the dial side until the dial seats in the ring's pocket.
+  4. Clamps from the back: swing each into the ring groove and tighten.
+  5. Ring and movement into the case from the back; stem and crown through the tube and ring window.
+  6. Turn the watch over and shake it gently: the rotor must spin freely before the back goes on, and
+     again with the back on.
+  7. O-ring on the caseback collar (lightly greased), push the collar into the bore, four M1.0 screws.
+
+
+4. MOVEMENT: MIYOTA 9039
+
+  Automatic with hand winding and hacking, no date, 24 jewels, 28,800 vph, about 42 h, 11.5 lignes.
+  Diameter               26.00 overall, 25.60 case-fitting (Miyota drawing 903900C0)
+  Height                 3.90; 5.64 with the hand posts (Miyota)
+  Stem axis              1.53 below the dial side (Miyota drawing); stem thread S0.9 x 0.225
+  Seconds                central
+  Hand holes H/M/S       1.52 / 1.00 / 0.17 (Miyota)
+  Casing clamps          082-060 with screws 924-752, at R11.80: 20° below 3H and at 152°; tabs 1.18 behind the dial side
+  Dial fixing            feet Ø0.70 at (+11.85, +2.83) and (-11.60, -3.76) from centre (3H = +x, 12H = +y); side screws S0.6
+  Rotation               movement 45 degrees in the case; dial -90 degrees on the movement (12 over the crown)
+
+
+5. STACK-UP (Z, mm; Z0 = dial-side face of the main plate)
+
+  Dome top (acrylic)        +4.02
+  Bezel top                 +3.07   (0.05 over the acrylic's 1.0 straight edge)
+  Crystal ledge             +2.02   (dome underside 0.41 over the seconds-hand tip, 1.1+ further in)
+  Middle case top           +0.80   (the bezel slope rises from here)
+  Seconds hand top          +1.82
+  Hand posts top            +1.74
+  Case shoulder             +0.45
+  Dial face                 +0.40
+  Movement dial face         0.00
+  Stem axis                 -1.53   VERIFY
+  Clamp groove (ring)       -1.18 to -1.63
+  Movement back             -3.90
+  Collar top / ring bottom  -3.60
+  Caseback inner            -4.30   (0.40 behind the rotor)
+  Case bottom / flange top  -4.40   (the chamfer continues across the joint)
+  Caseback bottom           -5.10
+  Total                      9.12 at the dome; case 8.17
+
+
+6. DIAL AND HANDS
+
+  Dial Ø30.4 x 0.40, carried by the movement and the ring's top face, 0.05 below the case shoulder.
+  Two Ø0.70 x 1.6 feet at Miyota's positions; centre hole Ø2.00 (Miyota).
+  Railway track r13.3-14.1 with diamonds at 12, 3, 6 and 9; numerals 1-12 at r10.64, 3.07 mm high,
+  Bitter ExtraBold condensed to 80%, dark outline with a 0.15 gold fill inset. "ANGLE / AUTOMATIC".
+  Colourways: white enamel, silver, black.
+  Hands: spade hour (8.9), lance minute (12.9), needle seconds (13.0 with a 3.0 counterweight tail),
+  blackened steel with gold fills on hour and minute. Seats 0.50 / 0.92 / 1.62 (Miyota low stack).
+  Hand-paint dial (dial_handpaint.stl): the same dial with all the print sunk 0.10 into the face, leaving
+  0.30 under it; the numerals' gold fills are sunk 0.05, so each numeral is a deep dark outline groove
+  round a raised fill. Hairlines widened 0.03 per side so they print. Paint the grooves dark, wipe the
+  face, then the fills gold.
+
+
+7. FILES (out/angle36dome-9039/)
+
+  case, caseback, casing_ring, clamps, crown, dial, hand_*      STEP + STL
+  caseback_gasket, crystal_ref (the domed acrylic)                STEP
+  movement_miyota9039_dummy                                     STEP + STL
+  assembly_ANGLE36DOME.step / .glb                                  full assembly
+  ANGLE36DOME_drawings.pdf                                          3 sheets: GA, sections + stack-up,
+                                                                ring/clamps + fits + verify list
+  dial/, hands/                                                 print layers, colourway previews, DXF
+
+
+8. BUILD PLAN
+
+  1. Buy a 9039; confirm the hand seats with the hand supplier (the rest is from Miyota's drawings).
+  2. Stock parts: Ø30.5 domed acrylic (snap-in), 2.5 tube, Ø5.2 crown (tap 10), Miyota 9039 hands.
+  3. SLA print case, caseback and ring; test-fit the movement, check the rotor spins freely with the back
+     closed, fit dial, hands, crown and an 18 mm strap.
+  4. Rev B with measured values.
