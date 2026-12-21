@@ -76,7 +76,10 @@ def export_glb(parts, path, exact=()):
         elif name in exact:
             m = to_mesh_exact(obj)
         else:
-            m = to_mesh(obj)
+            try:                                   # every part gets per-face normals: flat faces stay flat
+                m = to_mesh_exact(obj, 0.01, 0.15)
+            except Exception:
+                m = to_mesh(obj)
         m.apply_transform(R)
         mat = trimesh.visual.material.PBRMaterial(
             name=name, baseColorFactor=[int(c * 255) for c in rgba],

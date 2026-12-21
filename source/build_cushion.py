@@ -39,6 +39,7 @@ PLUG_SPLIT_Z = _g.get("PLUG_SPLIT_Z", -4.40)       # CB_STYLE "plug": case botto
 PLUG_IN_R = _g.get("PLUG_IN_R", 13.60)             # inner radius of the caseback's collar (clear of the rotor)
 RING_BOT_Z = _g.get("RING_BOT_Z", CB_IN_Z)         # bottom of the casing ring (it sits on the collar for "plug")
 ORING_CS, ORING_GROOVE_D = _g.get("ORING_CS", 0.50), _g.get("ORING_GROOVE_D", 0.40)
+DIAL_SEAT_Z = _g.get("DIAL_SEAT_Z", 0.0)           # dial seat on the ring (raised over a dial-side module)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", VARIANT_ID)
 os.makedirs(OUT, exist_ok=True)
@@ -665,15 +666,17 @@ def make_casing_ring():
         return mrot(cyl(MOV_D / 2 - 0.05, CB_IN_Z, -MOV_H).cut(cyl(SPACER_ID / 2, CB_IN_Z - 1, 1)))
     if CLAMP_GROOVE_H:   # internal groove for the movement's own casing clamps
         g0 = CLAMP_LEDGE_Z - CLAMP_GROOVE_H
-        prof = [(RING_ID / 2, 0.0), (RING_DIAL_R, 0.0), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
+        prof = [(RING_ID / 2, DIAL_SEAT_Z), (RING_DIAL_R, DIAL_SEAT_Z), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
                 (RING_OD / 2, RING_BOT_Z), (RING_ID / 2, RING_BOT_Z), (RING_ID / 2, g0), (RING_STEP_R, g0),
                 (RING_STEP_R, CLAMP_LEDGE_Z), (RING_ID / 2, CLAMP_LEDGE_Z)]
     else:
-        prof = [(RING_ID / 2, 0.0), (RING_DIAL_R, 0.0), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
+        prof = [(RING_ID / 2, DIAL_SEAT_Z), (RING_DIAL_R, DIAL_SEAT_Z), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
                 (RING_OD / 2, CB_IN_Z), (RING_STEP_R, CB_IN_Z), (RING_STEP_R, CLAMP_LEDGE_Z), (RING_ID / 2, CLAMP_LEDGE_Z)]
     ring = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0))
     # stem slot (movement frame +X)
-    ring = ring.cut(cq.Workplane("XY").box(4.0, 1.7, 1.7).translate((RING_OD / 2 - 1.0, 0, STEM_Z)))
+    _sl = RING_OD / 2 - RING_ID / 2 + 1.0          # stem slot through the whole wall, whatever the ring's width
+    _sx = (RING_ID / 2 - 0.5 + RING_OD / 2 + 0.5) / 2 if _sl > 4.0 else RING_OD / 2 - 1.0   # unchanged for rings up to 3 mm wide
+    ring = ring.cut(cq.Workplane("XY").box(max(4.0, _sl), 1.7, 1.7).translate((_sx, 0, STEM_Z)))
     if RING_RELIEF:      # clear a feature on the movement rim ("avoid casing holder")
         ang, w, r_out = RING_RELIEF
         rel = cq.Workplane("XY").box(r_out - RING_ID / 2 + 0.6, w, -CB_IN_Z + 0.2).translate(
@@ -912,11 +915,45 @@ def all_parts():
                 **{f"hand_{k}": v for k, v in hands.items()})
 
 
+EXTRA_EXPORTS, EXTRA_MATS = [], {}
+if _g.get("DISPLAY") == "retro":
+    # retrograde module on the dial side (retro.py): its own dial, hands and module parts
+    import retro as _R
+
+    def make_dial():
+        return drot(_R.dial_solid())
+
+    def make_dial_print():
+        import cushion_art
+        g = cushion_art.geometry()
+        z = DIAL_Z + DIAL_T
+        return drot(shapely_extrude(g["primary"], z, 0.03)), drot(shapely_extrude(g["secondary"], z + 0.001, 0.03))
+
+    def make_hands():
+        return {k: drot(v) for k, v in _R.hands().items()}
+
+    _all_parts_base = all_parts
+
+    def all_parts():
+        P = _all_parts_base()
+        P.update({k: drot(v) for k, v in _R.module_parts().items()})
+        return P
+
+    _BRASS, _STEEL, _BLUE = ((0.70, 0.52, 0.25, 1), 1.0, 0.40), ((0.74, 0.75, 0.77, 1), 1.0, 0.25), ((0.03, 0.05, 0.22, 1), 1.0, 0.25)
+    EXTRA_MATS = dict(module_plate=((0.78, 0.66, 0.40, 1), 1.0, 0.55))
+    for _n in ("hour", "minute"):
+        EXTRA_MATS.update({f"{_n}_snail": ((0.80, 0.81, 0.83, 1), 1.0, 0.15), f"{_n}_lever": _STEEL, f"{_n}_lever_screw": _BLUE,
+                           f"{_n}_spring": _BLUE, f"{_n}_arbor": _STEEL, f"{_n}_cock": ((0.80, 0.80, 0.78, 1), 1.0, 0.35)})
+        if (MIN_RETRO if _n == "minute" else HOUR_RETRO).get("spring_kind") == "wire":
+            EXTRA_MATS[f"{_n}_spring_block"] = ((0.80, 0.80, 0.78, 1), 1.0, 0.35)
+    EXTRA_EXPORTS = list(EXTRA_MATS)
+
+
 if __name__ == "__main__":
     P = all_parts()
     P = {k: v for k, v in P.items() if v is not None}
-    for name in ("case", "caseback", "casing_ring", "clamps", "crown", "dial", "hand_hour", "hand_minute", "hand_seconds"):
-        if name in P:
+    for name in ("case", "caseback", "casing_ring", "clamps", "crown", "dial", "hand_hour", "hand_minute", "hand_seconds", *EXTRA_EXPORTS):
+        if name in P and not name.endswith("_print"):
             export(P[name], name)
     for name in ("caseback_gasket", "crystal", "crystal_gasket"):
         if P.get(name) is not None:
@@ -960,6 +997,7 @@ if __name__ == "__main__":
                 hand_hour_fill=(red, 0.3, 0.45), hand_minute_fill=(red, 0.3, 0.45), hand_seconds_fill=(red, 0.3, 0.45),
                 crystal=((0.88, 0.94, 1.0, 0.18), 0.0, 0.05), crystal_dome=((0.90, 0.95, 1.0, 0.18), 0.0, 0.03),
                 hand_hour_alt=((0.03, 0.05, 0.22, 1), 1.0, 0.22), hand_minute_alt=((0.03, 0.05, 0.22, 1), 1.0, 0.22))
+    mats.update(EXTRA_MATS)
     P = {**P, **ALT}
     glass = [k for k in ("crystal", "crystal_dome") if k in P]
     order = [k for k in P if k not in glass] + glass

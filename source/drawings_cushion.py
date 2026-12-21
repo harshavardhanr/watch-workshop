@@ -18,6 +18,8 @@ EARS = B.CB_STYLE == "ears"
 PLUG = B.CB_STYLE == "plug"
 SPACER = B.HOLDING == "spacer"
 SECS = B.SECONDS
+RETRO = B._g.get("DISPLAY") == "retro"
+NS = 4 if RETRO else 3
 print("building shapes…")
 P = B.all_parts()
 case, cb, ring, clamps = P["case"], P["caseback"], P["casing_ring"], P["clamps"]
@@ -65,7 +67,7 @@ def turned(obj, deg):
 # ================================================================== SHEET 1: general arrangement
 print("sheet 1…")
 S = 3.0 if CUSHION_A < 19 else 2.4
-fig, ax = sheet("Case — general arrangement", "1/3", f"scale {S:g}:1")
+fig, ax = sheet("Case — general arrangement", f"1/{NS}", f"scale {S:g}:1")
 a = view(fig, 15, 70, 160, 210, 0, 0, S)
 draw_geom(a, mesh_outline(case.union(crown), lambda p: (p.x, p.y)))
 for r in ((() if CUSH_BEZEL else (BEZEL_R,)) + (CRYSTAL_BORE_D / 2, OPEN_D / 2)):
@@ -97,6 +99,8 @@ if WIRE:
 else:
     note(a, (LUG_W / 2 + LUG_T, BAR_Y), (LUG_W / 2 + LUG_T + 6, BAR_Y + 2.5), f"bars ±{BAR_Y:.2f}\nØ{BAR_HOLE_D:.2f} drilled")
 a.text(-CUSHION_A - 3.5, L2L / 2 + 3.5, (("movement turned 45°: crown, 12 and small seconds on one diagonal" if SEC_OFF > 0 else "movement turned 45°: crown and 12 on one diagonal, central seconds" if SECS else "movement turned 45°: crown and 12 on one diagonal, two hands") if MOV_ROT
+                                         else ("12 at the top, crown at 3: one fan for hours and minutes, hands pivoted near 6, seconds at the centre"
+                                               if B.HOUR_RETRO.get("coax") else "12 at the top, crown at 3: hour fan above centre, minute fan below, seconds at the centre") if RETRO
                                          else "12 at the top, crown at 3, small seconds at 6"), fontsize=6)
 for xx, yy in ((-(CUSHION_A + 1.5) * B.UX, -(CUSHION_A + 1.5) * B.UY), ((B.CROWN_R0 + CROWN_T + 1.5) * B.UX, (B.CROWN_R0 + CROWN_T + 1.5) * B.UY)):
     a.text(xx, yy, "A", fontsize=9, weight="bold", color="#c33", ha="center", va="center")
@@ -167,7 +171,7 @@ pdf.savefig(fig); plt.close(fig)
 
 # ================================================================== SHEET 2: section through crown axis + lug
 print("sheet 2…")
-fig, ax = sheet("Sections & stack-up", "2/3", "scale 8:1 / 5:1")
+fig, ax = sheet("Sections & stack-up", f"2/{NS}", "scale 8:1 / 5:1")
 S = 8.0
 rot = -CROWN_ANG                                   # crown axis -> +X
 a = view(fig, 15, 150, 270, 128, 0.0, -0.4, S)
@@ -203,7 +207,12 @@ DOME = B._g.get("CRYSTAL_STYLE") == "dome"
 levels = [*([(CRYSTAL_Z + CRYSTAL_T, "dome top (acrylic)"), (B.BEZEL_TOP_Z, "bezel top")] if DOME else
             [(TOP, "bezel top"), (CRYSTAL_Z + CRYSTAL_T, "crystal top")]), (MID_TOP_Z, "cushion top"),
           (CRYSTAL_Z, "crystal ledge (acrylic seat)" if DOME else "crystal underside"), (POST_TOP_Z, "hand posts top"), (SHOULDER_Z, "case shoulder"),
-          (DIAL_T, "dial face"), (0, "Z0 movement dial face"), (STEM_Z, "stem axis"), (-MOV_H, "movement back"),
+          *([(B.HAND_Z + HAND_T, "hands top"), (B.DIAL_Z + DIAL_T, "dial face"), (B.DIAL_Z, "dial underside"),
+             (B.SEC_Z + B.SEC_DISC_T, "seconds disc top"), (B.COCK_Z, "hand-pipe bridge" if B.HOUR_RETRO.get("coax") else "hand-arbor cocks"),
+             (B.MIN_RETRO["lever_z"], "minute lever plane"), (B.MIN_RETRO["snail_z"], "minute snail plane"),
+             (B.HOUR_RETRO["lever_z"], "hour lever plane"), (B.HOUR_RETRO["snail_z"], "hour snail plane"),
+             (B.MOD_PLATE_T, "module plate top")] if RETRO else [(DIAL_T, "dial face")]),
+          (0, "Z0 movement dial face"), (STEM_Z, "stem axis"), (-MOV_H, "movement back"),
           *([(B.CLAMP_LEDGE_Z - CLAMP_T - 0.12, "clamp screw heads")] if HAS_CLAMPS else []),
           *([(B.THREAD_TOP_Z, "top of caseback thread"), (CB_IN_Z, "caseback floor = spacer bottom"),
              (CASE_BOT_Z, "case bottom (gasket)"), (CB_BOT_Z, "caseback bottom")] if THREAD else
@@ -226,7 +235,7 @@ pdf.savefig(fig); plt.close(fig)
 
 # ================================================================== SHEET 3: ring, clamps, fits, verify
 print("sheet 3…")
-fig, ax = sheet("Casing ring, clamps, fits & checks" if HAS_CLAMPS else "Spacer, fits & checks" if SPACER else "Casing ring, fits & checks", "3/3", "scale 6:1")
+fig, ax = sheet("Casing ring, clamps, fits & checks" if HAS_CLAMPS else "Spacer, fits & checks" if SPACER else "Casing ring, fits & checks", f"3/{NS}", "scale 6:1")
 if SPACER:
     # edge detail: how the movement is held and the caseback closes, section away from the crown
     a = view(fig, 15, 175, 190, 100, CUSHION_A - 2.6, (CB_BOT_Z + SHOULDER_Z) / 2 + 0.3, 13.0)
@@ -333,5 +342,94 @@ ax.text(225, 165, "\n".join([
     "  3. Send STEP + this PDF to a watch case maker for a DFM review.",
 ]), fontsize=6.8, va="top", family="DejaVu Sans Mono")
 pdf.savefig(fig); plt.close(fig)
+
+if RETRO:
+    import numpy as np
+    import retro as R
+    from shapely import affinity as _aff2
+    fig, ax = sheet("Retrograde module", f"4/{NS}", "scale 7:1")
+    a = view(fig, 15, 40, 255, 235, 0.0, 0.0, 7.0)
+    circ(a, R.MOD_PLATE_D / 2, lw=0.5)
+    circ(a, MOV_D / 2, lw=0.25, ls=(0, (3, 2)), color="#888")
+    for (x, y) in R.MOD_DIAL_FEET:
+        circ(a, DIAL_FOOT_D / 2 + 0.03, lw=0.3, cx=x, cy=y)
+    for (x, y) in DIAL_FEET:
+        circ(a, DIAL_FOOT_D / 2, lw=0.3, cx=x, cy=y, color="#888")
+    circ(a, R.SEC_DISC_R, lw=0.3, ls=(0, (1, 1.5)), color="#555")
+    for t, col in ((R.HOUR, "#1c5f8a"), (R.MIN, INK)):
+        draw_geom(a, t.snail_poly(), lw=0.6, color=col)
+        lev = t.lever_poly()
+        draw_geom(a, lev, lw=0.6, color=col)
+        draw_geom(a, _aff2.rotate(lev, t.lever_rot(1), origin=tuple(t.P)), lw=0.3, color="#888", ls=(0, (3, 2)))
+        path = [t.tip(u) for u in np.linspace(0, 1, 40)]
+        a.plot([p[0] for p in path], [p[1] for p in path], color="#c33", lw=0.6)
+        draw_geom(a, t.pinion_poly(), lw=0.5, color=col)
+        draw_geom(a, t.spring_poly(0), lw=0.5, color="#1c2e6e")
+        if t.is_wire():
+            wp = t.wire_path(1)
+            a.plot([p[0] for p in wp], [p[1] for p in wp], color="#1c2e6e", lw=0.3, ls=(0, (3, 2)))
+        for u in (0, 1):
+            hp = _aff2.rotate(t.hand_poly(), t.hand_angle(u) - 90.0, origin=(0, 0))
+            draw_geom(a, _aff2.translate(hp, *t.M), lw=0.3, color="#aaa", ls=(0, (3, 2)))
+        if t.cock_foot is not None:
+            draw_geom(a, t.cock_poly(), lw=0.3, color="#4a7", ls=(0, (2, 1)))
+    H_, M_ = R.HOUR, R.MIN
+    if H_.coax:
+        note(a, tuple(M_.P), (6.6, -2.4), f"minute lever, below its snail: pin reaches up;\nturns {M_.swing:.0f}° anticlockwise over the hour")
+        note(a, tuple(H_.P), (-13.2, 9.6), f"hour lever, above the minute snail: its pin reaches down\npast the minute snail's edge to the larger hour snail; {H_.swing:.0f}° over 12 h")
+        note(a, tuple(M_.tip(0.5)), (6.6, 2.6), f"pins Ø{2*M_.tip_r:.2f} (red: their paths)\nminute r {np.linalg.norm(M_.tip(0)):.2f} → {np.linalg.norm(M_.tip(1)):.2f}, hour r {np.linalg.norm(H_.tip(0)):.2f} → {np.linalg.norm(H_.tip(1)):.2f}")
+        note(a, tuple(M_.M), (-13.2, -9.4), f"one pivot: minute arbor ({M_.pinion_teeth} T pinion, low) inside the hour pipe\n({H_.pinion_teeth} T pinion, higher). 90° of hand from {M_.swing:.0f}° of lever, m {R.GEAR_MODULE:.2f}")
+        _A = M_.wire_axis()[0]; _Lw = float(np.linalg.norm(M_.wire_contact(0.5) - _A))
+        note(a, tuple(_A), (6.6, -11.4), f"return springs: music wire Ø{M_.wire_d:.2f}, {_Lw:.1f} free, clamped in a\nscrewed block, pressing a pin on the lever tail (dashed: bent at the end)")
+        note(a, tuple(H_.cock_foot), (-13.2, -12.8), "one bridge carries the hour pipe")
+        note(a, (0.0, 1.4), (6.6, 7.0), "two snails on the centre: hour snail on the hour pipe\n(Z %.2f), minute snail on the cannon pinion (Z %.2f)" % (H_.snail_z, M_.snail_z))
+        a.text(-13.0, -15.6, "Module from the dial side (12 up, crown right). Hour train blue, minute train black. Levers at the start solid,\n"
+               "at the end dashed; hands at both ends dashed. Plate Ø%.2f × %.2f, feet in the 9039's dial-foot holes (grey)." % (R.MOD_PLATE_D, R.MOD_PLATE_T), fontsize=5.6)
+    else:
+        note(a, tuple(M_.P), (6.6, -3.0), f"minute lever on a shoulder screw: turns {M_.swing:.0f}° clockwise\nover the hour; pin rides the minute snail")
+        note(a, tuple(H_.P), (-13.2, 5.8), f"hour lever: turns {H_.swing:.0f}° anticlockwise over 12 h;\npin rides the hour snail (below the minute snail)")
+        note(a, tuple(M_.tip(0.5)), (6.6, 1.4), f"pins Ø{2*M_.tip_r:.2f} (red: their paths)\nminute r {np.linalg.norm(M_.tip(0)):.2f} → {np.linalg.norm(M_.tip(1)):.2f}, hour r {np.linalg.norm(H_.tip(0)):.2f} → {np.linalg.norm(H_.tip(1)):.2f}")
+        note(a, tuple(M_.M + np.array([0.0, -0.7])), (-13.2, -9.0), f"minute pinion {R.PINION_TEETH} T, m {R.GEAR_MODULE:.2f}; sector r {R.SECTOR_R:.2f};\ncentres {np.linalg.norm(M_.P-M_.M):.2f}; hand sweeps 120°, 2° a minute")
+        note(a, tuple(H_.M + np.array([0.0, 0.7])), (-13.2, 9.6), "hour pinion and sector, the same gearing;\nhand sweeps 120°, 10° an hour, flies back at 12")
+        if M_.is_wire():
+            _A = M_.wire_axis()[0]; _Lw = float(np.linalg.norm(M_.wire_contact(0.5) - _A))
+            note(a, tuple(_A), (6.6, -11.0), f"return springs: music wire Ø{M_.wire_d:.2f}, {_Lw:.1f} free, clamped in a\nscrewed block, pressing a pin on the lever tail (dashed: bent at the end)")
+        else:
+            note(a, tuple(M_.spring_stud), (6.6, -11.0), "blade return springs on the lever tails:\nwound as the hands advance, they fly them back")
+        note(a, tuple(M_.cock_foot), (-13.2, -12.4), "cocks carry the top pivots of the hand arbors")
+        note(a, (0.0, -1.6), (6.6, 7.2), "two snails on the centre: hour snail on the hour pipe\n(Z %.2f), minute snail on the cannon pinion (Z %.2f)" % (H_.snail_z, M_.snail_z))
+        a.text(-13.0, -13.9, "Module from the dial side (12 up, crown right). Hour train blue, minute train black. Levers at the start solid,\n"
+               "at the end dashed; hands at both ends dashed. Plate Ø%.2f × %.2f, feet in the 9039's dial-foot holes (grey)." % (R.MOD_PLATE_D, R.MOD_PLATE_T), fontsize=5.6)
+    label(ax, 20, 280, "RETROGRADE MODULE — plan, 7:1")
+    c2 = fig.add_axes([290 / 420, 185 / 297, 115 / 420, 70 / 297])
+    uu = np.linspace(0, 1, 121)
+    c2.plot(uu * 60, [np.linalg.norm(M_.tip(u)) - M_.tip_r for u in uu], color=INK, lw=0.8, label="minute snail")
+    c2.plot(uu * 60, [np.linalg.norm(H_.tip(u)) - H_.tip_r for u in uu], color="#1c5f8a", lw=0.8, label="hour snail")
+    c2.set_xlabel("minutes (hour snail: × 12)", fontsize=6); c2.set_ylabel("snail radius at the pin (mm)", fontsize=6); c2.tick_params(labelsize=5.5)
+    c2.legend(fontsize=5.5, frameon=False, loc="upper left")
+    c2.set_title("Snail rise over the period: the hands move evenly", fontsize=6.5)
+    ax.text(290, 170, "\n".join([
+        "PARTS (module), per train x 2",
+        "  module plate      brass, Ø%.2f × %.2f, 2 feet" % (R.MOD_PLATE_D, R.MOD_PLATE_T),
+        "  snail             hardened steel, polished",
+        ("  lever             steel, sector r %.2f / %.2f, pin Ø%.2f" % (M_.sector_r, H_.sector_r, 2 * M_.tip_r)) if H_.coax else
+        ("  lever             steel, sector r %.2f, pin Ø%.2f" % (R.SECTOR_R, 2 * M_.tip_r)),
+        *(["  minute arbor      steel Ø%.2f / %.2f, pinion %d T" % (M_.arbor_d, M_.arbor_top_d, M_.pinion_teeth),
+           "  hour pipe         steel Ø%.2f, pinion %d T" % (H_.pipe_od, H_.pinion_teeth)] if H_.coax else
+          ["  hand arbor        steel Ø%.2f, pinion %d T" % (R.ARBOR_D, R.PINION_TEETH)]),
+        ("  return spring     music wire Ø%.2f in a block" % M_.wire_d) if M_.is_wire() else "  return spring     blued spring-steel blade",
+        "  bridge            brass, rhodium, on a pillar" if H_.coax else "  cock              brass, rhodium, on a pillar",
+        "  shoulder screw    for the lever",
+        "  seconds disc      on the 9039 seconds arbor",
+        "",
+        "Z LEVELS",
+        "  plate 0-%.2f  hour snail %.2f  hour lever %.2f" % (R.MOD_PLATE_T, H_.snail_z, H_.lever_z),
+        "  minute snail %.2f  minute lever %.2f  %s %.2f" % (M_.snail_z, M_.lever_z, "bridge" if H_.coax else "cocks", R.COCK_Z),
+        "  seconds disc %.2f  dial %.2f  hands %.2f" % (R.SEC_Z, R.DIAL_Z, H_.hand_z) + (" / %.2f" % M_.hand_z if H_.coax else ""),
+        "",
+        "PROVE FIRST: print the module at 5:1 and turn the",
+        "pipes by hand. Teeth drawn as trapezoids; cut real ones.",
+    ]), fontsize=6.2, va="top", family="DejaVu Sans Mono")
+    pdf.savefig(fig); plt.close(fig)
 pdf.close()
 print("wrote", pdf_path)

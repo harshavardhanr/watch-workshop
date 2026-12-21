@@ -32,6 +32,64 @@ def zf(v):
     return ("+" if v > 0 else "−" if v < 0 else "") + f"{abs(v):.2f}"
 
 
+RETRO_FILES = {"dial": "dial with the seconds aperture and the two arbor holes",
+               "hand_hour": "retrograde hour hand", "hand_minute": "retrograde minute hand", "hand_seconds": "seconds disc",
+               "module_plate": "module plate"}
+for _n in ("hour", "minute"):
+    RETRO_FILES.update({f"{_n}_snail": f"{_n} snail", f"{_n}_lever": f"{_n} lever with its feeler pin",
+                        f"{_n}_arbor": f"{_n}-hand arbor and pinion", f"{_n}_cock": f"{_n} cock",
+                        f"{_n}_spring": f"{_n} return spring", f"{_n}_lever_screw": f"{_n} lever shoulder screw",
+                        f"{_n}_spring_block": f"{_n} spring block (clamps the wire)"})
+
+
+def _retro_gear(c, V):
+    pr, sr = c.get("pinion_r", V.PINION_R), c.get("sector_r", V.SECTOR_R)
+    return pr, sr, c.get("pinion_teeth", V.PINION_TEETH), abs(c["sweep"]) * pr / sr
+
+
+def retro_levels(V):
+    H, M = V.HOUR_RETRO, V.MIN_RETRO
+    coax = bool(H.get("coax"))
+    rows = [["Minute hand", zf(M.get("hand_z", V.HAND_Z))], ["Hour hand", zf(H.get("hand_z", V.HAND_Z))]] if coax else [["Hands", zf(V.HAND_Z)]]
+    rows += [["Dial face", zf(V.DIAL_Z + V.DIAL_T)], ["Dial underside", zf(V.DIAL_Z)], ["Seconds disc", zf(V.SEC_Z)],
+             ["Hour-pipe bridge" if coax else "Hand-arbor cocks", zf(V.COCK_Z)]]
+    parts = [("Minute lever", M["lever_z"]), ("Minute snail", M["snail_z"]), ("Hour lever", H["lever_z"]), ("Hour snail", H["snail_z"])]
+    for c, n in ((M, "Minute"), (H, "Hour")):
+        if c.get("spring_kind") == "wire":
+            parts.append((f"{n} return wire", c["lever_z"] + c["lever_t"] + 0.04))
+    rows += [[n, zf(z)] for n, z in sorted(parts, key=lambda p: -p[1])]
+    return rows + [["Module plate top", zf(V.MOD_PLATE_T)]]
+
+
+def retro_table(V):
+    H, M = V.HOUR_RETRO, V.MIN_RETRO
+    hpr, hsr, hpt, hsw = _retro_gear(H, V)
+    mpr, msr, mpt, msw = _retro_gear(M, V)
+    wire = M.get("spring_kind") == "wire"
+    spring = (f"Music wire Ø{M['wire_d']:.2f}, about 6.5 mm free, clamped in a screwed block and pressing a pin on each lever's tail: "
+              "the force changes little over the sweep and is tuned by bending the wire" if wire else "Blade springs on the lever tails")
+    if H.get("coax"):
+        rows = [["Display", f"Hours and minutes on one {abs(M['sweep']):.0f}° fan across the upper dial, minutes outside, hours inside; "
+                            "both fly back to the left; seconds on a disc at the centre"],
+                ["Module plate", f"Brass Ø{V.MOD_PLATE_D:.1f} × {V.MOD_PLATE_T:.2f} mm on the 9039 dial side, feet in its dial-foot holes"],
+                ["Hands", f"Coaxial on one pivot {abs(M['arbor_c'][1]):.1f} mm below centre: minute {M['hand_l']:.1f} mm on the arbor, "
+                          f"hour {H['hand_l']:.1f} mm on a pipe running on it; one bridge"],
+                ["Minutes", f"Snail on the cannon pinion; the minute lever, below its snail, turns {msw:.0f}° and its sector "
+                            f"(r {msr:.2f}) turns a {mpt}-tooth pinion low on the minute arbor {abs(M['sweep']):.0f}°; flies back on the hour"],
+                ["Hours", f"Larger snail on the hour pipe; the hour lever, above the minute snail, reaches down past it, turns {hsw:.0f}° "
+                          f"and its sector (r {hsr:.2f}) turns a {hpt}-tooth pinion on the hour pipe {abs(H['sweep']):.0f}°; flies back at 12"]]
+    else:
+        rows = [["Display", f"Hours on a {abs(H['sweep']):.0f}° fan above centre, minutes on a {abs(M['sweep']):.0f}° fan below; both fly back; seconds on a disc at the centre"],
+                ["Module plate", f"Brass Ø{V.MOD_PLATE_D:.1f} × {V.MOD_PLATE_T:.2f} mm on the 9039 dial side, feet in its dial-foot holes"],
+                ["Hours", f"Snail on the hour pipe, one turn in 12 h; the hour lever turns {hsw:.0f}° and its sector turns the hour-hand pinion {abs(H['sweep']):.0f}°; flies back at 12"],
+                ["Minutes", f"Snail on the cannon pinion, one turn an hour; the minute lever turns {msw:.0f}° and its sector turns the minute-hand pinion {abs(M['sweep']):.0f}°; flies back on the hour"],
+                ["Hands", f"{H['hand_l']:.1f} mm each, on arbors {abs(H['arbor_c'][1]):.1f} mm above and below centre"]]
+    rows += [["Gearing", f"Module {V.GEAR_MODULE:.2f}; hand turns {abs(M['sweep']) / msw:.1f}× the lever"],
+             ["Return springs", spring],
+             ["Status", "Concept: prove the mechanism on a 5:1 print before making parts"]]
+    return rows
+
+
 def variant_names():
     names = [os.path.basename(p)[:-3] for p in glob.glob(os.path.join(ROOT, "variants", "*.py"))
              if not p.endswith("__init__.py")
@@ -81,7 +139,8 @@ def info(V):
                      ["Movement Ø", f"{V.MOV_D:.2f} mm" + ("" if getattr(V, "MOV_D_CONFIRMED", False) else " (verify)")], ["Movement height", f"{V.MOV_H:.2f} mm"],
                      ["Hand posts", f"{V.POST_TOP_Z:.2f} mm above dial face"],
                      ["Stem axis", f"{abs(V.STEM_Z):.2f} mm below dial face (verify)"],
-                     (["Small seconds", f"{V.SEC_OFF:.2f} mm from centre (verify)"] if V.SEC_OFF > 0 else
+                     (["Seconds", f"Disc on the seconds arbor, seen through a Ø{V.SEC_APERTURE_D:.1f} mm aperture"] if getattr(V, "DISPLAY", "") == "retro" else
+                      ["Small seconds", f"{V.SEC_OFF:.2f} mm from centre (verify)"] if V.SEC_OFF > 0 else
                       ["Seconds", "Central"] if getattr(V, "SECONDS", True) else ["Seconds", "None (two hands)"]),
                      (["Casing ring", f"Ø{V.RING_ID:.2f} / Ø{V.RING_OD:.2f} mm, with 2 clamps"
                       + (" at the movement rim (verify)" if getattr(V, "CLAMP_LEDGE_Z", -V.MOV_H) > -V.MOV_H else "")]
@@ -89,19 +148,26 @@ def info(V):
                       ["Holding", f"Movement straight in the Ø{V.BORE_D:.2f} case bore, rim on a step; {(-V.MOV_H)-V.CB_IN_Z:.2f} mm spacer behind, no clamps"]
                       if getattr(V, "HOLDING", "ring") == "spacer" else
                       ["Casing ring", f"Ø{V.RING_OD:.2f} mm spacer; shaped bore locks the movement, no clamps"]),
-                     ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, " + ("in a pocket above the movement" if getattr(V, "HOLDING", "ring") == "spacer" else "centred by the ring") + "; dial feet to be added"],
+                     (["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, raised {V.DIAL_Z:.2f} over the module on the ring; feet into the module plate"]
+                      if getattr(V, "DISPLAY", "") == "retro" else
+                      ["Dial", f"Ø{V.DIAL_D:.1f} × {V.DIAL_T:.2f} mm, " + ("in a pocket above the movement" if getattr(V, "HOLDING", "ring") == "spacer" else "centred by the ring") + "; dial feet to be added"]),
                      ["Hand holes H / M / S" if getattr(V, "SECONDS", True) else "Hand holes H / M", hands]],
             "Stack-up (Z from dial-side face)": [
                      *([["Dome top (acrylic)", zf(V.CRYSTAL_Z + V.CRYSTAL_T)], ["Bezel top", zf(V.BEZEL_TOP_Z)]] if dome else
                        [["Bezel top", zf(V.BEZEL_TOP_Z)], ["Crystal top", zf(V.CRYSTAL_Z + V.CRYSTAL_T)]]),
                      ["Cushion top", zf(V.MID_TOP_Z)], ["Crystal ledge (acrylic seat)" if dome else "Crystal underside", zf(V.CRYSTAL_Z)],
                      ["Hand posts top", zf(V.POST_TOP_Z)], ["Case shoulder", zf(V.SHOULDER_Z)],
-                     ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)], ["Movement back", zf(-V.MOV_H)],
+                     *(retro_levels(V) if getattr(V, "DISPLAY", "") == "retro" else [["Dial face", zf(V.DIAL_T)]]),
+                     ["Stem axis", zf(V.STEM_Z)], ["Movement back", zf(-V.MOV_H)],
                      *([["Caseback collar top (ring bottom)", zf(V.RING_BOT_Z)]] if getattr(V, "CB_STYLE", "") == "plug" else []),
                      ["Caseback inner face", zf(V.CB_IN_Z) + (f" (rotor gap {-V.MOV_H - V.CB_IN_Z:.2f})" if hasattr(V, "ROTOR_GAP") else "")],
                      *([["Case bottom (flange top)", zf(V.PLUG_SPLIT_Z)]] if getattr(V, "CB_STYLE", "") == "plug" else []),
                      ["Case & caseback (flush)" if getattr(V, "CB_STYLE", "") != "plug" else "Caseback bottom", zf(V.CB_BOT_Z)]],
         }
+        if getattr(V, "DISPLAY", "") == "retro":
+            import importlib as _il, sys as _sys
+            tables["Retrograde module"] = retro_table(V)
+
         compare = {"Movement": V.MOVEMENT, "Date": "None", "Case size": f"{2*V.CUSHION_A:.1f} mm cushion",
                    "Thickness": f"{thick:.1f} mm", "Lug to lug": f"{V.L2L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",
                    "Crystal": f"Ø{V.CRYSTAL_D:.0f} × {V.CRYSTAL_T:.1f} mm sapphire",
@@ -128,9 +194,25 @@ def info(V):
             "Stack-up (Z from dial-side face)": [
                      ["Brancard top", zf(V.BRANC_TOP_Z)], ["Crystal / bezel top", zf(V.BEZEL_TOP_Z)],
                      ["Crystal underside", zf(V.CRYSTAL_Z)], ["Hand posts top", zf(V.POST_TOP_Z)],
-                     ["Dial face", zf(V.DIAL_T)], ["Stem axis", zf(V.STEM_Z)], ["Movement back", zf(-V.MOV_H)],
+                     *([["Hands", zf(V.HAND_Z)], ["Dial face", zf(V.DIAL_Z + V.DIAL_T)], ["Dial underside", zf(V.DIAL_Z)],
+                        ["Seconds disc", zf(V.SEC_Z)], ["Hand-arbor cocks", zf(V.COCK_Z)],
+                        ["Minute lever", zf(V.MIN_RETRO["lever_z"])], ["Minute snail", zf(V.MIN_RETRO["snail_z"])],
+                        ["Hour lever", zf(V.HOUR_RETRO["lever_z"])], ["Hour snail", zf(V.HOUR_RETRO["snail_z"])],
+                        ["Module plate top", zf(V.MOD_PLATE_T)]]
+                       if getattr(V, "DISPLAY", "") == "retro" else [["Dial face", zf(V.DIAL_T)]]),
+                     ["Stem axis", zf(V.STEM_Z)], ["Movement back", zf(-V.MOV_H)],
                      ["Caseback inner face", zf(V.CB_TOP_Z)], ["Caseback outside (flush)", zf(V.CB_BOT_Z)]],
         }
+        if getattr(V, "DISPLAY", "") == "retro":
+            import importlib as _il, sys as _sys
+            tables["Retrograde module"] = [
+                ["Display", f"Hours on a disc in a window at 12; minutes on a {V.SWEEP:.0f}° fan below centre, flying back at 60; seconds on a disc at the centre"],
+                ["Module plate", f"Brass Ø{V.MOD_PLATE_D:.1f} × {V.MOD_PLATE_T:.2f} mm on the 9039 dial side, feet in its dial-foot holes"],
+                ["Hours", f"Wheel on the hour pipe drives the hour disc 1:1 ({V.HOUR_GEAR_TEETH} T each, module {V.GEAR_MODULE:.2f})"],
+                ["Minutes", f"Snail on the cannon pinion, one turn an hour; rack lever turns {V.SWEEP*V.PINION_R/V.SECTOR_R:.0f}° and its sector turns the {V.PINION_TEETH}-tooth hand pinion {V.SWEEP:.0f}°"],
+                ["Fly-back", "At the hour the feeler drops off the snail's step; the return spring flies the lever and hand back to 0"],
+                ["Hand", f"{V.MIN_HAND_L:.1f} mm on its own arbor {abs(V.MIN_PIVOT[1]):.1f} mm below centre, 2° a minute"],
+                ["Status", "Concept: prove the mechanism on a 5:1 print before making parts"]]
         compare = {"Movement": V.MOVEMENT, "Date": "None", "Case size": f"{V.CASE_L:.1f} × {V.CASE_W:.1f} mm",
                    "Thickness": f"{thick:.1f} mm", "Lug to lug": f"{V.CASE_L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",
                    "Crystal": f"{V.CRYSTAL_W:.1f} × {V.CRYSTAL_L:.1f} × {V.CRYSTAL_T:.1f} mm sapphire",
@@ -222,7 +304,8 @@ def build_entry(name):
     stl = [cp(os.path.join(out, f), f"cad/{f}") for f in sorted(os.listdir(out))
            if f.endswith(".stl") and (f.startswith(("case", "caseback", ring, "clamps"))
                                       or (f in ("dial.stl", "dial_handpaint.stl") and getattr(V, "DIAL_HANDPAINT", False))
-                                      or (f.startswith(("dial_practice_", "dial_handpaint_practice_")) and f.endswith(".stl")))]
+                                      or (f.startswith(("dial_practice_", "dial_handpaint_practice_")) and f.endswith(".stl"))
+                                      or (getattr(V, "DISPLAY", "") == "retro" and f[:-4] in RETRO_FILES))]
     STL_LABEL = {"dial.stl": "dial.stl — plain dial, for printed artwork",
                  "dial_handpaint.stl": "dial_handpaint.stl — dial with the artwork sunk in, to hand paint"}
     for f in os.listdir(out):
@@ -232,6 +315,11 @@ def build_entry(name):
     step_names = (("case.step", "caseback.step", "casing_ring.step", "clamps.step", "crown.step", "dial.step",
                    "caseback_gasket.step", "crystal_gasket.step", f"assembly_{stem_name}.step") if style == "cushion" else
                   ("case.step", "caseback.step", f"{ring}.step", "dial_blank.step", "assembly_FIELD38.step"))
+    if getattr(V, "DISPLAY", "") == "retro":
+        step_names = step_names[:-1] + tuple(f"{n}.step" for n in RETRO_FILES) + step_names[-1:]
+        step_names = tuple(dict.fromkeys(step_names))
+        for n in RETRO_FILES:
+            STL_LABEL[f"{n}.stl"] = f"{n}.stl — " + RETRO_FILES[n]
     step = [cp(os.path.join(out, f), f"cad/{f}") for f in step_names if os.path.exists(os.path.join(out, f))]
     spec_txt = open(os.path.join(ROOT, "variants", V.SPEC_FILE)).read()
     with open(os.path.join(dst, "spec.txt"), "w") as f:
@@ -247,7 +335,7 @@ def build_entry(name):
         z.write(os.path.join(dst, "spec.txt"), os.path.join(vid, "spec.txt"))
         for fn in ("params.py", "build.py", "drawings.py", "dial_art.py", "hand_art.py", "glb_export.py", "make_all.sh",
                    "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py",
-                   "build_cushion.py", "drawings_cushion.py", "cushion_art.py"):
+                   "build_cushion.py", "drawings_cushion.py", "cushion_art.py", "retro.py"):
             z.write(os.path.join(ROOT, fn), os.path.join(vid, "src", fn))
         z.write(os.path.join(ROOT, "variants", f"{name}.py"), os.path.join(vid, "src", "variants", f"{name}.py"))
 
@@ -262,6 +350,41 @@ def build_entry(name):
         a = math.radians(float(getattr(V, "DIAL_ROT", 0.0)) + float(getattr(V, "MOV_ROT", 0.0)))
         x, y = off * math.sin(a), -off * math.cos(a)          # (0, -SEC_OFF) turned by the dial and movement
         return {"pivot": [round(x, 4), round(-y, 4)], "bps": int(m.group(1).replace(",", "")) // 3600}
+
+    def retro_info(V):
+        """Retrograde motion for the viewer's 'Show retrograde' mode, worked out from the variant's own numbers
+        (same formulas as retro.Retro): pivots in case coordinates (x, y; the page turns y into the viewer's -z),
+        degrees per unit of each train's period, and the pose the model was exported at."""
+        if getattr(V, "DISPLAY", None) != "retro":
+            return None
+        assert float(getattr(V, "DIAL_ROT", 0)) == 0 and float(getattr(V, "MOV_ROT", 0)) == 0, "retro viewer assumes an unturned dial"
+        h, m, sec = getattr(V, "RETRO_POSE", (10, 10, 30))
+        mf = m + sec / 60.0
+        uh, um = ((h % 12) + mf / 60.0) / 12.0, mf / 60.0
+        r = lambda v: [round(float(v[0]), 4), round(float(v[1]), 4)]
+        trains = []
+        for name, c, u0, period in (("hour", V.HOUR_RETRO, uh, 43200), ("minute", V.MIN_RETRO, um, 3600)):
+            swing = abs(c["sweep"]) * c.get("pinion_r", V.PINION_R) / c.get("sector_r", V.SECTOR_R)
+            ldir = -1.0 if c["sweep"] > 0 else 1.0
+            ta = math.radians(c["tail_ang"])
+            if c.get("spring_kind") == "wire":      # the wire bends about its block; the viewer swings it to follow the tail pin
+                arm, stud = (c["tail_l"] * math.cos(ta), c["tail_l"] * math.sin(ta)), c["wire_anchor"]
+            else:
+                arm = (c["tail_l"] * math.cos(ta) + c["spring_press_off"][0], c["tail_l"] * math.sin(ta) + c["spring_press_off"][1])
+                stud = c["spring_stud"]
+            trains.append({"name": name, "period": period, "u0": round(u0, 6),
+                           "lever_pivot": r(c["lever_pivot"]), "arbor": r(c["arbor_c"]), "stud": r(stud), "spring_arm": r(arm),
+                           "lever_deg": round(ldir * swing, 4), "hand_deg": round(float(c["sweep"]), 4)})
+        # explode: each module part rises with its own height, so the layers separate in their real order
+        ex = {"module_plate": [0, -4.4]}
+        cock_z = V.COCK_Z
+        for name, c in (("hour", V.HOUR_RETRO), ("minute", V.MIN_RETRO)):
+            lz = c["lever_z"]; wz = lz + c["lever_t"] + 0.04
+            for part, z in (("snail", c["snail_z"]), ("lever", lz), ("lever_screw", lz), ("arbor", lz),
+                            ("spring", wz if c.get("spring_kind") == "wire" else lz), ("spring_block", wz), ("cock", cock_z)):
+                ex[f"{name}_{part}"] = [0, round(-4.4 + 3.2 * z, 2)]
+        cy = 0.35 * (V.HOUR_RETRO["arbor_c"][1] + V.MIN_RETRO["arbor_c"][1]) / 2     # frame the module, not the dial centre
+        return {"pose": [h, m, sec], "trains": trains, "explode": ex, "center": [0.0, round(cy, 2)]}
 
     for ph in (getattr(V, "MOVEMENT_INFO", None) or {}).get("photos", []):     # shared movement photos
         os.makedirs(os.path.join(SITE, os.path.dirname(ph[0])), exist_ok=True)
@@ -289,6 +412,7 @@ def build_entry(name):
                       for k, cols in V.FINISHES.items()]) if getattr(V, "FINISHES", None) else None,
         "finish_label": getattr(V, "FINISH_LABEL", "Finish"),
         "seconds": seconds_info(V),
+        "retro": retro_info(V),
         "movement": getattr(V, "MOVEMENT_INFO", None),
         "figures": figures,
         "thickness": round(thick, 2),

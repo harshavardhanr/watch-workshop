@@ -1,0 +1,91 @@
+ARC 38 MONO / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
+(a variant of ARC 38)
+Rev A · 2026-12-21 · Concept
+
+The single-fan sibling of ARC 38, in the same case. Both hands share one pivot 10 mm below centre, near
+6 o'clock, and sweep one 90-degree fan across the upper half of the dial: minutes on the outer track,
+hours on the inner one. Both fly back to the left, the minutes on the hour and the hours at 12. Seconds
+turn on a disc behind a round aperture at the centre, and the hands pass over it.
+
+Inspired by the Ōtsuka Lōtec No. 6, made in Tokyo by Jiro Katayama (otsuka-lotec.com/models/277/), whose
+coaxial hour and minute hands sweep one fan-shaped scale on a Miyota 9015 module. Two ideas are borrowed and
+adapted: coaxial hands pivoted near the edge, which makes them long and lowers the gear ratio, and long
+wire return springs clamped in blocks. The layout and module are this design's own. "ARC" on the
+dial is a placeholder wordmark.
+
+CASE
+  Cushion                38.0 mm across the flats, softer corners (superellipse n 2.7), flat top
+  Lug to lug             46.1 mm, 20 mm strap, solid lugs turned down 8°
+  Thickness              10.01 mm (caseback to bezel top; 0.3 more than ARC 38 for the stacked hands)
+  Bezel                  raised round bezel Ø34.4, 1.9 above the cushion top, polished
+  Underside              1.0 mm chamfer over the lowest 1.4 mm, edge blended R0.5, so the side reads slimmer
+  Crystal                stock flat sapphire Ø31.0 × 1.5 on a gasket, 0.40 over the minute hand
+  Crown                  Ø5.2 fluted, at 3
+  Caseback               cushion plate 0.8, flush in a recess inside the chamfer, 4 × M1.0 in the corners
+  Case bore              Ø32.6; wall 2.7 at the flats
+
+MOVEMENT
+  Miyota 9039, unmodified: automatic, hand-windable, hacking, no date, Ø26.0 × 3.9, 28,800 vph.
+  The module uses only what the 9039 already offers on its dial side: the hour pipe, the cannon pinion
+  and the seconds arbor (where the three hands would normally go), and the two dial-foot holes.
+
+DISPLAY
+  Minutes  18.8 mm hand on the minute arbor, sweeping 90° (1.5° a minute) over the outer track, 0 at the
+           left, 60 at the right, then flying back on the hour. About 0.46 mm of scale per minute, against
+           0.29 mm on ARC 38.
+  Hours    15.8 mm hand on the hour pipe, 0.3 below the minute hand, sweeping 90° (7.5° an hour) over the
+           inner track, 12 to 12, then flying back at 12 o'clock (noon and midnight).
+  Seconds  dark disc with a red line, one turn a minute, behind a Ø4.6 aperture with a seconds track.
+  Wordmark and legend low on either side of the pivot, clear of the hands.
+
+RETROGRADE MODULE (drawing sheet 4)
+  Plate        brass Ø25.8 × 0.50 on the 9039 dial side, two feet into the 9039 dial-foot holes.
+  Pivot        one pivot 10 mm below centre. The minute arbor (Ø0.50, then Ø0.40 at the top) carries a
+               12-tooth pinion low down and the minute hand at the top. The hour pipe (Ø0.79) runs on it,
+               starts above the minute pinion and carries a 14-tooth pinion and the hour hand. One bridge
+               on a pillar carries the pipe.
+  Snails       the minute snail is pressed on the cannon pinion (one turn an hour) and the hour snail on the
+               hour pipe (one turn in 12 h). The hour snail is the larger one (pin radius 3.53 to 5.04,
+               against 1.44 to 3.09), so the hour lever's pin can reach down past the minute snail's edge
+               with 0.48 mm to spare. Each snail is generated from the motion its hand must make, so the
+               hands advance evenly; each ends in a step.
+  Levers       each on a shoulder screw. The minute lever sits below its snail, with its pin reaching up;
+               the hour lever sits above the minute snail, with its pin reaching down. Each turns 15°
+               anticlockwise over its period. The sectors (r 3.60 and 4.20) turn their pinions 90°, a
+               ratio of 6:1 (ARC 38 is 6.7:1). The pins meet the snails almost square to their radius.
+  Fly-back     at the end of the period the pin drops off the step and the return spring flies lever and
+               hand back. Each snail's rising start is the stop.
+  Springs      each a straight music wire Ø0.12, 6.5 mm free, clamped in a small screwed block and pressing
+               a Ø0.30 pin on the lever's tail, in its own layer just above the lever. Force about 2.9 gf at
+               the start and 4.0 gf at the end, against 1.45 GPa peak stress. Tune by bending the wire.
+  Heights      plate 0–0.50 · hour snail 0.52 · minute lever 0.72 · minute snail and minute wire 0.92 ·
+               hour lever 1.16 · hour wire 1.36 · bridge 1.44 · seconds disc 1.62 · dial 1.85–2.20 ·
+               hour hand 2.35 · minute hand 2.65.
+  The dial is raised 1.85 to clear the module; the casing ring carries it there and locates the plate.
+
+CHECKS (on the model)
+  No parts clash in ten poses across the hour and the day, including just before and after both
+  fly-backs. The hour lever's pin was also checked against the whole minute train in every combination
+  of hour and minute (41 × 41 positions): it never comes closer than 0.48 mm. Gear teeth touch where
+  they mesh, and each wire touches its tail pin, as they should. The rotor keeps its 0.40 gap.
+
+WHAT IS NOT PROVEN YET
+  Gear teeth are drawn as simple trapezoids for fit and display; real cycloidal profiles come from the
+  wheel cutter. The snails add drag to the 9039's motion works; the wire springs make that easy to tune.
+  The hour pipe running on the minute arbor adds a little friction between the two hands, as on any
+  watch. Long hands are more sensitive to shocks: both carry counterweights, but the fly-back stops and
+  the grip of the snails on the 9039's pipes need a prototype. Set the time forwards only.
+
+BUILD PLAN
+  1. Print the module at 5:1 (plate, snails, levers, arbor and pipe, wires in their blocks) on a dummy
+     motion work (two pipes geared 12:1) and turn it by hand: check both sweeps, the drops and the springs.
+  2. Adjust the snails and springs, then have the snails, levers, arbor, pipe and pinions made at full
+     size by a micro-machinist or wheel cutter; fit on a real 9039 with a watchmaker.
+  3. Print the case, ring, dial and hands; then CNC the case in steel.
+
+VERIFY ON A REAL 9039
+  [ ] Nothing on the dial side stands above Z0 under the plate
+  [ ] Hour-pipe and cannon-pinion grip and seat heights for the two snails
+  [ ] Hour pipe running free on the minute arbor, with end-shake under the bridge
+  [ ] Dial-foot holes DH11 / DH12 take the plate's feet
+  [ ] Stem length for the 2.7 mm wall + tube + crown gap

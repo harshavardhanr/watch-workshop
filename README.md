@@ -9,6 +9,7 @@ Watch designs, drawings and build files. Each design is a parametric CAD model: 
 | ANGLE 36 · Miyota 9039 | Miyota 9039, automatic, hand-windable, central seconds | 8.92 mm (36 mm cushion, sloped bezel) | Prototype (Rev A) |
 | ANGLE 36 DOME · Miyota 9039 | Miyota 9039, automatic, hand-windable, central seconds | 8.17 mm to the bezel, 9.12 mm at the dome (36 mm cushion, domed acrylic, chamfered underside) | Prototype (Rev A) |
 | ANGLE Q · Ronda 1062 | Ronda 1062 Slimtech, Swiss quartz, hours and minutes | 5.93 mm (33 mm cushion, sloped bezel) | Prototype (Rev A) |
+| ARC 38 · Miyota 9039 | Miyota 9039 + retrograde hour and minute module, automatic; two variants: two fans, or one fan with coaxial hands (MONO). Inspired by the Ōtsuka Lōtec No. 6 | 9.71 mm, MONO 10.01 mm (38 mm cushion, raised round bezel) | Concept (Rev A) |
 | ANGLE CIRC · ETA 6497 | ETA/Unitas 6497, hand-wound, small seconds | 9.40 mm (40 mm round, steel, screw-down back) | Prototype (Rev A) |
 | CUSHION 35 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 7.0 mm (35 mm cushion) | Concept (Rev B) |
 | FORME 36 · ETA 7001 | ETA/Peseux 7001, hand-wound, small seconds | 6.4 mm (37 × 27 mm rectangular) | Concept (Rev A) |
@@ -28,6 +29,7 @@ source/    the CAD pipeline that generates everything in docs/
   build_cushion.py      cushion case with casing ring and clamps, used when a variant sets STYLE = "cushion"
   drawings.py, drawings_rect.py, drawings_cushion.py   A3 drawing sets (round / rectangular / cushion)
   dial_art.py, hand_art.py, rect_art.py, cushion_art.py   dial print layers and hand profiles (SVG, DXF)
+  retro.py              retrograde module (snails, levers, pinions, wire springs), used when a variant sets DISPLAY = "retro"
   fonts/                Bitter ExtraBold instance (SIL OFL) for the ANGLE numerals
   make_all.sh           regenerate every variant
   make_site.py          copy outputs into docs/ and rewrite data/watches.js

@@ -1,0 +1,87 @@
+ARC 38 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
+Rev A · 2026-12-20 · Concept
+
+A retrograde hour-and-minute cushion. Hours sweep a 120-degree fan above centre, from 12 to 12, and
+the hand flies back at 12 o'clock; minutes sweep a 120-degree fan below centre, from 0 to 60, and the hand
+flies back on the hour. Seconds turn on a disc behind a round aperture at the centre.
+
+Inspired by the Ōtsuka Lōtec No. 6, made in Tokyo by Jiro Katayama: a retrograde hour-and-minute module on
+a Miyota 9015 (otsuka-lotec.com/models/277/). ARC is its own design, with two fans and its own module on
+the 9039; it borrows the No. 6's long wire return springs. A single-fan variant, ARC 38 MONO, stays closer
+to the No. 6. "ARC" on the dial is a placeholder wordmark.
+
+Not an ANGLE: the movement sits straight (stem at 3), the case is a rounder, flat-topped cushion with a
+raised round bezel, and the dial reads top to bottom rather than corner to corner.
+
+CASE
+  Cushion                38.0 mm across the flats, softer corners (superellipse n 2.7), flat top
+  Lug to lug             46.1 mm, 20 mm strap, solid lugs turned down 8°
+  Thickness              9.71 mm (caseback to bezel top)
+  Bezel                  raised round bezel Ø34.4, 1.9 above the cushion top, polished
+  Underside              1.0 mm chamfer over the lowest 1.4 mm, edge blended R0.5, so the side reads slimmer
+  Crystal                stock flat sapphire Ø31.0 × 1.5 on a gasket, 0.40 over the hands
+  Crown                  Ø5.2 fluted, at 3
+  Caseback               cushion plate 0.8, flush in a recess inside the chamfer, 4 × M1.0 in the corners
+  Case bore              Ø32.6; wall 2.7 at the flats
+
+MOVEMENT
+  Miyota 9039, unmodified: automatic, hand-windable, hacking, no date, Ø26.0 × 3.9, 28,800 vph.
+  The module uses only what the 9039 already offers on its dial side: the hour pipe, the cannon pinion
+  and the seconds arbor (where the three hands would normally go), and the two dial-foot holes.
+
+DISPLAY
+  Hours    hand on its own arbor 4.6 above centre, 9.0 long, sweeping 120° (10° an hour) over a printed
+           fan, 12 at the left, 12 at the right, then flying back at 12 o'clock (noon and midnight).
+  Minutes  hand on its own arbor 4.6 below centre, 9.0 long, sweeping 120° (2° a minute) over a printed
+           fan, 0 at the left, 60 at the right, then flying back on the hour.
+  Seconds  dark disc with a red line, one turn a minute, behind a Ø4.6 aperture with a seconds track.
+  Wordmark at 9, legend at 3.
+
+RETROGRADE MODULE (drawing sheet 4)
+  Plate        brass Ø25.8 × 0.50 on the 9039 dial side, two feet into the 9039 dial-foot holes.
+  Two trains, the same mechanism and gearing:
+  Snails       the hour snail is pressed on the hour pipe (one turn in 12 h), the minute snail on the
+               cannon pinion (one turn an hour), one above the other at the centre. Each is generated from
+               the motion its hand must make, so the hands advance evenly; each ends in a step.
+  Levers       each on a shoulder screw, in its own plane just above its snail, with a pin that reaches
+               down to the snail. The pin arms meet the snails almost square to their radius, so the snails
+               push the levers round instead of sideways. Over its period each lever turns 18° (the minute
+               lever clockwise, the hour lever anticlockwise) and its toothed sector (r 4.00) turns a
+               12-tooth pinion on the hand's arbor 120°.
+  Fly-back     at the end of the period the pin drops off the step and the return spring flies lever and
+               hand back. Each snail's rising start is the stop.
+  Springs      each a straight music wire Ø0.12, 6.5 mm free, clamped in a small screwed block and pressing
+               a Ø0.30 pin that stands up from the lever's tail, in its own layer just above the lever (the
+               idea comes from the Ōtsuka Lōtec No. 6). Because the wire is long, its force changes little
+               over the sweep: about 2.5 gf at the start and 3.5 gf at the end, against 1.3 GPa peak stress.
+               To tune it, bend the wire or slide it in its block; no new part is needed.
+  Cocks        brass bridges on pillars carry the top pivots of the two hand arbors.
+  Heights      plate 0–0.50 · hour snail 0.52 · hour lever 0.72 · minute snail 0.92 · minute lever 1.16 ·
+               hour wire 0.92 · minute wire 1.40 · cocks 1.44 · seconds disc 1.62 · dial 1.85–2.20 · hands 2.35.
+  The dial is raised 1.85 to clear the module; the casing ring carries it there and locates the plate.
+
+CHECKS (on the model)
+  No parts clash in ten poses across the hour and the day, including just before and after both
+  fly-backs (on the hour, and at 12 o'clock). Gear teeth touch where they mesh, and each wire touches its tail pin, as they should. The rotor keeps its 0.40 gap.
+
+WHAT IS NOT PROVEN YET
+  Gear teeth are drawn as simple trapezoids for fit and display; real cycloidal profiles come from the
+  wheel cutter. The snails add drag to the 9039's motion works: each spring must be strong enough to fly
+  its hand back but light enough that the movement keeps good amplitude. The wire springs make that
+  easy to tune, and they keep the load nearly even across the hour. The hour train adds its load
+  to the hour wheel, which normally carries only a hand. Banking pins or small dampers for the
+  fly-backs, and the grip of the snails on the 9039's pipes, need a prototype. Setting the time backwards
+  would drive the levers the wrong way: set it forwards only (Ōtsuka Lōtec give the same advice).
+
+BUILD PLAN
+  1. Print the module at 5:1 (plate, snails, levers, pinions, springs as wires in their blocks) on a dummy motion
+     work (two pipes geared 12:1) and turn it by hand: check both sweeps, the drops and the springs.
+  2. Adjust the snails and springs, then have the snails, levers and pinions made at full size by a
+     micro-machinist or wheel cutter; fit on a real 9039 with a watchmaker.
+  3. Print the case, ring, dial and hands; then CNC the case in steel.
+
+VERIFY ON A REAL 9039
+  [ ] Nothing on the dial side stands above Z0 under the plate
+  [ ] Hour-pipe and cannon-pinion grip and seat heights for the two snails
+  [ ] Dial-foot holes DH11 / DH12 take the plate's feet
+  [ ] Stem length for the 2.7 mm wall + tube + crown gap

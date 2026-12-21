@@ -102,6 +102,20 @@ thead th{font:400 22px/1.2 "Playfair Display",serif;border-bottom:1px solid var(
 .ftabs button{min-height:36px;padding:0 14px}
 .ftabs button+button{border-left:0}
 .ftabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.vtabs{display:flex;flex-wrap:wrap;justify-content:center;margin:26px 0 22px}
+.vtabs a{font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--ink);min-height:44px;padding:0 20px;display:inline-flex;align-items:center;margin-right:-1px}
+.vtabs a[aria-current="page"]{background:var(--ink);color:#fff}
+.vtabs a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.insp{font:400 15px/1.6 Inter,sans-serif;color:var(--mute);max-width:46em;margin:48px 0 -24px}
+.insp a{color:var(--ink)}
+.rpanel{position:absolute;top:14px;left:14px;z-index:2;background:rgba(255,255,255,.94);padding:12px 14px;max-width:calc(100% - 28px)}
+.rpanel[hidden]{display:none}
+.rtime{font:400 34px/1 "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums}
+.rbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rbtns button{min-height:32px;padding:0 10px}
+.rnote{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;font:500 12px/1.45 Inter,sans-serif;color:#555;background:rgba(255,255,255,.94);padding:8px 12px;margin:0;max-width:46em}
+.rnote[hidden]{display:none}
+.view.retro .hint{display:none}
 .hint{position:absolute;left:16px;bottom:12px;font:600 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#999;pointer-events:none}
 .cap{font-size:13px;color:var(--mute);margin:10px 0 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0 0}
@@ -196,6 +210,9 @@ footer nav a:hover{color:#fff}
 {
 const D = window.WORKSHOP || {site:{title:'Watch Workshop'},watches:[]};
 const W = D.watches;
+const TOP = W.filter(w=>!w.parent);
+const famOf = w => w.parent ? (W.find(p=>p.id===w.parent)||w) : w;
+const kidsOf = p => W.filter(x=>x.parent===p.id);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app = $('#app');
@@ -205,27 +222,27 @@ document.title = D.site.title;
 $('#siteTitle').textContent = D.site.title;
 $('#mastBy').textContent = 'Explorations in AI-assisted horology';
 $('#foot').innerHTML = `<a class="brand" href="#">${esc(D.site.title)}</a>
-  <nav aria-label="Footer">${W.map(w=>`<a href="#${esc(w.id)}">${esc(w.name)}</a>`).join('')}<a href="#compare">The numbers</a></nav>
-  <p>${W.length} design${W.length===1?'':'s'}. Every model is parametric: each file here is regenerated from the source in its package.</p>`;
+  <nav aria-label="Footer">${TOP.map(w=>`<a href="#${esc(w.id)}">${esc(w.name)}</a>`).join('')}<a href="#compare">The numbers</a></nav>
+  <p>${TOP.length} design${TOP.length===1?'':'s'}. Every model is parametric: each file here is regenerated from the source in its package.</p>`;
 
 const kick = w => `<div class="kicker">${esc(w.status)}<span class="sep">/</span>${esc(w.variant)}<span class="sep">/</span>${esc(w.rev)}</div>`;
 const byline = w => `<div class="by">${longDate(w.date)}</div>`;
 const nums = w => `<div class="nums">${w.figures.map(f=>`<div><b>${esc(f[1])}</b><small>${esc(f[2])}</small><span>${esc(f[0])}</span></div>`).join('')}</div>`;
-const navHome = cur => `<a href="#" ${cur==='home'?'aria-current="page"':''}>All designs</a>${W.map(w=>`<a href="#${esc(w.id)}" ${cur===w.id?'aria-current="page"':''}>${esc(w.name)}</a>`).join('')}`;
+const navHome = cur => `<a href="#" ${cur==='home'?'aria-current="page"':''}>All designs</a>${TOP.map(w=>`<a href="#${esc(w.id)}" ${cur===w.id?'aria-current="page"':''}>${esc(w.name)}</a>`).join('')}`;
 
 function home(){
   $('#topnav').innerHTML = navHome('home');
-  const keys = W.length ? Object.keys(W[0].compare) : [];
+  const keys = TOP.length ? Object.keys(TOP[0].compare) : [];
   app.innerHTML = `
-  <section class="wrap">${W.map((w,i)=>`
+  <section class="wrap">${TOP.map((w,i)=>`
     <a class="lead${i%2?' flip':''}" href="#${esc(w.id)}">
       <div class="pic">${w.thumb?`<img src="${esc(w.thumb)}" alt="Render of ${esc(w.name)} with the ${esc(w.variant)}"${i?' loading="lazy"':''}>`:''}</div>
-      <div>${kick(w)}<h2>${esc(w.name)}</h2><p class="dek">${esc(w.tagline)}</p>${byline(w)}${nums(w)}<span class="more">Explore and download 3D specs</span></div>
+      <div>${kick(w)}<h2>${esc(w.name)}</h2><p class="dek">${esc(w.tagline)}</p>${kidsOf(w).length?`<p class="by" style="margin-top:-6px">${1+kidsOf(w).length} variants: ${[w,...kidsOf(w)].map(x=>esc(x.variant_label||x.name)).join(' · ')}</p>`:''}${byline(w)}${nums(w)}<span class="more">Explore and download 3D specs</span></div>
     </a>`).join('')}
   </section>
   <section class="wrap cmp" id="cmp"><div class="label"><span>The numbers</span></div>
-    <div class="scroll"><table><thead><tr><th></th>${W.map(w=>`<th>${esc(w.name)}<div class="kicker" style="margin-top:6px;color:var(--mute)">${esc(w.variant)}</div></th>`).join('')}</tr></thead>
-    <tbody>${keys.map(k=>`<tr><td>${esc(k)}</td>${W.map(w=>`<td>${esc(w.compare[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="scroll"><table><thead><tr><th></th>${TOP.map(w=>`<th>${esc(w.name)}<div class="kicker" style="margin-top:6px;color:var(--mute)">${esc(w.variant)}</div></th>`).join('')}</tr></thead>
+    <tbody>${keys.map(k=>`<tr><td>${esc(k)}</td>${TOP.map(w=>`<td>${esc(w.compare[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   </section>`;
 }
 
@@ -265,21 +282,27 @@ function movementHTML(w){
 
 let viewer = null;
 function detail(w){
-  $('#topnav').innerHTML = navHome(w.id);
+  const fam = famOf(w), sibs = [fam, ...kidsOf(fam)];
+  $('#topnav').innerHTML = navHome(fam.id);
+  const insp = w.inspiration ? `<p class="insp">${esc(w.inspiration.text)}${w.inspiration.link?` <a href="${esc(w.inspiration.link[1])}" target="_blank" rel="noopener">See the ${esc(w.inspiration.link[0])}</a>`:''}</p>` : '';
   app.innerHTML = `
   <div class="wrap"><a class="back" href="#">← All designs</a>
-  <header class="ahead">${kick(w)}<h1>${esc(w.name)}</h1><p class="dek">${esc(w.tagline)}</p>${byline(w)}</header>
-  <div class="view" id="view"><div class="vmsg" id="vmsg">Loading 3D model…</div>${w.finishes?`<div class="ftabs" role="tablist" aria-label="${esc(w.finish_label||'Finish')}">${w.finishes.map((f,i)=>`<button role="tab" aria-selected="${i===0}" data-f="${i}">${esc(f.name)}</button>`).join('')}</div>`:''}<div class="hint">Drag to orbit · scroll or pinch to zoom</div></div>
+  <header class="ahead">${kick(w)}<h1>${esc(fam.name)}</h1>${sibs.length>1?`<nav class="vtabs" aria-label="${esc(fam.name)} variants">${sibs.map(x=>`<a href="#${esc(x.id)}" ${x.id===w.id?'aria-current="page"':''}>${esc(x.variant_label||x.name)}</a>`).join('')}</nav>`:''}<p class="dek">${esc(w.tagline)}</p>${byline(w)}</header>
+  <div class="view" id="view"><div class="vmsg" id="vmsg">Loading 3D model…</div>${w.finishes?`<div class="ftabs" role="tablist" aria-label="${esc(w.finish_label||'Finish')}">${w.finishes.map((f,i)=>`<button role="tab" aria-selected="${i===0}" data-f="${i}">${esc(f.name)}</button>`).join('')}</div>`:''}${w.retro?`<div class="rpanel" id="rpanel" hidden><div class="rtime" id="rtime">10:10:30</div>
+      <div class="rbtns"><button id="rplay" aria-pressed="false">Pause</button><span class="rbtns" role="group" aria-label="Speed" style="margin:0"><button data-sp="60" aria-pressed="false">1 min / s</button><button data-sp="600" aria-pressed="true">10 min / s</button><button data-sp="3600">1 h / s</button></span><button id="r12">Watch 12 o'clock</button><button id="rdial" aria-pressed="false">Show dial</button></div></div>
+      <p class="rnote" id="rnote" hidden>The hour train is tinted blue, and the bridges are see-through so you can see the gears. Each snail turns with the movement. Its lever's pin rides the spiral, and the toothed sector turns the hand's pinion. At the step the pin drops, and the spring flies the lever and hand back: the minutes every hour, the hours at 12.</p>`:''}<div class="hint">Drag to orbit · scroll or pinch to zoom</div></div>
   <div class="bar">
     <label for="ex">Explode <input id="ex" type="range" min="0" max="1" step="0.01" value="0"></label>
     <button id="sec" aria-pressed="false">Section</button>
     <button id="hideCase" aria-pressed="false">Hide case</button>
     <button id="hideCrystal" aria-pressed="false">Hide crystal</button>
+    ${w.retro?'<button id="retroBtn" aria-pressed="false">Show retrograde</button>':''}
     <button id="reset">Reset</button>
   </div>
   <div class="figs">${w.figures.map(f=>`<div><b>${esc(f[1])}</b><small>${esc(f[2])}</small><span>${esc(f[0])}</span></div>`).join('')}</div>
   <nav class="secnav scroll" aria-label="Sections"><a href="#${esc(w.id)}" data-s="specs">Specs</a>${w.movement?`<a href="#${esc(w.id)}" data-s="movement">Movement</a>`:''}<a href="#${esc(w.id)}" data-s="drawings">Drawings</a><a href="#${esc(w.id)}" data-s="dial">Dial &amp; hands</a><a href="#${esc(w.id)}" data-s="plan">Build plan</a><a href="#${esc(w.id)}" data-s="downloads">Downloads</a></nav>
 
+  ${insp}
   <section class="sec" id="specs"><div class="kicker">The design</div><h2>Specs</h2>
     <p class="lede">${esc(w.movement_line)}. ${esc(w.changes)}</p>
     <div class="tables">${Object.entries(w.tables).map(([t,rows])=>`<div><h3>${esc(t)}</h3><table><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
@@ -323,7 +346,7 @@ function detail(w){
 }
 
 // ---------------------------------------------------------------- 3D viewer
-const OFF={crystal:[0,12],crystal_dome:[0,12],crystal_gasket:[0,10],hand_seconds:[0,7.6],lume_seconds:[0,7.6],hand_minute:[0,6.5],lume_minute:[0,6.5],hand_hour:[0,5.4],lume_hour:[0,5.4],hand_hour_fill:[0,5.4],hand_minute_fill:[0,6.5],hand_hour_alt:[0,5.4],hand_minute_alt:[0,6.5],hand_seconds_fill:[0,7.6],dial:[0,3.8],dial_print_primary:[0,3.8],dial_print_secondary:[0,3.8],movement:[0,-7],dial_spacer:[0,-7],posts_stem:[0,-7],movement_ring:[0,-11],caseback_oring:[0,-14],caseback:[0,-16.5],crown:[8,0],cabochon:[8,0]};
+const OFF={crystal:[0,12],crystal_dome:[0,12],crystal_gasket:[0,10],hand_seconds:[0,7.6],lume_seconds:[0,7.6],hand_minute:[0,6.5],lume_minute:[0,6.5],hand_hour:[0,5.4],lume_hour:[0,5.4],hand_hour_fill:[0,5.4],hand_minute_fill:[0,6.5],hand_hour_alt:[0,5.4],hand_minute_alt:[0,6.5],hand_seconds_fill:[0,7.6],dial:[0,3.8],dial_print_primary:[0,3.8],dial_print_secondary:[0,3.8],module_plate:[0,-4.2],hour_snail:[0,-3.2],hour_lever:[0,-2.3],hour_spring:[0,-2.3],hour_lever_screw:[0,-1.6],hour_arbor:[0,-2.3],minute_snail:[0,-1.2],minute_lever:[0,-0.3],minute_spring:[0,-0.3],minute_lever_screw:[0,0.4],minute_arbor:[0,-0.3],hour_cock:[0,1.2],minute_cock:[0,1.2],movement:[0,-7],dial_spacer:[0,-7],posts_stem:[0,-7],movement_ring:[0,-11],caseback_oring:[0,-14],caseback:[0,-16.5],crown:[8,0],cabochon:[8,0]};
 let T=null;
 async function three(){
   if(T) return T;
@@ -364,7 +387,7 @@ async function startViewer(w){
     const parts={};
     const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
     new GLTFLoader().parse(bin.buffer,'',g=>{
-      g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();o.userData.q0=o.quaternion.clone();o.material=o.material.clone();o.userData.c0=o.material.color.clone();o.material.side=THREE.DoubleSide;
+      g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();o.userData.q0=o.quaternion.clone();o.material=o.material.clone();o.userData.c0=o.material.color.clone();o.userData.v0=o.visible;o.material.side=THREE.DoubleSide;
         if(/^crystal(_dome)?$/.test(o.name)){o.material.transparent=true;o.material.opacity=0.05;o.material.depthWrite=false;o.material.metalness=0;o.material.roughness=0}}});
       scene.add(g.scene);msg.remove();setFinish(finish);
     },e=>{msg.textContent='Model failed to load: '+e.message});
@@ -378,21 +401,71 @@ async function startViewer(w){
     // ticking seconds: the hand steps at the movement's beat rate, clockwise about its own pivot
     const S=w.seconds,isSec=n=>/^(hand|lume)_seconds/.test(n),Y=new THREE.Vector3(0,1,0),rq=new THREE.Quaternion(),v=new THREE.Vector3();
     const still=matchMedia('(prefers-reduced-motion: reduce)');let secA=0,secStep=-1;
-    const place=()=>{const t=+ex.value;for(const n in parts){const o=parts[n],d=OFF[n]||[0,0],b0=o.userData.base;
-      if(S&&isSec(n)){rq.setFromAxisAngle(Y,secA);v.set(b0.x-S.pivot[0],0,b0.z-S.pivot[1]).applyQuaternion(rq);
-        o.position.set(S.pivot[0]+v.x+d[0]*t,b0.y+d[1]*t,S.pivot[1]+v.z);o.quaternion.copy(rq).multiply(o.userData.q0)}
-      else o.position.set(b0.x+d[0]*t,b0.y+d[1]*t,b0.z)}};
-    const tick=()=>{if(!S||still.matches)return;const k=Math.floor(performance.now()/1000*S.bps);
-      if(k!==secStep){secStep=k;secA=-(k/S.bps)*Math.PI/30;place()}};
-    ex.oninput=place;
     const tog=(id,fn)=>{const bt=$('#'+id);bt.onclick=()=>{const on=bt.getAttribute('aria-pressed')!=='true';bt.setAttribute('aria-pressed',on);fn(on)}};
+    // rot[name] = {p:[x,z] pivot in viewer coordinates, a: radians about the vertical}; parts not listed stay put
+    const rot={};
+    const OFFW=Object.assign({},OFF,(w.retro&&w.retro.explode)||{});
+    const place=()=>{const t=+ex.value;for(const n in parts){const o=parts[n],d=OFFW[n]||[0,0],b0=o.userData.base,r=rot[n]||(S&&isSec(n)?{p:S.pivot,a:secA}:null);
+      if(r){rq.setFromAxisAngle(Y,r.a);v.set(b0.x-r.p[0],0,b0.z-r.p[1]).applyQuaternion(rq);
+        o.position.set(r.p[0]+v.x+d[0]*t,b0.y+d[1]*t,r.p[1]+v.z);o.quaternion.copy(rq).multiply(o.userData.q0)}
+      else{o.position.set(b0.x+d[0]*t,b0.y+d[1]*t,b0.z);o.quaternion.copy(o.userData.q0)}}};
+    const tick=()=>{if(!S||still.matches||RM.on)return;const k=Math.floor(performance.now()/1000*S.bps);
+      if(k!==secStep){secStep=k;secA=-(k/S.bps)*Math.PI/30;place()}};
+    // ---- Show retrograde: the module on its own, running on a sped-up clock
+    const R=w.retro,RM={on:false,play:!still.matches,speed:600,t:0,sec:0,last:0,prev:{},fly:{}};
+    const DEG=Math.PI/180,V3=q=>[q[0],-q[1]],TAU=2*Math.PI;
+    const KEEP=/^(module_plate|hour_|minute_|hand_hour$|hand_minute$|movement$)/,DIALP=/^(dial$|dial_print_|hand_seconds)/,GHOST=/_cock$/;let rdial=false;
+    const rot2=(q,a)=>[q[0]*Math.cos(a)-q[1]*Math.sin(a),q[0]*Math.sin(a)+q[1]*Math.cos(a)];
+    const pad=n=>String(n).padStart(2,'0');
+    const retroPose=()=>{
+      const now=performance.now()/1000;
+      for(const tr of R.trains){
+        const u=((RM.t/tr.period)%1+1)%1,p=RM.prev[tr.name];
+        if(p!==undefined&&RM.play&&u<p-0.5)RM.fly[tr.name]={t0:now,from:p,dur:Math.min(0.3,0.2*tr.period/RM.speed)};   // the pin dropped off the step
+        RM.prev[tr.name]=u;
+        let ul=u;const f=RM.fly[tr.name];
+        if(f){const k=(now-f.t0)/f.dur;if(k>=1)delete RM.fly[tr.name];else{const e=1-Math.pow(1-k,3);ul=f.from+(u-f.from)*e}}
+        const n=tr.name,du=ul-tr.u0,lever=tr.lever_deg*du*DEG,hand=tr.hand_deg*du*DEG;
+        rot[n+'_snail']={p:[0,0],a:-TAU*(u-tr.u0)};
+        rot[n+'_lever']={p:V3(tr.lever_pivot),a:lever};
+        rot[n+'_arbor']=rot['hand_'+n]={p:V3(tr.arbor),a:hand};
+        const end=a=>{const q=rot2(tr.spring_arm,a);return Math.atan2(tr.lever_pivot[1]+q[1]-tr.stud[1],tr.lever_pivot[0]+q[0]-tr.stud[0])};
+        rot[n+'_spring']={p:V3(tr.stud),a:end(tr.lever_deg*ul*DEG)-end(tr.lever_deg*tr.u0*DEG)};
+      }
+      const sa=-TAU*(RM.sec/60);rot.hand_seconds=rot.hand_seconds_fill={p:[0,0],a:sa};
+      const tt=Math.floor(RM.t),h=Math.floor(tt/3600)%12||12;
+      $('#rtime').textContent=`${h}:${pad(Math.floor(tt/60)%60)}:${pad(tt%60)}`;
+      place()};
+    const retroTick=()=>{if(!RM.on)return;const now=performance.now()/1000,dt=Math.min(0.1,now-RM.last);RM.last=now;
+      if(RM.play){RM.t=(RM.t+dt*RM.speed)%43200;RM.sec+=dt*Math.min(RM.speed,60)}retroPose()};
+    const setTime=(t)=>{RM.t=t;RM.sec=t%60;RM.prev={};RM.fly={};retroPose()};
+    const retroView=()=>{const c=R.center||[0,0];cam.position.set(c[0],42,22-c[1]);ctl.target.set(c[0],0.5,0.5-c[1]);ctl.update()};
+    const setRetro=on=>{
+      RM.on=on;view.classList.toggle('retro',on);$('#rpanel').hidden=!on;$('#rnote').hidden=!on;
+      for(const id of ['hideCase','hideCrystal']){const b=$('#'+id);if(b){b.setAttribute('aria-pressed','false');b.disabled=on}}
+      for(const n in parts){const o=parts[n];
+        if(on){o.visible=KEEP.test(n)||(rdial&&DIALP.test(n));if(/^hour_(snail|lever|arbor)$/.test(n))o.material.color.setRGB(0.42,0.6,0.95);
+          if(n==='dial'||GHOST.test(n)){o.material.transparent=true;o.material.opacity=n==='dial'?0.14:0.3;o.material.depthWrite=false}}
+        else{o.visible=o.userData.v0;if(n==='dial'||GHOST.test(n)){o.material.transparent=false;o.material.opacity=1;o.material.depthWrite=true}}}
+      if(on){const [h,m,s]=R.pose;RM.last=performance.now()/1000;setTime(h*3600+m*60+s);retroView()}
+      else{for(const n in rot)delete rot[n];setFinish(finish);place();home()}};
+    if(R){
+      tog('retroBtn',setRetro);
+      $('#rplay').onclick=()=>{RM.play=!RM.play;$('#rplay').textContent=RM.play?'Pause':'Play';$('#rplay').setAttribute('aria-pressed',!RM.play)};
+      if(!RM.play){$('#rplay').textContent='Play';$('#rplay').setAttribute('aria-pressed','true')}
+      view.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{RM.speed=+b.dataset.sp;view.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+      $('#rdial').onclick=()=>{rdial=!rdial;$('#rdial').setAttribute('aria-pressed',rdial);for(const n in parts)if(DIALP.test(n))parts[n].visible=rdial};
+      $('#r12').onclick=()=>{RM.speed=60;view.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sp==='60'));
+        if(!RM.play)$('#rplay').click();setTime(11*3600+58*60+30)};
+    }
+    ex.oninput=place;
     tog('sec',on=>{for(const n in parts)parts[n].material.clippingPlanes=on?[clip]:[];if(on){cam.position.set(0,3,60);ctl.target.set(0,-1,0);ctl.update()}});
     tog('hideCase',on=>{for(const n of ['case','crystal_gasket'])if(parts[n])parts[n].visible=!on;if(!on)setFinish(finish)});
     tog('hideCrystal',on=>{if(on){for(const n of ['crystal','crystal_dome'])if(parts[n])parts[n].visible=false}else{if(parts.crystal)parts.crystal.visible=true;setFinish(finish)}});
-    $('#reset').onclick=()=>{ex.value=0;place();home()};
+    $('#reset').onclick=()=>{ex.value=0;place();if(RM.on)retroView();else home()};
     const size=()=>{const W_=view.clientWidth,H_=view.clientHeight;if(!W_)return;renderer.setSize(W_,H_,false);cam.aspect=W_/H_;cam.zoom=Math.min(1,cam.aspect/1.35);cam.updateProjectionMatrix()};
     const ro=new ResizeObserver(size);ro.observe(view);size();
-    renderer.setAnimationLoop(()=>{tick();ctl.update();renderer.render(scene,cam)});
+    renderer.setAnimationLoop(()=>{tick();retroTick();ctl.update();renderer.render(scene,cam)});
     viewer={dispose(){renderer.setAnimationLoop(null);ro.disconnect();renderer.dispose()}};
     window.__ready=()=>Object.keys(parts).length;
   }catch(e){msg.textContent='3D view unavailable: '+e.message}
@@ -403,7 +476,10 @@ function route(){
   const id=location.hash.slice(1);
   if(viewer){viewer.dispose();viewer=null}
   const w=W.find(x=>x.id===id);
-  if(w){detail(w);window.scrollTo(0,0)}
+  const same = w && route.prev && famOf(route.prev).id===famOf(w).id && route.prev.id!==w.id;
+  const y = window.scrollY;
+  route.prev = w || null;
+  if(w){detail(w);window.scrollTo(0, same ? y : 0)}
   else{home();if(id==='compare')$('#cmp').scrollIntoView();else window.scrollTo(0,0)}
 }
 addEventListener('hashchange',route);route();

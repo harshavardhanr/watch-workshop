@@ -22,6 +22,8 @@ WORDMARK = _g.get("WORDMARK", "CUSHION")
 LEGEND = _g.get("LEGEND", "HAND WOUND")
 SMALL_SEC = _g.get("SEC_OFF", 0) > 0          # False: central seconds, no sub-dial
 HANDS = ("hour", "minute", "seconds") if _g.get("SECONDS", True) else ("hour", "minute")
+if DIAL_STYLE == "retro":
+    HANDS = ("hour", "minute")   # the two retrograde hands; seconds is a disc
 S19 = OPEN_D / 34.60                            # 1919 dial drawn for ANGLE 40; scaled for smaller dials
 HS19 = HOUR_LEN / 10.20                         # 1919 hands drawn for ANGLE 40
 
@@ -46,6 +48,8 @@ def polar(r, ang_deg, cx=0.0, cy=0.0):
 def geometry():
     if DIAL_STYLE == "1919":
         return geometry_1919()
+    if DIAL_STYLE == "retro":
+        return geometry_retro()
     prim, sec = [], []
     # railway track
     prim += [ring(R_TRACK_OUT, 0.07), ring(R_TRACK_IN, 0.07)]
@@ -137,7 +141,63 @@ def geometry_1919():
     return {"primary": unary_union(prim).intersection(vis), "secondary": unary_union(sec).intersection(vis), "overlay": True}
 
 
+def geometry_retro():
+    """ARC dial: hours on a 120-degree fan above centre (12 to 12), minutes on one below (0 to 60), both
+    flying back at the right-hand end; a seconds track round the central aperture; wordmark and legend at
+    9 and 3."""
+    import retro as R
+    prim, sec = [], []
+
+    def fan(t, n, major, labels, end_accent, dot_along=False):
+        mx, my = t.M
+        r_in, r_out = t.hand_l - 1.15, t.hand_l + 0.05
+        a0, a1 = t.hand_angle(0), t.hand_angle(1)
+        prim.append(LineString([polar(r_in, a0 + (a1 - a0) * i / 120, mx, my) for i in range(121)]).buffer(0.035))
+        for k in range(n + 1):
+            a = t.hand_angle(k / n)
+            big = k % major == 0
+            r0 = r_in if big else r_in + 0.55
+            w = 0.15 if big else 0.06
+            prim.append(seg(polar(r0, a, mx, my), polar(r_out, a, mx, my), w))
+        for k, txt in labels:
+            a = t.hand_angle(k / n)
+            g = text_poly(txt, 0.95, F_SMALL)
+            x, y = polar(r_in - 0.85, a, mx, my)
+            (sec if (k == n and end_accent) else prim).append(affinity.translate(g, x, y))
+        if dot_along:      # just past the end of the track (an outer track sits right outside this one)
+            sec.append(Point(*polar((r_in + r_out) / 2, a1 + math.copysign(3.2, a1 - a0), mx, my)).buffer(0.20, 32))
+        else:
+            sec.append(Point(*polar(r_out + 0.45, a1, mx, my)).buffer(0.20, 32))      # fly-back dot
+        prim.append(Point(mx, my).buffer(0.95, 64).difference(Point(mx, my).buffer(0.88, 64)))
+
+    fan(R.MIN, 60, 5, [(m, str(m)) for m in range(0, 61, 10)], True)
+    fan(R.HOUR, 24, 2, [(0, "12")] + [(2 * h, str(h)) for h in range(2, 11, 2)] + [(24, "12")], True, dot_along=R.HOUR.coax is not None)
+    # seconds track round the aperture
+    ra = SEC_APERTURE_D / 2
+    prim.append(ring(ra + 0.10, 0.05))
+    for s_ in range(60):
+        a = 90 - 6 * s_
+        r1 = ra + (0.75 if s_ % 15 == 0 else 0.50 if s_ % 5 == 0 else 0.32)
+        prim.append(seg(polar(ra + 0.22, a), polar(r1, a), 0.11 if s_ % 5 == 0 else 0.045))
+    sec.append(seg(polar(ra + 0.22, 90), polar(ra + 0.78, 90), 0.13))
+    # wordmark at 9, legend at 3
+    if WORDMARK:
+        (wx, wy), (lx, ly) = globals().get("WORDMARK_XY", (-8.3, -0.40)), globals().get("LEGEND_XY", (8.3, -0.25))
+        prim.append(affinity.translate(text_poly(WORDMARK, 0.95, F_NUM, spacing=0.40), wx, wy))
+        prim.append(affinity.translate(text_poly(LEGEND, 0.36, F_SMALL, spacing=0.20), lx, ly))
+    # outer hairline and dots at 2, 4, 8, 10
+    prim.append(ring(OPEN_D / 2 - 0.45, 0.04))
+    for k in globals().get("DIAL_DOTS", (2, 4, 8, 10)):
+        x, y = polar(OPEN_D / 2 - 0.95, 90 - 30 * k)
+        prim.append(Point(x, y).buffer(0.13, 32))
+    vis = Point(0, 0).buffer(DIAL_D / 2, 256).difference(R.dial_cutouts())
+    return {"primary": unary_union(prim).intersection(vis), "secondary": unary_union(sec).intersection(vis)}
+
+
 def dial_base():
+    if DIAL_STYLE == "retro":
+        import retro as R
+        return Point(0, 0).buffer(DIAL_D / 2, 256).difference(R.dial_cutouts())
     base = Point(0, 0).buffer(DIAL_D / 2, 256).difference(Point(0, 0).buffer(DIAL_HOLE_D / 2, 48))
     return base.difference(Point(0, -SEC_OFF).buffer(SEC_HOLE_D / 2, 32)) if SMALL_SEC else base
 
@@ -161,6 +221,10 @@ def spade(y0, w, L):
 
 
 def hand_geom(name):
+    if DIAL_STYLE == "retro":
+        import retro as R
+        t = R.HOUR if name == "hour" else R.MIN
+        return t.hand_poly(), t.hand_hole
     if HAND_STYLE == "heart":
         return hand_geom_1919(name)
     if name == "seconds":
