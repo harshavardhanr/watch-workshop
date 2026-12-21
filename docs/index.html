@@ -373,7 +373,7 @@ async function startViewer(w){
   try{
     const [{THREE,OrbitControls,GLTFLoader,RoomEnvironment},b64]=await Promise.all([three(),loadModelJS(w)]);
     if(!document.body.contains(view)) return;
-    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,stencil:true});
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true;
     renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.0;
     view.appendChild(renderer.domElement);
@@ -459,13 +459,35 @@ async function startViewer(w){
         if(!RM.play)$('#rplay').click();setTime(11*3600+58*60+30)};
     }
     ex.oninput=place;
-    tog('sec',on=>{for(const n in parts)parts[n].material.clippingPlanes=on?[clip]:[];if(on){cam.position.set(0,3,60);ctl.target.set(0,-1,0);ctl.update()}});
+    // Section caps: for each solid part, count its faces behind the cut in the stencil buffer (back faces +1,
+    // front faces -1); where the count is not zero the part is solid at the cut, and a flat matte cap is painted
+    // there in the part's colour. Without caps the cut shows the parts' insides, lit as if outside: streaks.
+    const caps=new THREE.Group();caps.visible=false;scene.add(caps);let secOn=false;
+    const capGeo=new THREE.PlaneGeometry(120,120),bb=new THREE.Box3();
+    const buildCaps=()=>{let i=0;for(const n in parts){const o=parts[n];if(o.userData.cap)continue;i++;
+      const mk=(side,op)=>{const m=new THREE.MeshBasicMaterial({depthWrite:false,depthTest:false,colorWrite:false,stencilWrite:true,
+        stencilFunc:THREE.AlwaysStencilFunc,side,clippingPlanes:[clip],stencilFail:op,stencilZFail:op,stencilZPass:op});
+        const m2=new THREE.Mesh(o.geometry,m);m2.renderOrder=i;m2.visible=false;o.add(m2);return m2};
+      const sb=mk(THREE.BackSide,THREE.IncrementWrapStencilOp),sf=mk(THREE.FrontSide,THREE.DecrementWrapStencilOp);
+      const cm=new THREE.MeshStandardMaterial({metalness:0.15,roughness:0.8,side:THREE.DoubleSide,stencilWrite:true,stencilRef:0,
+        stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.ReplaceStencilOp,stencilZFail:THREE.ReplaceStencilOp,stencilZPass:THREE.ReplaceStencilOp});
+      const cap=new THREE.Mesh(capGeo,cm);cap.renderOrder=i+0.1;cap.onAfterRender=r=>r.clearStencil();caps.add(cap);
+      o.userData.cap={cap,sb,sf}}};
+    const capTick=()=>{if(!secOn)return;for(const n in parts){const o=parts[n],c=o.userData.cap;if(!c)continue;
+      let solid=o.visible&&!o.material.transparent;
+      if(solid){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);solid=bb.min.z<0&&bb.max.z>0}   // only parts the cut passes through
+      c.sb.visible=c.sf.visible=c.cap.visible=solid;
+      if(solid)c.cap.material.color.copy(o.material.color).multiplyScalar(0.82)}};
+    tog('sec',on=>{secOn=on;if(on)buildCaps();caps.visible=on;
+      for(const n in parts){const o=parts[n],c=o.userData.cap;o.material.clippingPlanes=on?[clip]:[];o.renderOrder=on?10000:0;
+        if(c&&!on)c.sb.visible=c.sf.visible=c.cap.visible=false}
+      if(on){capTick();cam.position.set(0,3,60);ctl.target.set(0,-1,0);ctl.update()}});
     tog('hideCase',on=>{for(const n of ['case','crystal_gasket'])if(parts[n])parts[n].visible=!on;if(!on)setFinish(finish)});
     tog('hideCrystal',on=>{if(on){for(const n of ['crystal','crystal_dome'])if(parts[n])parts[n].visible=false}else{if(parts.crystal)parts.crystal.visible=true;setFinish(finish)}});
     $('#reset').onclick=()=>{ex.value=0;place();if(RM.on)retroView();else home()};
     const size=()=>{const W_=view.clientWidth,H_=view.clientHeight;if(!W_)return;renderer.setSize(W_,H_,false);cam.aspect=W_/H_;cam.zoom=Math.min(1,cam.aspect/1.35);cam.updateProjectionMatrix()};
     const ro=new ResizeObserver(size);ro.observe(view);size();
-    renderer.setAnimationLoop(()=>{tick();retroTick();ctl.update();renderer.render(scene,cam)});
+    renderer.setAnimationLoop(()=>{tick();retroTick();capTick();ctl.update();renderer.render(scene,cam)});
     viewer={dispose(){renderer.setAnimationLoop(null);ro.disconnect();renderer.dispose()}};
     window.__ready=()=>Object.keys(parts).length;
   }catch(e){msg.textContent='3D view unavailable: '+e.message}
