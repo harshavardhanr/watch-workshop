@@ -715,17 +715,17 @@ def make_shaped_ring():
     The movement goes in from the back; its case-fitting step bears on the ledge at -MOV_REST. The dial sits
     on the movement and the ring's top face, inside its lip; the ring's rim bears on the case shoulder."""
     prof = [(0.0, 0.0), (RING_DIAL_R, 0.0), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
-            (RING_OD / 2, CB_IN_Z), (0.0, CB_IN_Z)]
+            (RING_OD / 2, RING_BOT_Z), (0.0, RING_BOT_Z)]
     ring = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0))
     c = _g.get("RING_FIT_CLEAR", 0.05)
     if _g.get("MOV_OUTLINE") == "ronda":
         # the dial-side plate (flange) is the larger outline: it sits in a pocket at the top of the ring,
         # on a ledge at -MOV_REST; the movement drops into the ring from the dial side
         ring = ring.cut(outline_solid(ronda_outline("flange").buffer(c / 2, 64), -MOV_REST - 0.001, 0.5))
-        ring = ring.cut(outline_solid(ronda_outline("body").buffer(c / 2, 64), CB_IN_Z - 0.5, -MOV_REST + 0.001))
+        ring = ring.cut(outline_solid(ronda_outline("body").buffer(c / 2, 64), RING_BOT_Z - 0.5, -MOV_REST + 0.001))
     else:
         ring = ring.cut(shaped(MOV_FIT_D + c, MOV_FLAT + c, -MOV_REST - 0.001, 0.5))
-        ring = ring.cut(shaped(MOV_D + c, MOV_FLAT + c, CB_IN_Z - 0.5, -MOV_REST))
+        ring = ring.cut(shaped(MOV_D + c, MOV_FLAT + c, RING_BOT_Z - 0.5, -MOV_REST))
     # stem slot (movement frame +X), from the movement edge out through the rim, open at the top so no
     # thin bridge is left over the stem (the dial covers it)
     x0, x1 = (MOV_FLAT if MOV_FLAT_AXIS == "x" else MOV_FIT_D) / 2 - 0.5, RING_OD / 2 + 0.5

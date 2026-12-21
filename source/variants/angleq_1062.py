@@ -5,7 +5,7 @@ As on ANGLE 36 it is turned 45 degrees so its stem points to the top-right corne
 12 sits over the crown. No seconds hand at all: hours and minutes only, so the dial keeps its 6 and the
 watch never ticks visibly. With no rotor and a thin movement the case closes up to about 5.9 mm.
 
-A brass or POM spacer ring carries the 27.4 mm dial; its bore follows the movement's outline, so the
+At 28 mm across the flats it is the smallest ANGLE: a brass or POM spacer ring carries the 22.9 mm dial; its bore follows the movement's outline, so the
 movement cannot turn, and its dial-side plate sits on a ledge in the ring. No clamps: the caseback
 presses the ring. The battery (SR616SW / 321) is changed through the caseback.
 
@@ -40,18 +40,18 @@ SECONDS      = False   # two hands
 CLAMP_ANGS   = ()      # no clamps: the ring locates the movement, the caseback holds it
 
 # ---------------- Case plan (case frame: strap along Y) ----------------
-CUSHION_A    = 16.50   # 33.0 mm across the flats
+CUSHION_A    = 14.00   # 28.0 mm across the flats
 CUSHION_N    = 3.40    # same squarer cushion as ANGLE 36
-LUG_W        = 18.00
+LUG_W        = 14.00
 LUG_STYLE    = "solid"
 LUG_T        = 2.20
-LUG_ROOT_Y   = 13.50   # lug flank starts inside the cushion
+LUG_ROOT_Y   = 11.45   # lug flank starts inside the cushion
 SPRING_BAR_D = 1.50
-BAR_Y        = 18.75   # spring-bar centre: 1.5 mm strap gap past the cushion bulge at 12/6
+BAR_Y        = 16.25   # spring-bar centre: 1.5 mm strap gap past the cushion bulge at 12/6
 LUG_TIP_R    = 1.50    # half-round tip, concentric with the bar hole
-BAR_HOLE_D   = 1.00    # drilled through for 18 mm x 1.5 bars (0.8 tips)
+BAR_HOLE_D   = 1.00    # drilled through for 14 mm x 1.5 bars (0.8 tips)
 LUG_EDGE_R   = 0.40
-L2L          = 2 * (BAR_Y + LUG_TIP_R)    # 40.5
+L2L          = 2 * (BAR_Y + LUG_TIP_R)    # 35.5
 CB_EDGE_R    = 0.45
 TOP_EDGE_R   = 0.35
 BEZEL_STYLE  = "slope"
@@ -64,31 +64,31 @@ BEZEL_R      = CUSHION_A - BEZEL_INSET
 
 # ---------------- Heights (Z0 = dial-side face of the 1062, the dial seat) ----------------
 DIAL_T       = 0.30    # Ronda dial for hand fitting height 0 (H0)
-DIAL_D       = 27.40   # larger than the movement: carried by the movement and the ring's top face
+DIAL_D       = 22.90   # larger than the movement: carried by the movement and the ring's top face
 HOUR_Z, MIN_Z = 0.60, 1.43   # hand plates; H0: hour wheel 0.60 over the dial seat (Cousins), cannon top 1.68 — VERIFY
 SEC_Z        = MIN_Z   # unused (no seconds hand)
 HAND_T       = 0.15
 HAND_CLEARANCE = 0.30  # cannon pinion to crystal
 SHOULDER_Z   = 0.35
-OPEN_D       = 25.80
-REHAUT_D     = 26.20
-CRYSTAL_D    = 27.00   # stock flat sapphire 27.0 x 1.0
+OPEN_D       = 21.30
+REHAUT_D     = 21.70
+CRYSTAL_D    = 22.50   # stock flat sapphire 22.5 x 1.0
 CRYSTAL_T    = 1.00
 CRYSTAL_Z    = round(POST_TOP_Z + HAND_CLEARANCE, 2)   # 1.98
-CRYSTAL_BORE_D = 27.40
+CRYSTAL_BORE_D = 22.90
 BEZEL_TOP_Z  = CRYSTAL_Z + CRYSTAL_T + 0.10    # 3.08
 MID_TOP_Z    = 1.35    # case top; the slope rises about 1.9 to the crystal
 LUG_JOIN_Z   = MID_TOP_Z - TOP_EDGE_R - 0.20
 BAR_Z        = -1.35   # lug tips turned down 10° so the watch sits into the wrist
 LUG_DROOP    = 10.0
-LUG_PIVOT_Y, LUG_PIVOT_Z = 15.50, 0.80   # the turn happens at the case edge, at the lug-top join
+LUG_PIVOT_Y, LUG_PIVOT_Z = 13.00, 0.80   # the turn happens at the case edge, at the lug-top join
 CB_IN_Z      = -2.15   # Ronda: 0.15 min from the movement back to the caseback, on a movement up to 2.00 high
 GASKET_T     = 0.15
 SEAT_Z       = CB_IN_Z + GASKET_T              # -2.00
 CB_T         = 0.70
 CB_BOT_Z     = CB_IN_Z - CB_T                  # -2.85
 CASE_BOT_Z   = CB_BOT_Z
-BORE_D       = 28.60
+BORE_D       = 24.00
 
 # ---------------- Casing ring (spacer) ----------------
 RING_FIT_CLEAR = 0.05
@@ -100,7 +100,7 @@ CLAMP_T      = 0.30    # unused
 
 # ---------------- Caseback ----------------
 CB_INSET     = 0.80
-SCREW_R      = 15.80
+SCREW_R      = 13.30
 SCREW_ANGS   = (53.0, 127.0, 233.0, 307.0)   # near the corners, 8° off the diagonals so the crown corner stays clear
 SCREW_TAP_DEPTH = 1.10
 SCREW_TAP_D, SCREW_CLR_D, SCREW_HEAD_D, SCREW_CB_DEPTH = 0.75, 1.10, 1.80, 0.30   # M1.0
@@ -129,10 +129,10 @@ SEC_HOLE_D   = 0.0
 DIAL_FEET    = ((-1.90, 8.234), (-3.00, -7.90))   # Ronda case drawing, dial side (12 = +Y, stem = +X)
 DIAL_FOOT_D, DIAL_FOOT_L = 0.50, 1.00             # foot size not on the drawing — VERIFY
 HAND_HOLE_H, HAND_HOLE_M, HAND_HOLE_S = 1.20, 0.70, 0.20   # Ronda 120 / 70
-HOUR_LEN, MIN_LEN, SEC_LEN, SEC_TAIL = 7.95, 11.55, 11.6, 2.6
+HOUR_LEN, MIN_LEN, SEC_LEN, SEC_TAIL = 6.45, 9.35, 9.4, 2.2
 SUB_R_1919   = 0.0
-R_NUM_1919   = 9.53
-NUM_SIZE_1919 = 2.75
+R_NUM_1919   = 7.87
+NUM_SIZE_1919 = 2.27
 NUM_CONDENSE_1919 = 0.80
 NUM_OUTLINE_1919 = 0.14
 DIAL_HANDPAINT = True   # extra dial with the print sunk in, for hand painting
@@ -189,12 +189,13 @@ TITLE        = "ANGLE Q / RONDA 1062"
 SPEC_FILE    = "angleq_1062_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE Q", "variant": "Ronda 1062", "rev": "Rev A", "date": "2026-12-12",
+    "id": VARIANT_ID, "name": "ANGLE Q", "variant": "Ronda 1062", "rev": "Rev B", "date": "2026-12-21",
     "status": "Prototype",
-    "tagline": "The ANGLE cushion at 33 mm around a 1.9 mm Swiss quartz: crown and 12 on the corner, two hands. About 5.9 mm.",
+    "variant_label": "Flat sapphire",
+    "tagline": "The ANGLE cushion at 28 mm around a 1.9 mm Swiss quartz: crown and 12 on the corner, two hands. About 5.9 mm.",
     "movement_line": "Ronda 1062 Slimtech · Swiss quartz · 2 hands · 1.90 mm · battery SR616SW (321)",
-    "changes": "ANGLE 36 taken down to a 33 mm cushion around the Ronda 1062 quartz: two hands, a shaped spacer "
-               "ring and no clamps, 18 mm lugs, about 5.9 mm thick.",
+    "changes": "Rev B: taken down from 33 to 28 mm across the flats: 22.5 mm crystal, 22.9 mm dial, 14 mm lugs, "
+               "35.5 mm lug to lug; same crown, same 1062 and the same 5.9 mm thickness.",
 }
 
 

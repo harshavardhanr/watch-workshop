@@ -1,5 +1,5 @@
 ANGLE Q / RONDA 1062 — DESIGN SPEC AND BUILD PLAN
-Rev A · 2026-12-12 · Prototype
+Rev B · 2026-12-21 · Prototype (Rev B: taken down from 33 to 28 mm; same crown and movement)
 
 ANGLE Q (Q for quartz): the ANGLE cushion at its smallest and slimmest, around a Swiss Slimtech
 quartz. "ANGLE" on the dial is a placeholder wordmark; no historical maker's name or marks are used.
@@ -16,20 +16,21 @@ and the dial keeps all twelve numerals.
 
 2. CASE
 
-  Cushion                33.0 mm across the flats (superellipse, n = 3.4, as ANGLE 36), 38.1 across the corners
-  Lug to lug             40.5 mm
-  Lugs                   solid, 18 mm strap, straight flank into a R1.50 tip concentric with the
+  Cushion                28.0 mm across the flats (superellipse, n = 3.4, as ANGLE 36), 32.3 across the corners
+  Lug to lug             35.5 mm
+  Lugs                   solid, 14 mm strap, straight flank into a R1.50 tip concentric with the
                          Ø1.00 spring-bar hole (1.0 steel all round), edges R0.40; 1.5 mm spring bars,
                          1.5 strap gap past the cushion bulge; turned down 10° at the case edge so the
                          tips reach the caseback plane and the watch sits into the wrist
   Thickness              5.93 mm (bezel top to caseback, caseback flush)
   Bezel                  one broad polished slope that starts at the case edge itself and rises 1.7 to a
                          0.6 round lip at the crystal; the side flows into it over a R0.9 round, no step
-  Crystal                stock flat sapphire Ø27.0 x 1.0, pressed in on a 0.2 gasket
-  Opening                Ø25.8 at the shoulder, conical rehaut to Ø26.2
-  Case bore              Ø28.6; wall 2.2 at the flats, 4.7 along the crown axis
+  Crystal                stock flat sapphire Ø22.5 x 1.0, pressed in on a 0.2 gasket
+  Opening                Ø21.3 at the shoulder, conical rehaut to Ø21.7
+  Case bore              Ø24.0; wall 2.0 at the flats, 4.15 along the crown axis
   Caseback               cushion-shaped plate 0.7 thick, flush in a recess, 4 x M1.0 screws near the
-                         corners, each 8° off the diagonal so the crown corner stays clear of the tube;
+                         corners at r13.3, each 8° off the diagonal so the crown corner stays clear of the tube
+                         (0.93 from each tapped hole to the bore, heads 0.88 inside the caseback edge);
                          flat gasket. The battery is changed through the back.
   Crown                  cone crown, Ø3.8 x 1.5: a flat cone with 24 flutes out to a short fluted rim with
                          a flat top, 0.20 off the corner on a slim Ø1.5 neck,
@@ -41,12 +42,12 @@ and the dial keeps all twelve numerals.
 3. MOVEMENT HOLDING AND ASSEMBLY
 
   Holding
-  - Spacer ring (brass or POM), Ø28.5: its bore follows the 1062's outline from Ronda's case drawing
+  - Spacer ring (brass or POM), Ø23.9: its bore follows the 1062's outline from Ronda's case drawing
     (15.30 wide with R7.65 sides at 3 and 9, flanks tangent to them, capped ends at 12 and 6), so the
     movement cannot turn in it. The dial-side plate (18.20 long, 0.40 thick) is larger than the body
     below it (17.80): it sits in a 0.40 pocket at the top of the ring, on a ledge that is 0.20 wide at
     12 and 6. The movement goes into the ring from the dial side.
-  - The 27.4 x 0.30 dial sits on the movement and the ring's top face, inside a 0.5 lip; the ring's rim bears on
+  - The 22.9 x 0.30 dial sits on the movement and the ring's top face, inside a 0.5 lip; the ring's rim bears on
     the case shoulder and the caseback presses the ring from behind. No clamps.
   - The caseback is 0.15 clear of the movement back even at Ronda's maximum height (1.90 +0.10), as
     Ronda requires; 0.25 at the nominal height.
@@ -99,13 +100,13 @@ and the dial keeps all twelve numerals.
 
 6. DIAL AND HANDS
 
-  Dial Ø27.4 x 0.30, carried by the movement and the ring's top face, 0.05 below the case shoulder.
+  Dial Ø22.9 x 0.30, carried by the movement and the ring's top face, 0.05 below the case shoulder.
   Centre hole Ø1.60 (VERIFY against Ronda's dial drawing). Two dial feet at Ronda's positions, modelled
   Ø0.50 x 1.0 (foot size VERIFY); dial dots will also do for the prototype.
-  Railway track with diamonds at 12, 3, 6 and 9; numerals 1-12 at r9.53, 2.75 mm high, Bitter ExtraBold
+  Railway track with diamonds at 12, 3, 6 and 9; numerals 1-12 at r7.87, 2.27 mm high, Bitter ExtraBold
   condensed to 80%, dark outline with a gold fill inset. "ANGLE / QUARTZ". Colourways: white enamel,
   silver, black.
-  Hands: spade hour (7.95), lance minute (11.55), blackened steel with gold fills. No seconds hand.
+  Hands: spade hour (6.45), lance minute (9.35), blackened steel with gold fills. No seconds hand.
   Keep the hands light (0.15 thick): small quartz motors have little torque — check Ronda's hand limits.
   Hand-paint dial (dial_handpaint.stl): the same dial with all the print sunk 0.10 into the face, leaving
   0.20 under it; the numerals' gold fills are sunk 0.05, so each numeral is a deep dark outline groove
@@ -128,7 +129,7 @@ and the dial keeps all twelve numerals.
 
   1. Buy a 1062 H0 and Ronda's drawings (dial, hand fitting, casing); confirm the stem height and
      cannon pinion height, and update the model.
-  2. Stock parts: Ø27.0 x 1.0 sapphire and gasket, 1.6 tube, cone crown Ø3.8 (tap 10), 120/70 hands,
+  2. Stock parts: Ø22.5 x 1.0 sapphire and gasket, 1.6 tube, cone crown Ø3.8 (tap 10), 120/70 hands,
      SR616SW (321) battery.
-  3. SLA print case, caseback and ring; test-fit the movement, dial, hands, crown and an 18 mm strap.
+  3. SLA print case, caseback and ring; test-fit the movement, dial, hands, crown and a 14 mm strap.
   4. Rev B with measured values.

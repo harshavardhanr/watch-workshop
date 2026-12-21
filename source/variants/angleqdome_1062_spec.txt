@@ -1,0 +1,143 @@
+ANGLE Q DOME / RONDA 1062 — DESIGN SPEC AND BUILD PLAN
+(the domed-acrylic variant of ANGLE Q)
+Rev A · 2026-12-21 · Prototype
+
+ANGLE Q DOME is ANGLE Q (28 mm, Ronda 1062) with a low domed acrylic, as ANGLE 36 DOME is to ANGLE 36.
+The dome rises over the centre, so it can sit lower at its edge than the flat sapphire; the bezel comes
+down with it, the case side stops lower so the bezel slope is longer, and the underside is chamfered
+with a plug-in caseback: from the side the case reads as a slim band under the dome. Everything else
+(movement, crown, dial, hands, lugs) is as ANGLE Q. "ANGLE" on the dial is a placeholder wordmark; no historical maker's name or marks are used.
+
+
+1. THE IDEA
+
+Keep the ANGLE look (squarer cushion, one broad sloped bezel, crown at the top-right corner with 12
+pointing at it, big two-tone numerals, spade and lance hands) and take it down as far as it will go.
+A quartz movement removes the rotor and its clearance, and the Ronda 1062 is only 1.90 mm high, so the
+case closes up to about 5.9 mm, against 8.9 mm for ANGLE 36. Two hands only: no seconds hand to tick,
+and the dial keeps all twelve numerals.
+
+
+2. CASE
+
+  Cushion                28.0 mm across the flats (superellipse, n = 3.4, as ANGLE 36), 32.3 across the corners
+  Lug to lug             35.5 mm
+  Lugs                   solid, 14 mm strap, straight flank into a R1.50 tip concentric with the
+                         Ø1.00 spring-bar hole (1.0 steel all round), edges R0.40; 1.5 mm spring bars,
+                         1.5 strap gap past the cushion bulge; turned down 10° at the case edge so the
+                         tips reach the caseback plane and the watch sits into the wrist
+  Thickness              5.66 mm at the bezel, 6.11 mm over the dome (ANGLE Q: 5.93 flat)
+  Bezel                  one broad polished slope that starts at the case edge (Z +0.90, against +1.35 on
+                         ANGLE Q) and rises 1.9 to a 0.8 lip just above the acrylic's edge; R0.40 blend
+  Underside              straight 37° chamfer pulling the bottom in 1.2 over the lowest 0.9, as ANGLE 36 DOME
+  Crystal                low domed acrylic Ø23.0 pressed into a Ø22.9 bore: 1.0 straight edge, 1.0 wall,
+                         1.5 high overall, seated on a 1.0 ledge. The ledge height is set so the dome's
+                         underside stays 0.30 over the minute-hand tip (0.31) and the cannon pinion (0.58)
+  Opening                Ø20.9, straight wall up to the ledge
+  Case bore              Ø24.0; wall 2.0 at the flats, 4.15 along the crown axis
+  Caseback               plug-in: a 0.65 flange forms the chamfered bottom of the case, and a collar goes
+                         up into the Ø24.0 bore with a 0.5 O-ring (radial seal); 4 x M1.0 screws through the
+                         flange into the case bottom at r13.1, 8° off the diagonals (0.72 from each tapped
+                         hole to the bore). The battery is changed through the back.
+  Crown                  cone crown, Ø3.8 x 1.5: a flat cone with 24 flutes out to a short fluted rim with
+                         a flat top, 0.20 off the corner on a slim Ø1.5 neck,
+                         at the top-right corner on a Ø1.6 tube
+  Finish (render)        yellow-gold look, as ANGLE 36
+  Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed
+
+
+3. MOVEMENT HOLDING AND ASSEMBLY
+
+  Holding
+  - Spacer ring (brass or POM), Ø23.9: its bore follows the 1062's outline from Ronda's case drawing
+    (15.30 wide with R7.65 sides at 3 and 9, flanks tangent to them, capped ends at 12 and 6), so the
+    movement cannot turn in it. The dial-side plate (18.20 long, 0.40 thick) is larger than the body
+    below it (17.80): it sits in a 0.40 pocket at the top of the ring, on a ledge that is 0.20 wide at
+    12 and 6. The movement goes into the ring from the dial side.
+  - The 22.9 x 0.30 dial sits on the movement and the ring's top face, inside a 0.5 lip; the ring's rim bears on
+    the case shoulder and the caseback's collar presses the ring from behind (the ring stops at -1.25). No clamps.
+  - The caseback is 0.15 clear of the movement back even at Ronda's maximum height (1.90 +0.10), as
+    Ronda requires; 0.25 at the nominal height.
+
+  Assembly
+  1. Movement into the ring from the dial side, until its plate sits on the ledge.
+  2. Dial onto the movement (two feet at Ronda's positions), then the hands, hour then minute, with the
+     movement supported (Ronda: 25 N max pressing force).
+  3. Ring and movement into the case from the back; stem and crown through the tube and ring slot.
+  4. Battery (SR616SW / 321), O-ring on the collar, caseback, four M1.0 screws.
+
+
+4. MOVEMENT: RONDA 1062 SLIMTECH
+
+  Swiss analogue quartz, hours and minutes, 6¾ x 8 lignes. Swiss Made (4 jewels) or Swiss Parts (1 jewel).
+  Order the H0 version (hand fitting height 0): Cousins UK 1062M0S.
+  Size                   Ronda case drawing: 15.30 wide (R7.65 sides at 3 / 9); dial-side plate 18.20
+                         long x 0.40 thick, body 17.80 long; ends capped flat (3.32) with R9.25 / R9.05
+  Height                 1.90 +0.10, battery flush with the back; 0.15 min clearance to the caseback
+  Stem                   Ø0.90 (tap 10) in a Ø0.92 hole, 0.75 below the dial side; 0.35 travel
+  Dial feet              (-1.90, +8.23) and (-3.00, -7.90) from the centre, dial side, 12 up, stem at 3
+  Hand holes H/M         1.20 / 0.70 (Ronda 120/70); H0: hour wheel 0.60 over the dial seat, 0.30 dial
+  Battery                SR616SW (321); motor stops with the crown pulled (about 70% less consumption)
+  Rate                   −10 / +20 s per month (Ronda)
+  Rotation               movement 45 degrees in the case; dial −90 degrees on the movement (12 over the crown)
+  Alternatives           Ronda 1063 (same size, central seconds); Miyota GL22 (6¾ x 8''', 2.28 high,
+                         cheaper, Japanese); Ronda 762 (2.50 high, very common)
+
+
+5. STACK-UP (Z, mm; Z0 = dial seat, the dial-side face of the movement)
+
+  Dome top                  +3.26
+  Bezel top                 +2.81
+  Crystal ledge             +1.76   (dome underside +1.89 over the minute tip, +2.26 at the centre)
+  Hand posts top            +1.68   VERIFY (H0)
+  Minute hand               +1.43 to +1.58
+  Case edge                 +0.90   (the bezel slope rises from here)
+  Hour hand                 +0.60 to +0.75
+  Case shoulder             +0.35
+  Dial face                 +0.30
+  Movement dial face         0.00
+  Movement rest (ring ledge) -0.40
+  Stem axis                 -0.75   (Ronda)
+  Movement back / battery   -1.90   (-2.00 at Ronda's maximum)
+  Ring bottom / collar top  -1.25
+  Caseback inner            -2.15   (0.15 min clearance, Ronda)
+  Flange top / case bottom  -2.20
+  Caseback bottom           -2.85
+  Total                      5.66 at the bezel, 6.11 over the dome
+
+
+6. DIAL AND HANDS
+
+  Dial Ø22.9 x 0.30, carried by the movement and the ring's top face, 0.05 below the case shoulder.
+  Centre hole Ø1.60 (VERIFY against Ronda's dial drawing). Two dial feet at Ronda's positions, modelled
+  Ø0.50 x 1.0 (foot size VERIFY); dial dots will also do for the prototype.
+  Railway track with diamonds at 12, 3, 6 and 9; numerals 1-12 at r7.87, 2.27 mm high, Bitter ExtraBold
+  condensed to 80%, dark outline with a gold fill inset. "ANGLE / QUARTZ". Colourways: white enamel,
+  silver, black.
+  Hands: spade hour (6.45), lance minute (9.35), blackened steel with gold fills. No seconds hand.
+  Keep the hands light (0.15 thick): small quartz motors have little torque — check Ronda's hand limits.
+  Hand-paint dial (dial_handpaint.stl): the same dial with all the print sunk 0.10 into the face, leaving
+  0.20 under it; the numerals' gold fills are sunk 0.05, so each numeral is a deep dark outline groove
+  round a raised fill. Hairlines widened 0.03 per side so they print. Paint the grooves dark, wipe the
+  face, then the fills gold.
+
+
+7. FILES (out/angleqdome-1062/)
+
+  case, caseback, casing_ring, crown, dial, hand_hour, hand_minute     STEP + STL
+  caseback_gasket (the O-ring), crystal_ref (the domed acrylic)       STEP
+  movement_ronda1062_dummy                                             STEP + STL
+  assembly_ANGLEQDOME.step / .glb                                       full assembly
+  ANGLEQDOME_drawings.pdf                                               3 sheets: GA, sections + stack-up,
+                                                                       ring + fits + verify
+  dial/, hands/                                                        print layers, colourway previews, DXF
+
+
+8. BUILD PLAN
+
+  1. Buy a 1062 H0 and Ronda's drawings (dial, hand fitting, casing); confirm the stem height and
+     cannon pinion height, and update the model.
+  2. Stock parts: Ø23.0 low domed acrylic (1.5 high), 0.5 O-ring, 1.6 tube, cone crown Ø3.8 (tap 10), 120/70 hands,
+     SR616SW (321) battery.
+  3. SLA print case, caseback and ring; test-fit the movement, dial, hands, crown and a 14 mm strap.
+  4. Rev B with measured values.
