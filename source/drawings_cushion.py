@@ -373,6 +373,8 @@ if RETRO:
             draw_geom(a, _aff2.translate(hp, *t.M), lw=0.3, color="#aaa", ls=(0, (3, 2)))
         if t.cock_foot is not None:
             draw_geom(a, t.cock_poly(), lw=0.3, color="#4a7", ls=(0, (2, 1)))
+        if t.jewels:                                                     # jewels at the hand arbor (plate and/or cock)
+            a.add_patch(plt.Circle(tuple(t.M), t.cock_jewel_od() / 2 if t.coax == "pipe" else t.jewel_od / 2, fill=False, lw=0.6, color="#b0123c"))
     H_, M_ = R.HOUR, R.MIN
     if H_.coax:
         note(a, tuple(M_.P), (6.6, -2.4), f"minute lever, below its snail: pin reaches up;\nturns {M_.swing:.0f}° anticlockwise over the hour")
@@ -381,7 +383,7 @@ if RETRO:
         note(a, tuple(M_.M), (-13.2, -9.4), f"one pivot: minute arbor ({M_.pinion_teeth} T pinion, low) inside the hour pipe\n({H_.pinion_teeth} T pinion, higher). 90° of hand from {M_.swing:.0f}° of lever, m {R.GEAR_MODULE:.2f}")
         _A = M_.wire_axis()[0]; _Lw = float(np.linalg.norm(M_.wire_contact(0.5) - _A))
         note(a, tuple(_A), (6.6, -11.4), f"return springs: music wire Ø{M_.wire_d:.2f}, {_Lw:.1f} free, clamped in a\nscrewed block, pressing a pin on the lever tail (dashed: bent at the end)")
-        note(a, tuple(H_.cock_foot), (-13.2, -12.8), "one bridge carries the hour pipe")
+        note(a, tuple(H_.cock_foot), (-13.2, -12.8), "one bridge carries the hour pipe in a jewel;\nthe minute arbor's foot runs in a plate jewel (red)" if H_.jewels else "one bridge carries the hour pipe")
         note(a, (0.0, 1.4), (6.6, 7.0), "two snails on the centre: hour snail on the hour pipe\n(Z %.2f), minute snail on the cannon pinion (Z %.2f)" % (H_.snail_z, M_.snail_z))
         a.text(-13.0, -15.6, "Module from the dial side (12 up, crown right). Hour train blue, minute train black. Levers at the start solid,\n"
                "at the end dashed; hands at both ends dashed. Plate Ø%.2f × %.2f, feet in the 9039's dial-foot holes (grey)." % (R.MOD_PLATE_D, R.MOD_PLATE_T), fontsize=5.6)
@@ -389,14 +391,14 @@ if RETRO:
         note(a, tuple(M_.P), (6.6, -3.0), f"minute lever on a shoulder screw: turns {M_.swing:.0f}° clockwise\nover the hour; pin rides the minute snail")
         note(a, tuple(H_.P), (-13.2, 5.8), f"hour lever: turns {H_.swing:.0f}° anticlockwise over 12 h;\npin rides the hour snail (below the minute snail)")
         note(a, tuple(M_.tip(0.5)), (6.6, 1.4), f"pins Ø{2*M_.tip_r:.2f} (red: their paths)\nminute r {np.linalg.norm(M_.tip(0)):.2f} → {np.linalg.norm(M_.tip(1)):.2f}, hour r {np.linalg.norm(H_.tip(0)):.2f} → {np.linalg.norm(H_.tip(1)):.2f}")
-        note(a, tuple(M_.M + np.array([0.0, -0.7])), (-13.2, -9.0), f"minute pinion {R.PINION_TEETH} T, m {R.GEAR_MODULE:.2f}; sector r {R.SECTOR_R:.2f};\ncentres {np.linalg.norm(M_.P-M_.M):.2f}; hand sweeps 120°, 2° a minute")
-        note(a, tuple(H_.M + np.array([0.0, 0.7])), (-13.2, 9.6), "hour pinion and sector, the same gearing;\nhand sweeps 120°, 10° an hour, flies back at 12")
+        note(a, tuple(M_.M + np.array([0.0, -0.7])), (-13.2, -9.0), f"minute pinion {M_.pinion_teeth} T, m {R.GEAR_MODULE:.2f}; sector r {M_.sector_r:.2f};\ncentres {np.linalg.norm(M_.P-M_.M):.2f}; lever {M_.feeler_l:.1f} long; 120°, 2° a minute")
+        note(a, tuple(H_.M + np.array([0.0, 0.7])), (-13.2, 9.6), f"hour pinion {H_.pinion_teeth} T, sector r {H_.sector_r:.2f}, lever {H_.feeler_l:.1f} long;\nhand sweeps 120°, 10° an hour, flies back at 12")
         if M_.is_wire():
             _A = M_.wire_axis()[0]; _Lw = float(np.linalg.norm(M_.wire_contact(0.5) - _A))
             note(a, tuple(_A), (6.6, -11.0), f"return springs: music wire Ø{M_.wire_d:.2f}, {_Lw:.1f} free, clamped in a\nscrewed block, pressing a pin on the lever tail (dashed: bent at the end)")
         else:
             note(a, tuple(M_.spring_stud), (6.6, -11.0), "blade return springs on the lever tails:\nwound as the hands advance, they fly them back")
-        note(a, tuple(M_.cock_foot), (-13.2, -12.4), "cocks carry the top pivots of the hand arbors")
+        note(a, tuple(M_.cock_foot), (-13.2, -12.4), "cocks carry the arbors' top jewels; plate jewels under them (red)" if M_.jewels else "cocks carry the top pivots of the hand arbors")
         note(a, (0.0, -1.6), (6.6, 7.2), "two snails on the centre: hour snail on the hour pipe\n(Z %.2f), minute snail on the cannon pinion (Z %.2f)" % (H_.snail_z, M_.snail_z))
         a.text(-13.0, -13.9, "Module from the dial side (12 up, crown right). Hour train blue, minute train black. Levers at the start solid,\n"
                "at the end dashed; hands at both ends dashed. Plate Ø%.2f × %.2f, feet in the 9039's dial-foot holes (grey)." % (R.MOD_PLATE_D, R.MOD_PLATE_T), fontsize=5.6)
@@ -413,10 +415,15 @@ if RETRO:
         "  module plate      brass, Ø%.2f × %.2f, 2 feet" % (R.MOD_PLATE_D, R.MOD_PLATE_T),
         "  snail             hardened steel, polished",
         ("  lever             steel, sector r %.2f / %.2f, pin Ø%.2f" % (M_.sector_r, H_.sector_r, 2 * M_.tip_r)) if H_.coax else
-        ("  lever             steel, sector r %.2f, pin Ø%.2f" % (R.SECTOR_R, 2 * M_.tip_r)),
+        ("  lever             steel, sector r %.2f / %.2f, pin Ø%.2f" % (M_.sector_r, H_.sector_r, 2 * M_.tip_r)),
+        "  lever length      %.1f minute / %.1f hour (pivot to pin)" % (M_.feeler_l, H_.feeler_l),
         *(["  minute arbor      steel Ø%.2f / %.2f, pinion %d T" % (M_.arbor_d, M_.arbor_top_d, M_.pinion_teeth),
            "  hour pipe         steel Ø%.2f, pinion %d T" % (H_.pipe_od, H_.pinion_teeth)] if H_.coax else
-          ["  hand arbor        steel Ø%.2f, pinion %d T" % (R.ARBOR_D, R.PINION_TEETH)]),
+          [("  hand arbor        steel Ø%.2f, pivot Ø%.2f, neck Ø%.2f" % (M_.arbor_d, M_.pivot_d, M_.neck_d)) if M_.jewels else
+           ("  hand arbor        steel Ø%.2f, pinion %d T" % (R.ARBOR_D, R.PINION_TEETH))]),
+        *((["  jewels            ruby Ø%.2f × %.2f: plate (minute arbor)," % (M_.jewel_od, M_.jewel_h),
+            "                    bridge Ø%.2f round the hour pipe" % H_.cock_jewel_od()] if H_.coax else
+           ["  jewels            ruby Ø%.2f, 2 per arbor (plate, cock)" % M_.jewel_od]) if M_.jewels else []),
         ("  return spring     music wire Ø%.2f in a block" % M_.wire_d) if M_.is_wire() else "  return spring     blued spring-steel blade",
         "  bridge            brass, rhodium, on a pillar" if H_.coax else "  cock              brass, rhodium, on a pillar",
         "  shoulder screw    for the lever",

@@ -41,23 +41,28 @@ DISPLAY
 RETROGRADE MODULE (drawing sheet 4)
   Plate        brass Ø25.8 × 0.50 on the 9039 dial side, two feet into the 9039 dial-foot holes.
   Pivot        one pivot 10 mm below centre. The minute arbor (Ø0.50, then Ø0.40 at the top) carries a
-               12-tooth pinion low down and the minute hand at the top. The hour pipe (Ø0.79) runs on it,
-               starts above the minute pinion and carries a 14-tooth pinion and the hour hand. One bridge
-               on a pillar carries the pipe.
+               12-tooth pinion low down and the minute hand at the top; its Ø0.25 lower pivot runs in a ruby
+               jewel (Ø1.00) pressed into the plate. The hour pipe (Ø0.79) runs on it, starts above the
+               minute pinion and carries a 14-tooth pinion and the hour hand. One bridge on a pillar, 2 mm
+               from the pivot, holds the pipe in a ruby jewel (Ø1.29, hole Ø0.80).
   Snails       the minute snail is pressed on the cannon pinion (one turn an hour) and the hour snail on the
-               hour pipe (one turn in 12 h). The hour snail is the larger one (pin radius 3.53 to 5.04,
-               against 1.44 to 3.09), so the hour lever's pin can reach down past the minute snail's edge
-               with 0.48 mm to spare. Each snail is generated from the motion its hand must make, so the
+               hour pipe (one turn in 12 h). The hour snail is the larger one (pin radius 4.10 to 7.28,
+               against 1.45 to 3.98), so the hour lever's pin can reach down past the minute snail's edge
+               with 0.20 mm to spare. Each snail is generated from the motion its hand must make, so the
                hands advance evenly; each ends in a step.
   Levers       each on a shoulder screw. The minute lever sits below its snail, with its pin reaching up;
-               the hour lever sits above the minute snail, with its pin reaching down. Each turns 15°
-               anticlockwise over its period. The sectors (r 3.60 and 4.20) turn their pinions 90°, a
-               ratio of 6:1 (ARC 38 is 6.7:1). The pins meet the snails almost square to their radius.
+               the hour lever sits above the minute snail, with its pin reaching down. The levers are long,
+               9.0 mm (minute) and 9.8 mm (hour) from pivot to pin, so the pins climb the snails 2.5 and
+               3.2 mm. A snail error of 0.01 mm then moves the minute hand 0.36° and the hour hand 0.28°,
+               about half what shorter levers would give. Over its period the minute lever turns 16.6° and
+               the hour lever 18.8°, both anticlockwise; their sectors (r 3.25 and 3.35, module 0.10) turn
+               the pinions 90°. The pins meet the snails within 11° of square.
   Fly-back     at the end of the period the pin drops off the step and the return spring flies lever and
                hand back. Each snail's rising start is the stop.
-  Springs      each a straight music wire Ø0.12, 6.5 mm free, clamped in a small screwed block and pressing
-               a Ø0.30 pin on the lever's tail, in its own layer just above the lever. Force about 2.9 gf at
-               the start and 4.0 gf at the end, against 1.45 GPa peak stress. Tune by bending the wire.
+  Springs      each a straight music wire Ø0.12, 5.5–5.75 mm free, clamped in a small screwed block and
+               pressing a Ø0.30 pin on the lever's tail, in its own layer just above the lever. Force about
+               1.7 gf at the start and 3.0 gf at the end (0.5 to 0.9 gf·mm at the hand), against 0.95 GPa
+               peak stress. Tune by bending the wire.
   Heights      plate 0–0.50 · hour snail 0.52 · minute lever 0.72 · minute snail and minute wire 0.92 ·
                hour lever 1.16 · hour wire 1.36 · bridge 1.44 · seconds disc 1.62 · dial 1.85–2.20 ·
                hour hand 2.35 · minute hand 2.65.
@@ -65,8 +70,9 @@ RETROGRADE MODULE (drawing sheet 4)
 
 CHECKS (on the model)
   No parts clash in ten poses across the hour and the day, including just before and after both
-  fly-backs. The hour lever's pin was also checked against the whole minute train in every combination
-  of hour and minute (41 × 41 positions): it never comes closer than 0.48 mm. Gear teeth touch where
+  fly-backs. A layer-by-layer plan check over 625 combinations of hour and minute finds the tightest
+  running clearances at 0.13 mm (the bridge pillar to the minute lever) and 0.20 mm (the hour lever's
+  pin past the minute snail). Gear teeth touch where
   they mesh, and each wire touches its tail pin, as they should. The rotor keeps its 0.40 gap.
 
 WHAT IS NOT PROVEN YET
@@ -86,6 +92,6 @@ BUILD PLAN
 VERIFY ON A REAL 9039
   [ ] Nothing on the dial side stands above Z0 under the plate
   [ ] Hour-pipe and cannon-pinion grip and seat heights for the two snails
-  [ ] Hour pipe running free on the minute arbor, with end-shake under the bridge
+  [ ] Hour pipe running free on the minute arbor, with end-shake under the bridge jewel
   [ ] Dial-foot holes DH11 / DH12 take the plate's feet
   [ ] Stem length for the 2.7 mm wall + tube + crown gap

@@ -946,6 +946,11 @@ if _g.get("DISPLAY") == "retro":
                            f"{_n}_spring": _BLUE, f"{_n}_arbor": _STEEL, f"{_n}_cock": ((0.80, 0.80, 0.78, 1), 1.0, 0.35)})
         if (MIN_RETRO if _n == "minute" else HOUR_RETRO).get("spring_kind") == "wire":
             EXTRA_MATS[f"{_n}_spring_block"] = ((0.80, 0.80, 0.78, 1), 1.0, 0.35)
+        _t = _R.HOUR if _n == "hour" else _R.MIN
+        _jp, _jc = _t.jewel_parts()
+        for _k, _j in (("plate_jewel", _jp), ("cock_jewel", _jc)):
+            if _j is not None:
+                EXTRA_MATS[f"{_n}_{_k}"] = ((0.55, 0.02, 0.06, 1), 0.1, 0.15)
     EXTRA_EXPORTS = list(EXTRA_MATS)
 
 

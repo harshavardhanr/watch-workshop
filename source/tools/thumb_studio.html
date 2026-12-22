@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script src="studio.js"></script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const [glb,opt]=location.hash.slice(1).split('|'),dome=opt==='dome';
+const W=1200,H=900,r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+r.setSize(W,H);r.setClearColor(0,0);document.body.appendChild(r.domElement);
+const s=new THREE.Scene(),st=WWStudio(THREE,r,s,1);
+const c=new THREE.PerspectiveCamera(28,W/H,1,2000);c.position.set(36,76,58);c.lookAt(0,-1.5,0);
+new GLTFLoader().load(glb,g=>{g.scene.traverse(o=>{
+  if(/_alt$/.test(o.name)||(dome?/^crystal(_gasket)?$/.test(o.name):o.name==='crystal_dome'))o.visible=false;
+  if(o.isMesh){o.material.side=THREE.DoubleSide;st.look(o)}});
+ s.add(g.scene);r.render(s,c);window.__done=true});
+</script></body></html>

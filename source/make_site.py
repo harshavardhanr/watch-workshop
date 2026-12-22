@@ -39,7 +39,8 @@ for _n in ("hour", "minute"):
     RETRO_FILES.update({f"{_n}_snail": f"{_n} snail", f"{_n}_lever": f"{_n} lever with its feeler pin",
                         f"{_n}_arbor": f"{_n}-hand arbor and pinion", f"{_n}_cock": f"{_n} cock",
                         f"{_n}_spring": f"{_n} return spring", f"{_n}_lever_screw": f"{_n} lever shoulder screw",
-                        f"{_n}_spring_block": f"{_n} spring block (clamps the wire)"})
+                        f"{_n}_spring_block": f"{_n} spring block (clamps the wire)",
+                        f"{_n}_plate_jewel": f"{_n}-arbor jewel in the plate", f"{_n}_cock_jewel": f"{_n} jewel in the cock"})
 
 
 def _retro_gear(c, V):
@@ -381,7 +382,8 @@ def build_entry(name):
         for name, c in (("hour", V.HOUR_RETRO), ("minute", V.MIN_RETRO)):
             lz = c["lever_z"]; wz = lz + c["lever_t"] + 0.04
             for part, z in (("snail", c["snail_z"]), ("lever", lz), ("lever_screw", lz), ("arbor", lz),
-                            ("spring", wz if c.get("spring_kind") == "wire" else lz), ("spring_block", wz), ("cock", cock_z)):
+                            ("spring", wz if c.get("spring_kind") == "wire" else lz), ("spring_block", wz), ("cock", cock_z),
+                            ("plate_jewel", 0.2), ("cock_jewel", cock_z)):
                 ex[f"{name}_{part}"] = [0, round(-4.4 + 3.2 * z, 2)]
         cy = 0.35 * (V.HOUR_RETRO["arbor_c"][1] + V.MIN_RETRO["arbor_c"][1]) / 2     # frame the module, not the dial centre
         return {"pose": [h, m, sec], "trains": trains, "explode": ex, "center": [0.0, round(cy, 2)]}

@@ -145,25 +145,26 @@ HAND_Z, HAND_BOSS, HAND_HOLE_R = MIN_HAND_Z, 1.00, 0.40
 COCK_Z, COCK_T, COCK_W = 1.44, 0.22, 1.10
 PIVOT_C = (0.0, -10.0)
 MIN_RETRO = dict(       # minutes: outer track, 0 at the left, flies back on the hour
-    arbor_c=PIVOT_C, lever_pivot=(1.97, -6.29), feeler_l=6.30, feeler_ang=120.0, tip_r=0.20,
-    pinion_r=0.60, pinion_teeth=12, sector_r=3.60, sector_teeth_full=72,
+    arbor_c=PIVOT_C, lever_pivot=(3.719, -9.004), feeler_l=9.00, feeler_ang=120.0, tip_r=0.20,
+    pinion_r=0.60, pinion_teeth=12, sector_r=3.25, sector_teeth_full=65,
     coax="arbor", arbor_d=0.50, arbor_top_d=0.40, arbor_step_z=0.96,
     hand_z=MIN_HAND_Z, hand_hole=0.40, hand_boss=1.00, dial_hole=1.10,
-    tail_l=1.60, tail_ang=0.0, spring_kind="wire", wire_anchor=(9.93, -4.74), wire_d=0.12, wire_pre=1.30, tail_pin_r=0.15,
+    tail_l=1.60, tail_ang=330.0, spring_kind="wire", wire_anchor=(9.88, -6.38), wire_d=0.12, wire_pre=1.30, tail_pin_r=0.15,
     snail_z=MIN_Z, snail_t=0.20, snail_hub_r=0.90, pipe_d=HAND_HOLE_M,      # snail on the cannon pinion
     lever_z=0.72, lever_t=0.16, screw_head=1.20,                          # lever below its snail: pin reaches up
     sweep_start=135.0, sweep=-90.0, cock_foot=None,
     hand_l=18.80, hand_tail=2.30, hand_w=0.42, hand_tip_k=0.28, hand_tip_l=1.20, hand_cw_r=0.60)
 HOUR_RETRO = dict(      # hours: inner track, 12 at the left, flies back at 12 o'clock
-    arbor_c=PIVOT_C, lever_pivot=(-3.28, -6.36), feeler_l=5.80, feeler_ang=92.0, tip_r=0.20,
-    pinion_r=0.70, pinion_teeth=14, sector_r=4.20, sector_teeth_full=84,
+    arbor_c=PIVOT_C, lever_pivot=(-3.961, -10.842), feeler_l=9.80, feeler_ang=90.0, tip_r=0.20,
+    pinion_r=0.70, pinion_teeth=14, sector_r=3.35, sector_teeth_full=67,
     coax="pipe", pipe_od=0.79, pipe_id=0.44, pipe_z0=1.00,
     hand_z=HOUR_HAND_Z, hand_hole=0.80, hand_boss=1.50, dial_hole=1.10,
-    tail_l=1.60, tail_ang=180.0, spring_kind="wire", wire_anchor=(-10.47, -3.53), wire_d=0.12, wire_pre=1.30, tail_pin_r=0.15,
+    tail_l=1.60, tail_ang=300.0, spring_kind="wire", wire_anchor=(2.95, -11.5), wire_d=0.12, wire_pre=1.30, tail_pin_r=0.15,
     snail_z=0.52, snail_t=0.16, snail_hub_r=1.05, pipe_d=HAND_HOLE_H,       # larger snail on the hour pipe
     lever_z=1.16, lever_t=0.16, screw_head=1.20,                          # lever above the minute snail: pin reaches down
-    sweep_start=135.0, sweep=-90.0, cock_foot=(2.60, -11.60),
+    sweep_start=135.0, sweep=-90.0, cock_foot=(-0.17, -8.01),
     hand_l=15.80, hand_tail=2.00, hand_w=0.80, hand_tip_k=0.40, hand_tip_l=1.60, hand_cw_r=0.72)
+JEWELS, JEWEL_OD, JEWEL_H, PIVOT_D, NECK_D = True, 1.00, 0.30, 0.25, 0.30   # ruby jewels: plate under the minute arbor, cock round the hour pipe
 SEC_DISC_R, SEC_DISC_T = 3.00, 0.10
 RETRO_POSE   = (10, 10, 30)
 
@@ -209,7 +210,7 @@ TITLE        = "ARC 38 MONO / MIYOTA 9039"
 SPEC_FILE    = "arc38mono_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ARC 38 MONO", "variant": "Miyota 9039", "rev": "Rev A", "date": "2026-12-21",
+    "id": VARIANT_ID, "name": "ARC 38 MONO", "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-22",
     "status": "Concept",
     "variant_label": "One fan (MONO)",
     "parent": "arc38-9039",

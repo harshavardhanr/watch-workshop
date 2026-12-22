@@ -44,25 +44,34 @@ RETROGRADE MODULE (drawing sheet 4)
                cannon pinion (one turn an hour), one above the other at the centre. Each is generated from
                the motion its hand must make, so the hands advance evenly; each ends in a step.
   Levers       each on a shoulder screw, in its own plane just above its snail, with a pin that reaches
-               down to the snail. The pin arms meet the snails almost square to their radius, so the snails
-               push the levers round instead of sideways. Over its period each lever turns 18° (the minute
-               lever clockwise, the hour lever anticlockwise) and its toothed sector (r 4.00) turns a
-               12-tooth pinion on the hand's arbor 120°.
+               down to the snail. The levers are long, 7.4 mm (hour) and 8.0 mm (minute) from pivot to
+               pin, so the pins climb the snails a long way (radius 1.5 to 4.4, a 2.9 mm rise). A snail
+               error of 0.01 mm then moves its hand only 0.4°, about a third of what shorter levers would
+               give; wear on the snails and pins matters less for the same reason. The pins meet the snails
+               within 12° of square, so the snails push the levers round instead of sideways. Over its
+               period the hour lever turns 22.5° anticlockwise and the minute lever 21.8° clockwise; their
+               toothed sectors (r 3.20 and 3.30, module 0.10) turn the 12-tooth pinions on the hand
+               arbors 120°.
   Fly-back     at the end of the period the pin drops off the step and the return spring flies lever and
                hand back. Each snail's rising start is the stop.
-  Springs      each a straight music wire Ø0.12, 6.5 mm free, clamped in a small screwed block and pressing
+  Springs      each a straight music wire Ø0.12, 6.25–6.5 mm free, clamped in a small screwed block and pressing
                a Ø0.30 pin that stands up from the lever's tail, in its own layer just above the lever (the
                idea comes from the Ōtsuka Lōtec No. 6). Because the wire is long, its force changes little
-               over the sweep: about 2.5 gf at the start and 3.5 gf at the end, against 1.3 GPa peak stress.
+               over the sweep: about 1.6 gf at the start and 2.8 gf at the end (0.4 to 0.9 gf·mm at the
+               hand), against 1.0 GPa peak stress.
                To tune it, bend the wire or slide it in its block; no new part is needed.
-  Cocks        brass bridges on pillars carry the top pivots of the two hand arbors.
+  Jewels       each hand arbor runs in two ruby jewels Ø1.00: one pressed into the plate under its Ø0.25
+               lower pivot, one in its cock round its Ø0.30 neck. The neck runs on up through the dial and
+               carries the hand (hand hole Ø0.30). End-shake 0.02 at each shoulder.
+  Cocks        short brass cocks on pillars, 2 mm from each arbor, hold the top jewels.
   Heights      plate 0–0.50 · hour snail 0.52 · hour lever 0.72 · minute snail 0.92 · minute lever 1.16 ·
                hour wire 0.92 · minute wire 1.40 · cocks 1.44 · seconds disc 1.62 · dial 1.85–2.20 · hands 2.35.
   The dial is raised 1.85 to clear the module; the casing ring carries it there and locates the plate.
 
 CHECKS (on the model)
   No parts clash in ten poses across the hour and the day, including just before and after both
-  fly-backs (on the hour, and at 12 o'clock). Gear teeth touch where they mesh, and each wire touches its tail pin, as they should. The rotor keeps its 0.40 gap.
+  fly-backs (on the hour, and at 12 o'clock). A layer-by-layer plan check over 625 combinations of hour
+  and minute finds the tightest running clearance at 0.17 mm (hour lever to its cock pillar). Gear teeth touch where they mesh, and each wire touches its tail pin, as they should. The rotor keeps its 0.40 gap.
 
 WHAT IS NOT PROVEN YET
   Gear teeth are drawn as simple trapezoids for fit and display; real cycloidal profiles come from the

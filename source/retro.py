@@ -89,6 +89,12 @@ class Retro:
             if not hasattr(self, k):
                 setattr(self, k, _g[dflt])
         self.coax = getattr(self, "coax", None)                       # None, "arbor" (inner) or "pipe" (outer, on the arbor)
+        # jewel bearings: a plate jewel under the arbor's lower pivot, a cock jewel round its neck (or round the hour pipe)
+        self.jewels = getattr(self, "jewels", _g.get("JEWELS", False))
+        self.jewel_od = getattr(self, "jewel_od", _g.get("JEWEL_OD", 1.00))
+        self.jewel_h = getattr(self, "jewel_h", _g.get("JEWEL_H", 0.30))
+        self.pivot_d = getattr(self, "pivot_d", _g.get("PIVOT_D", 0.25))      # lower pivot, in the plate jewel
+        self.neck_d = getattr(self, "neck_d", _g.get("NECK_D", 0.30))         # upper journal, through the cock jewel to the hand
         self.cock_foot = getattr(self, "cock_foot", None)
         self.swing = abs(self.sweep) * self.pinion_r / self.sector_r  # degrees the lever turns over the period
         self.ldir = -1.0 if self.sweep > 0 else 1.0                   # the lever turns opposite to the pinion
@@ -223,8 +229,12 @@ class Retro:
         x0, y0 = self.cock_foot
         x1, y1 = self.M
         arm = LineString([(x0, y0), (x1, y1)]).buffer(COCK_W / 2, cap_style=1)
-        arm = arm.union(Point(x0, y0).buffer(0.85, 48)).union(Point(x1, y1).buffer(0.75, 48))
-        hole = (self.pipe_od / 2 + 0.03) if self.coax == "pipe" else (self.arbor_d / 2 + 0.02)
+        boss = max(0.75, self.cock_jewel_od() / 2 + 0.25) if self.jewels else 0.75
+        arm = arm.union(Point(x0, y0).buffer(0.85, 48)).union(Point(x1, y1).buffer(boss, 48))
+        if self.jewels:
+            hole = self.cock_jewel_od() / 2                            # the jewel is pressed into the cock
+        else:
+            hole = (self.pipe_od / 2 + 0.03) if self.coax == "pipe" else (self.arbor_d / 2 + 0.02)
         return arm.difference(Point(x1, y1).buffer(hole, 32)).difference(Point(x0, y0).buffer(0.30, 32))
 
     # -- solids
@@ -263,7 +273,17 @@ class Retro:
     def arbor(self, u):
         x, y = self.M
         hz = self.hand_z
-        if self.coax == "pipe":           # hour pipe running on the minute arbor, carrying the hour pinion and hand
+        pz = MOD_PLATE_T - self.jewel_h                                # plate jewel seat
+        if self.jewels and self.coax is None:
+            arb = cylz(self.pivot_d / 2, pz + 0.02, MOD_PLATE_T + 0.01, x, y).union(           # lower pivot in the plate jewel
+                cylz(self.arbor_d / 2, MOD_PLATE_T + 0.02, COCK_Z - 0.02, x, y)).union(        # body, 0.02 end shake each end
+                cylz(self.neck_d / 2, COCK_Z - 0.03, hz + HAND_T + 0.06, x, y))                 # neck through the cock jewel; hand seat
+        elif self.jewels and self.coax == "arbor":
+            arb = cylz(self.pivot_d / 2, pz + 0.02, MOD_PLATE_T + 0.01, x, y).union(
+                cylz(self.arbor_d / 2, MOD_PLATE_T + 0.02, self.arbor_step_z, x, y)).union(
+                cylz(self.arbor_top_d / 2, self.arbor_step_z - 0.01, hz - 0.02, x, y)).union(
+                cylz(self.hand_hole / 2 - 0.005, hz - 0.03, hz + HAND_T + 0.06, x, y))
+        elif self.coax == "pipe":         # hour pipe running on the minute arbor, carrying the hour pinion and hand
             arb = cylz(self.pipe_od / 2, self.pipe_z0, hz + HAND_T + 0.06, x, y).cut(cylz(self.pipe_id / 2, -1, 9, x, y))
         elif self.coax == "arbor":        # minute arbor: pinion low down, thin top running inside the hour pipe
             arb = cylz(self.arbor_d / 2, MOD_PLATE_T - 0.30, self.arbor_step_z, x, y).union(
@@ -274,6 +294,29 @@ class Retro:
                 cylz(self.hand_hole / 2 - 0.005, hz - 0.03, hz + HAND_T + 0.06, x, y))      # hand seat
         pin = ext(self.pinion_poly(), self.lever_z, self.lever_t)
         return zrot(arb.union(pin), self.hand_angle(u) - self.hand_angle(0), (x, y))
+
+    def cock_jewel_od(self):
+        return (self.pipe_od + 0.50) if self.coax == "pipe" else self.jewel_od
+
+    def jewel_parts(self):
+        """Ruby jewels: (plate jewel, cock jewel); either may be None."""
+        x, y = self.M
+        plate = cock = None
+        if self.jewels and self.coax != "pipe":
+            plate = cylz(self.jewel_od / 2, MOD_PLATE_T - self.jewel_h, MOD_PLATE_T, x, y).cut(cylz(self.pivot_d / 2 + 0.01, -1, 3, x, y))
+        if self.jewels and self.cock_foot is not None:
+            bore = (self.pipe_od + 0.01) if self.coax == "pipe" else (self.neck_d + 0.01)
+            cock = cylz(self.cock_jewel_od() / 2, COCK_Z, COCK_Z + COCK_T, x, y).cut(cylz(bore / 2, -1, 3, x, y))
+        return plate, cock
+
+    def jewels_solid(self):
+        ps = [p for p in self.jewel_parts() if p is not None]
+        if not ps:
+            return None
+        out = ps[0]
+        for p in ps[1:]:
+            out = out.union(p)
+        return out
 
     def spring_block(self):
         z1 = self.wire_z() + self.wire_d + 0.12
@@ -302,8 +345,12 @@ class Retro:
         if self.cock_foot is not None:
             out.append((tuple(self.cock_foot), 0.60))
         if self.coax != "pipe":
-            out.append((tuple(self.M), self.arbor_d + 0.02))
+            out.append((tuple(self.M), (self.pivot_d + 0.30) if self.jewels else (self.arbor_d + 0.02)))
         return out
+
+    def plate_seats(self):
+        """(xy, diameter, depth from the top) counterbores: jewel seats."""
+        return [(tuple(self.M), self.jewel_od, self.jewel_h)] if (self.jewels and self.coax != "pipe") else []
 
 
 MIN = Retro("minute", MIN_RETRO)
@@ -327,6 +374,8 @@ def module_plate():
     for t in TRAINS:
         for (x, y), d in t.plate_holes():
             p = p.cut(cylz(d / 2, -1, 1, x, y))
+        for (x, y), d, h in t.plate_seats():
+            p = p.cut(cylz(d / 2, MOD_PLATE_T - h, 1, x, y))
     return p
 
 
@@ -366,6 +415,11 @@ def module_parts(h=None, m=None, s=None):
             out[f"{n}_cock"] = t.cock()
         if t.is_wire():
             out[f"{n}_spring_block"] = t.spring_block()
+        jp, jc = t.jewel_parts()
+        if jp is not None:
+            out[f"{n}_plate_jewel"] = jp
+        if jc is not None:
+            out[f"{n}_cock_jewel"] = jc
     return out
 
 
