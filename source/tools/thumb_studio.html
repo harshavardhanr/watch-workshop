@@ -12,5 +12,5 @@ const c=new THREE.PerspectiveCamera(28,W/H,1,2000);c.position.set(36,76,58);c.lo
 new GLTFLoader().load(glb,g=>{g.scene.traverse(o=>{
   if(/_alt$/.test(o.name)||(dome?/^crystal(_gasket)?$/.test(o.name):o.name==='crystal_dome'))o.visible=false;
   if(o.isMesh){o.material.side=THREE.DoubleSide;st.look(o)}});
- s.add(g.scene);r.render(s,c);window.__done=true});
+ s.add(g.scene);st.place(g.scene);r.render(s,c);window.__done=true});
 </script></body></html>

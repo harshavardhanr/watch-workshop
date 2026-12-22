@@ -379,21 +379,26 @@ const loadModelJS=w=>loadJS(w.model_js,w.id);
 // procedurally and mapped by projection, since the CAD meshes carry no texture coordinates.
 function WWStudio(THREE,renderer,scene,k){
   const tex=[],ss=(x,a,b)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-  const w=512,h=256,data=new Float32Array(w*h*4);
-  const P=[[0.95,0.67,0.049,0.26,4.9],[0.60,0.48,0.025,0.35,4.8],[0.43,0.65,0.11,0.12,3.6],[0.81,0.22,0.18,0.045,2.1],[0.15,0.36,0.04,0.27,3.6],[0.71,0.87,0.24,0.065,3.4],[0.28,0.73,0.09,0.18,2.2]];
-  for(let i=0;i<w*h;i++){const u=i%w/w,v=Math.floor(i/w)/h;let L=0.035+0.11*v;
-    for(const [cx,cy,dx,dy,pw] of P){const d=Math.max(Math.abs((u-cx)/dx),Math.abs((v-cy)/dy));L+=pw*ss(1-d,0,0.32)}
-    data[i*4]=L;data[i*4+1]=L*1.015;data[i*4+2]=L*1.05;data[i*4+3]=1}
+  // A dark studio built for the viewer's camera (which sits at longitude 58°, 35° up): two tall strip lights give crisp
+  // edge highlights, a soft overhead panel behind the watch shades the top faces, and a low card behind the camera
+  // and a pale floor in front lift the sides facing you. Everything else stays dark, so polished steel reads as steel rather than white.
+  const w=512,h=256,data=new Float32Array(w*h*4),wrap=d=>((d+540)%360)-180;
+  const BOX=[[0,-90,360,32,1.1],[150,-30,6,22,2.2],[58,-32,80,26,0.85],[-122,52,42,22,2.4],[150,24,5,28,7.0],[-58,20,4,24,4.5],[58,12,75,16,1.25],[20,70,30,12,1.0]];   // lon, lat, half-width, half-height (deg), radiance
+  for(let i=0;i<w*h;i++){const lon=(i%w/w-0.5)*360,lat=(Math.floor(i/w)/h-0.5)*180;
+    let L=lat<0?0.03+0.16*Math.pow(-lat/90,1.5):0.018+0.045*lat/90;   // the floor brightens towards a soft panel underneath, for views of the caseback
+    for(const [bl,bt,hw,hh,pw] of BOX){const d=Math.max(Math.abs(wrap(lon-bl))/hw,Math.abs(lat-bt)/hh);L+=pw*ss(1-d,0,0.35)}
+    data[i*4]=L;data[i*4+1]=L*1.01;data[i*4+2]=L*1.04;data[i*4+3]=1}
   const eq=new THREE.DataTexture(data,w,h,THREE.RGBAFormat,THREE.FloatType);eq.mapping=THREE.EquirectangularReflectionMapping;eq.needsUpdate=true;
   const pm=new THREE.PMREMGenerator(renderer),env=pm.fromEquirectangular(eq).texture;eq.dispose();pm.dispose();tex.push(env);
-  scene.environment=env;scene.environmentRotation=new THREE.Euler(-Math.PI/2,0,0);   // the softboxes sit round the dial's axis, as in the reference
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  scene.environment=env;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-  scene.add(new THREE.HemisphereLight(0xfffbf7,0xa5aec1,0.39));
-  const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(24*k,54*k,-60*k);key.castShadow=true;
-  const sc=key.shadow.camera,r=32*k;sc.left=-r;sc.right=r;sc.top=r;sc.bottom=-r;sc.near=1;sc.far=200*k;
-  key.shadow.mapSize.set(2048,2048);key.shadow.bias=-0.0001;key.shadow.normalBias=0.03;key.shadow.radius=2;scene.add(key);
-  const rim=new THREE.DirectionalLight(0xffffff,1.3);rim.position.set(24*k,-32*k,20*k);scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x1c1c1c,0.30));
+  // key from upper left, so the hands throw short shadows across the dial towards you
+  const key=new THREE.DirectionalLight(0xfff8f0,2.6),kd=new THREE.Vector3(-0.557,0.766,0.321);key.position.copy(kd).multiplyScalar(90*k);key.castShadow=true;
+  const sc=key.shadow.camera,r=34*k;sc.left=-r;sc.right=r;sc.top=r;sc.bottom=-r;sc.near=1;sc.far=220*k;
+  key.shadow.mapSize.set(2048,2048);key.shadow.bias=-0.0002;key.shadow.normalBias=0.025;scene.add(key);
+  const fill=new THREE.DirectionalLight(0xe8eeff,0.45);fill.position.set(60*k,25*k,-10*k);scene.add(fill);
   const paint=(n,f)=>{const c=document.createElement('canvas');c.width=c.height=n;f(c.getContext('2d'),n);
     const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.push(t);return t};
   const grain=paint(512,(g,n)=>{g.fillStyle='#d8d8d8';g.fillRect(0,0,n,n);let sd=234;
@@ -423,7 +428,16 @@ function WWStudio(THREE,renderer,scene,k){
     const [col,me,ro,map]=F[c[1]];if(col)m.color.set(col);if(me!==null)m.metalness=me;
     m.roughness=c[1]==='hand'?Math.min(m.roughness,ro):ro;
     if(map){uvs(o.geometry,map===turned);m.map=map}m.needsUpdate=true};
-  return {look,dispose(){tex.forEach(t=>t.dispose())}};
+  // contact shadow under the watch: a soft dark blob plus a plane that catches the key light's shadow
+  const ground=new THREE.Group();ground.visible=false;scene.add(ground);
+  const blob=paint(256,(g,n)=>{const q=n/2,gr=g.createRadialGradient(q,q,0,q,q,q);gr.addColorStop(0,'rgba(0,0,0,0.75)');gr.addColorStop(0.45,'rgba(0,0,0,0.38)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,n,n)});
+  const place=root=>{const bb=new THREE.Box3().setFromObject(root),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()),R=Math.max(sz.x,sz.z);
+    ground.clear();
+    const b=new THREE.Mesh(new THREE.PlaneGeometry(R*1.35,R*1.35),new THREE.MeshBasicMaterial({map:blob,transparent:true,depthWrite:false,opacity:0.55}));
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(R*3,R*3),new THREE.ShadowMaterial({opacity:0.32,depthWrite:false}));
+    for(const m of [b,sh]){m.rotation.x=-Math.PI/2;m.position.set(c.x,bb.min.y-0.03,c.z);ground.add(m)}
+    sh.receiveShadow=true;sh.position.y-=0.01;b.renderOrder=-1;ground.visible=true};
+  return {look,ground,place,dispose(){tex.forEach(t=>t.dispose())}};
 }
 /*<STUDIO*/
 async function startViewer(w){
@@ -445,7 +459,7 @@ async function startViewer(w){
     const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
     new GLTFLoader().parse(bin.buffer,'',g=>{
       g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();o.userData.q0=o.quaternion.clone();o.material=o.material.clone();studio.look(o);o.userData.c0=o.material.color.clone();o.userData.v0=o.visible;o.material.side=THREE.DoubleSide}});
-      scene.add(g.scene);msg.remove();setFinish(finish);
+      scene.add(g.scene);studio.place(g.scene);msg.remove();setFinish(finish);
     },e=>{msg.textContent='Model failed to load: '+e.message});
     let finish=0;
     const setFinish=i=>{finish=i;const F=w.finishes&&w.finishes[i],c=(F&&F.colors)||{},vis=(F&&F.visible)||{};
@@ -461,7 +475,7 @@ async function startViewer(w){
     // rot[name] = {p:[x,z] pivot in viewer coordinates, a: radians about the vertical}; parts not listed stay put
     const rot={};
     const OFFW=Object.assign({},OFF,(w.retro&&w.retro.explode)||{});
-    const place=()=>{const t=+ex.value;for(const n in parts){const o=parts[n],d=OFFW[n]||[0,0],b0=o.userData.base,r=rot[n]||(S&&isSec(n)?{p:S.pivot,a:secA}:null);
+    const place=()=>{const t=+ex.value;studio.ground.visible=t<0.02&&!(typeof RM!=='undefined'&&RM.on);for(const n in parts){const o=parts[n],d=OFFW[n]||[0,0],b0=o.userData.base,r=rot[n]||(S&&isSec(n)?{p:S.pivot,a:secA}:null);
       if(r){rq.setFromAxisAngle(Y,r.a);v.set(b0.x-r.p[0],0,b0.z-r.p[1]).applyQuaternion(rq);
         o.position.set(r.p[0]+v.x+d[0]*t,b0.y+d[1]*t,r.p[1]+v.z);o.quaternion.copy(rq).multiply(o.userData.q0)}
       else{o.position.set(b0.x+d[0]*t,b0.y+d[1]*t,b0.z);o.quaternion.copy(o.userData.q0)}}};
