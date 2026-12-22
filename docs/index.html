@@ -121,6 +121,8 @@ thead th{font:400 22px/1.2 "Playfair Display",serif;border-bottom:1px solid var(
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0 0}
 .bar label{display:flex;align-items:center;gap:12px;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
 .bar input[type=range]{width:min(220px,50vw);accent-color:var(--ink);height:44px}
+.bar[hidden]{display:none}
+.bar output{display:inline-block;min-width:4.2em;font-variant-numeric:tabular-nums}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--ink);margin:36px 0 0}
 .figs div{padding:20px 12px 18px;text-align:center}
 .figs div+div{border-left:1px solid var(--hair)}
@@ -299,6 +301,10 @@ function detail(w){
     ${w.retro?'<button id="retroBtn" aria-pressed="false">Show retrograde</button>':''}
     <button id="reset">Reset</button>
   </div>
+  <div class="bar" id="secbar" hidden>
+    <label for="secAng">Cut angle <input id="secAng" type="range" min="-180" max="180" step="1" value="0"> <output id="secAngV">0°</output></label>
+    <label for="secDep">Cut depth <input id="secDep" type="range" min="-16" max="16" step="0.1" value="0"> <output id="secDepV">0.0 mm</output></label>
+  </div>
   <div class="figs">${w.figures.map(f=>`<div><b>${esc(f[1])}</b><small>${esc(f[2])}</small><span>${esc(f[0])}</span></div>`).join('')}</div>
   <nav class="secnav scroll" aria-label="Sections"><a href="#${esc(w.id)}" data-s="specs">Specs</a>${w.movement?`<a href="#${esc(w.id)}" data-s="movement">Movement</a>`:''}<a href="#${esc(w.id)}" data-s="drawings">Drawings</a><a href="#${esc(w.id)}" data-s="dial">Dial &amp; hands</a><a href="#${esc(w.id)}" data-s="plan">Build plan</a><a href="#${esc(w.id)}" data-s="downloads">Downloads</a></nav>
 
@@ -463,28 +469,36 @@ async function startViewer(w){
     // front faces -1); where the count is not zero the part is solid at the cut, and a flat matte cap is painted
     // there in the part's colour. Without caps the cut shows the parts' insides, lit as if outside: streaks.
     const caps=new THREE.Group();caps.visible=false;scene.add(caps);let secOn=false;
-    const capGeo=new THREE.PlaneGeometry(120,120),bb=new THREE.Box3();
+    const capGeo=new THREE.PlaneGeometry(120,120),bb=new THREE.Box3(),Z1=new THREE.Vector3(0,0,1),capQ=new THREE.Quaternion(),capP=new THREE.Vector3();
+    const sa=$('#secAng'),sd=$('#secDep');
+    // the cut: a vertical plane turned by the angle slider about the watch's axis, slid along its normal by the depth slider
+    const setClip=()=>{const a=(+sa.value)*Math.PI/180;clip.normal.set(Math.sin(a),0,-Math.cos(a));clip.constant=+sd.value;
+      capQ.setFromUnitVectors(Z1,clip.normal);capP.copy(clip.normal).multiplyScalar(-clip.constant);
+      for(const c of caps.children){c.quaternion.copy(capQ);c.position.copy(capP)}
+      $('#secAngV').textContent=`${sa.value}°`;$('#secDepV').textContent=`${(+sd.value).toFixed(1)} mm`};
+    sa.oninput=setClip;sd.oninput=setClip;
     const buildCaps=()=>{let i=0;for(const n in parts){const o=parts[n];if(o.userData.cap)continue;i++;
-      const mk=(side,op)=>{const m=new THREE.MeshBasicMaterial({depthWrite:false,depthTest:false,colorWrite:false,stencilWrite:true,
+      const mk=(side,op)=>{const m=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,depthTest:false,colorWrite:false,stencilWrite:true,
         stencilFunc:THREE.AlwaysStencilFunc,side,clippingPlanes:[clip],stencilFail:op,stencilZFail:op,stencilZPass:op});
         const m2=new THREE.Mesh(o.geometry,m);m2.renderOrder=i;m2.visible=false;o.add(m2);return m2};
       const sb=mk(THREE.BackSide,THREE.IncrementWrapStencilOp),sf=mk(THREE.FrontSide,THREE.DecrementWrapStencilOp);
-      const cm=new THREE.MeshStandardMaterial({metalness:0.15,roughness:0.8,side:THREE.DoubleSide,stencilWrite:true,stencilRef:0,
+      const cm=new THREE.MeshStandardMaterial({metalness:0.15,roughness:0.8,side:THREE.DoubleSide,transparent:true,opacity:0.28,depthWrite:false,stencilWrite:true,stencilRef:0,
         stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.ReplaceStencilOp,stencilZFail:THREE.ReplaceStencilOp,stencilZPass:THREE.ReplaceStencilOp});
       const cap=new THREE.Mesh(capGeo,cm);cap.renderOrder=i+0.1;cap.onAfterRender=r=>r.clearStencil();caps.add(cap);
       o.userData.cap={cap,sb,sf}}};
     const capTick=()=>{if(!secOn)return;for(const n in parts){const o=parts[n],c=o.userData.cap;if(!c)continue;
       let solid=o.visible&&!o.material.transparent;
-      if(solid){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);solid=bb.min.z<0&&bb.max.z>0}   // only parts the cut passes through
+      if(solid){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);solid=clip.intersectsBox(bb)}   // only parts the cut passes through
       c.sb.visible=c.sf.visible=c.cap.visible=solid;
-      if(solid)c.cap.material.color.copy(o.material.color).multiplyScalar(0.82)}};
-    tog('sec',on=>{secOn=on;if(on)buildCaps();caps.visible=on;
+      if(solid)c.cap.material.color.copy(o.material.color)}};
+    tog('sec',on=>{secOn=on;if(on){buildCaps();setClip()}caps.visible=on;$('#secbar').hidden=!on;
       for(const n in parts){const o=parts[n],c=o.userData.cap;o.material.clippingPlanes=on?[clip]:[];o.renderOrder=on?10000:0;
+        o.material.side=on&&!o.material.transparent?THREE.FrontSide:THREE.DoubleSide;o.material.needsUpdate=true;
         if(c&&!on)c.sb.visible=c.sf.visible=c.cap.visible=false}
       if(on){capTick();cam.position.set(0,3,60);ctl.target.set(0,-1,0);ctl.update()}});
     tog('hideCase',on=>{for(const n of ['case','crystal_gasket'])if(parts[n])parts[n].visible=!on;if(!on)setFinish(finish)});
     tog('hideCrystal',on=>{if(on){for(const n of ['crystal','crystal_dome'])if(parts[n])parts[n].visible=false}else{if(parts.crystal)parts.crystal.visible=true;setFinish(finish)}});
-    $('#reset').onclick=()=>{ex.value=0;place();if(RM.on)retroView();else home()};
+    $('#reset').onclick=()=>{ex.value=0;place();sa.value=0;sd.value=0;setClip();if(RM.on)retroView();else home()};
     const size=()=>{const W_=view.clientWidth,H_=view.clientHeight;if(!W_)return;renderer.setSize(W_,H_,false);cam.aspect=W_/H_;cam.zoom=Math.min(1,cam.aspect/1.35);cam.updateProjectionMatrix()};
     const ro=new ResizeObserver(size);ro.observe(view);size();
     renderer.setAnimationLoop(()=>{tick();retroTick();capTick();ctl.update();renderer.render(scene,cam)});
