@@ -140,6 +140,7 @@ CROWN_NECK_D = 1.90     # slim neck, mostly hidden: only the 0.15 gap shows
 CROWN_NECK_IN = 1.50    # the crown is 0.3 further in than ANGLE 36's; the part itself keeps its length and hole
 CROWN_FLUTES = 30
 CROWN_FLUTE_D = 0.40
+PRINT_CROWN = True      # offer crown.stl with the 3D-printing downloads
 
 # ---------------- Dial, hands ----------------
 DIAL_STYLE   = "1919"
@@ -192,7 +193,7 @@ VERIFY_ITEMS = [
     "STILL TO CONFIRM",
     "  [ ] Hand seat heights with the hand supplier",
     "  [ ] Clamp tab thickness and groove fit on a real 082-060",
-    "  [ ] Stem length for the 4.1 mm wall + tube + crown gap",
+    "  [ ] Stem length for the 5.0 mm wall + tube + crown gap",
     "  [ ] Rotor spins freely with the caseback closed"]
 MOVEMENT_DUMMY_NAME = "movement_miyota9039_dummy"
 

@@ -32,7 +32,7 @@ counterweight.
                          end 0.34 above the caseback plane
   Thickness              9.12 mm at the top of the dome; the case itself is 8.17 mm to the bezel top
                          (ANGLE 36: 8.92 to the bezel, its flat crystal sitting inside it)
-  Bezel                  one broad polished slope that starts at the case edge itself and rises 1.2 to a
+  Bezel                  one broad polished slope that starts at the case edge itself and rises 2.3 to a
                          0.7 round lip at the crystal (1.9 on ANGLE 36); the side flows into it over a R0.9 round, no step.
                          Narrow at the flats, wide at the corners, as on the 1919/1921 cases
   Crystal                domed acrylic, snap-in, no gasket: buy Ø30.5 (0.1 over the Ø30.40 bore) and press it
@@ -43,7 +43,7 @@ counterweight.
                          seconds hand sets it.
   Opening                Ø28.4, a straight wall from the shoulder up to the crystal ledge; the acrylic sits on a
                          1.0 ledge (Ø28.4 to the Ø30.40 bore). Dial print scaled 1.4% smaller to suit
-  Case bore              Ø31.6; wall 2.2 at the flats, 4.1 along the crown axis
+  Case bore              Ø31.6; wall 2.2 at the flats, 5.0 along the crown axis
   Side profile           upright side from the curve up to Z +0.80, then one polished slope rising 2.3 to
                          the crystal lip; below, a straight chamfer takes the bottom in 2.3 mm over the lowest
                          1.75 mm (about 37° off the horizontal), so the upright band of the side is 4.15 mm
@@ -69,7 +69,8 @@ counterweight.
   - The 9039's rotor turns inside the 3.9 mm movement height on the back. Nothing sits within 0.40 of the
     movement back across its full Ø26 (Miyota's stated minimum clearance): the caseback inner face is
     0.40 behind it, and a check of the model finds no part in that space.
-  - Radially, the ring's bore opens to Ø28.1 below the clamp ledge, 1.0 clear of the movement's edge.
+  - Radially, the ring's bore stays at Ø26.06 to the back (only the clamp groove opens to Ø28.06), 0.03
+    clear of the movement's edge. Keep it clean and round: machine it to +0.03 / 0.
   - The casing clamps are nowhere near the rotor. Miyota's case drawing (903900C0) puts the two clamp
     screws (CS1, CS2) at R11.80, 20° below 3H and at about 10 o'clock, with the clamp tabs 1.18 behind
     the dial side; they hook into a 0.45 groove inside the ring, 2.3 in front of the movement back.

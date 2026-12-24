@@ -298,6 +298,7 @@ ax.text(20, 165, "\n".join([
     "FITS AND TOLERANCES (to confirm with the case maker)",
     (f"  Movement bore        Ø{BORE_D:.2f}  +0.02 / 0     movement Ø{MOV_D:.2f}; dial pocket Ø{B.DIAL_POCKET_D:.2f}" if SPACER else
      f"  Back bore            Ø{BORE_D:.2f}  +0.02 / 0     casing ring Ø{RING_OD:.2f}  0 / −0.02"),
+    *([f"  Casing ring bore     Ø{RING_ID:.2f}  +0.03 / 0     movement Ø{MOV_D:.2f}; never under Ø{RING_ID:.2f}"] if not SPACER and not B.MOV_FLAT and B._g.get("RING_ID") else []),
     (f"  Crystal bore         Ø{CRYSTAL_BORE_D:.2f}  +0.01 / 0     domed acrylic Ø{B._g['CRYSTAL_DOME']['D']:.1f} snap-in, no gasket" if B._g.get("CRYSTAL_STYLE") == "dome" else
      f"  Crystal bore         Ø{CRYSTAL_BORE_D:.2f}  +0.01 / 0     stock sapphire Ø{CRYSTAL_D:.2f} × {CRYSTAL_T:.2f} + 0.20 gasket"),
     f"  Conical rehaut       Ø{OPEN_D:.2f} → Ø{REHAUT_D:.2f}, Z {f(SHOULDER_Z)} → {f(CRYSTAL_Z)}",
