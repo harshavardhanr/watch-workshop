@@ -1,11 +1,11 @@
-ANGLE 36 DOME / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
+ANGLE 36 v2 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
 Rev B · 2026-12-24 · Prototype
 
-ANGLE 36 with a domed acrylic crystal in place of the flat sapphire. Because the acrylic only needs a
+ANGLE 36 v1 with a domed acrylic crystal in place of the flat sapphire. Because the acrylic only needs a
 ledge to sit on and a short wall to grip its edge, the case stops 0.75 mm lower; the dome rises above it.
 To make the side read thinner, the upright side stops low (Z +0.80) under a long polished slope, and the
 bottom of the side is cut back by a 2.3 mm chamfer, finished by a smaller plug-in caseback. Movement, dial, hands and
-lugs are as ANGLE 36; the crown is the same with a 0.5 longer rim and sits 0.3 closer to
+lugs are as ANGLE 36 v1; the crown is the same with a 0.5 longer rim and sits 0.3 closer to
 the case, the ring is 0.7 shorter and the caseback is new.
 ANGLE 40 brought down to a 36 mm cushion. "ANGLE" on the dial is a placeholder wordmark; no historical
 maker's name or marks are used.
@@ -28,12 +28,12 @@ counterweight.
   Lugs                   solid, 18 mm strap, straight flank into a R1.70 tip concentric with the
                          Ø1.00 spring-bar hole (1.2 steel all round), edges R0.45; 1.5 mm spring bars,
                          1.41 strap gap past the cushion bulge; turned down 13° at the case edge. Raised
-                         0.5 against ANGLE 36 so the lug top meets the side at the top edge; the tips
+                         0.5 against ANGLE 36 v1 so the lug top meets the side at the top edge; the tips
                          end 0.34 above the caseback plane
   Thickness              9.12 mm at the top of the dome; the case itself is 8.17 mm to the bezel top
-                         (ANGLE 36: 8.92 to the bezel, its flat crystal sitting inside it)
+                         (ANGLE 36 v1: 8.92 to the bezel, its flat crystal sitting inside it)
   Bezel                  one broad polished slope that starts at the case edge itself and rises 2.3 to a
-                         0.7 round lip at the crystal (1.9 on ANGLE 36); the side flows into it over a R0.9 round, no step.
+                         0.7 round lip at the crystal (1.9 on ANGLE 36 v1); the side flows into it over a R0.9 round, no step.
                          Narrow at the flats, wide at the corners, as on the 1919/1921 cases
   Crystal                domed acrylic, snap-in, no gasket: buy Ø30.5 (0.1 over the Ø30.40 bore) and press it
                          in with a crystal press. Modelled: 1.0 wall, 1.0 straight edge, 2.0 high from the
@@ -78,7 +78,7 @@ counterweight.
   Holding
   - Brass spacer ring (wall 2.72): locates the movement, carries the 30.4 dial on its top face, bears on
     the case shoulder and is pressed up by the caseback's collar (its bottom is at -3.60, 0.7 shorter
-    than ANGLE 36's).
+    than ANGLE 36 v1's).
   - The dial has two Ø0.70 feet (DH11 / DH12, Miyota dial drawing 903900D0), fixed by Miyota's side
     screws DS1 / DS2. The dial resting on the ring stops the movement moving back; the clamps in the
     ring groove stop it moving forward.

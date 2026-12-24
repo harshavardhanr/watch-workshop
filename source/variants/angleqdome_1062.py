@@ -1,4 +1,4 @@
-"""ANGLE Q DOME — ANGLE Q (28 mm, Ronda 1062) with a domed acrylic, as ANGLE 36 DOME is to ANGLE 36.
+"""ANGLE Q DOME — ANGLE Q (28 mm, Ronda 1062) with a domed acrylic, as ANGLE 36 v2 is to v1.
 
 A low domed acrylic sits on a 1.0 ledge; because it rises over the centre it can sit lower at its edge than the
 flat sapphire, so the bezel comes down with it. The case side stops lower, so the bezel slope is longer, and the
@@ -98,7 +98,7 @@ CASE_BOT_Z   = CB_BOT_Z
 BORE_D       = 24.00
 CB_STYLE     = "plug"
 UNDERCUT     = 1.20    # a straight chamfer pulls the bottom in 1.2...
-UNDERCUT_H   = 0.90    # ...over the lowest 0.9: about 37 degrees off the horizontal, as ANGLE 36 DOME
+UNDERCUT_H   = 0.90    # ...over the lowest 0.9: about 37 degrees off the horizontal, as ANGLE 36 v2
 UNDERCUT_SHAPE = "chamfer"
 PLUG_SPLIT_Z = -2.20   # case bottom face / top of the caseback flange (flange 0.65 thick)
 PLUG_IN_R    = 9.50    # collar inner radius: clear of the 1062 (its outline reaches r9.10)
@@ -214,7 +214,7 @@ META = {
     "tagline": "ANGLE Q with a low domed acrylic: a longer bezel slope and a chamfered underside, so the side reads as a slim band. 5.7 mm at the bezel.",
     "movement_line": "Ronda 1062 Slimtech · Swiss quartz · 2 hands · 1.90 mm · battery SR616SW (321)",
     "changes": "New variant: ANGLE Q with a low domed acrylic on a 1.0 ledge, a lower case side, a chamfered "
-               "underside and a plug-in O-ring caseback, as ANGLE 36 DOME.",
+               "underside and a plug-in O-ring caseback, as ANGLE 36 v2.",
 }
 
 

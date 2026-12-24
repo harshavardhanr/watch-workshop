@@ -1,4 +1,4 @@
-"""ANGLE 36 — ANGLE 40's 1919-style driver's cushion brought down to 36 mm around the Miyota 9039.
+"""ANGLE 36 v2 (was ANGLE 36 DOME) — ANGLE 40's 1919-style driver's cushion brought down to 36 mm around the Miyota 9039.
 
 The 9039 is a 26 mm, 3.9 mm automatic (hand-windable, hacking, true no-date). It is turned 45 degrees so its
 stem points to the top-right corner, and the dial is turned so 12 sits over the crown, as on ANGLE 40.
@@ -60,7 +60,7 @@ HOUR_LEN, MIN_LEN, SEC_LEN, SEC_TAIL = 8.90, 12.90, 13.00, 3.00
 SHOULDER_Z   = 0.45
 OPEN_D       = 28.40   # wider crystal ledge: 1.0 under the acrylic (was 28.80 / 29.20 cone, 0.6 ledge)
 REHAUT_D     = 28.41   # straight inner wall from the shoulder up to the ledge
-# ANGLE 36 DOME: a snap-in domed acrylic instead of the flat sapphire, so the case only needs a ledge and a
+# ANGLE 36 v2 (was ANGLE 36 DOME): a snap-in domed acrylic instead of the flat sapphire, so the case only needs a ledge and a
 # short wall to grip the acrylic's edge. Buy Ø30.5 (bore + 0.1), pressed in with a crystal press, no gasket.
 # H = height above the ledge, E = straight edge, T = wall, W = flat seat ring underneath.
 CRYSTAL_STYLE = "dome"
@@ -137,7 +137,7 @@ CROWN_STYLE  = "cone"   # flat fluted cone from the slim neck to a short fluted 
 CROWN_CONE_L = 1.15
 CROWN_CONE_RN = 1.05
 CROWN_NECK_D = 1.90     # slim neck, mostly hidden: only the 0.15 gap shows
-CROWN_NECK_IN = 1.50    # the crown is 0.3 further in than ANGLE 36's; the part itself keeps its length and hole
+CROWN_NECK_IN = 1.50    # the crown is 0.3 further in than ANGLE 36 v1's; the part itself keeps its length and hole
 CROWN_FLUTES = 30
 CROWN_FLUTE_D = 0.40
 PRINT_CROWN = True      # offer crown.stl with the 3D-printing downloads
@@ -206,13 +206,13 @@ def cushion_r(theta_deg, a=CUSHION_A, n=CUSHION_N):
 
 
 VARIANT_ID   = "angle36dome-9039"
-TITLE        = "ANGLE 36 DOME / MIYOTA 9039"
+TITLE        = "ANGLE 36 v2 / MIYOTA 9039"
 SPEC_FILE    = "angle36dome_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE 36 DOME", "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-24",
+    "id": VARIANT_ID, "name": "ANGLE 36 v2", "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-24",
     "status": "Prototype",
-    "tagline": "ANGLE 36 with a domed acrylic: a long bezel slope above and a chamfered underside below, so the side reads as a slim band.",
+    "tagline": "A 36 mm cushion with a domed acrylic: a long bezel slope above and a chamfered underside below, so the side reads as a slim band.",
     "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",
     "changes": "ANGLE 40 brought down to a 36 mm cushion around the Miyota 9039: central seconds instead of the "
                "small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.0 caseback screws.",
@@ -230,9 +230,9 @@ MOVEMENT_INFO = {
         "movement in about 30 years, and it was a slimmer, faster-beating step up from the long-running 8200 series.",
         "The 9039 is the no-date member of the family, added around 2018. It keeps the 9015's 3.9 mm height and "
         "4 Hz beat, but has no date wheel at all, so there's no phantom crown position, and it uses a lower hand "
-        "stack. That lower stack is what lets ANGLE 36 stay under 9 mm with a 0.40 mm air gap behind the rotor.",
+        "stack. That lower stack is what lets the ANGLE 36 v2 case stay near 8 mm with a 0.40 mm air gap behind the rotor.",
         "Miyota supplies the 9000 family with a plastic or metal movement holder and offers a pair of casing clamps "
-        "(082-060) as an option. The dial is fixed by two screws in the side of the movement. ANGLE 36 uses its own "
+        "(082-060) as an option. The dial is fixed by two screws in the side of the movement. ANGLE 36 v2 uses its own "
         "brass spacer ring with the optional clamps.",
     ],
     "photos": [

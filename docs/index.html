@@ -212,7 +212,7 @@ footer nav a:hover{color:#fff}
 {
 const D = window.WORKSHOP || {site:{title:'Watch Workshop'},watches:[]};
 const W = D.watches;
-const TOP = W.filter(w=>!w.parent);
+const TOP = W.filter(w=>!w.parent&&!w.hidden);   // hidden designs keep their files and their direct link
 const famOf = w => w.parent ? (W.find(p=>p.id===w.parent)||w) : w;
 const kidsOf = p => W.filter(x=>x.parent===p.id);
 const $ = s => document.querySelector(s);

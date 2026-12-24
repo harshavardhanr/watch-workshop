@@ -1,4 +1,4 @@
-"""ANGLE 36 — ANGLE 40's 1919-style driver's cushion brought down to 36 mm around the Miyota 9039.
+"""ANGLE 36 v1 (flat sapphire; kept but hidden on the site) — ANGLE 40's 1919-style driver's cushion brought down to 36 mm around the Miyota 9039.
 
 The 9039 is a 26 mm, 3.9 mm automatic (hand-windable, hacking, true no-date). It is turned 45 degrees so its
 stem points to the top-right corner, and the dial is turned so 12 sits over the crown, as on ANGLE 40.
@@ -174,11 +174,11 @@ def cushion_r(theta_deg, a=CUSHION_A, n=CUSHION_N):
 
 
 VARIANT_ID   = "angle36-9039"
-TITLE        = "ANGLE 36 / MIYOTA 9039"
+TITLE        = "ANGLE 36 v1 / MIYOTA 9039"
 SPEC_FILE    = "angle36_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE 36", "variant": "Miyota 9039", "rev": "Rev A", "date": "2026-12-12",
+    "id": VARIANT_ID, "name": "ANGLE 36 v1", "hidden": True, "variant": "Miyota 9039", "rev": "Rev A", "date": "2026-12-12",
     "status": "Prototype",
     "tagline": "ANGLE 40 at 36 mm: crown and 12 on the top-right corner, central seconds. About 9 mm.",
     "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",
@@ -198,9 +198,9 @@ MOVEMENT_INFO = {
         "movement in about 30 years, and it was a slimmer, faster-beating step up from the long-running 8200 series.",
         "The 9039 is the no-date member of the family, added around 2018. It keeps the 9015's 3.9 mm height and "
         "4 Hz beat, but has no date wheel at all, so there's no phantom crown position, and it uses a lower hand "
-        "stack. That lower stack is what lets ANGLE 36 stay under 9 mm with a 0.40 mm air gap behind the rotor.",
+        "stack. That lower stack is what lets ANGLE 36 v1 stay under 9 mm with a 0.40 mm air gap behind the rotor.",
         "Miyota supplies the 9000 family with a plastic or metal movement holder and offers a pair of casing clamps "
-        "(082-060) as an option. The dial is fixed by two screws in the side of the movement. ANGLE 36 uses its own "
+        "(082-060) as an option. The dial is fixed by two screws in the side of the movement. ANGLE 36 v1 uses its own "
         "brass spacer ring with the optional clamps.",
     ],
     "photos": [

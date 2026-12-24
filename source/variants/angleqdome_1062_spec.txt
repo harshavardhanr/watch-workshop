@@ -2,7 +2,7 @@ ANGLE Q DOME / RONDA 1062 — DESIGN SPEC AND BUILD PLAN
 (the domed-acrylic variant of ANGLE Q)
 Rev A · 2026-12-21 · Prototype
 
-ANGLE Q DOME is ANGLE Q (28 mm, Ronda 1062) with a low domed acrylic, as ANGLE 36 DOME is to ANGLE 36.
+ANGLE Q DOME is ANGLE Q (28 mm, Ronda 1062) with a low domed acrylic, as ANGLE 36 v2 is to v1.
 The dome rises over the centre, so it can sit lower at its edge than the flat sapphire; the bezel comes
 down with it, the case side stops lower so the bezel slope is longer, and the underside is chamfered
 with a plug-in caseback: from the side the case reads as a slim band under the dome. Everything else
@@ -14,7 +14,7 @@ with a plug-in caseback: from the side the case reads as a slim band under the d
 Keep the ANGLE look (squarer cushion, one broad sloped bezel, crown at the top-right corner with 12
 pointing at it, big two-tone numerals, spade and lance hands) and take it down as far as it will go.
 A quartz movement removes the rotor and its clearance, and the Ronda 1062 is only 1.90 mm high, so the
-case closes up to about 5.9 mm, against 8.9 mm for ANGLE 36. Two hands only: no seconds hand to tick,
+case closes up to about 5.9 mm, against 8.9 mm for ANGLE 36 v1. Two hands only: no seconds hand to tick,
 and the dial keeps all twelve numerals.
 
 
@@ -29,7 +29,7 @@ and the dial keeps all twelve numerals.
   Thickness              5.66 mm at the bezel, 6.11 mm over the dome (ANGLE Q: 5.93 flat)
   Bezel                  one broad polished slope that starts at the case edge (Z +0.90, against +1.35 on
                          ANGLE Q) and rises 1.9 to a 0.8 lip just above the acrylic's edge; R0.40 blend
-  Underside              straight 37° chamfer pulling the bottom in 1.2 over the lowest 0.9, as ANGLE 36 DOME
+  Underside              straight 37° chamfer pulling the bottom in 1.2 over the lowest 0.9, as ANGLE 36 v2
   Crystal                low domed acrylic Ø23.0 pressed into a Ø22.9 bore: 1.0 straight edge, 1.0 wall,
                          1.5 high overall, seated on a 1.0 ledge. The ledge height is set so the dome's
                          underside stays 0.30 over the minute-hand tip (0.31) and the cannon pinion (0.58)

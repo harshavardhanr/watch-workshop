@@ -1,4 +1,4 @@
-ANGLE 36 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
+ANGLE 36 v1 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
 Rev A · 2026-12-12 · Prototype
 
 ANGLE 40 brought down to a 36 mm cushion. "ANGLE" on the dial is a placeholder wordmark; no historical
@@ -45,7 +45,8 @@ counterweight.
   - The 9039's rotor turns inside the 3.9 mm movement height on the back. Nothing sits within 0.40 of the
     movement back across its full Ø26 (Miyota's stated minimum clearance): the caseback inner face is
     0.40 behind it, and a check of the model finds no part in that space.
-  - Radially, the ring's bore opens to Ø28.1 below the clamp ledge, 1.0 clear of the movement's edge.
+  - Radially, the ring's bore stays at Ø26.06 to the back (only the clamp groove opens to Ø28.06), 0.03
+    clear of the movement's edge. Keep it clean and round: machine it to +0.03 / 0.
   - The casing clamps are nowhere near the rotor. Miyota's case drawing (903900C0) puts the two clamp
     screws (CS1, CS2) at R11.80, 20° below 3H and at about 10 o'clock, with the clamp tabs 1.18 behind
     the dial side; they hook into a 0.45 groove inside the ring, 2.3 in front of the movement back.
