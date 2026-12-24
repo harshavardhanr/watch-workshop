@@ -318,7 +318,7 @@ function detail(w){
 
   <section class="sec" id="drawings"><div class="kicker">${["One sheet","Two sheets","Three sheets","Four sheets","Five sheets","Six sheets"][w.sheets.length-1]||w.sheets.length+" sheets"}, A3</div><h2>Drawings</h2>
     <div class="sheets" id="sheets">${w.sheets.map((s,i)=>`<figure><button data-i="${i}" aria-label="Open sheet ${i+1}: ${esc(s.title)}"><img src="${esc(s.src)}" alt="Sheet ${i+1}: ${esc(s.title)}"></button><figcaption><b>Sheet ${i+1}</b>${esc(s.title)}</figcaption></figure>`).join('')}</div>
-    <div class="row"><button id="shPrev" aria-label="Previous sheets">‹ Previous</button><button id="shNext" aria-label="Next sheets">Next ›</button><a class="btn" href="${esc(w.base)}drawings.pdf">Open PDF</a></div>
+    <div class="row"><button id="shPrev" aria-label="Previous sheets">‹ Previous</button><button id="shNext" aria-label="Next sheets">Next ›</button><a class="btn" href="${esc(w.base)}drawings.pdf">Open PDF</a>${w.machining?`<a class="btn" href="${esc(w.machining)}">Machining drawing (PDF)</a>`:''}</div>
   </section>
 
   <section class="sec" id="dial"><div class="kicker">Artwork</div><h2>Dial &amp; hands</h2>

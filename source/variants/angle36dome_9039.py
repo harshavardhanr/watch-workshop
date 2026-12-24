@@ -209,6 +209,7 @@ VARIANT_ID   = "angle36dome-9039"
 TITLE        = "ANGLE 36 v2 / MIYOTA 9039"
 SPEC_FILE    = "angle36dome_9039_spec.txt"
 HAS_DATE     = False
+ORDER_DRAWING = True     # also draw the two-page case + caseback machining drawing (drawings_order.py)
 META = {
     "id": VARIANT_ID, "name": "ANGLE 36 v2", "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-24",
     "status": "Prototype",

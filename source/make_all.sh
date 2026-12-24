@@ -10,6 +10,7 @@ for v in variants/*.py; do
     WATCH_VARIANT=$n python3 cushion_art.py
     WATCH_VARIANT=$n python3 build_cushion.py
     WATCH_VARIANT=$n python3 drawings_cushion.py
+    [ "$(WATCH_VARIANT=$n python3 -c "import params; print(getattr(params, 'ORDER_DRAWING', False))")" = "True" ] && WATCH_VARIANT=$n python3 drawings_order.py || true
   elif [ "$style" = "rect" ]; then
     WATCH_VARIANT=$n python3 rect_art.py
     WATCH_VARIANT=$n python3 build_rect.py

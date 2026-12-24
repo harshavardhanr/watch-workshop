@@ -290,6 +290,10 @@ def build_entry(name):
                     ["Case — general arrangement", "Assembly section & stack-up",
                      f"Caseback, {V.RING_NAME}, crown & tube", "Dial artwork & dimensions", "Hands"])
 
+    # machining drawing: case and caseback only, for a CNC shop
+    msrc = os.path.join(out, f"{stem_name}_machining_drawing.pdf")
+    machining = cp(msrc, "machining_drawing.pdf") if os.path.exists(msrc) else None
+
     # artwork
     dials = []
     order = ["white_enamel", "ivory", "slate", "racing_green", "silver", "black", "olive", "khaki", "champagne"]
@@ -338,7 +342,7 @@ def build_entry(name):
         z.write(os.path.join(dst, "spec.txt"), os.path.join(vid, "spec.txt"))
         for fn in ("params.py", "build.py", "drawings.py", "dial_art.py", "hand_art.py", "glb_export.py", "make_all.sh",
                    "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py",
-                   "build_cushion.py", "drawings_cushion.py", "cushion_art.py", "retro.py"):
+                   "build_cushion.py", "drawings_cushion.py", "drawings_order.py", "cushion_art.py", "retro.py"):
             z.write(os.path.join(ROOT, fn), os.path.join(vid, "src", fn))
         z.write(os.path.join(ROOT, "variants", f"{name}.py"), os.path.join(vid, "src", "variants", f"{name}.py"))
 
@@ -432,13 +436,15 @@ def build_entry(name):
         "thickness": round(thick, 2),
         "tables": tables,
         "compare": {**compare, "Revision": f"{M['rev']} · {M['date']}"},
+        **({"machining": f"watches/{vid}/{machining}"} if machining else {}),
         "sheets": [{"src": f"watches/{vid}/{s}", "title": sheet_titles[i] if i < len(sheet_titles) else s}
                    for i, s in enumerate(sheets)],
         "dials": [{"name": x["name"], "src": f"watches/{vid}/{x['src']}"} for x in dials],
         "hands": f"watches/{vid}/art/hands_profiles_1to1.svg",
         "spec": spec_txt,
         "downloads": [
-            {"group": "Drawings & spec", "items": [d(pdf, f"Drawing set, {len(sheets)} × A3 (PDF)"), d("spec.txt", "Design spec & build plan (TXT)")]},
+            {"group": "Drawings & spec", "items": [d(pdf, f"Drawing set, {len(sheets)} × A3 (PDF)"), *([d(machining, "Machining drawing: case and caseback, 2 × A3 (PDF)")] if machining else []),
+                                                         d("spec.txt", "Design spec & build plan (TXT)")]},
             {"group": "For 3D printing (STL)", "items": [d(p, STL_LABEL.get(os.path.basename(p), os.path.basename(p))) for p in stl]},
             {"group": "For CNC & CAD (STEP)", "items": [d(p, os.path.basename(p)) for p in step] + [d("model.glb", "assembly preview (GLB)")]},
             {"group": "Dial & hands artwork", "items": [d(p, os.path.basename(p)) for p in art_files]},

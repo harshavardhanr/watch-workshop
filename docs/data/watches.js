@@ -883,6 +883,7 @@ window.WORKSHOP = {
     "Hand holes": "1.52 / 1.00 / 0.17",
     "Revision": "Rev B · 2026-12-24"
    },
+   "machining": "watches/angle36dome-9039/machining_drawing.pdf",
    "sheets": [
     {
      "src": "watches/angle36dome-9039/sheet-1.png",
@@ -921,6 +922,11 @@ window.WORKSHOP = {
        "href": "watches/angle36dome-9039/drawings.pdf",
        "label": "Drawing set, 3 × A3 (PDF)",
        "size": "115 KB"
+      },
+      {
+       "href": "watches/angle36dome-9039/machining_drawing.pdf",
+       "label": "Machining drawing: case and caseback, 2 × A3 (PDF)",
+       "size": "141 KB"
       },
       {
        "href": "watches/angle36dome-9039/spec.txt",
@@ -1050,7 +1056,7 @@ window.WORKSHOP = {
       {
        "href": "watches/angle36dome-9039/angle36dome-9039_package.zip",
        "label": "Complete package incl. source (ZIP)",
-       "size": "11.4 MB"
+       "size": "11.5 MB"
       }
      ]
     }
