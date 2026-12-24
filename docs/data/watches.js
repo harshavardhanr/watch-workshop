@@ -877,7 +877,7 @@ window.WORKSHOP = {
     "Thickness": "9.1 mm",
     "Lug to lug": "43.7 mm",
     "Lug width": "18 mm",
-    "Crystal": "Ø30 × 2.0 mm sapphire",
+    "Crystal": "Ø30.5 mm domed acrylic",
     "Crown": "5.4 mm",
     "Hand holes": "1.52 / 1.00 / 0.17",
     "Revision": "Rev B · 2026-12-24"
@@ -1864,7 +1864,7 @@ window.WORKSHOP = {
     "Thickness": "6.1 mm",
     "Lug to lug": "35.5 mm",
     "Lug width": "14 mm",
-    "Crystal": "Ø23 × 1.5 mm sapphire",
+    "Crystal": "Ø23.0 mm domed acrylic",
     "Crown": "3.8 mm",
     "Hand holes": "1.20 / 0.70",
     "Revision": "Rev A · 2026-12-21"

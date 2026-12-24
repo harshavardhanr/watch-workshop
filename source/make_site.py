@@ -171,7 +171,8 @@ def info(V):
 
         compare = {"Movement": V.MOVEMENT, "Date": "None", "Case size": f"{2*V.CUSHION_A:.1f} mm cushion",
                    "Thickness": f"{thick:.1f} mm", "Lug to lug": f"{V.L2L:.1f} mm", "Lug width": f"{V.LUG_W:.0f} mm",
-                   "Crystal": f"Ø{V.CRYSTAL_D:.0f} × {V.CRYSTAL_T:.1f} mm sapphire",
+                   "Crystal": (f"Ø{V.CRYSTAL_DOME['D']:.1f} mm domed acrylic" if getattr(V, "CRYSTAL_STYLE", "") == "dome" else
+                               f"Ø{V.CRYSTAL_D:.0f} × {V.CRYSTAL_T:.1f} mm sapphire"),
                    "Crown": f"{V.CROWN_D:.1f} mm", "Hand holes": hands.replace(" mm", "")}
         return figures, tables, compare, thick
     if getattr(V, "STYLE", "round") == "rect":

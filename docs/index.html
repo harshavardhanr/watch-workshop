@@ -352,7 +352,7 @@ function detail(w){
 }
 
 // ---------------------------------------------------------------- 3D viewer
-const OFF={crystal:[0,12],crystal_dome:[0,12],crystal_gasket:[0,10],hand_seconds:[0,7.6],lume_seconds:[0,7.6],hand_minute:[0,6.5],lume_minute:[0,6.5],hand_hour:[0,5.4],lume_hour:[0,5.4],hand_hour_fill:[0,5.4],hand_minute_fill:[0,6.5],hand_hour_alt:[0,5.4],hand_minute_alt:[0,6.5],hand_seconds_fill:[0,7.6],dial:[0,3.8],dial_print_primary:[0,3.8],dial_print_secondary:[0,3.8],module_plate:[0,-4.2],hour_snail:[0,-3.2],hour_lever:[0,-2.3],hour_spring:[0,-2.3],hour_lever_screw:[0,-1.6],hour_arbor:[0,-2.3],minute_snail:[0,-1.2],minute_lever:[0,-0.3],minute_spring:[0,-0.3],minute_lever_screw:[0,0.4],minute_arbor:[0,-0.3],hour_cock:[0,1.2],minute_cock:[0,1.2],movement:[0,-7],dial_spacer:[0,-7],posts_stem:[0,-7],movement_ring:[0,-11],caseback_oring:[0,-14],caseback:[0,-16.5],crown:[8,0],cabochon:[8,0]};
+const OFF={crystal:[0,12],crystal_dome:[0,12],crystal_gasket:[0,10],hand_seconds:[0,7.6],lume_seconds:[0,7.6],hand_minute:[0,6.5],lume_minute:[0,6.5],hand_hour:[0,5.4],lume_hour:[0,5.4],hand_hour_fill:[0,5.4],hand_minute_fill:[0,6.5],hand_hour_alt:[0,5.4],hand_minute_alt:[0,6.5],hand_seconds_fill:[0,7.6],dial:[0,3.8],dial_print_primary:[0,3.8],dial_print_secondary:[0,3.8],module_plate:[0,-4.2],hour_snail:[0,-3.2],hour_lever:[0,-2.3],hour_spring:[0,-2.3],hour_lever_screw:[0,-1.6],hour_arbor:[0,-2.3],minute_snail:[0,-1.2],minute_lever:[0,-0.3],minute_spring:[0,-0.3],minute_lever_screw:[0,0.4],minute_arbor:[0,-0.3],hour_cock:[0,1.2],minute_cock:[0,1.2],movement:[0,-7],clamps:[0,-7],dial_spacer:[0,-7],posts_stem:[0,-7],movement_ring:[0,-11],caseback_oring:[0,-14],caseback:[0,-16.5],crown:[8,0],cabochon:[8,0]};
 let T=null;
 async function three(){
   if(T) return T;
@@ -453,13 +453,17 @@ async function startViewer(w){
     const studio=WWStudio(THREE,renderer,scene,w.view_scale||1);
     const cam=new THREE.PerspectiveCamera(30,1,1,2000);
     const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
-    const home=()=>{const k=w.view_scale||1;cam.position.set(40*k,44*k,64*k);ctl.target.set(0,-1,0);ctl.update()};home();
+    const home=()=>{const k=w.view_scale||1;cam.position.set(40*k,44*k,64*k);ctl.target.set(0,-1,0);if(FR){FR.t=0;frame()}ctl.update()};
+    let FR=null;   // framing for the exploded view: {k: how far to pull back, dy: how far to lower the aim, t: how much of it is applied}
+    const frame=()=>{if(!FR||RM.on)return;const t=+ex.value,d=cam.position.clone().sub(ctl.target).multiplyScalar((1+FR.k*t)/(1+FR.k*FR.t));
+      ctl.target.y+=FR.dy*(t-FR.t);cam.position.copy(ctl.target).add(d);FR.t=t;ctl.update()};
+    home();
     const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
     const parts={};
     const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
     new GLTFLoader().parse(bin.buffer,'',g=>{
       g.scene.traverse(o=>{if(o.isMesh){parts[o.name]=o;o.userData.base=o.position.clone();o.userData.q0=o.quaternion.clone();o.material=o.material.clone();studio.look(o);o.userData.c0=o.material.color.clone();o.userData.v0=o.visible;o.material.side=THREE.DoubleSide}});
-      scene.add(g.scene);studio.place(g.scene);msg.remove();setFinish(finish);
+      scene.add(g.scene);stackBack();studio.place(g.scene);msg.remove();setFinish(finish);
     },e=>{msg.textContent='Model failed to load: '+e.message});
     let finish=0;
     const setFinish=i=>{finish=i;const F=w.finishes&&w.finishes[i],c=(F&&F.colors)||{},vis=(F&&F.visible)||{};
@@ -474,6 +478,15 @@ async function startViewer(w){
     // rot[name] = {p:[x,z] pivot in viewer coordinates, a: radians about the vertical}; parts not listed stay put
     const rot={};
     const OFFW=Object.assign({},OFF,(w.retro&&w.retro.explode)||{});
+    // below the movement: casing ring, gasket and caseback drop out of the back in order, spaced by their real heights
+    const stackBack=()=>{const bx=n=>new THREE.Box3().setFromObject(parts[n]);if(!parts.movement)return;
+      let y=bx('movement').min.y+OFFW.movement[1];
+      for(const [names,gap] of [[['casing_ring','movement_ring'],1.6],[['caseback_gasket','caseback_oring'],1.3],[['caseback'],1.3]])
+        for(const n of names)if(parts[n]){const b=bx(n);OFFW[n]=[0,y-gap-b.max.y];y+=-gap-(b.max.y-b.min.y)}
+      // pull the camera back just enough for the whole stack, crystal to caseback, at the opening angle
+      const c=bx(parts.crystal?'crystal':'case'),cs=bx('case'),top=c.max.y+(parts.crystal?12:0),D=Math.hypot(40,45,64)*(w.view_scale||1);
+      const need=((top-y)/2*0.86+(cs.max.z-cs.min.z)/2*0.5)/Math.tan(Math.PI/12)*1.2;
+      FR={k:Math.max(0,need/D-1),dy:(top+y)/2+1,t:0};frame()};
     const place=()=>{const t=+ex.value;studio.ground.visible=t<0.02&&!(typeof RM!=='undefined'&&RM.on);for(const n in parts){const o=parts[n],d=OFFW[n]||[0,0],b0=o.userData.base,r=rot[n];
       if(r){rq.setFromAxisAngle(Y,r.a);v.set(b0.x-r.p[0],0,b0.z-r.p[1]).applyQuaternion(rq);
         o.position.set(r.p[0]+v.x+d[0]*t,b0.y+d[1]*t,r.p[1]+v.z);o.quaternion.copy(rq).multiply(o.userData.q0)}
@@ -534,7 +547,7 @@ async function startViewer(w){
       $('#r12').onclick=()=>{RM.speed=60;view.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sp==='60'));
         if(!RM.play)$('#rplay').click();setTime(11*3600+58*60+30)};
     }
-    ex.oninput=place;
+    ex.oninput=()=>{place();frame()};
     // Section caps: for each solid part, count its faces behind the cut in the stencil buffer (back faces +1,
     // front faces -1); where the count is not zero the part is solid at the cut, and a flat matte cap is painted
     // there in the part's colour. Without caps the cut shows the parts' insides, lit as if outside: streaks.
