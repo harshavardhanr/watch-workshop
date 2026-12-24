@@ -131,12 +131,13 @@ CROWN_ANG    = MOV_ROT
 SCALLOP_R    = 0.0
 TUBE_BORE_D  = 2.48    # press fit for a 2.50 tube; 9039 stem thread Ø0.90 (tap 10)
 CROWN_STEM_HOLE_D = 0.75      # blind hole for the Ø0.90 stem thread (thread in, or drill 1.0 and glue)
-CROWN_STEM_HOLE_DEPTH = 2.90  # from the end of the neck; leaves 0.65 under the flat top
-CROWN_D, CROWN_T, CROWN_GAP = 5.40, 1.90, 0.45   # flat cone crown close to the corner
+CROWN_STEM_HOLE_DEPTH = 2.90  # from the end of the neck; the longer rim is solid beyond it
+CROWN_D, CROWN_T, CROWN_GAP = 5.40, 2.40, 0.15   # flat cone crown close to the corner
 CROWN_STYLE  = "cone"   # flat fluted cone from the slim neck to a short fluted rim, flat top
 CROWN_CONE_L = 1.15
 CROWN_CONE_RN = 1.05
-CROWN_NECK_D = 1.90     # slim visible neck across the gap
+CROWN_NECK_D = 1.90     # slim neck, mostly hidden: only the 0.15 gap shows
+CROWN_NECK_IN = 1.50    # the crown is 0.3 further in than ANGLE 36's; the part itself keeps its length and hole
 CROWN_FLUTES = 30
 CROWN_FLUTE_D = 0.40
 
@@ -208,7 +209,7 @@ TITLE        = "ANGLE 36 DOME / MIYOTA 9039"
 SPEC_FILE    = "angle36dome_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE 36 DOME", "variant": "Miyota 9039", "rev": "Rev A", "date": "2026-12-18",
+    "id": VARIANT_ID, "name": "ANGLE 36 DOME", "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-24",
     "status": "Prototype",
     "tagline": "ANGLE 36 with a domed acrylic: a long bezel slope above and a chamfered underside below, so the side reads as a slim band.",
     "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",

@@ -468,30 +468,37 @@ async function startViewer(w){
       view.querySelectorAll('.ftabs button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.f===i))};
     view.querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>setFinish(+b.dataset.f));
     const ex=$('#ex');
-    // ticking seconds: the hand steps at the movement's beat rate, clockwise about its own pivot
-    const S=w.seconds,isSec=n=>/^(hand|lume)_seconds/.test(n),Y=new THREE.Vector3(0,1,0),rq=new THREE.Quaternion(),v=new THREE.Vector3();
-    const still=matchMedia('(prefers-reduced-motion: reduce)');let secA=0,secStep=-1;
+    const S=w.seconds,Y=new THREE.Vector3(0,1,0),rq=new THREE.Quaternion(),v=new THREE.Vector3();
+    const still=matchMedia('(prefers-reduced-motion: reduce)');let clockStep=-1;
     const tog=(id,fn)=>{const bt=$('#'+id);bt.onclick=()=>{const on=bt.getAttribute('aria-pressed')!=='true';bt.setAttribute('aria-pressed',on);fn(on)}};
     // rot[name] = {p:[x,z] pivot in viewer coordinates, a: radians about the vertical}; parts not listed stay put
     const rot={};
     const OFFW=Object.assign({},OFF,(w.retro&&w.retro.explode)||{});
-    const place=()=>{const t=+ex.value;studio.ground.visible=t<0.02&&!(typeof RM!=='undefined'&&RM.on);for(const n in parts){const o=parts[n],d=OFFW[n]||[0,0],b0=o.userData.base,r=rot[n]||(S&&isSec(n)?{p:S.pivot,a:secA}:null);
+    const place=()=>{const t=+ex.value;studio.ground.visible=t<0.02&&!(typeof RM!=='undefined'&&RM.on);for(const n in parts){const o=parts[n],d=OFFW[n]||[0,0],b0=o.userData.base,r=rot[n];
       if(r){rq.setFromAxisAngle(Y,r.a);v.set(b0.x-r.p[0],0,b0.z-r.p[1]).applyQuaternion(rq);
         o.position.set(r.p[0]+v.x+d[0]*t,b0.y+d[1]*t,r.p[1]+v.z);o.quaternion.copy(rq).multiply(o.userData.q0)}
       else{o.position.set(b0.x+d[0]*t,b0.y+d[1]*t,b0.z);o.quaternion.copy(o.userData.q0)}}};
-    const tick=()=>{if(!S||still.matches||RM.on)return;const k=Math.floor(performance.now()/1000*S.bps);
-      if(k!==secStep){secStep=k;secA=-(k/S.bps)*Math.PI/30;place()}};
+    // the hands keep the computer's local time, stepping at the movement's beat rate (every 10 s with reduced motion)
+    const HP=w.hand_pose||{};
+    const nowT=()=>{const d=new Date();return (d.getHours()%12)*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1000};
+    const turnHands=t=>{const deg={hour:t/120,minute:(t%3600)/10,seconds:(t%60)*6};
+      for(const n in parts){const m=/^(?:hand|lume)_(hour|minute|seconds)/.exec(n),h=m&&m[1];if(!h||HP[h]===undefined)continue;
+        rot[n]={p:h==='seconds'&&S?S.pivot:[0,0],a:-(deg[h]-HP[h])*Math.PI/180}}};
+    const tick=()=>{if(RM.on)return;const b=still.matches?0.1:S?S.bps:1,k=Math.floor(nowT()*b),flying=w.retro&&Object.keys(RM.fly).length;
+      if((k===clockStep&&!flying)||!Object.keys(parts).length)return;clockStep=k;const t=k/b;
+      if(w.retro){RM.t=t;trainPose(1)}
+      turnHands(t);place()};
     // ---- Show retrograde: the module on its own, running on a sped-up clock
     const R=w.retro,RM={on:false,play:!still.matches,speed:600,t:0,sec:0,last:0,prev:{},fly:{}};
     const DEG=Math.PI/180,V3=q=>[q[0],-q[1]],TAU=2*Math.PI;
     const KEEP=/^(module_plate|hour_|minute_|hand_hour$|hand_minute$|movement$)/,DIALP=/^(dial$|dial_print_|hand_seconds)/,GHOST=/_cock$/;let rdial=false;
     const rot2=(q,a)=>[q[0]*Math.cos(a)-q[1]*Math.sin(a),q[0]*Math.sin(a)+q[1]*Math.cos(a)];
     const pad=n=>String(n).padStart(2,'0');
-    const retroPose=()=>{
+    const trainPose=speed=>{      // turns every retrograde part to RM.t; speed sets how long a fly-back takes on screen
       const now=performance.now()/1000;
       for(const tr of R.trains){
         const u=((RM.t/tr.period)%1+1)%1,p=RM.prev[tr.name];
-        if(p!==undefined&&RM.play&&u<p-0.5)RM.fly[tr.name]={t0:now,from:p,dur:Math.min(0.3,0.2*tr.period/RM.speed)};   // the pin dropped off the step
+        if(p!==undefined&&(RM.on?RM.play:!still.matches)&&u<p-0.5)RM.fly[tr.name]={t0:now,from:p,dur:Math.min(0.3,0.2*tr.period/speed)};   // the pin dropped off the step
         RM.prev[tr.name]=u;
         let ul=u;const f=RM.fly[tr.name];
         if(f){const k=(now-f.t0)/f.dur;if(k>=1)delete RM.fly[tr.name];else{const e=1-Math.pow(1-k,3);ul=f.from+(u-f.from)*e}}
@@ -501,8 +508,8 @@ async function startViewer(w){
         rot[n+'_arbor']=rot['hand_'+n]={p:V3(tr.arbor),a:hand};
         const end=a=>{const q=rot2(tr.spring_arm,a);return Math.atan2(tr.lever_pivot[1]+q[1]-tr.stud[1],tr.lever_pivot[0]+q[0]-tr.stud[0])};
         rot[n+'_spring']={p:V3(tr.stud),a:end(tr.lever_deg*ul*DEG)-end(tr.lever_deg*tr.u0*DEG)};
-      }
-      const sa=-TAU*(RM.sec/60);rot.hand_seconds=rot.hand_seconds_fill={p:[0,0],a:sa};
+      }};
+    const retroPose=()=>{trainPose(RM.speed);turnHands(RM.sec);
       const tt=Math.floor(RM.t),h=Math.floor(tt/3600)%12||12;
       $('#rtime').textContent=`${h}:${pad(Math.floor(tt/60)%60)}:${pad(tt%60)}`;
       place()};
@@ -516,8 +523,8 @@ async function startViewer(w){
       for(const n in parts){const o=parts[n];
         if(on){o.visible=KEEP.test(n)||(rdial&&DIALP.test(n));if(n==='dial'||GHOST.test(n)){o.material.transparent=true;o.material.opacity=n==='dial'?0.14:0.42;o.material.depthWrite=false;o.castShadow=false}}
         else{o.visible=o.userData.v0;if(n==='dial'||GHOST.test(n)){o.material.transparent=false;o.material.opacity=1;o.material.depthWrite=true;o.castShadow=true}}}
-      if(on){const [h,m,s]=R.pose;RM.last=performance.now()/1000;setTime(h*3600+m*60+s);retroView()}
-      else{for(const n in rot)delete rot[n];setFinish(finish);place();home()}};
+      if(on){RM.last=performance.now()/1000;setTime(nowT());retroView()}      // starts from the time now
+      else{RM.prev={};RM.fly={};clockStep=-1;setFinish(finish);tick();home()}};
     if(R){
       tog('retroBtn',setRetro);
       $('#rplay').onclick=()=>{RM.play=!RM.play;$('#rplay').textContent=RM.play?'Pause':'Play';$('#rplay').setAttribute('aria-pressed',!RM.play)};

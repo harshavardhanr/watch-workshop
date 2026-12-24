@@ -1,11 +1,12 @@
 ANGLE 36 DOME / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
-Rev A · 2026-12-18 · Prototype
+Rev B · 2026-12-24 · Prototype
 
 ANGLE 36 with a domed acrylic crystal in place of the flat sapphire. Because the acrylic only needs a
 ledge to sit on and a short wall to grip its edge, the case stops 0.75 mm lower; the dome rises above it.
 To make the side read thinner, the upright side stops low (Z +0.80) under a long polished slope, and the
-bottom of the side is cut back by a 2.3 mm chamfer, finished by a smaller plug-in caseback. Movement, dial, hands, lugs
-and crown are as ANGLE 36; the ring is 0.7 shorter and the caseback is new.
+bottom of the side is cut back by a 2.3 mm chamfer, finished by a smaller plug-in caseback. Movement, dial, hands and
+lugs are as ANGLE 36; the crown is the same with a 0.5 longer rim and sits 0.3 closer to
+the case, the ring is 0.7 shorter and the caseback is new.
 ANGLE 40 brought down to a 36 mm cushion. "ANGLE" on the dial is a placeholder wordmark; no historical
 maker's name or marks are used.
 
@@ -55,8 +56,8 @@ counterweight.
                          0.3 upright land rather than running the chamfer to a knife edge, which leaves a
                          fine shadow line at the joint. The case
                          keeps a 0.82 lip round the bore at the flange joint (flats).
-  Crown                  cone crown, Ø5.4 x 1.9: a flat cone with 30 flutes out to a short fluted rim with a
-                         flat top, 0.45 off the corner on a slim Ø1.9 neck,
+  Crown                  cone crown, Ø5.4 x 2.4: a flat cone with 30 flutes out to a 1.25 fluted rim with a
+                         flat top, 0.15 off the corner so its slim Ø1.9 neck hardly shows,
                          at the top-right corner on a Ø2.5 tube
   Finish (render)        yellow-gold look, as ANGLE 40
   Water resistance       splash-resistant by design intent; confirm by pressure test, no rating claimed

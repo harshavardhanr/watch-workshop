@@ -352,6 +352,15 @@ def build_entry(name):
         x, y = off * math.sin(a), -off * math.cos(a)          # (0, -SEC_OFF) turned by the dial and movement
         return {"pivot": [round(x, 4), round(-y, 4)], "bps": int(m.group(1).replace(",", "")) // 3600}
 
+    def hand_pose(V):
+        """Where the exported hands point, in degrees clockwise from the dial's 12, so the viewer can turn them to the
+        real time. Matches HAND_POSE in build_cushion.py and the poses in build.py and build_rect.py."""
+        if getattr(V, "DISPLAY", None) == "retro":      # the trains carry their own pose (u0); the seconds disc is built at RETRO_POSE
+            return {"seconds": 6.0 * getattr(V, "RETRO_POSE", (10, 10, 30))[2]}
+        return {"cushion": {"hour": 52.0, "minute": 302.0, "seconds": 220.0},
+                "rect": {"hour": 58.0, "minute": 298.0, "seconds": 210.0}}.get(getattr(V, "STYLE", "round"),
+               {"hour": 60.0, "minute": 300.0, "seconds": 198.0})
+
     def retro_info(V):
         """Retrograde motion for the viewer's 'Show retrograde' mode, worked out from the variant's own numbers
         (same formulas as retro.Retro): pivots in case coordinates (x, y; the page turns y into the viewer's -z),
@@ -414,6 +423,7 @@ def build_entry(name):
                       for k, cols in V.FINISHES.items()]) if getattr(V, "FINISHES", None) else None,
         "finish_label": getattr(V, "FINISH_LABEL", "Finish"),
         "seconds": seconds_info(V),
+        "hand_pose": hand_pose(V),
         "retro": retro_info(V),
         "movement": getattr(V, "MOVEMENT_INFO", None),
         "figures": figures,

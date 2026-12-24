@@ -631,7 +631,7 @@ def cone_crown(r0, r1):
 def finish_crown(c, r0):
     nd = _g.get("CROWN_NECK_D")
     if nd:      # slim visible neck spanning the gap, running on into the tube bore
-        n0 = r0 - CROWN_GAP - 1.2
+        n0 = r0 - CROWN_GAP - _g.get("CROWN_NECK_IN", 1.2)      # how far the neck runs into the case
         neck = x_cyl(nd, n0, r0 + 0.01, 0, STEM_Z)
     else:
         n0 = r0 - 1.2

@@ -7,7 +7,7 @@ Watch designs, drawings and build files. Each design is a parametric CAD model: 
 | Design | Movement | Thickness | Status |
 |---|---|---|---|
 | ANGLE 36 · Miyota 9039 | Miyota 9039, automatic, hand-windable, central seconds | 8.92 mm (36 mm cushion, sloped bezel) | Prototype (Rev A) |
-| ANGLE 36 DOME · Miyota 9039 | Miyota 9039, automatic, hand-windable, central seconds | 8.17 mm to the bezel, 9.12 mm at the dome (36 mm cushion, domed acrylic, chamfered underside) | Prototype (Rev A) |
+| ANGLE 36 DOME · Miyota 9039 | Miyota 9039, automatic, hand-windable, central seconds | 8.17 mm to the bezel, 9.12 mm at the dome (36 mm cushion, domed acrylic, chamfered underside) | Prototype (Rev B) |
 | ANGLE Q · Ronda 1062 | Ronda 1062 Slimtech, Swiss quartz, hours and minutes; two variants: flat sapphire, or domed acrylic | 5.93 mm; dome 5.66 mm at the bezel, 6.11 mm over the dome (28 mm cushion, 14 mm lugs) | Prototype (Rev B) |
 | ARC 38 · Miyota 9039 | Miyota 9039 + retrograde hour and minute module, automatic; two variants: two fans, or one fan with coaxial hands (MONO). Long levers and jewelled hand arbors. Inspired by the Ōtsuka Lōtec No. 6 | 9.71 mm, MONO 10.01 mm (38 mm cushion, raised round bezel) | Concept (Rev B) |
 | ANGLE CIRC · ETA 6497 | ETA/Unitas 6497, hand-wound, small seconds | 9.40 mm (40 mm round, steel, screw-down back) | Prototype (Rev A) |
