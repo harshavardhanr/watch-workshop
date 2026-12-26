@@ -15,6 +15,9 @@ def _smooth(c, n=400):          # fine curves, without the seam lines where a cl
     return [l for l in _e2l(c, n) if not (len(l) and (abs(l[:, 1]).max() < 0.02 or abs(l[:, 0]).max() < 0.02))]
 drawlib.edges_to_lines = _smooth
 R_TAP = SCREW_R
+_W = B._g.get("ORING_W", B.ORING_CS + 0.08); _LIP = B.RING_BOT_Z - (B.oring_groove_z() + _W / 2)
+MS = "M1.0" if SCREW_TAP_D < 0.85 else "M1.2"
+D_CROWN = B._g.get("SCREW_TAP_DEPTHS", {}).get(45.0, SCREW_TAP_DEPTH)      # the crown corner can only take a short hole
 bb = case.val().BoundingBox(); cbb = cb.val().BoundingBox()
 FL = B.PLUG_SPLIT_Z if hasattr(B, "PLUG_SPLIT_Z") else B._g["PLUG_SPLIT_Z"]
 TOP = bb.zmax
@@ -76,7 +79,8 @@ dim(a, (-LUG_W / 2, L2L / 2), (LUG_W / 2, L2L / 2), 0.8, f"{LUG_W:.2f}")
 head(ax, 148, 278, "BACK (caseback side)", "2.5:1")
 a = view(fig, 143, 148, 125, 124, 0, 0, S)
 draw_lines(a, hlr(case, (0, 0, -1), (-1, 0, 0))[0], lw=0.45); center(a, 23); center(a, 19.5, 45)
-leader(a, (R_TAP * u, R_TAP * u), (15.5, 22.6), f"4 × M1.0 × 0.25\n(Ø0.75 drilled)")
+leader(a, (R_TAP * u, R_TAP * u), (15.5, 22.6), f"3 × {MS} × 0.25\n(Ø{SCREW_TAP_D:.2f} drilled)\n{SCREW_TAP_DEPTH:.2f} deep")
+leader(a, (-R_TAP * u, R_TAP * u), (-19.6, 20.6), f"crown corner: 1 × {MS}\n{D_CROWN:.2f} deep MAX", ha="center")
 dim(a, (-R_TAP * u, -R_TAP * u), (R_TAP * u, -R_TAP * u), -11.3, f"{2*R_TAP*u:.2f}")
 dim(a, (R_TAP * u, R_TAP * u), (R_TAP * u, -R_TAP * u), 7.6, f"{2*R_TAP*u:.2f}", axis="v")
 head(ax, 280, 278, "SIDE (from the right)", "2.5:1")
@@ -102,7 +106,8 @@ dim(a, (-CRYSTAL_BORE_D / 2 + 3.1, CRYSTAL_Z), (-CRYSTAL_BORE_D / 2 + 3.1, TOP),
 a.plot([-CRYSTAL_BORE_D / 2, -CRYSTAL_BORE_D / 2 + 3.8], [TOP, TOP], color=INK, lw=0.25); a.plot([-OPEN_D / 2, -CRYSTAL_BORE_D / 2 + 3.8], [CRYSTAL_Z, CRYSTAL_Z], color=INK, lw=0.25)
 leader(a, (19.6, STEM_Z + TUBE_BORE_D / 2), (20.3, 4.3), f"Ø{TUBE_BORE_D:.2f} +0.01 / 0\nthrough, at 45°", ha="center")
 dim(a, (R_TAP + 1.5, FL), (20.9, STEM_Z), 2.3, f"{STEM_Z-FL:.2f}", axis="v")
-leader(a, (R_TAP, FL + 0.1), (20.0, -7.0), f"M1.0 × 0.25, Ø0.75 drill\n{SCREW_TAP_DEPTH:.2f} deep MAX (blind)", ha="center")
+leader(a, (R_TAP, FL + 0.1), (20.0, -7.0), f"{MS} × 0.25, Ø{SCREW_TAP_D:.2f} drill\n{D_CROWN:.2f} deep MAX (crown corner)", ha="center")
+leader(a, (-R_TAP, FL + 0.1), (-20.0, -7.0), f"{MS} × 0.25, Ø{SCREW_TAP_D:.2f} drill\n{SCREW_TAP_DEPTH:.2f} deep (other 3)", ha="center")
 
 SB = 8.0
 head(ax, 280, 215, "SECTION AT THE FLATS (one side)", "8:1")
@@ -120,11 +125,12 @@ table(ax, 270, 135, "CRITICAL DIMENSIONS", [
     ("Back bore", f"Ø{BORE_D:.2f}  +0.02 / 0", "takes the caseback collar", 1),
     ("Crown tube hole", f"Ø{TUBE_BORE_D:.2f}  +0.01 / 0", "2.50 tube presses in", 1),
     ("Spring bar holes", f"Ø{BAR_HOLE_D:.2f}  +0.03 / 0", "4 places, in line", 1),
-    ("Screw holes", "4 × M1.0 × 0.25", f"{SCREW_TAP_DEPTH:.2f} deep max, blind", 1)])
+    ("Screw holes, 3 corners", f"3 × {MS} × 0.25", f"{SCREW_TAP_DEPTH:.2f} deep, blind", 1),
+    ("Screw hole, crown corner", f"1 × {MS} × 0.25", f"{D_CROWN:.2f} deep MAX, blind", 1)])
 ax.text(270, 92, "NOTES", fontsize=8.5, weight="bold")
-ax.text(270, 88.5, "1. The holes in the 3D file are drill size (Ø0.75). They need tapping.\n"
-        "2. Do not drill deeper: 0.78 is left under the crown tube hole.\n"
-        "3. If M1.0 cannot be tapped, ask before machining.\n"
+ax.text(270, 88.5, f"1. The screw holes in the 3D file are drill size (Ø{SCREW_TAP_D:.2f}). They need tapping.\n"
+        f"2. Crown corner: {D_CROWN:.2f} includes the drill point. The crown tube hole is just above.\n"
+        f"3. If {MS} cannot be tapped, ask before machining.\n"
         "4. Brush the outside only. Do not brush or polish the bores or ledge.\n"
         "5. Inside corners in the crystal and back bores: R0.10 max.\n"
         "6. Break sharp edges 0.05 max. Remove all burrs.\n"
@@ -161,13 +167,13 @@ dim(a, (12.75, yb), (12.75, CB_IN_Z), 0, f"{CB_IN_Z-yb:.2f}", axis="v", ext=Fals
 xo = max(p[0] for r in rings for p in r)
 dim(a, (xo - .5, yb), (xo, FL), 0.55, f"{FL-yb:.2f}", axis="v")
 leader(a, (31.54 / 2, -3.65), (16.7, -2.75), "Ø31.54  0 / −0.02", weight="bold")
-leader(a, (30.74 / 2, -3.95), (17.6, -3.2), "O-ring groove Ø30.74 × 0.58 wide")
+leader(a, (30.74 / 2, -4.05), (17.6, -3.2), f"O-ring groove Ø30.74 × {_W:.2f} wide,\nright on the flange; {_LIP:.2f} lip above")
 leader(a, (13.6, -3.8), (12.2, -2.9), "Ø27.20", ha="center")
 leader(a, (R_TAP + SCREW_CLR_D / 2, -4.6), (17.45, -5.75), f"Ø{SCREW_CLR_D:.2f}", ha="center")
 leader(a, (R_TAP - SCREW_HEAD_D / 2, -4.95), (15.2, -5.75), f"Ø{SCREW_HEAD_D:.2f} × {SCREW_CB_DEPTH:.2f} deep", ha="center")
 table(ax, 275, 270, "CRITICAL DIMENSIONS", [
     ("Collar", "Ø31.54  0 / −0.02", "fits the case's Ø31.60 bore", 1),
-    ("O-ring groove", "Ø30.74 × 0.58", "for a 0.5 mm O-ring", 1),
+    ("O-ring groove", f"Ø30.74 × {_W:.2f}", f"{_LIP:.2f} lip above it, for a 0.5 mm O-ring", 1),
     ("Screw holes", f"4 × Ø{SCREW_CLR_D:.2f}, plain", "no threads in this part", 1),
     ("Flange thickness", f"{FL-yb:.2f} ±0.05", f"{FL-yb-SCREW_CB_DEPTH:.2f} left under the heads", 1)], w=(34, 40))
 ax.text(275, 226, "NOTES", fontsize=8.5, weight="bold")

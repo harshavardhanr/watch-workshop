@@ -1,5 +1,5 @@
 ANGLE 36 v2 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
-Rev B · 2026-12-24 · Prototype
+Rev C · 2026-12-26 · Prototype
 
 ANGLE 36 v1 with a domed acrylic crystal in place of the flat sapphire. Because the acrylic only needs a
 ledge to sit on and a short wall to grip its edge, the case stops 0.75 mm lower; the dome rises above it.
@@ -51,8 +51,11 @@ counterweight.
                          slope above, into the chamfer below) are blended R0.5, so they match
   Caseback               plugs into the bore: a 0.7 flange that is the bottom of the chamfer (cut as one with the
                          case), a 0.8 floor under the rotor, and a collar up the Ø31.6 bore carrying a 0.5 mm
-                         O-ring (radial seal; no flat gasket). 4 x M1.0 screws through the flange into the case
-                         corners (blind 0.85 deep, so 0.78 is left under the crown tube). The flange edge has a
+                         O-ring (radial seal; no flat gasket). The groove (0.55 wide) sits right on the flange, so the lip
+                         above it is 0.25 thick. 4 x M1.2 x 0.25 screws through the flange into the case
+                         corners, heads up to Ø2.0. Blind holes 2.00 deep in three corners; 0.85 at the crown corner,
+                         which leaves 0.78 under the crown tube. Screw length under the head: 2.0 (three) and 1.1 to
+                         1.2 (crown corner). The flange edge has a
                          0.3 upright land rather than running the chamfer to a knife edge, which leaves a
                          fine shadow line at the joint. The case
                          keeps a 0.82 lip round the bore at the flange joint (flats).
@@ -93,7 +96,7 @@ counterweight.
   5. Ring and movement into the case from the back; stem and crown through the tube and ring window.
   6. Turn the watch over and shake it gently: the rotor must spin freely before the back goes on, and
      again with the back on.
-  7. O-ring on the caseback collar (lightly greased), push the collar into the bore, four M1.0 screws.
+  7. O-ring on the caseback collar (lightly greased), push the collar into the bore, four M1.2 screws, the short one at the crown corner.
 
 
 4. MOVEMENT: MIYOTA 9039
@@ -162,4 +165,4 @@ counterweight.
   2. Stock parts: Ø30.5 domed acrylic (snap-in), 2.5 tube, Ø5.2 crown (tap 10), Miyota 9039 hands.
   3. SLA print case, caseback and ring; test-fit the movement, check the rotor spins freely with the back
      closed, fit dial, hands, crown and an 18 mm strap.
-  4. Rev B with measured values.
+  4. Next revision with measured values.

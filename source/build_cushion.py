@@ -383,7 +383,7 @@ def make_case():
     for a in SCREW_ANGS:
         x, y = SCREW_R * math.cos(math.radians(a)), SCREW_R * math.sin(math.radians(a))
         z_tap = PLUG_SPLIT_Z if CB_STYLE == "plug" else SEAT_Z
-        case = case.cut(cyl(SCREW_TAP_D / 2, z_tap - 0.1, z_tap + _g.get("SCREW_TAP_DEPTH", 2.1), x, y))
+        case = case.cut(cyl(SCREW_TAP_D / 2, z_tap - 0.1, z_tap + _g.get("SCREW_TAP_DEPTHS", {}).get(a, _g.get("SCREW_TAP_DEPTH", 2.1)), x, y))
     sols = case.solids().vals()
     if len(sols) > 1:      # drop slivers left by boolean joins (e.g. where a wire lug meets its bar)
         big = max(sols, key=lambda v: v.Volume())
@@ -463,13 +463,16 @@ def plug_flange_zone():
 
 
 def oring_groove_z():
+    """Height of the O-ring. ORING_ON_FLANGE puts the groove right on the flange, so all the collar left over is the lip."""
+    if _g.get("ORING_ON_FLANGE"):
+        return PLUG_SPLIT_Z + _g.get("ORING_W", ORING_CS + 0.08) / 2
     return (PLUG_SPLIT_Z + RING_BOT_Z) / 2
 
 
 def make_caseback_plug():
     """Caseback that plugs into the bore: a flange that finishes the curved underside, a floor under the rotor,
     and a collar up the bore carrying an O-ring (radial seal) with the casing ring sitting on its top.
-    Four M1.0 screws through the flange into the case corners."""
+    Four screws through the flange into the case corners."""
     flange = undercut_body(CB_BOT_Z + UNDERCUT_H + 0.5).intersect(
         cq.Workplane("XY").box(80, 80, 20).translate((0, 0, PLUG_SPLIT_Z - 10)))
     land = _g.get("PLUG_EDGE_LAND", 0.0)
@@ -481,7 +484,7 @@ def make_caseback_plug():
     cb = flange.union(cyl(PLUG_IN_R + 0.01, PLUG_SPLIT_Z - 0.01, CB_IN_Z))
     r_out = BORE_D / 2 - 0.03
     cb = cb.union(cyl(r_out, PLUG_SPLIT_Z - 0.01, RING_BOT_Z).cut(cyl(PLUG_IN_R, PLUG_SPLIT_Z - 1, RING_BOT_Z + 1)))
-    zg, w = oring_groove_z(), ORING_CS + 0.08
+    zg, w = oring_groove_z(), _g.get("ORING_W", ORING_CS + 0.08)
     cb = cb.cut(cyl(r_out + 0.1, zg - w / 2, zg + w / 2).cut(cyl(r_out - ORING_GROOVE_D, zg - 1, zg + 1)))
     for x, y in screw_pts():
         cb = cb.cut(cyl(SCREW_CLR_D / 2, CB_BOT_Z - 0.1, PLUG_SPLIT_Z + 0.1, x, y))

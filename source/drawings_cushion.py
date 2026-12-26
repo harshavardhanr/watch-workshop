@@ -6,6 +6,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 from drawlib import *
 import build_cushion as B
 _MS = "M1.0" if SCREW_TAP_D < 0.85 else "M1.2"
+DEEP_X = B._g.get("SCREW_TAP_DEPTHS", {})
 
 pdf_path = os.path.join(B.OUT, f"{B.FILE_TAG}_drawings.pdf")
 WIRE = B.LUG_STYLE == "wire"
@@ -309,7 +310,7 @@ ax.text(20, 165, "\n".join([
       [f"  Caseback screws      {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {B._g.get('SCREW_TAP_DEPTH', 1.3):.1f} deep, 4 places in the lug roots",
        f"  Ear pockets          {B.EAR_POCKET:.2f} deep in the lug undersides, outline +0.05; flat gasket {GASKET_T:.2f}"] if EARS else
       [f"  Caseback collar      Ø{BORE_D-0.06:.2f} -0.02 in the Ø{BORE_D:.2f} bore; O-ring {B.ORING_CS:.2f} section, groove {B.ORING_GROOVE_D:.2f} deep",
-       f"  Screw holes          {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {B._g.get('SCREW_TAP_DEPTH', 1.0):.2f} deep from Z {f(B.PLUG_SPLIT_Z)}, {len(SCREW_ANGS)} places",
+       f"  Screw holes          {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {B._g.get('SCREW_TAP_DEPTH', 1.0):.2f} deep from Z {f(B.PLUG_SPLIT_Z)}, {len(SCREW_ANGS) - len(DEEP_X)} places" + "".join(f"; {v:.2f} at the crown corner" for v in DEEP_X.values()),
        (f"  Underside            straight chamfer {B.UNDERCUT:.2f} in over the lowest {B.UNDERCUT_H:.2f}, sharp edges broken 0.05; flange and case cut as one" if B.UNDERCUT_SHAPE == "chamfer" else f"  Underside            side curves in {B.UNDERCUT:.2f} over the lowest {B.UNDERCUT_H:.2f} (quarter ellipse), flange and case cut as one")] if PLUG else
       [f"  Caseback recess      outline +0.05, floor Z {f(SEAT_Z)} ±0.01",
        f"  Screw holes          {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {min(1.6, B._g.get('SCREW_TAP_DEPTH', 2.1)):.1f} deep, {len(SCREW_ANGS)} places"]),

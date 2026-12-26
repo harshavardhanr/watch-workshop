@@ -106,6 +106,7 @@ PLUG_SPLIT_Z = -4.40   # case bottom face / top of the caseback flange (flange 0
 PLUG_IN_R    = 13.60   # collar inner radius: clear of the 26 mm movement and its rotor
 RING_BOT_Z   = -3.60   # casing ring shortened to sit on the collar (was the caseback floor, -4.30)
 ORING_CS, ORING_GROOVE_D = 0.50, 0.40   # 0.5 mm O-ring, radial seal on the Ø31.60 bore
+ORING_W, ORING_ON_FLANGE = 0.55, True   # groove sits on the flange, leaving a 0.25 lip above the O-ring (was 0.11 each side)
 PLUG_EDGE_LAND = 0.30  # flange edge gets a 0.3 upright land (no knife edge); leaves a fine shadow line at the joint
 
 # ---------------- Casing ring (spacer) + clamps ----------------
@@ -123,8 +124,9 @@ RING_RELIEF  = (75.0, 3.20, 13.45)   # "avoid casing holder": rim feature 15° f
 CB_INSET     = 0.90
 SCREW_R      = 17.20
 SCREW_ANGS   = (45.0, 135.0, 225.0, 315.0)   # one in each corner; the crown-corner screw sits under the crown tube
-SCREW_TAP_DEPTH = 0.85  # blind: keeps 0.78 between the crown-corner hole and the tube bore (was 1.00 -> 0.63)
-SCREW_TAP_D, SCREW_CLR_D, SCREW_HEAD_D, SCREW_CB_DEPTH = 0.75, 1.10, 1.80, 0.30   # M1.0
+SCREW_TAP_DEPTH = 2.00  # blind, in the three corners with solid metal above (was 0.85 everywhere)
+SCREW_TAP_DEPTHS = {45.0: 0.85}   # crown corner: keeps 0.78 between the hole and the crown tube bore
+SCREW_TAP_D, SCREW_CLR_D, SCREW_HEAD_D, SCREW_CB_DEPTH = 0.95, 1.30, 2.10, 0.30   # M1.2 x 0.25, head up to 2.0 (was M1.0)
 
 # ---------------- Crown ----------------
 CROWN_ANG    = MOV_ROT
@@ -211,12 +213,12 @@ SPEC_FILE    = "angle36dome_9039_spec.txt"
 HAS_DATE     = False
 ORDER_DRAWING = True     # also draw the two-page case + caseback machining drawing (drawings_order.py)
 META = {
-    "id": VARIANT_ID, "name": "ANGLE 36 v2", "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-24",
+    "id": VARIANT_ID, "name": "ANGLE 36 v2", "variant": "Miyota 9039", "rev": "Rev C", "date": "2026-12-26",
     "status": "Prototype",
     "tagline": "A 36 mm cushion with a domed acrylic: a long bezel slope above and a chamfered underside below, so the side reads as a slim band.",
     "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",
     "changes": "ANGLE 40 brought down to a 36 mm cushion around the Miyota 9039: central seconds instead of the "
-               "small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.0 caseback screws.",
+               "small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.2 caseback screws.",
 }
 
 

@@ -129,7 +129,7 @@ def info(V):
                       if getattr(V, "CB_STYLE", "screws") == "thread" else
                       ["Caseback", "Round plate on a flat gasket, with four ears under the lug roots: 4 × M1.0 screws into the lugs"]
                       if getattr(V, "CB_STYLE", "screws") == "ears" else
-                      ["Caseback", f"Plugs into the bore with a {V.ORING_CS:.1f} mm O-ring; its flange forms the bottom of the {'chamfered' if getattr(V, 'UNDERCUT_SHAPE', '') == 'chamfer' else 'curved'} underside ({V.UNDERCUT:.1f} mm in over the lowest {V.UNDERCUT_H:.2f} mm); {len(V.SCREW_ANGS)} × M1.0 screws in the corners"]
+                      ["Caseback", f"Plugs into the bore with a {V.ORING_CS:.1f} mm O-ring; its flange forms the bottom of the {'chamfered' if getattr(V, 'UNDERCUT_SHAPE', '') == 'chamfer' else 'curved'} underside ({V.UNDERCUT:.1f} mm in over the lowest {V.UNDERCUT_H:.2f} mm); {len(V.SCREW_ANGS)} × {'M1.0' if V.SCREW_TAP_D < 0.85 else 'M1.2'} screws in the corners"]
                       if getattr(V, "CB_STYLE", "screws") == "plug" else
                       ["Caseback", f"Flush cushion plate, {len(V.SCREW_ANGS)} × {'M1.0' if V.SCREW_TAP_D < 0.85 else 'M1.2'} screws in the corners, flat gasket"
                       + (", notched round the crown scallop" if V.SCALLOP_R > 0 else "")]),
