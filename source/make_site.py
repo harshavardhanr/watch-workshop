@@ -332,6 +332,25 @@ def build_entry(name):
     with open(os.path.join(dst, "spec.txt"), "w") as f:
         f.write(spec_txt)
 
+    # resin print pack: the parts to print, sorted, with a brief for the printer (variants that have one)
+    pack = None
+    brief = os.path.join(ROOT, "variants", f"{name}_print_brief.txt")
+    if os.path.exists(brief):
+        tag = V.META["name"].replace(" ", "_").replace("ANGLE_36", "ANGLE36")
+        base = f"{tag}_{V.META['rev'].replace(' ', '')}_resin_print_pack"
+        pack = f"{tag}_resin_print_pack.zip"
+        sets = {"1_print": ("case", "caseback", "casing_ring", "crown"), "2_optional": ("dial", "dial_handpaint", "clamps", "movement_miyota9039_dummy"),
+                "3_reference_do_not_print": ("hand_hour", "hand_minute", "hand_seconds")}
+        with zipfile.ZipFile(os.path.join(dst, pack), "w", zipfile.ZIP_DEFLATED) as z:
+            z.write(brief, f"{base}/README_print_brief.txt")
+            for folder, names in sets.items():
+                for n in names:
+                    z.write(os.path.join(out, n + ".stl"), f"{base}/{folder}/{tag}_{n.replace('miyota9039_', '')}.stl")
+            for n in sets["1_print"]:
+                z.write(os.path.join(out, n + ".step"), f"{base}/STEP/{tag}_{n}.step")
+            z.write(os.path.join(dst, "drawings.pdf"), f"{base}/{tag}_drawings.pdf")
+            z.write(os.path.join(dst, "spec.txt"), f"{base}/{tag}_spec.txt")
+
     # everything zip
     zpath = os.path.join(dst, f"{vid}_package.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
@@ -445,7 +464,7 @@ def build_entry(name):
         "downloads": [
             {"group": "Drawings & spec", "items": [d(pdf, f"Drawing set, {len(sheets)} × A3 (PDF)"), *([d(machining, "Machining drawing: case and caseback, 2 × A3 (PDF)")] if machining else []),
                                                          d("spec.txt", "Design spec & build plan (TXT)")]},
-            {"group": "For 3D printing (STL)", "items": [d(p, STL_LABEL.get(os.path.basename(p), os.path.basename(p))) for p in stl]},
+            {"group": "For 3D printing (STL)", "items": ([d(pack, "Resin print pack: all parts, STEP files, drawings and print brief (ZIP)")] if pack else []) + [d(p, STL_LABEL.get(os.path.basename(p), os.path.basename(p))) for p in stl]},
             {"group": "For CNC & CAD (STEP)", "items": [d(p, os.path.basename(p)) for p in step] + [d("model.glb", "assembly preview (GLB)")]},
             {"group": "Dial & hands artwork", "items": [d(p, os.path.basename(p)) for p in art_files]},
             {"group": "Everything", "items": [d(os.path.basename(zpath), "Complete package incl. source (ZIP)")]},

@@ -1,0 +1,100 @@
+ANGLE 36 v2 / MIYOTA 9039 - RESIN PRINT BRIEF
+Rev C, 2026-12-26. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
+This replaces the Rev B set of 2026-12-24. Changed since then:
+  - Case: screw holes for M1.2 instead of M1.0; three of them 2.00 deep, the crown corner still 0.85.
+  - Caseback: larger screw holes and head recesses to match; the lip above the O-ring is 0.25 thick (was 0.11).
+Print the case and caseback together: a Rev B caseback does not take M1.2 screws.
+The casing ring, crown, clamps and dials are identical to Rev B. Ones you already have still fit.
+
+
+PURPOSE
+
+A fit and proportion prototype. It checks that the movement, stem and crown line up, that the dial and
+hands sit right and the rotor spins freely, and how the case looks and wears.
+
+
+1_print - THE SET
+
+  File                          Size (mm)               Thinnest feature
+  ANGLE36_v2_case.stl          36.00 x 43.72 x 7.83    0.70 lip round the crystal
+  ANGLE36_v2_caseback.stl      32.45 x 32.45 x 1.50    0.25 lip above the O-ring groove; 0.40 under the
+                                                          screw heads; 0.70 flange
+  ANGLE36_v2_casing_ring.stl   31.50 dia x 4.05        0.50 lip round the dial
+  ANGLE36_v2_crown.stl         5.40 dia x 4.05 long    0.18 wide teeth at the rim; 0.57 wall in the neck
+
+2_optional
+
+  ANGLE36_v2_dial.stl             30.40 dia x 0.40, two 0.70 dia feet
+  ANGLE36_v2_dial_handpaint.stl   the same dial with the artwork sunk 0.10 deep, to hand paint
+  ANGLE36_v2_clamps.stl           two loose tabs, 0.30 thick; metal ones are better
+  ANGLE36_v2_movement_dummy.stl   26.00 dia, to test the fit before the movement arrives
+
+3_reference_do_not_print
+  Hands. They are 0.20 thick with a 0.17 seconds hole: buy them.
+
+STEP files of the four main parts are included for printers who prefer them.
+
+PLEASE TELL US BEFORE PRINTING if you cannot print walls down to 0.25, or if your check flags any part.
+The O-ring lip, the caseback under the screw heads, the ring lip and the crown teeth are below the 0.7 mm that
+some services ask for.
+
+
+PROCESS
+
+  SLA / DLP resin, 25-50 micron layers. A tough or engineering resin, above all for the ring and case.
+  Case: supports on the back and inside only - never on the bezel slope, crystal bore or lug tops.
+  Caseback: print flat, outer face up.
+  Ring: print upright (axis vertical) so its thin walls are built as full circles.
+  Crown: stand it on its flat top with the neck pointing up; keep supports off the teeth.
+  Dial: print face up, supports only on the back. It must stay flat, see FITS.
+
+
+HOLES: PRINT, THEN DRILL TO SIZE
+
+  Spring-bar holes      4 x through the lugs       drill 1.00
+  Crown bore in case    top-right corner           2.48. No tube needed for the prototype: the crown's
+                                                   1.90 neck slides in this hole
+  Screw holes, case     3 x, blind                 drill 0.95, 2.00 deep
+                        crown corner, blind        drill 0.95, NO DEEPER THAN 0.85: the crown bore is
+                                                   0.78 above it
+                        all four                   tap M1.2 x 0.25 by hand, or let the screws cut their
+                                                   own thread, slowly, backing out often
+  Screw holes, back     4 x through                drill 1.30, recess 2.10 x 0.30
+  Crown stem hole       blind, 2.90 deep from      printed at 0.75 for the 0.90 stem thread: screw the
+                        the end of the neck        stem in, or drill 1.0 and glue it
+
+
+FITS (gap per side, as designed)
+
+  Movement 26.00 in ring 26.06          0.03   tight in resin: sand the ring bore if needed
+  Ring 31.50 in case bore 31.60         0.05   sand the outside of the ring if needed
+  Caseback collar 31.54 in bore 31.60   0.03   tight in resin: sand the collar, do not force it
+  Dial 30.40 in ring seat 30.50         0.05
+  Crystal 30.50 in case 30.40          -0.05   PRESS FIT, made for a metal case. In resin, ease the bore to
+                                               about 30.55 and glue the crystal, or the lip may crack
+  Crown to case                         0.15   set by how far the stem goes into the crown: leave a gap
+                                               of about one or two sheets of paper so it does not rub
+  Hour hand over the dial               0.10   a warped dial will rub: check it is flat before fitting
+  Rotor behind the movement             0.40   as Miyota requires
+  Seconds hand under the crystal        0.41
+
+
+PARTS TO BUY
+
+  Miyota 9039 movement, with stem
+  Hands for the 9015 / 9039: holes 1.52 / 1.00 / 0.17, about 9 / 13 / 13 long
+  Domed acrylic crystal, 30.5 dia, about 2.0 high with a 1.0 straight edge
+  M1.2 x 0.25 screws, head 2.0 dia at most: 3 x 2.0 long under the head, and 1 x 1.1 to 1.2 long
+  for the crown corner
+  18 mm spring bars, 1.5 dia with 0.8 tips; an 18 mm strap
+  Optional: O-ring 0.5 thick for the 30.74 dia groove in the caseback collar
+
+
+ASSEMBLY ORDER
+
+  1. Dial onto the movement, then the hands.
+  2. Movement into the ring from the dial side until the dial seats; swing the clamps into the groove.
+  3. Ring and movement into the case from the back; stem through the crown bore, then the crown.
+     Cut the stem about 0.3 shorter than for the 2026-12-19 crown position.
+  4. Check the rotor spins, fit the caseback, check it again, then the four screws, gently.
+     The short screw goes in the crown corner. A long one there would hit the bottom of the hole.

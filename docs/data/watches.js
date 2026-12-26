@@ -939,6 +939,11 @@ window.WORKSHOP = {
      "group": "For 3D printing (STL)",
      "items": [
       {
+       "href": "watches/angle36dome-9039/ANGLE36_v2_resin_print_pack.zip",
+       "label": "Resin print pack: all parts, STEP files, drawings and print brief (ZIP)",
+       "size": "4.2 MB"
+      },
+      {
        "href": "watches/angle36dome-9039/cad/case.stl",
        "label": "case.stl",
        "size": "5.7 MB"
