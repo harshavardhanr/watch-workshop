@@ -37,6 +37,7 @@ LUG_TIP_R    = 1.70    # half-round tip, concentric with the bar hole
 BAR_HOLE_D   = 1.00    # drilled through for 18 mm x 1.5 bars (0.8 tips)
 SPRING_BAR_D = 1.50
 LUG_EDGE_R   = 0.45
+LUG_SOFT     = {"R": 2.4, "top_z": 0.5, "bot_z": -3.45}   # Rev D: straight lug, soft corner where its outer face meets the band
 L2L          = 2 * (BAR_Y + LUG_TIP_R)    # 44.1
 CB_EDGE_R    = 0.55
 TOP_EDGE_R   = 0.40
@@ -213,7 +214,7 @@ SPEC_FILE    = "angle36dome_9039_spec.txt"
 HAS_DATE     = False
 ORDER_DRAWING = True     # also draw the two-page case + caseback machining drawing (drawings_order.py)
 META = {
-    "id": VARIANT_ID, "name": "ANGLE 36 v2", "variant": "Miyota 9039", "rev": "Rev C", "date": "2026-12-26",
+    "id": VARIANT_ID, "name": "ANGLE 36 v2", "variant": "Miyota 9039", "rev": "Rev D", "date": "2026-12-27",
     "status": "Prototype",
     "tagline": "A 36 mm cushion with a domed acrylic: a long bezel slope above and a chamfered underside below, so the side reads as a slim band.",
     "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",

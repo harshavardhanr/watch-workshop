@@ -17,6 +17,7 @@ _g = globals()
 DIAL_ROT = _g.get("DIAL_ROT", 0.0)
 BEZEL_STYLE = _g.get("BEZEL_STYLE", "round")
 LUG_STYLE = _g.get("LUG_STYLE", "solid")
+LUG_SOFT = _g.get("LUG_SOFT")                       # {"R", "top_z", "bot_z"}: straight lug with a softened corner at the case side
 FILE_TAG = _g.get("FILE_TAG", "CUSHION")
 CLAMP_TAB_R, CLAMP_SCREW_R, CLAMP_TAB_W = _g.get("CLAMP_TAB_R", 11.85), _g.get("CLAMP_SCREW_R", 11.25), _g.get("CLAMP_TAB_W", 1.9)
 CROWN_FLUTES = _g.get("CROWN_FLUTES", 20)
@@ -181,10 +182,93 @@ def try_fillet(obj, sel, radii, tag=None):
 
 
 # ------------------------------------------------------------------ case
+def cushion_y(x, a=CUSHION_A, n=CUSHION_N):
+    return a * (1 - (abs(x) / a) ** n) ** (1 / n)
+
+
+def soft_lug(sign_y, sign_x):
+    """Straight lug whose corner with the case side is softened. The lug's outer face, top and underside are all straight;
+    only the corner between its outer face and the upright band is a small arc (R). The lug grows from the upright band
+    alone: its underside starts at the band's lower edge and runs straight onto the round tip, so the chamfer passes
+    unbroken beneath it. The top keeps the line and angle of lug()."""
+    H = LUG_SOFT
+    R, r = H["R"], LUG_TIP_R
+    xi, xo = LUG_W / 2, LUG_W / 2 + LUG_T
+    # the straight lug's top line, as lug() makes it (drawn level, then turned down by LUG_DROOP)
+    a0 = math.radians(_g.get("LUG_DROOP", 0.0)); py, pz = _g.get("LUG_PIVOT_Y", 0.0), _g.get("LUG_PIVOT_Z", 0.0)
+    turn = lambda y, z, k: (py + (y - py) * math.cos(a0) - k * (z - pz) * math.sin(a0), pz + k * (y - py) * math.sin(a0) + (z - pz) * math.cos(a0))
+    cy, cz = turn(BAR_Y, BAR_Z, 1)
+    qy, qz = _g.get("LUG_ROOT_Y", 14.0), LUG_JOIN_Z
+    th = math.atan2(qz - cz, qy - cy) - math.acos(r / math.hypot(qy - cy, qz - cz))
+    T1, Q1 = turn(cy + r * math.cos(th), cz + r * math.sin(th), -1), turn(qy, qz, -1)
+    y_ref = cushion_y(xo)
+    zt0 = T1[1] + (Q1[1] - T1[1]) * (y_ref - T1[0]) / (Q1[0] - T1[0])
+    from shapely.geometry import LinearRing
+    ring = LinearRing(cushion_poly().buffer(-H.get("sink", 0.003), 128).exterior.coords)
+    lo, hi = 10.0, 40.0
+    for _ in range(60):
+        yc = (lo + hi) / 2
+        if ring.distance(Point(xo + R, yc)) < R: lo = yc
+        else: hi = yc
+    q = ring.interpolate(ring.project(Point(xo + R, yc)))
+    ang = math.atan2(q.y - yc, q.x - (xo + R)) % (2 * math.pi)
+    am = (math.pi + ang) / 2
+    mid = (xo + R + R * math.cos(am), yc + R * math.sin(am))
+    tx, ty, ux, uy = -math.sin(ang), math.cos(ang), math.cos(ang), math.sin(ang)
+    r2, da = 1.5, math.radians(100)                # past the band the outline turns inwards, so edges die out inside
+    c2 = (q.x + ux * r2, q.y + uy * r2)
+    on2 = lambda e: (c2[0] - ux * r2 * math.cos(e) + tx * r2 * math.sin(e), c2[1] - uy * r2 * math.cos(e) + ty * r2 * math.sin(e))
+    m2, e2 = on2(da / 2), on2(da)
+    yt = BAR_Y + r + 1
+    plan = (cq.Workplane("XY").workplane(offset=-7).moveTo(xi, yt).lineTo(xo, yt).lineTo(xo, yc)
+            .threePointArc(mid, (q.x, q.y)).threePointArc(m2, e2)
+            .lineTo(xi, cushion_y(xi) - 2.2).close().extrude(10))
+    x1 = max(q.x, m2[0], e2[0]) + 0.3
+
+    def tangent(y0, z0, up):          # the straight line from (y0, z0) onto the round tip
+        du, dz = BAR_Y - y0, BAR_Z - z0
+        dd = math.hypot(du, dz); base, half = math.atan2(dz, du), math.asin(r / dd)
+        t_ = base + half if up else base - half
+        L = math.sqrt(dd * dd - r * r)
+        return t_, (y0 + L * math.cos(t_), z0 + L * math.sin(t_))
+    wires, k = [], H.get("stations", 15)
+    for i in range(k):
+        x = (xi - 0.25) + (x1 - xi + 0.25) * i / (k - 1)
+        w = min(1.0, max(0.0, (x - xo) / (q.x - xo))); w = w * w * (3 - 2 * w)      # 0 across the lug, 1 where the corner meets the band
+        yb = cushion_y(x)
+        yt0 = y_ref + (yb - y_ref) * w
+        zt = zt0 + (H["top_z"] - zt0) * w
+        tu, pu = tangent(yt0, zt, True); tl, pl = tangent(yb, H["bot_z"], False)
+        bt, bb_ = max(0.9, yt0 - yb + 0.9), 0.6
+        V = lambda y_, z_: cq.Vector(x, y_, z_)
+        a_, b_ = V(yt0 - bt, zt - bt * math.tan(tu)), V(yb - bb_, H["bot_z"] - bb_ * math.tan(tl))
+        ta = (math.atan2(pu[1] - BAR_Z, pu[0] - BAR_Y) + math.atan2(pl[1] - BAR_Z, pl[0] - BAR_Y)) / 2
+        PU, PL = V(*pu), V(*pl)
+        wires.append(cq.Wire.assembleEdges([cq.Edge.makeLine(b_, PL), cq.Edge.makeThreePointArc(PL, V(BAR_Y + r * math.cos(ta), BAR_Z + r * math.sin(ta)), PU),
+                                            cq.Edge.makeLine(PU, a_), cq.Edge.makeLine(a_, b_)]))
+    l = plan.intersect(cq.Workplane("XY").newObject([cq.Solid.makeLoft(wires, False)]))
+
+    def rim(o):       # every edge of the outer wall and of the strap-side face, except where they end inside the case
+        keep = []
+        for e in o.edges().vals():
+            c, t = e.positionAt(0.5), e.tangentAt(0.5)
+            if abs(t.x) > 0.97: continue                                # smooth run of the flanks onto the tip
+            if abs(t.z) > 0.97 and e.geomType() == "LINE": continue      # upright seams: smooth, or inside the case
+            if c.y < cushion_y(min(abs(c.x), CUSHION_A - 0.01)) - 0.45: continue
+            keep.append(e)
+        return o.newObject(keep)
+    l = try_fillet(l, rim, (LUG_EDGE_R, 0.40, 0.35, 0.30, 0.25), tag="lug_soft")
+    if sign_x < 0: l = l.mirror("YZ")
+    if sign_y < 0: l = l.mirror("XZ")
+    return l
+
+
 def lug(sign_y, sign_x):
     """One lug: flat underside, half-round tip concentric with the bar hole, and a straight top flank that
     leaves the tip circle tangentially and runs into the case side below the rounded top edge.
     No inflection anywhere, so the top reads as one smooth line. Every edge softened."""
+    if LUG_SOFT:
+        return soft_lug(sign_y, sign_x)
     s = sign_y
     r = LUG_TIP_R
     cy, cz = BAR_Y, BAR_Z

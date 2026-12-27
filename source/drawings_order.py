@@ -12,7 +12,11 @@ pdf = PdfPages(pdf_path)
 RED = "#c33"
 _e2l = drawlib.edges_to_lines
 def _smooth(c, n=400):          # fine curves, without the seam lines where a closed surface starts and ends
-    return [l for l in _e2l(c, n) if not (len(l) and (abs(l[:, 1]).max() < 0.02 or abs(l[:, 0]).max() < 0.02))]
+    if c is None or c.IsNull(): return []
+    drawlib.BRepLib.BuildCurves3d_s(c)
+    es = [e for e in cq.Shape.cast(c).Edges() if e.Length() > 1e-3]      # hidden-line removal can leave zero-length edges
+    if not es: return []
+    return [l for l in _e2l(cq.Compound.makeCompound(es).wrapped, n) if not (len(l) and (abs(l[:, 1]).max() < 0.02 or abs(l[:, 0]).max() < 0.02))]
 drawlib.edges_to_lines = _smooth
 R_TAP = SCREW_R
 _W = B._g.get("ORING_W", B.ORING_CS + 0.08); _LIP = B.RING_BOT_Z - (B.oring_groove_z() + _W / 2)
@@ -76,6 +80,7 @@ a.text(25 * u, 25 * u, "A", color=RED, weight="bold", fontsize=8, ha="center", v
 dim(a, (-18, 0), (18, 0), -23.0, "36.00")
 dim(a, (-11.4, L2L / 2), (-11.4, -L2L / 2), -9.2, f"{L2L:.2f}", axis="v")
 dim(a, (-LUG_W / 2, L2L / 2), (LUG_W / 2, L2L / 2), 0.8, f"{LUG_W:.2f}")
+if B.LUG_SOFT: leader(a, (12.1, -17.1), (18.7, -20.4), f"R{B.LUG_SOFT['R']:.2f} case side\nto lug, 4 places")
 head(ax, 148, 278, "BACK (caseback side)", "2.5:1")
 a = view(fig, 143, 148, 125, 124, 0, 0, S)
 draw_lines(a, hlr(case, (0, 0, -1), (-1, 0, 0))[0], lw=0.45); center(a, 23); center(a, 19.5, 45)
@@ -85,7 +90,15 @@ dim(a, (-R_TAP * u, -R_TAP * u), (R_TAP * u, -R_TAP * u), -11.3, f"{2*R_TAP*u:.2
 dim(a, (R_TAP * u, R_TAP * u), (R_TAP * u, -R_TAP * u), 7.6, f"{2*R_TAP*u:.2f}", axis="v")
 head(ax, 280, 278, "SIDE (from the right)", "2.5:1")
 a = view(fig, 277, 222, 130, 48, 0, -0.8, S)
-draw_lines(a, hlr(case, (1, 0, 0), (0, 1, 0))[0], lw=0.45)
+# hidden-line removal leaves out the chamfer's lower edge and lets blind holes show through it: draw the true outline instead
+_zb = FL + (1.75 - (FL - CB_BOT_Z)) - 0.2
+draw_lines(a, [l for l in hlr(case, (1, 0, 0), (0, 1, 0))[0] if not (l[:, 1].max() < _zb + 0.15 and abs(l[:, 0]).max() < 16.5 and np.ptp(l[:, 1]) > 0.3)], lw=0.45)
+import trimesh, shapely
+_m = trimesh.load(os.path.join(out, "case.stl")); _t = _m.triangles[:, :, 1:]
+_p, _q = _t[:, 1] - _t[:, 0], _t[:, 2] - _t[:, 0]; _t = _t[abs(_p[:, 0] * _q[:, 1] - _p[:, 1] * _q[:, 0]) > 1e-7]
+_o = shapely.union_all(shapely.polygons(_t)).buffer(0.004).buffer(-0.004)
+for _r in (_o.geoms if hasattr(_o, "geoms") else [_o]):
+    if _r.area > 1: a.plot(*np.array(_r.exterior.coords).T, color=INK, lw=0.45)
 dim(a, (-BAR_Y, B.BAR_Z), (BAR_Y, B.BAR_Z), -4.6, f"{2*BAR_Y:.2f}")
 leader(a, (BAR_Y - .3, B.BAR_Z + .4), (15.5, 5.6), f"Ø{BAR_HOLE_D:.2f} +0.03 / 0\nthrough both lugs, 4 places", ha="center")
 dim(a, (-21.9, bb.zmin), (-17, TOP), -2.4, f"{bb.zlen:.2f}", axis="v")

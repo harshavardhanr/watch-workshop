@@ -1,10 +1,11 @@
 ANGLE 36 v2 / MIYOTA 9039 - RESIN PRINT BRIEF
-Rev C, 2026-12-26. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
-This replaces the Rev B set of 2026-12-24. Changed since then:
-  - Case: screw holes for M1.2 instead of M1.0; three of them 2.00 deep, the crown corner still 0.85.
-  - Caseback: larger screw holes and head recesses to match; the lip above the O-ring is 0.25 thick (was 0.11).
-Print the case and caseback together: a Rev B caseback does not take M1.2 screws.
-The casing ring, crown, clamps and dials are identical to Rev B. Ones you already have still fit.
+Rev D, 2026-12-27. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
+This replaces the Rev C set of 2026-12-26. Changed since then:
+  - Case only: the lugs are still straight, but a 2.4 radius now joins the case side to the outer face of each
+    lug, and the lug underside starts at the lower edge of the upright band. Strap width, spring-bar holes,
+    lug to lug, bores and screw holes are the same.
+The caseback, casing ring, crown, clamps and dials are identical to Rev C. A Rev C caseback fits this case; a
+Rev B caseback does not, because it does not take M1.2 screws.
 
 
 PURPOSE
