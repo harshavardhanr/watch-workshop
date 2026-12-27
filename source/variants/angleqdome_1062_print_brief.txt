@@ -1,0 +1,93 @@
+ANGLE Q DOME / RONDA 1062 - RESIN PRINT BRIEF
+Rev B, 2026-12-27. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
+Changed since Rev A of 2026-12-21:
+  - Case only: the lugs are still straight, but a 1.9 radius now joins the case side to the outer face of each
+    lug, and the lug underside starts at the lower edge of the upright band. Strap width, spring-bar holes,
+    lug to lug, bores and screw holes are the same.
+The caseback, casing ring, crown and dials are identical to Rev A. They do not fit the flat ANGLE Q.
+
+
+PURPOSE
+
+A fit and proportion prototype. It checks that the movement, stem and crown line up, that the dial and
+hands sit right, and how the case looks and wears.
+
+
+1_print - THE SET
+
+  File                           Size (mm)               Thinnest feature
+  ANGLEQ_DOME_case.stl          28.00 x 35.50 x 5.66    0.70 lip round the crystal; 0.67 from bore to screw holes
+  ANGLEQ_DOME_caseback.stl      26.53 x 26.53 x 1.60    0.18 lip above the O-ring groove; 0.35 under the
+                                                           screw heads; 0.65 flange
+  ANGLEQ_DOME_casing_ring.stl   23.90 dia x 1.60        0.45 lip round the dial
+  ANGLEQ_DOME_crown.stl         3.80 dia x 3.80 long    fine teeth at the rim, under 0.2; 0.37 wall in the neck
+
+2_optional
+
+  ANGLEQ_DOME_dial.stl             22.90 dia x 0.30, two 0.50 dia feet
+  ANGLEQ_DOME_dial_handpaint.stl   the same dial with the artwork sunk 0.10 deep, to hand paint
+  ANGLEQ_DOME_movement_dummy.stl   the Ronda outline, to test the fit before the movement arrives
+
+3_reference_do_not_print
+  Hands. They are 0.15 thick: buy them.
+
+STEP files of the four main parts are included for printers who prefer them.
+
+PLEASE TELL US BEFORE PRINTING if you cannot print walls down to 0.18, or if your check flags any part.
+The O-ring lip, the caseback under the screw heads, the ring lip, the crown and the dial are below the 0.7 mm
+that some services ask for.
+
+
+PROCESS
+
+  SLA / DLP resin, 25 micron layers if possible: this is a small watch. A tough or engineering resin, above all
+  for the ring and case.
+  Case: supports on the back and inside only - never on the bezel slope, crystal bore or lug tops.
+  Caseback: print flat, outer face up.
+  Ring: print upright (axis vertical) so its thin walls are built as full circles.
+  Crown: stand it on its flat top with the neck pointing up; keep supports off the teeth.
+  Dial: print face up, supports only on the back. It must stay flat.
+
+
+HOLES: PRINT, THEN DRILL TO SIZE
+
+  Spring-bar holes      4 x through the lugs       drill 1.00
+  Crown bore in case    top-right corner           1.60. No tube needed for the prototype: the crown's
+                                                   1.50 neck slides in this hole
+  Screw holes, case     4 x, blind                 drill 0.75, 0.85 deep. Tap M1.0 x 0.25 by hand, or let the
+                                                   screws cut their own thread, slowly, backing out often
+  Screw holes, back     4 x through                drill 1.10, recess 1.80 x 0.30
+  Crown stem hole       blind, 2.20 deep from      printed at 0.75 for the 0.90 stem thread: screw the
+                        the end of the neck        stem in, or drill 1.0 and glue it
+
+
+FITS (gap per side, as designed)
+
+  Movement body in ring                 0.02   tight in resin: sand the ring bore if needed
+  Ring 23.90 in case bore 24.00         0.05   sand the outside of the ring if needed
+  Caseback collar 23.94 in bore 24.00   0.03   tight in resin: sand the collar, do not force it
+  Dial 22.90 in ring seat 23.00         0.05
+  Crystal 23.00 in case 22.90          -0.05   PRESS FIT, made for a metal case. In resin, ease the bore to
+                                               about 23.05 and glue the crystal, or the lip may crack
+  Crown to case                         0.20   set by how far the stem goes into the crown
+  Hour hand over the dial               0.30
+  Caseback behind the movement          0.25   Ronda asks for 0.15 at least
+  Minute hand under the crystal         0.31
+
+
+PARTS TO BUY
+
+  Ronda 1062 movement, H0 version, with stem and SR616SW (321) battery
+  Hands for the 1062: holes 1.20 / 0.70, about 6.5 / 9.4 long
+  Low domed acrylic crystal, 23.0 dia, about 1.5 high with a 1.0 straight edge
+  4 x M1.0 x 0.25 screws, head 1.7 dia at most, 1.0 to 1.1 long under the head
+  14 mm spring bars, 1.5 dia with 0.8 tips; a 14 mm strap
+  Optional: O-ring 0.5 thick for the 23.14 dia groove in the caseback collar
+
+
+ASSEMBLY ORDER
+
+  1. Movement into the ring from the dial side until its plate sits on the ledge.
+  2. Dial onto the movement, then the hour hand, then the minute hand.
+  3. Ring and movement into the case from the back; stem through the crown bore, then the crown.
+  4. Battery, caseback, then the four screws, gently.

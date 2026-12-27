@@ -336,16 +336,17 @@ def build_entry(name):
     pack = None
     brief = os.path.join(ROOT, "variants", f"{name}_print_brief.txt")
     if os.path.exists(brief):
-        tag = V.META["name"].replace(" ", "_").replace("ANGLE_36", "ANGLE36")
+        tag = V.META["name"].replace(" ", "_").replace("ANGLE_36", "ANGLE36").replace("ANGLE_Q", "ANGLEQ")
         base = f"{tag}_{V.META['rev'].replace(' ', '')}_resin_print_pack"
         pack = f"{tag}_resin_print_pack.zip"
-        sets = {"1_print": ("case", "caseback", "casing_ring", "crown"), "2_optional": ("dial", "dial_handpaint", "clamps", "movement_miyota9039_dummy"),
+        sets = {"1_print": ("case", "caseback", "casing_ring", "crown"), "2_optional": ("dial", "dial_handpaint", "clamps", V.MOVEMENT_DUMMY_NAME),
                 "3_reference_do_not_print": ("hand_hour", "hand_minute", "hand_seconds")}
         with zipfile.ZipFile(os.path.join(dst, pack), "w", zipfile.ZIP_DEFLATED) as z:
             z.write(brief, f"{base}/README_print_brief.txt")
             for folder, names in sets.items():
                 for n in names:
-                    z.write(os.path.join(out, n + ".stl"), f"{base}/{folder}/{tag}_{n.replace('miyota9039_', '')}.stl")
+                    if not os.path.exists(os.path.join(out, n + ".stl")): continue        # no clamps or seconds hand on some
+                    z.write(os.path.join(out, n + ".stl"), f"{base}/{folder}/{tag}_{'movement_dummy' if n == V.MOVEMENT_DUMMY_NAME else n}.stl")
             for n in sets["1_print"]:
                 z.write(os.path.join(out, n + ".step"), f"{base}/STEP/{tag}_{n}.step")
             z.write(os.path.join(dst, "drawings.pdf"), f"{base}/{tag}_drawings.pdf")

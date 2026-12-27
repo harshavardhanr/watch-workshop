@@ -340,7 +340,7 @@ ax.text(225, 165, "\n".join([
     "",
     "THEN",
     "  1. SLA print the case, ring and caseback; fit movement, dial, hands, crown.",
-    "  2. Update this drawing to Rev B with measured values.",
+    "  2. Update this drawing with the measured values.",
     "  3. Send STEP + this PDF to a watch case maker for a DFM review.",
 ]), fontsize=6.8, va="top", family="DejaVu Sans Mono")
 pdf.savefig(fig); plt.close(fig)
