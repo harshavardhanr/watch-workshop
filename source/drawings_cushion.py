@@ -184,8 +184,8 @@ for obj, fc, ht in [c for c in cols if c[0] is not None]:
 a.add_patch(plt.Rectangle((MOV_D / 2 - 1, STEM_Z - 0.45), B.CROWN_R0 + 0.8 - MOV_D / 2 + 1, 0.9, fc="#c9a865", ec=INK, lw=0.3, zorder=5))
 a.set_xlim(-1.5, max(21.5, B.CROWN_R0 + CROWN_T + 1.0))
 note(a, (RING_OD / 2 - 0.3, SHOULDER_Z - 0.2), (3.0, TOP + 1.2),
-     "movement rim bears on the case step at Z0; dial sits free in its pocket (0.05 below the shoulder)" if SPACER else
-     "casing ring bears on the case shoulder; dial sits free (0.05 below the shoulder)")
+     f"movement rim bears on the case step at Z0; dial sits free in its pocket ({SHOULDER_Z - DIAL_T:.2f} below the shoulder)" if SPACER else
+     f"casing ring bears on the case shoulder; dial sits free ({SHOULDER_Z - DIAL_T:.2f} below the shoulder)")
 note(a, (cushion_r(CROWN_ANG) - 0.5, STEM_Z - 1.6), (cushion_r(CROWN_ANG) - 4, CB_BOT_Z - 1.4), f"wall along the crown axis {WALL_CROWN:.2f}")
 note(a, (B.CROWN_R0 + 1.0, STEM_Z), (B.CROWN_R0 - 2, TOP + 1.0), f"stem axis Z {f(STEM_Z)}" + ("" if B._g.get("STEM_CONFIRMED") else " (VERIFY)") + f"\ntube bore Ø{TUBE_BORE_D:.2f}")
 label(ax, 20, 280, "SECTION A–A through the crown axis (half)")

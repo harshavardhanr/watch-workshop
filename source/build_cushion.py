@@ -473,6 +473,12 @@ def make_case():
         big = max(sols, key=lambda v: v.Volume())
         if all(v.Volume() < 0.1 for v in sols if v is not big):
             case = cq.Workplane("XY").newObject([big])
+    if not case.val().isValid():          # a blend can leave a face slightly out of tolerance: repair it
+        from OCP.ShapeFix import ShapeFix_Shape
+        fx = ShapeFix_Shape(case.val().wrapped); fx.SetPrecision(1e-4); fx.Perform()
+        fixed = cq.Shape.cast(fx.Shape())
+        if fixed.isValid() and len(fixed.Solids()) == 1:
+            case = case.newObject([fixed])
     return case
 
 
@@ -943,8 +949,8 @@ def make_hands():
     import cushion_art
     out = {}
     for name, z, hole, boss, h, centre in (
-        ("hour", HOUR_Z, HAND_HOLE_H, 1.90, 0.10, (0, 0)),
-        ("minute", MIN_Z, HAND_HOLE_M, 1.40, 0.10, (0, 0)),
+        ("hour", HOUR_Z, HAND_HOLE_H, 1.90, _g.get("HAND_HUB_H", 0.10), (0, 0)),
+        ("minute", MIN_Z, HAND_HOLE_M, 1.40, _g.get("HAND_HUB_H", 0.10), (0, 0)),
         ("seconds", SEC_Z, HAND_HOLE_S, 0.50, -0.18 if SEC_OFF > 0 else -_g.get("SEC_PIPE_H", 0.18), (0, -SEC_OFF)),
     ):
         if name == "seconds" and not SECONDS:
@@ -979,7 +985,7 @@ def make_alt_hands():
         else:
             g, _ = cushion_art.hand_geom_leaf(name, *_g["ALT_LEAF_W"])
         plate = cq.Workplane("XY").polyline(list(g.simplify(0.003).exterior.coords)[:-1]).close().extrude(HAND_T)
-        hand = plate.union(cyl(boss / 2, HAND_T, HAND_T + 0.10)).cut(cyl(hole / 2, -2, 3))
+        hand = plate.union(cyl(boss / 2, HAND_T, HAND_T + _g.get("HAND_HUB_H", 0.10))).cut(cyl(hole / 2, -2, 3))
         out[f"hand_{name}_alt"] = drot(hand.rotate((0, 0, 0), (0, 0, 1), HAND_POSE[name]).translate((0, 0, z)))
     return out
 

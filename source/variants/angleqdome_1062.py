@@ -28,7 +28,7 @@ MOV_FLAT_AXIS = "x"    # the 15.30 width runs 3-9; the stem leaves at 3
 MOV_REST     = 0.40    # the dial-side plate is 0.40 thick; it sits on a ledge in the ring
 MOV_H        = 1.90    # Ronda: 1.90 +0.10/0 (battery flush with the back)
 MOV_H_MAX    = 2.00
-POST_TOP_Z   = 1.68    # hand fitting height 0 (H0): cannon pinion top above the dial seat — VERIFY (Ronda hand-height table)
+POST_TOP_Z   = 1.35    # 1062 H2: cannon pinion top above the dial seat (Ronda drawing 3316.051; H0 is 0.93)
 STEM_Z       = -0.75   # Ronda case drawing: stem axis 0.75 below the dial side, stem Ø0.90 in a Ø0.92 hole
 STEM_CONFIRMED = True
 SEC_OFF      = 0.0
@@ -60,13 +60,14 @@ BEZEL_TO_EDGE = True   # the slope starts at the case edge: side flows straight 
 BEZEL_R      = CUSHION_A - BEZEL_INSET
 
 # ---------------- Heights (Z0 = dial-side face of the 1062, the dial seat) ----------------
-DIAL_T       = 0.30    # Ronda dial for hand fitting height 0 (H0)
+DIAL_T       = 0.65    # custom printed dial; needs the 1062 in hand height 2 (H2). Ronda lists 0.60 max for H2
 DIAL_D       = 22.90   # larger than the movement: carried by the movement and the ring's top face
-HOUR_Z, MIN_Z = 0.60, 1.43   # hand plates; H0: hour wheel 0.60 over the dial seat (Cousins), cannon top 1.68 — VERIFY
+HOUR_Z, MIN_Z = 0.90, 1.20   # hand plates, tops flush with the H2 hour wheel (1.05) and cannon pinion (1.35)
 SEC_Z        = MIN_Z   # unused (no seconds hand)
 HAND_T       = 0.15
+HAND_HUB_H   = 0.03    # flat hubs: keeps the hour hand clear of the minute hand (was 0.10)
 HAND_CLEARANCE = 0.30  # cannon pinion to crystal
-SHOULDER_Z   = 0.35
+SHOULDER_Z   = 0.75    # 0.10 over the dial, so a slightly thick print is not pinched (was 0.35)
 OPEN_D       = 20.90   # wider crystal ledge: 1.0 under the acrylic (flat: 21.30 / 21.70 cone)
 REHAUT_D     = 20.91   # straight inner wall from the shoulder up to the ledge
 CRYSTAL_STYLE = "dome"
@@ -74,16 +75,6 @@ CRYSTAL_DOME = dict(D=23.00, H=1.50, E=1.00, T=1.00, W=0.60)   # low dome, Ø23.
 CRYSTAL_BORE_D = 22.90
 CRYSTAL_D    = CRYSTAL_BORE_D
 CRYSTAL_T    = CRYSTAL_DOME["H"]
-def _ledge_z():
-    """Lowest ledge that keeps the dome's underside 0.30 over the cannon pinion and both hands
-    (the dome rises towards the centre, so the minute-hand tip is the tight point)."""
-    import math
-    d = CRYSTAL_DOME; ri = CRYSTAL_BORE_D / 2 - d["W"]; h = d["H"] - d["T"]
-    Ri = (ri ** 2 + h ** 2) / (2 * h)
-    rise = lambda r: math.sqrt(Ri ** 2 - r ** 2) - math.sqrt(Ri ** 2 - ri ** 2)
-    z = max(MIN_Z + HAND_T + HAND_CLEARANCE - rise(MIN_LEN), POST_TOP_Z + HAND_CLEARANCE - rise(0.0),
-            HOUR_Z + HAND_T + HAND_CLEARANCE - rise(HOUR_LEN))
-    return math.ceil(z * 100) / 100
 BEZEL_EDGE_BLEND = (0.40, 0.32, 0.25)   # side-to-slope and side-to-chamfer blends
 MID_TOP_Z    = 0.90    # case side stops lower than ANGLE Q (1.35), so the slope rises about 1.9 to the acrylic
 LUG_JOIN_Z   = MID_TOP_Z - TOP_EDGE_R + 0.25   # lug top meets the side near its top edge
@@ -147,7 +138,7 @@ DIAL_FEET    = ((-1.90, 8.234), (-3.00, -7.90))   # Ronda case drawing, dial sid
 DIAL_FOOT_D, DIAL_FOOT_L = 0.50, 1.00             # foot size not on the drawing — VERIFY
 HAND_HOLE_H, HAND_HOLE_M, HAND_HOLE_S = 1.20, 0.70, 0.20   # Ronda 120 / 70
 HOUR_LEN, MIN_LEN, SEC_LEN, SEC_TAIL = 6.45, 9.35, 9.4, 2.2
-CRYSTAL_Z    = _ledge_z()                       # 1.76 (1.98 for the flat sapphire)
+CRYSTAL_Z    = 1.76    # kept from Rev B, so the outside of the case is unchanged (1.98 for the flat sapphire)
 BEZEL_TOP_Z  = CRYSTAL_Z + CRYSTAL_DOME["E"] + 0.05   # 2.81: the case stops just above the acrylic's edge
 SUB_R_1919   = 0.0
 R_NUM_1919   = 7.87
@@ -187,9 +178,9 @@ VERIFY_ITEMS = [
     "  [x] Stem Ø0.90 at 0.75 below the dial side",
     "  [x] Dial feet at (-1.90, 8.23) and (-3.00, -7.90)",
     "  [x] Hands 1.20 / 0.70; battery 6.80 x 1.65 (321)",
-    "  [x] H0: hour wheel 0.60 over the dial seat (Cousins)",
+    "  [x] H2 hand heights: hour 1.05, cannon 1.35 (Ronda 3316.051)",
     "STILL TO CONFIRM (Ronda hand-height table + a real 1062)",
-    "  [ ] Cannon pinion top for H0 (modelled 1.68); dial 0.30",
+    "  [ ] Dial 0.65 against Ronda's 0.60 max for H2",
     "  [ ] Dial-foot diameter (modelled 0.50); centre hole Ø1.60",
     "  [ ] Max hand size for the 1062 (11.6 mm minute hand)",
     "  [ ] Stem length for the wall + tube + crown gap"]
@@ -208,14 +199,14 @@ TITLE        = "ANGLE Q DOME / RONDA 1062"
 SPEC_FILE    = "angleqdome_1062_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE Q DOME", "variant": "Ronda 1062", "rev": "Rev B", "date": "2026-12-27",
+    "id": VARIANT_ID, "name": "ANGLE Q DOME", "variant": "Ronda 1062", "rev": "Rev C", "date": "2026-12-28",
     "status": "Prototype",
     "parent": "angleq-1062",
     "variant_label": "Domed acrylic",
     "tagline": "ANGLE Q with a low domed acrylic: a longer bezel slope and a chamfered underside, so the side reads as a slim band. 5.7 mm at the bezel.",
     "movement_line": "Ronda 1062 Slimtech · Swiss quartz · 2 hands · 1.90 mm · battery SR616SW (321)",
     "changes": "New variant: ANGLE Q with a low domed acrylic on a 1.0 ledge, a lower case side, a chamfered "
-               "underside and a plug-in O-ring caseback, as ANGLE 36 v2.",
+               "underside and a plug-in O-ring caseback, as ANGLE 36 v2. Rev C: takes a 0.65 mm custom dial, with the 1062 in hand height 2 (H2).",
 }
 
 

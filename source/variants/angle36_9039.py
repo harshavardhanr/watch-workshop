@@ -49,13 +49,16 @@ BEZEL_TO_EDGE = True   # the slope starts at the case edge: side flows straight 
 BEZEL_R      = CUSHION_A - BEZEL_INSET
 
 # ---------------- Heights (Z0 = dial-side face of the 9039 main plate) ----------------
-DIAL_T       = 0.40
+DIAL_T       = 0.65    # custom printed dial (Miyota standard: 0.40)
 DIAL_D       = 30.40   # larger than the movement: carried by the movement and the ring's top face
-HOUR_Z, MIN_Z, SEC_Z = 0.50, 0.92, 1.62   # Miyota low hand stack (as FIELD 38) — VERIFY with the hand supplier
+# Miyota frame drawing 903900C0, above the dial seat: hour wheel top 0.90, cannon pinion 1.30, seconds 1.75.
+# Hands re-seated for the 0.65 dial: hour 0.15 over the dial, minute 0.15 over the hour, seconds not moved.
+HOUR_Z, MIN_Z, SEC_Z = 0.80, 1.15, 1.62
 HAND_T       = 0.20
+HAND_HUB_H   = 0.03    # flat hubs: keeps the hour hand clear of the minute hand (was 0.10)
 SEC_PIPE_H   = 0.18    # seconds-hand pipe below the plate
 HAND_CLEARANCE = 0.40  # Miyota minimum, hand to crystal
-SHOULDER_Z   = 0.45
+SHOULDER_Z   = 0.75    # 0.10 over the dial, so a slightly thick print is not pinched (was 0.45)
 OPEN_D       = 28.80
 REHAUT_D     = 29.20
 CRYSTAL_D    = 30.00   # stock flat sapphire 30.0 x 1.5
@@ -178,12 +181,12 @@ TITLE        = "ANGLE 36 v1 / MIYOTA 9039"
 SPEC_FILE    = "angle36_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE 36 v1", "hidden": True, "variant": "Miyota 9039", "rev": "Rev A", "date": "2026-12-12",
+    "id": VARIANT_ID, "name": "ANGLE 36 v1", "hidden": True, "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-28",
     "status": "Prototype",
     "tagline": "ANGLE 40 at 36 mm: crown and 12 on the top-right corner, central seconds. About 9 mm.",
     "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",
     "changes": "ANGLE 40 brought down to a 36 mm cushion around the Miyota 9039: central seconds instead of the "
-               "small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.0 caseback screws.",
+               "small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.0 caseback screws. Rev B: takes a 0.65 mm custom dial.",
 }
 
 

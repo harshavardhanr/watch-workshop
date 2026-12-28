@@ -1,10 +1,11 @@
 ANGLE Q DOME / RONDA 1062 - RESIN PRINT BRIEF
-Rev B, 2026-12-27. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
-Changed since Rev A of 2026-12-21:
-  - Case only: the lugs are still straight, but a 1.9 radius now joins the case side to the outer face of each
-    lug, and the lug underside starts at the lower edge of the upright band. Strap width, spring-bar holes,
-    lug to lug, bores and screw holes are the same.
-The caseback, casing ring, crown and dials are identical to Rev A. They do not fit the flat ANGLE Q.
+Rev C, 2026-12-28. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
+Changed since Rev B of 2026-12-27, to take a 0.65 thick dial (it was 0.30):
+  - Case: the inside shoulder over the dial is 0.40 higher. The outside is the same.
+  - Casing ring: its rim is 0.40 taller.
+  - Dials: 0.65 thick.
+  - Movement: the 1062 in hand height 2 (H2), not H0.
+The caseback and crown are identical to Rev B. The Rev B case and ring do not take the 0.65 dial.
 
 
 PURPOSE
@@ -19,12 +20,12 @@ hands sit right, and how the case looks and wears.
   ANGLEQ_DOME_case.stl          28.00 x 35.50 x 5.66    0.70 lip round the crystal; 0.67 from bore to screw holes
   ANGLEQ_DOME_caseback.stl      26.53 x 26.53 x 1.60    0.18 lip above the O-ring groove; 0.35 under the
                                                            screw heads; 0.65 flange
-  ANGLEQ_DOME_casing_ring.stl   23.90 dia x 1.60        0.45 lip round the dial
+  ANGLEQ_DOME_casing_ring.stl   23.90 dia x 2.00        0.45 lip round the dial
   ANGLEQ_DOME_crown.stl         3.80 dia x 3.80 long    fine teeth at the rim, under 0.2; 0.37 wall in the neck
 
 2_optional
 
-  ANGLEQ_DOME_dial.stl             22.90 dia x 0.30, two 0.50 dia feet
+  ANGLEQ_DOME_dial.stl             22.90 dia x 0.65, two 0.50 dia feet
   ANGLEQ_DOME_dial_handpaint.stl   the same dial with the artwork sunk 0.10 deep, to hand paint
   ANGLEQ_DOME_movement_dummy.stl   the Ronda outline, to test the fit before the movement arrives
 
@@ -34,7 +35,7 @@ hands sit right, and how the case looks and wears.
 STEP files of the four main parts are included for printers who prefer them.
 
 PLEASE TELL US BEFORE PRINTING if you cannot print walls down to 0.18, or if your check flags any part.
-The O-ring lip, the caseback under the screw heads, the ring lip, the crown and the dial are below the 0.7 mm
+The O-ring lip, the caseback under the screw heads, the ring lip, the crown and the dial (0.65) are below the 0.7 mm
 that some services ask for.
 
 
@@ -70,15 +71,16 @@ FITS (gap per side, as designed)
   Crystal 23.00 in case 22.90          -0.05   PRESS FIT, made for a metal case. In resin, ease the bore to
                                                about 23.05 and glue the crystal, or the lip may crack
   Crown to case                         0.20   set by how far the stem goes into the crown
-  Hour hand over the dial               0.30
+  Dial 0.65 under the case shoulder     0.10
+  Hour hand over the dial               0.25
   Caseback behind the movement          0.25   Ronda asks for 0.15 at least
-  Minute hand under the crystal         0.31
+  Minute hand under the crystal         0.54
 
 
 PARTS TO BUY
 
-  Ronda 1062 movement, H0 version, with stem and SR616SW (321) battery
-  Hands for the 1062: holes 1.20 / 0.70, about 6.5 / 9.4 long
+  Ronda 1062 movement, H2 version (hand height 2), with stem and SR616SW (321) battery
+  Hands for the 1062: holes 1.20 / 0.70, about 6.5 / 9.4 long, 0.15 thick with flat hubs
   Low domed acrylic crystal, 23.0 dia, about 1.5 high with a 1.0 straight edge
   4 x M1.0 x 0.25 screws, head 1.7 dia at most, 1.0 to 1.1 long under the head
   14 mm spring bars, 1.5 dia with 0.8 tips; a 14 mm strap

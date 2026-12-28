@@ -51,14 +51,17 @@ BEZEL_TO_EDGE = True   # the slope starts at the case edge: side flows straight 
 BEZEL_R      = CUSHION_A - BEZEL_INSET
 
 # ---------------- Heights (Z0 = dial-side face of the 9039 main plate) ----------------
-DIAL_T       = 0.40
+DIAL_T       = 0.65    # custom printed dial (Miyota standard: 0.40)
 DIAL_D       = 30.40   # larger than the movement: carried by the movement and the ring's top face
-HOUR_Z, MIN_Z, SEC_Z = 0.50, 0.92, 1.62   # Miyota low hand stack (as FIELD 38) — VERIFY with the hand supplier
+# Miyota frame drawing 903900C0, above the dial seat: hour wheel top 0.90, cannon pinion 1.30, seconds 1.75.
+# Hands re-seated for the 0.65 dial: hour 0.15 over the dial, minute 0.15 over the hour, seconds not moved.
+HOUR_Z, MIN_Z, SEC_Z = 0.80, 1.15, 1.62
 HAND_T       = 0.20
+HAND_HUB_H   = 0.03    # flat hubs: keeps the hour hand clear of the minute hand (was 0.10)
 SEC_PIPE_H   = 0.18    # seconds-hand pipe below the plate
 HAND_CLEARANCE = 0.40  # Miyota minimum, hand to crystal
 HOUR_LEN, MIN_LEN, SEC_LEN, SEC_TAIL = 8.90, 12.90, 13.00, 3.00
-SHOULDER_Z   = 0.45
+SHOULDER_Z   = 0.75    # 0.10 over the dial, so a slightly thick print is not pinched (was 0.45)
 OPEN_D       = 28.40   # wider crystal ledge: 1.0 under the acrylic (was 28.80 / 29.20 cone, 0.6 ledge)
 REHAUT_D     = 28.41   # straight inner wall from the shoulder up to the ledge
 # ANGLE 36 v2 (was ANGLE 36 DOME): a snap-in domed acrylic instead of the flat sapphire, so the case only needs a ledge and a
@@ -214,12 +217,12 @@ SPEC_FILE    = "angle36dome_9039_spec.txt"
 HAS_DATE     = False
 ORDER_DRAWING = True     # also draw the two-page case + caseback machining drawing (drawings_order.py)
 META = {
-    "id": VARIANT_ID, "name": "ANGLE 36 v2", "variant": "Miyota 9039", "rev": "Rev D", "date": "2026-12-27",
+    "id": VARIANT_ID, "name": "ANGLE 36 v2", "variant": "Miyota 9039", "rev": "Rev E", "date": "2026-12-28",
     "status": "Prototype",
     "tagline": "A 36 mm cushion with a domed acrylic: a long bezel slope above and a chamfered underside below, so the side reads as a slim band.",
     "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",
     "changes": "ANGLE 40 brought down to a 36 mm cushion around the Miyota 9039: central seconds instead of the "
-               "small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.2 caseback screws.",
+               "small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.2 caseback screws. Rev E: takes a 0.65 mm custom dial.",
 }
 
 

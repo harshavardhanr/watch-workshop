@@ -32,7 +32,7 @@ MOV_FLAT_AXIS = "x"    # the 15.30 width runs 3-9; the stem leaves at 3
 MOV_REST     = 0.40    # the dial-side plate is 0.40 thick; it sits on a ledge in the ring
 MOV_H        = 1.90    # Ronda: 1.90 +0.10/0 (battery flush with the back)
 MOV_H_MAX    = 2.00
-POST_TOP_Z   = 1.68    # hand fitting height 0 (H0): cannon pinion top above the dial seat — VERIFY (Ronda hand-height table)
+POST_TOP_Z   = 1.35    # 1062 H2: cannon pinion top above the dial seat (Ronda drawing 3316.051; H0 is 0.93)
 STEM_Z       = -0.75   # Ronda case drawing: stem axis 0.75 below the dial side, stem Ø0.90 in a Ø0.92 hole
 STEM_CONFIRMED = True
 SEC_OFF      = 0.0
@@ -60,21 +60,23 @@ BEZEL_BASE_DROP = 0.60
 BEZEL_LIP    = 0.60
 BEZEL_EDGE_R = 0.25
 BEZEL_TO_EDGE = True   # the slope starts at the case edge: side flows straight into the slope
+BEZEL_EDGE_BLEND = (0.88, 0.70, 0.50, 0.35)   # 0.90 left a face out of tolerance in the STEP
 BEZEL_R      = CUSHION_A - BEZEL_INSET
 
 # ---------------- Heights (Z0 = dial-side face of the 1062, the dial seat) ----------------
-DIAL_T       = 0.30    # Ronda dial for hand fitting height 0 (H0)
+DIAL_T       = 0.65    # custom printed dial; needs the 1062 in hand height 2 (H2). Ronda lists 0.60 max for H2
 DIAL_D       = 22.90   # larger than the movement: carried by the movement and the ring's top face
-HOUR_Z, MIN_Z = 0.60, 1.43   # hand plates; H0: hour wheel 0.60 over the dial seat (Cousins), cannon top 1.68 — VERIFY
+HOUR_Z, MIN_Z = 0.90, 1.20   # hand plates, tops flush with the H2 hour wheel (1.05) and cannon pinion (1.35)
 SEC_Z        = MIN_Z   # unused (no seconds hand)
 HAND_T       = 0.15
+HAND_HUB_H   = 0.03    # flat hubs: keeps the hour hand clear of the minute hand (was 0.10)
 HAND_CLEARANCE = 0.30  # cannon pinion to crystal
-SHOULDER_Z   = 0.35
+SHOULDER_Z   = 0.75    # 0.10 over the dial, so a slightly thick print is not pinched (was 0.35)
 OPEN_D       = 21.30
 REHAUT_D     = 21.70
 CRYSTAL_D    = 22.50   # stock flat sapphire 22.5 x 1.0
 CRYSTAL_T    = 1.00
-CRYSTAL_Z    = round(POST_TOP_Z + HAND_CLEARANCE, 2)   # 1.98
+CRYSTAL_Z    = 1.98    # kept from Rev B, so the outside of the case is unchanged (0.63 over the H2 cannon pinion)
 CRYSTAL_BORE_D = 22.90
 BEZEL_TOP_Z  = CRYSTAL_Z + CRYSTAL_T + 0.10    # 3.08
 MID_TOP_Z    = 1.35    # case top; the slope rises about 1.9 to the crystal
@@ -168,9 +170,9 @@ VERIFY_ITEMS = [
     "  [x] Stem Ø0.90 at 0.75 below the dial side",
     "  [x] Dial feet at (-1.90, 8.23) and (-3.00, -7.90)",
     "  [x] Hands 1.20 / 0.70; battery 6.80 x 1.65 (321)",
-    "  [x] H0: hour wheel 0.60 over the dial seat (Cousins)",
+    "  [x] H2 hand heights: hour 1.05, cannon 1.35 (Ronda 3316.051)",
     "STILL TO CONFIRM (Ronda hand-height table + a real 1062)",
-    "  [ ] Cannon pinion top for H0 (modelled 1.68); dial 0.30",
+    "  [ ] Dial 0.65 against Ronda's 0.60 max for H2",
     "  [ ] Dial-foot diameter (modelled 0.50); centre hole Ø1.60",
     "  [ ] Max hand size for the 1062 (11.6 mm minute hand)",
     "  [ ] Stem length for the wall + tube + crown gap"]
@@ -189,13 +191,13 @@ TITLE        = "ANGLE Q / RONDA 1062"
 SPEC_FILE    = "angleq_1062_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE Q", "variant": "Ronda 1062", "rev": "Rev B", "date": "2026-12-21",
+    "id": VARIANT_ID, "name": "ANGLE Q", "variant": "Ronda 1062", "rev": "Rev C", "date": "2026-12-28",
     "status": "Prototype",
     "variant_label": "Flat sapphire",
     "tagline": "The ANGLE cushion at 28 mm around a 1.9 mm Swiss quartz: crown and 12 on the corner, two hands. About 5.9 mm.",
     "movement_line": "Ronda 1062 Slimtech · Swiss quartz · 2 hands · 1.90 mm · battery SR616SW (321)",
     "changes": "Rev B: taken down from 33 to 28 mm across the flats: 22.5 mm crystal, 22.9 mm dial, 14 mm lugs, "
-               "35.5 mm lug to lug; same crown, same 1062 and the same 5.9 mm thickness.",
+               "35.5 mm lug to lug; same crown, same 1062 and the same 5.9 mm thickness. Rev C: takes a 0.65 mm custom dial, with the 1062 in hand height 2 (H2).",
 }
 
 

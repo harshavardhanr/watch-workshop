@@ -1,11 +1,10 @@
 ANGLE 36 v2 / MIYOTA 9039 - RESIN PRINT BRIEF
-Rev D, 2026-12-27. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
-This replaces the Rev C set of 2026-12-26. Changed since then:
-  - Case only: the lugs are still straight, but a 2.4 radius now joins the case side to the outer face of each
-    lug, and the lug underside starts at the lower edge of the upright band. Strap width, spring-bar holes,
-    lug to lug, bores and screw holes are the same.
-The caseback, casing ring, crown, clamps and dials are identical to Rev C. A Rev C caseback fits this case; a
-Rev B caseback does not, because it does not take M1.2 screws.
+Rev E, 2026-12-28. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
+Changed since Rev D of 2026-12-27, to take a 0.65 thick dial (it was 0.40):
+  - Case: the inside shoulder over the dial is 0.30 higher. The outside is the same.
+  - Casing ring: its rim is 0.30 taller.
+  - Dials: 0.65 thick.
+The caseback, crown and clamps are identical to Rev D. The Rev D case and ring do not take the 0.65 dial.
 
 
 PURPOSE
@@ -20,12 +19,12 @@ hands sit right and the rotor spins freely, and how the case looks and wears.
   ANGLE36_v2_case.stl          36.00 x 43.72 x 7.83    0.70 lip round the crystal
   ANGLE36_v2_caseback.stl      32.45 x 32.45 x 1.50    0.25 lip above the O-ring groove; 0.40 under the
                                                           screw heads; 0.70 flange
-  ANGLE36_v2_casing_ring.stl   31.50 dia x 4.05        0.50 lip round the dial
+  ANGLE36_v2_casing_ring.stl   31.50 dia x 4.35        0.50 lip round the dial
   ANGLE36_v2_crown.stl         5.40 dia x 4.05 long    0.18 wide teeth at the rim; 0.57 wall in the neck
 
 2_optional
 
-  ANGLE36_v2_dial.stl             30.40 dia x 0.40, two 0.70 dia feet
+  ANGLE36_v2_dial.stl             30.40 dia x 0.65, two 0.70 dia feet
   ANGLE36_v2_dial_handpaint.stl   the same dial with the artwork sunk 0.10 deep, to hand paint
   ANGLE36_v2_clamps.stl           two loose tabs, 0.30 thick; metal ones are better
   ANGLE36_v2_movement_dummy.stl   26.00 dia, to test the fit before the movement arrives
@@ -75,7 +74,9 @@ FITS (gap per side, as designed)
                                                about 30.55 and glue the crystal, or the lip may crack
   Crown to case                         0.15   set by how far the stem goes into the crown: leave a gap
                                                of about one or two sheets of paper so it does not rub
-  Hour hand over the dial               0.10   a warped dial will rub: check it is flat before fitting
+  Dial 0.65 under the case shoulder     0.10
+  Hour hand over the dial               0.15   a warped dial will rub: check it is flat before fitting
+  Minute hand over the hour hand        0.12   press the hour hand down to 0.15 over the dial first
   Rotor behind the movement             0.40   as Miyota requires
   Seconds hand under the crystal        0.41
 
@@ -83,7 +84,8 @@ FITS (gap per side, as designed)
 PARTS TO BUY
 
   Miyota 9039 movement, with stem
-  Hands for the 9015 / 9039: holes 1.52 / 1.00 / 0.17, about 9 / 13 / 13 long
+  Hands for the 9015 / 9039: holes 1.52 / 1.00 / 0.17, about 9 / 13 / 13 long,
+  0.20 thick at most, with flat hubs; the hour hand needs a pipe under it to grip
   Domed acrylic crystal, 30.5 dia, about 2.0 high with a 1.0 straight edge
   M1.2 x 0.25 screws, head 2.0 dia at most: 3 x 2.0 long under the head, and 1 x 1.1 to 1.2 long
   for the crown corner

@@ -1,5 +1,5 @@
 ANGLE 36 v2 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
-Rev D · 2026-12-27 · Prototype
+Rev E · 2026-12-28 · Prototype
 
 ANGLE 36 v1 with a domed acrylic crystal in place of the flat sapphire. Because the acrylic only needs a
 ledge to sit on and a short wall to grip its edge, the case stops 0.75 mm lower; the dome rises above it.
@@ -123,8 +123,9 @@ counterweight.
   Middle case top           +0.80   (the bezel slope rises from here)
   Seconds hand top          +1.82
   Hand posts top            +1.74
-  Case shoulder             +0.45
-  Dial face                 +0.40
+  Hands                     hour +0.80 to +1.00, minute +1.15 to +1.35, seconds +1.62 to +1.82
+  Case shoulder             +0.75
+  Dial face                 +0.65   (custom dial)
   Movement dial face         0.00
   Stem axis                 -1.53   VERIFY
   Clamp groove (ring)       -1.18 to -1.63
@@ -138,15 +139,19 @@ counterweight.
 
 6. DIAL AND HANDS
 
-  Dial Ø30.4 x 0.40, carried by the movement and the ring's top face, 0.05 below the case shoulder.
+  Dial Ø30.4 x 0.65, carried by the movement and the ring's top face, 0.10 below the case shoulder.
   Two Ø0.70 x 1.6 feet at Miyota's positions; centre hole Ø2.00 (Miyota).
   Railway track r13.3-14.1 with diamonds at 12, 3, 6 and 9; numerals 1-12 at r10.64, 3.07 mm high,
   Bitter ExtraBold condensed to 80%, dark outline with a 0.15 gold fill inset. "ANGLE / AUTOMATIC".
   Colourways: white enamel, silver, black.
   Hands: spade hour (8.9), lance minute (12.9), needle seconds (13.0 with a 3.0 counterweight tail),
-  blackened steel with gold fills on hour and minute. Seats 0.50 / 0.92 / 1.62 (Miyota low stack).
+  blackened steel with gold fills on hour and minute. Seats 0.80 / 1.15 / 1.62.
+  The dial is a custom print, 0.65 thick against Miyota's 0.40. The 9039's hour wheel stands 0.90 above
+  the dial seat, so 0.25 of it is left to hold the hour hand. Use hands with flat hubs, no more than 0.23 thick
+  in all, and an hour hand with a pipe. If the pipe rubs, open the dial's centre hole to Ø2.3. Dial feet, not
+  dial dots: dots add height.
   Hand-paint dial (dial_handpaint.stl): the same dial with all the print sunk 0.10 into the face, leaving
-  0.30 under it; the numerals' gold fills are sunk 0.05, so each numeral is a deep dark outline groove
+  0.55 under it; the numerals' gold fills are sunk 0.05, so each numeral is a deep dark outline groove
   round a raised fill. Hairlines widened 0.03 per side so they print. Paint the grooves dark, wipe the
   face, then the fills gold.
 
