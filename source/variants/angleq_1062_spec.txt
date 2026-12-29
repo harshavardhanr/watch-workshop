@@ -1,5 +1,5 @@
 ANGLE Q / RONDA 1062 — DESIGN SPEC AND BUILD PLAN
-Rev C · 2026-12-28 · Prototype (Rev B: taken down from 33 to 28 mm; same crown and movement)
+Rev D · 2026-12-29 · Prototype (Rev B: taken down from 33 to 28 mm; same crown and movement)
 
 ANGLE Q (Q for quartz): the ANGLE cushion at its smallest and slimmest, around a Swiss Slimtech
 quartz. "ANGLE" on the dial is a placeholder wordmark; no historical maker's name or marks are used.

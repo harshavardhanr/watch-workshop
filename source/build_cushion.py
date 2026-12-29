@@ -89,6 +89,28 @@ def resample_aligned(poly, n=240):
     return [ring.interpolate((s0 + L * i / n) % L).coords[0] for i in range(n)]
 
 
+def outline_wire(poly, z, n=240):
+    """Closed outline as four spline quarters that meet on the X and Y axes. A single closed curve gives faces that
+    wrap right round the case and close on themselves; strict CAD kernels drop such a face when it is trimmed."""
+    pts = resample_aligned(poly, n)
+    q = n // 4
+    x0, y0, x1, y1 = poly.bounds
+    snap = {0: (x1, 0.0), q: (0.0, y1), 2 * q: (x0, 0.0), 3 * q: (0.0, y0)}
+    for i, v in snap.items():
+        assert math.hypot(pts[i][0] - v[0], pts[i][1] - v[1]) < 0.02, "outline is not symmetrical about the axes"
+        pts[i] = v
+    P = [cq.Vector(x, y, z) for x, y in pts]
+    tan = [cq.Vector(0, 1, 0), cq.Vector(-1, 0, 0), cq.Vector(0, -1, 0), cq.Vector(1, 0, 0)]
+    return cq.Wire.assembleEdges([cq.Edge.makeSpline([P[(k * q + i) % n] for i in range(q + 1)], tangents=[tan[k], tan[(k + 1) % 4]])
+                                  for k in range(4)])
+
+
+def circle_wire(r, z):
+    """Circle as four arcs starting on +X, to loft against outline_wire."""
+    V = lambda d: cq.Vector(r * math.cos(math.radians(d)), r * math.sin(math.radians(d)), z)
+    return cq.Wire.assembleEdges([cq.Edge.makeThreePointArc(V(90 * k), V(90 * k + 45), V(90 * k + 90)) for k in range(4)])
+
+
 def undercut_offset(z):
     """How far the outline is pulled in at height z: 0 above the undercut, UNDERCUT at the case bottom."""
     if not UNDERCUT:
@@ -112,19 +134,19 @@ def undercut_body(z1, n=240):
         z = zt - f_ * UNDERCUT_H
         d = undercut_offset(z) if f_ < 1.0 else UNDERCUT
         poly = cushion_poly().buffer(-d, 128) if d > 1e-6 else cushion_poly()
-        pts = [cq.Vector(x, y, z) for x, y in resample_aligned(poly, n)]
-        wires.append(cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)]))
+        wires.append(outline_wire(poly, z, n))
     low = cq.Solid.makeLoft(wires, UNDERCUT_SHAPE == "chamfer")
-    pts = [cq.Vector(x, y, zt) for x, y in resample_aligned(cushion_poly(), n)]
-    face = cq.Face.makeFromWires(cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)]))
+    face = cq.Face.makeFromWires(outline_wire(cushion_poly(), zt, n))
     up = cq.Solid.extrudeLinear(face, cq.Vector(0, 0, z1 - zt))
     return cq.Workplane("XY").newObject([low]).union(cq.Workplane("XY").newObject([up])).clean()
 
 
 def spline_solid(poly, z0, z1, n=240):
-    pts = [cq.Vector(x, y, z0) for x, y in resample(poly, n)]
-    edge = cq.Edge.makeSpline(pts, periodic=True)
-    face = cq.Face.makeFromWires(cq.Wire.assembleEdges([edge]))
+    if SCALLOP_R > 0:        # the crown scallop breaks the symmetry: one closed curve
+        wire = cq.Wire.assembleEdges([cq.Edge.makeSpline([cq.Vector(x, y, z0) for x, y in resample(poly, n)], periodic=True)])
+    else:
+        wire = outline_wire(poly, z0, n)
+    face = cq.Face.makeFromWires(wire)
     return cq.Workplane("XY").newObject([cq.Solid.extrudeLinear(face, cq.Vector(0, 0, z1 - z0))])
 
 
@@ -168,14 +190,35 @@ def x_cyl(d, x0, x1, y=0.0, z=0.0):
 FILLET_USED = {}
 
 
+def fine_fillet(obj, edges, r):
+    """Edge rounding with a tight fit. The kernel's default lets a blend's border sit up to 1e-4 off its neighbours,
+    which strict CAD kernels (working to 1e-5) reject: they then drop the neighbouring face on import."""
+    from OCP.BRepFilletAPI import BRepFilletAPI_MakeFillet
+    from OCP.ChFi3d import ChFi3d_FilletShape
+    for t3 in (1e-6, 3e-6):
+        mk = BRepFilletAPI_MakeFillet(obj.val().wrapped, ChFi3d_FilletShape.ChFi3d_Rational)
+        mk.SetParams(1e-2, 1e-4, 1e-6, t3, 1e-6, 1e-3)
+        for e in edges:
+            mk.Add(r, e.wrapped)
+        try:
+            mk.Build()
+            if mk.IsDone():
+                sh = cq.Shape.cast(mk.Shape())
+                if sh.isValid():
+                    sols = sh.Solids()
+                    return obj.newObject([sols[0] if len(sols) == 1 else sh])
+        except Exception:
+            pass
+    raise ValueError("fillet failed")
+
+
 def try_fillet(obj, sel, radii, tag=None):
     for r in radii:
         try:
-            f = sel(obj).fillet(r)
-            if f.val().isValid():
-                if tag:
-                    FILLET_USED[tag] = r
-                return f
+            f = fine_fillet(obj, sel(obj).vals(), r)
+            if tag:
+                FILLET_USED[tag] = r
+            return f
         except Exception:
             pass
     return obj
@@ -377,34 +420,30 @@ def make_case():
         zt = CB_BOT_Z + UNDERCUT_H
 
         def lower_seam(o):
-            keep = [e for e in o.edges().vals() if e.geomType() != "LINE" and abs(e.Center().z - zt) < 0.05
-                    and math.hypot(e.Center().x, e.Center().y) < 1.0 and e.Length() > 50]
+            keep = [e for e in o.edges().vals() if e.geomType() != "LINE" and abs(e.Center().z - zt) < 0.05 and e.Length() > 15]
             return o.newObject(keep)
         body = try_fillet(body, lower_seam, _g.get("BEZEL_EDGE_BLEND", (0.9, 0.7, 0.5, 0.35)), tag="bottom_seam")
     if to_edge:
         # the slope starts at the case edge itself: one surface from the side up to the crystal lip,
         # the side-to-slope edge rounded so the side flows straight into the slope
-        pts = [cq.Vector(x, y, MID_TOP_Z) for x, y in resample(cushion_poly(), 240)]
-        w0 = cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)])
+        w0 = outline_wire(cushion_poly(), MID_TOP_Z)
         rl = CRYSTAL_BORE_D / 2 + _g.get("BEZEL_LIP", 0.8)
-        w1 = cq.Wire.makeCircle(rl, cq.Vector(0, 0, BEZEL_TOP_Z), cq.Vector(0, 0, 1))
+        w1 = circle_wire(rl, BEZEL_TOP_Z)
         bezel = cq.Workplane("XY").newObject([cq.Solid.makeLoft([w0, w1], True)])
         bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (BEZEL_EDGE_R, 0.25, 0.15))
         case = body.union(bezel).clean()
 
         def seam(o):
-            keep = [e for e in o.edges().vals() if e.geomType() != "LINE" and abs(e.Center().z - MID_TOP_Z) < 0.05
-                    and math.hypot(e.Center().x, e.Center().y) < 1.0 and e.Length() > 50]
+            keep = [e for e in o.edges().vals() if e.geomType() != "LINE" and abs(e.Center().z - MID_TOP_Z) < 0.05 and e.Length() > 15]
             return o.newObject(keep)
         case = try_fillet(case, seam, _g.get("BEZEL_EDGE_BLEND", (0.9, 0.7, 0.5, 0.35)), tag="top_seam")
         bezel = None
     elif BEZEL_STYLE == "slope":
         # 1919-style sloped bezel: one polished band lofted from the cushion edge up to a round lip at the crystal
         z0 = MID_TOP_Z - _g.get("BEZEL_BASE_DROP", 0.3)     # base edge buried in the case side, below its top fillet
-        pts = [cq.Vector(x, y, z0) for x, y in resample(cushion_poly(a=CUSHION_A - BEZEL_INSET), 240)]
-        w0 = cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)])
+        w0 = outline_wire(cushion_poly(a=CUSHION_A - BEZEL_INSET), z0)
         rl = CRYSTAL_BORE_D / 2 + _g.get("BEZEL_LIP", 0.8)
-        w1 = cq.Wire.makeCircle(rl, cq.Vector(0, 0, BEZEL_TOP_Z), cq.Vector(0, 0, 1))
+        w1 = circle_wire(rl, BEZEL_TOP_Z)
         bezel = cq.Workplane("XY").newObject([cq.Solid.makeLoft([w0, w1], True)])
         bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (BEZEL_EDGE_R, 0.25, 0.15))
     elif BEZEL_STYLE == "cushion":

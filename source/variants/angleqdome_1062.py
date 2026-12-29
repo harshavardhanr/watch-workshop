@@ -47,7 +47,7 @@ BAR_Y        = 16.25   # spring-bar centre: 1.5 mm strap gap past the cushion bu
 LUG_TIP_R    = 1.50    # half-round tip, concentric with the bar hole
 BAR_HOLE_D   = 1.00    # drilled through for 14 mm x 1.5 bars (0.8 tips)
 LUG_EDGE_R   = 0.40
-LUG_SOFT     = {"R": 1.9, "top_z": 0.6, "bot_z": -2.05}   # Rev B: straight lug, soft corner where its outer face meets the band
+LUG_SOFT     = {"R": 1.9, "top_z": 0.50, "bot_z": -1.60}  # straight lug, soft corner; its root sits on the band alone, 0.15 clear of the edge blends
 L2L          = 2 * (BAR_Y + LUG_TIP_R)    # 35.5
 CB_EDGE_R    = 0.45
 TOP_EDGE_R   = 0.35
@@ -199,14 +199,14 @@ TITLE        = "ANGLE Q DOME / RONDA 1062"
 SPEC_FILE    = "angleqdome_1062_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE Q DOME", "variant": "Ronda 1062", "rev": "Rev C", "date": "2026-12-28",
+    "id": VARIANT_ID, "name": "ANGLE Q DOME", "variant": "Ronda 1062", "rev": "Rev D", "date": "2026-12-29",
     "status": "Prototype",
     "parent": "angleq-1062",
     "variant_label": "Domed acrylic",
     "tagline": "ANGLE Q with a low domed acrylic: a longer bezel slope and a chamfered underside, so the side reads as a slim band. 5.7 mm at the bezel.",
     "movement_line": "Ronda 1062 Slimtech · Swiss quartz · 2 hands · 1.90 mm · battery SR616SW (321)",
     "changes": "New variant: ANGLE Q with a low domed acrylic on a 1.0 ledge, a lower case side, a chamfered "
-               "underside and a plug-in O-ring caseback, as ANGLE 36 v2. Rev C: takes a 0.65 mm custom dial, with the 1062 in hand height 2 (H2).",
+               "underside and a plug-in O-ring caseback, as ANGLE 36 v2. Rev C: takes a 0.65 mm custom dial, with the 1062 in hand height 2 (H2). Rev D: STEP files rebuilt for strict CAD programs.",
 }
 
 

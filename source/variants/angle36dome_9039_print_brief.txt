@@ -1,10 +1,11 @@
 ANGLE 36 v2 / MIYOTA 9039 - RESIN PRINT BRIEF
-Rev E, 2026-12-28. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
-Changed since Rev D of 2026-12-27, to take a 0.65 thick dial (it was 0.40):
-  - Case: the inside shoulder over the dial is 0.30 higher. The outside is the same.
-  - Casing ring: its rim is 0.30 taller.
-  - Dials: 0.65 thick.
-The caseback, crown and clamps are identical to Rev D. The Rev D case and ring do not take the 0.65 dial.
+Rev F, 2026-12-29. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
+Changed since Rev E of 2026-12-28:
+  - STEP files of the case and caseback rebuilt: in Rev E the upright side of the case was missing when opened
+    in some CAD programs. Use only Rev F STEP files.
+  - Case: each lug's root is up to 0.5 slimmer, so it joins the upright band alone. Nothing else moved.
+The Rev E caseback, ring, crown, clamps and dials fit this case. Printed Rev E parts are still good: the STL
+files did not have the fault.
 
 
 PURPOSE

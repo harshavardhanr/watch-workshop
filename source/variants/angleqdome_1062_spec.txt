@@ -1,6 +1,6 @@
 ANGLE Q DOME / RONDA 1062 — DESIGN SPEC AND BUILD PLAN
 (the domed-acrylic variant of ANGLE Q)
-Rev C · 2026-12-28 · Prototype
+Rev D · 2026-12-29 · Prototype
 
 ANGLE Q DOME is ANGLE Q (28 mm, Ronda 1062) with a low domed acrylic, as ANGLE 36 v2 is to v1.
 The dome rises over the centre, so it can sit lower at its edge than the flat sapphire; the bezel comes
@@ -27,7 +27,7 @@ and the dial keeps all twelve numerals.
                          1.5 strap gap past the cushion bulge; turned down 10° at the case edge so the
                          tips reach the caseback plane and the watch sits into the wrist
                          Straight throughout. A 1.9 radius joins the case side to the outer face of each lug,
-                         and the underside starts at the lower edge of the band, so the chamfer passes
+                         and the root sits on the upright band alone, 0.15 clear of its edge rounding above and below, so the chamfer passes
                          unbroken beneath
   Thickness              5.66 mm at the bezel, 6.11 mm over the dome (ANGLE Q: 5.93 flat)
   Bezel                  one broad polished slope that starts at the case edge (Z +0.90, against +1.35 on

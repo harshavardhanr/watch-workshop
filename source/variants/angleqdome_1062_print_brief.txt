@@ -1,11 +1,11 @@
 ANGLE Q DOME / RONDA 1062 - RESIN PRINT BRIEF
-Rev C, 2026-12-28. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
-Changed since Rev B of 2026-12-27, to take a 0.65 thick dial (it was 0.30):
-  - Case: the inside shoulder over the dial is 0.40 higher. The outside is the same.
-  - Casing ring: its rim is 0.40 taller.
-  - Dials: 0.65 thick.
-  - Movement: the 1062 in hand height 2 (H2), not H0.
-The caseback and crown are identical to Rev B. The Rev B case and ring do not take the 0.65 dial.
+Rev D, 2026-12-29. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
+Changed since Rev C of 2026-12-28:
+  - STEP files of the case and caseback rebuilt: in Rev C the upright side of the case could be missing when
+    opened in some CAD programs. Use only Rev D STEP files.
+  - Case: each lug's root is slightly slimmer, so it joins the upright band alone. Nothing else moved.
+The Rev C caseback, ring, crown and dials fit this case. Printed Rev C parts are still good: the STL files did
+not have the fault.
 
 
 PURPOSE

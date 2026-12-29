@@ -1,5 +1,5 @@
 ANGLE 36 v2 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
-Rev E · 2026-12-28 · Prototype
+Rev F · 2026-12-29 · Prototype
 
 ANGLE 36 v1 with a domed acrylic crystal in place of the flat sapphire. Because the acrylic only needs a
 ledge to sit on and a short wall to grip its edge, the case stops 0.75 mm lower; the dome rises above it.
@@ -26,12 +26,12 @@ counterweight.
   Cushion                36.0 mm across the flats (superellipse, n = 3.4: squarer, after the 1921 case), 41.5 across the corners
   Lug to lug             43.7 mm
   Lugs                   solid, 18 mm strap, straight flank into a R1.70 tip concentric with the
-                         Ø1.00 spring-bar hole (1.2 steel all round), edges R0.35; 1.5 mm spring bars,
+                         Ø1.00 spring-bar hole (1.2 steel all round), edges R0.30; 1.5 mm spring bars,
                          1.41 strap gap past the cushion bulge; turned down 13° at the case edge. Raised
                          0.5 against ANGLE 36 v1 so the lug top meets the side at the top edge; the tips
                          end 0.34 above the caseback plane
                          Straight throughout. A 2.4 radius joins the case side to the outer face of each lug,
-                         and the underside starts at the lower edge of the band, so the chamfer passes
+                         and the root sits on the upright band alone, 0.15 clear of its edge rounding above and below, so the chamfer passes
                          unbroken beneath
   Thickness              9.12 mm at the top of the dome; the case itself is 8.17 mm to the bezel top
                          (ANGLE 36 v1: 8.92 to the bezel, its flat crystal sitting inside it)

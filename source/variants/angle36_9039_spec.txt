@@ -1,5 +1,5 @@
 ANGLE 36 v1 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
-Rev B · 2026-12-28 · Prototype
+Rev C · 2026-12-29 · Prototype
 
 ANGLE 40 brought down to a 36 mm cushion. "ANGLE" on the dial is a placeholder wordmark; no historical
 maker's name or marks are used.

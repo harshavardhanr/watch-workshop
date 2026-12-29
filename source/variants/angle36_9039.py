@@ -181,12 +181,12 @@ TITLE        = "ANGLE 36 v1 / MIYOTA 9039"
 SPEC_FILE    = "angle36_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE 36 v1", "hidden": True, "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-28",
+    "id": VARIANT_ID, "name": "ANGLE 36 v1", "hidden": True, "variant": "Miyota 9039", "rev": "Rev C", "date": "2026-12-29",
     "status": "Prototype",
     "tagline": "ANGLE 40 at 36 mm: crown and 12 on the top-right corner, central seconds. About 9 mm.",
     "movement_line": "Miyota 9039 · automatic, hand-windable · 28,800 vph · about 42 h · hacking · no date",
     "changes": "ANGLE 40 brought down to a 36 mm cushion around the Miyota 9039: central seconds instead of the "
-               "small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.0 caseback screws. Rev B: takes a 0.65 mm custom dial.",
+               "small seconds, a spacer casing ring carrying a 30.4 mm dial, 18 mm solid lugs, M1.0 caseback screws. Rev B: takes a 0.65 mm custom dial. Rev C: STEP files rebuilt for strict CAD programs.",
 }
 
 
