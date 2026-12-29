@@ -5,6 +5,7 @@ Same outputs as build.py: STEP, STL, assembly STEP + GLB in out/<VARIANT_ID>/.
 """
 import math, os
 import cadquery as cq
+from step_fix import clean_ring, tidy
 from params import *
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", VARIANT_ID)
@@ -203,9 +204,9 @@ def make_hands():
         ("seconds", SEC_Z, HAND_HOLE_S, 0.50, -0.18, (0, -SEC_OFF)),
     ):
         outline, _ = rect_art.hand_paths(name)
-        plate = cq.Workplane("XY").polyline(outline).close().extrude(HAND_T)
+        plate = cq.Workplane("XY").polyline(clean_ring(outline)).close().extrude(HAND_T)
         if h > 0:
-            boss_s = cq.Workplane("XY").circle(boss / 2).extrude(h).translate((0, 0, HAND_T))
+            boss_s = cq.Workplane("XY").circle(boss / 2 - 0.02).extrude(h).translate((0, 0, HAND_T))
         else:
             boss_s = cq.Workplane("XY").circle(boss / 2).extrude(-h).translate((0, 0, h))
         hand = plate.union(boss_s).cut(cq.Workplane("XY").circle(hole / 2).extrude(5).translate((0, 0, -2)))
@@ -221,7 +222,7 @@ def export(obj, name, stl=True):
 
 
 if __name__ == "__main__":
-    case = make_case();          export(case, "case")
+    case = tidy(make_case());    export(case, "case")
     cb = make_caseback();        export(cb, "caseback")
     shim = make_movement_ring(); export(shim, RING_NAME.replace(" ", "_"))
     for t in (0.10, 0.30):

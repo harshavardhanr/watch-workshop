@@ -199,14 +199,14 @@ TITLE        = "ANGLE Q DOME / RONDA 1062"
 SPEC_FILE    = "angleqdome_1062_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE Q DOME", "variant": "Ronda 1062", "rev": "Rev D", "date": "2026-12-29",
+    "id": VARIANT_ID, "name": "ANGLE Q DOME", "variant": "Ronda 1062", "rev": "Rev E", "date": "2026-12-29",
     "status": "Prototype",
     "parent": "angleq-1062",
     "variant_label": "Domed acrylic",
     "tagline": "ANGLE Q with a low domed acrylic: a longer bezel slope and a chamfered underside, so the side reads as a slim band. 5.7 mm at the bezel.",
     "movement_line": "Ronda 1062 Slimtech · Swiss quartz · 2 hands · 1.90 mm · battery SR616SW (321)",
     "changes": "New variant: ANGLE Q with a low domed acrylic on a 1.0 ledge, a lower case side, a chamfered "
-               "underside and a plug-in O-ring caseback, as ANGLE 36 v2. Rev C: takes a 0.65 mm custom dial, with the 1062 in hand height 2 (H2). Rev D: STEP files rebuilt for strict CAD programs.",
+               "underside and a plug-in O-ring caseback, as ANGLE 36 v2. Rev C: takes a 0.65 mm custom dial, with the 1062 in hand height 2 (H2). Rev E: STEP files rebuilt for strict CAD programs.",
 }
 
 

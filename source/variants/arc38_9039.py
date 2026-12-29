@@ -199,14 +199,14 @@ TITLE        = "ARC 38 / MIYOTA 9039"
 SPEC_FILE    = "arc38_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ARC 38", "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-22",
+    "id": VARIANT_ID, "name": "ARC 38", "variant": "Miyota 9039", "rev": "Rev C", "date": "2026-12-29",
     "status": "Concept",
     "variant_label": "Two fans",
     "inspiration": {"text": "ARC was inspired by the Ōtsuka Lōtec No. 6, made in Tokyo by Jiro Katayama: a retrograde hour-and-minute module on a Miyota 9015. ARC is its own design, with its own module on the 9039 and two fans instead of one. It borrows the long wire return springs seen in the No. 6's movement.", "link": ["Ōtsuka Lōtec No. 6", "https://otsuka-lotec.com/models/277/"]},
     "tagline": "Retrograde hours and minutes on two fans, seconds on a disc. A module on the Miyota 9039.",
     "movement_line": "Miyota 9039 + retrograde hour and minute module · automatic, hand-windable · 28,800 vph · about 42 h",
     "changes": "New design: a 38 mm round-edged cushion with a raised round bezel, crown at 3, and a retrograde "
-               "module on the 9039's dial side: two snail-and-lever trains, for the hours and the minutes.",
+               "module on the 9039's dial side: two snail-and-lever trains, for the hours and the minutes. Rev C: STEP files rebuilt for strict CAD programs.",
 }
 
 

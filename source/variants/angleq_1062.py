@@ -191,13 +191,13 @@ TITLE        = "ANGLE Q / RONDA 1062"
 SPEC_FILE    = "angleq_1062_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE Q", "variant": "Ronda 1062", "rev": "Rev D", "date": "2026-12-29",
+    "id": VARIANT_ID, "name": "ANGLE Q", "variant": "Ronda 1062", "rev": "Rev E", "date": "2026-12-29",
     "status": "Prototype",
     "variant_label": "Flat sapphire",
     "tagline": "The ANGLE cushion at 28 mm around a 1.9 mm Swiss quartz: crown and 12 on the corner, two hands. About 5.9 mm.",
     "movement_line": "Ronda 1062 Slimtech · Swiss quartz · 2 hands · 1.90 mm · battery SR616SW (321)",
     "changes": "Rev B: taken down from 33 to 28 mm across the flats: 22.5 mm crystal, 22.9 mm dial, 14 mm lugs, "
-               "35.5 mm lug to lug; same crown, same 1062 and the same 5.9 mm thickness. Rev C: takes a 0.65 mm custom dial, with the 1062 in hand height 2 (H2). Rev D: STEP files rebuilt for strict CAD programs.",
+               "35.5 mm lug to lug; same crown, same 1062 and the same 5.9 mm thickness. Rev C: takes a 0.65 mm custom dial, with the 1062 in hand height 2 (H2). Rev E: STEP files rebuilt for strict CAD programs.",
 }
 
 

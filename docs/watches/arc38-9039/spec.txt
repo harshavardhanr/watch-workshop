@@ -1,5 +1,5 @@
 ARC 38 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
-Rev A · 2026-12-20 · Concept
+Rev C · 2026-12-29 · Concept
 
 A retrograde hour-and-minute cushion. Hours sweep a 120-degree fan above centre, from 12 to 12, and
 the hand flies back at 12 o'clock; minutes sweep a 120-degree fan below centre, from 0 to 60, and the hand

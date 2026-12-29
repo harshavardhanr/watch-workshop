@@ -1,6 +1,6 @@
 ANGLE Q DOME / RONDA 1062 — DESIGN SPEC AND BUILD PLAN
 (the domed-acrylic variant of ANGLE Q)
-Rev D · 2026-12-29 · Prototype
+Rev E · 2026-12-29 · Prototype
 
 ANGLE Q DOME is ANGLE Q (28 mm, Ronda 1062) with a low domed acrylic, as ANGLE 36 v2 is to v1.
 The dome rises over the centre, so it can sit lower at its edge than the flat sapphire; the bezel comes

@@ -45,6 +45,7 @@ DIAL_T       = 0.40
 DIAL_D       = 27.00
 HOUR_Z, MIN_Z, SEC_Z = 0.50, 0.92, 0.50   # hand-plate seats (estimates) — VERIFY with the hand maker
 HAND_T       = 0.20
+HAND_HUB_INSET = 0.02   # hub just inside the outline, so no hair-thin edges are made
 SHOULDER_Z   = 0.45    # case shoulder the casing ring bears on; dial top is 0.05 below (dial not clamped)
 OPEN_D       = 26.20   # visible dial at the shoulder
 REHAUT_D     = 26.80   # opening at the crystal seat (shallow conical rehaut)
@@ -118,11 +119,11 @@ TITLE        = "CUSHION 35 / ETA 7001"
 SPEC_FILE    = "cushion35_7001_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "CUSHION 35", "variant": "ETA 7001", "rev": "Rev B", "date": "2026-12-11",
+    "id": VARIANT_ID, "name": "CUSHION 35", "variant": "ETA 7001", "rev": "Rev C", "date": "2026-12-29",
     "status": "Concept", "tagline": "Cushion-case dress watch with a round bezel, crown at 3, small seconds at 6. Hand-wound, 7.0 mm.",
     "movement_line": "ETA/Peseux 7001 · hand-wound · 21,600 vph · about 42 h · small seconds at 6",
     "changes": "Rev B: movement squared up (crown at 3, seconds at 6), corner scallop and caseback notch removed, "
-               "caseback screws moved to the corners. Casing ring and clamps, stock round sapphire, flush caseback.",
+               "caseback screws moved to the corners. Casing ring and clamps, stock round sapphire, flush caseback. Rev C: STEP files rebuilt for strict CAD programs.",
 }
 
 from variants.forme36_7001 import MOVEMENT_INFO as _MI

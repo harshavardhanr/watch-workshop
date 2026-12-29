@@ -1,6 +1,6 @@
 ARC 38 MONO / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
 (a variant of ARC 38)
-Rev A · 2026-12-21 · Concept
+Rev C · 2026-12-29 · Concept
 
 The single-fan sibling of ARC 38, in the same case. Both hands share one pivot 10 mm below centre, near
 6 o'clock, and sweep one 90-degree fan across the upper half of the dial: minutes on the outer track,

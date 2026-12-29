@@ -1,5 +1,5 @@
 CUSHION 35 / ETA 7001 — DESIGN SPEC AND BUILD PLAN
-Rev B · 2026-12-11 · Concept
+Rev C · 2026-12-29 · Concept
 
 Formerly "ANGLE 35". The dial wordmark "CUSHION" is a placeholder.
 

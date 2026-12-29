@@ -20,6 +20,7 @@ Stacking (bottom up): plate · hour snail · hour lever · minute snail · minut
 import math
 import numpy as np
 import cadquery as cq
+from step_fix import clean_ring, solid_outline
 from shapely.geometry import Polygon, Point, LineString
 from shapely.ops import unary_union
 from shapely import affinity
@@ -56,11 +57,11 @@ def ext(geom, z0, h):
     polys = [geom] if geom.geom_type == "Polygon" else [p for p in geom.geoms if p.geom_type == "Polygon"]
     solids = []
     for p in polys:
-        p = p.simplify(0.002)
+        p = solid_outline(p).simplify(0.002)
         if p.area < 1e-4:
             continue
-        outer = cq.Wire.makePolygon([cq.Vector(x, y, z0) for x, y in list(p.exterior.coords)[:-1]], close=True)
-        inner = [cq.Wire.makePolygon([cq.Vector(x, y, z0) for x, y in list(i.coords)[:-1]], close=True) for i in p.interiors]
+        outer = cq.Wire.makePolygon([cq.Vector(x, y, z0) for x, y in clean_ring(list(p.exterior.coords)[:-1])], close=True)
+        inner = [cq.Wire.makePolygon([cq.Vector(x, y, z0) for x, y in clean_ring(list(i.coords)[:-1])], close=True) for i in p.interiors]
         solids.append(cq.Solid.extrudeLinear(cq.Face.makeFromWires(outer, inner), cq.Vector(0, 0, h)))
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound(solids)])
 
@@ -335,7 +336,7 @@ class Retro:
 
     def hand(self, u):
         hz = self.hand_z
-        h = ext(self.hand_poly(), hz, HAND_T).union(cylz(self.hand_boss / 2, hz + HAND_T, hz + HAND_T + 0.06).cut(cylz(self.hand_hole / 2, -1, 4)))
+        h = ext(self.hand_poly(), hz, HAND_T).union(cylz(self.hand_boss / 2 - 0.02, hz + HAND_T, hz + HAND_T + 0.06).cut(cylz(self.hand_hole / 2, -1, 4)))
         h = h.rotate((0, 0, 0), (0, 0, 1), self.hand_angle(u) - 90.0)
         return h.translate((self.M[0], self.M[1], 0))
 

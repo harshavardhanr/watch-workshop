@@ -65,10 +65,10 @@ MOVEMENT_DUMMY = "movement_eta7001_dummy"
 SPEC_FILE    = "forme36_7001_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "FORME 36", "variant": "ETA 7001", "rev": "Rev A", "date": "2026-12-10",
+    "id": VARIANT_ID, "name": "FORME 36", "variant": "ETA 7001", "rev": "Rev B", "date": "2026-12-29",
     "status": "Concept", "tagline": "Rectangular, Tank-inspired dress watch. Hand-wound, 6.4 mm thick.",
     "movement_line": "ETA/Peseux 7001 · hand-wound · 21,600 vph · about 42 h · small seconds at 6",
-    "changes": "New design: 37 × 27 mm rectangular case with full-length side bars, slightly larger than a large Tank so the 23.3 mm movement fits.",
+    "changes": "New design: 37 × 27 mm rectangular case with full-length side bars, slightly larger than a large Tank so the 23.3 mm movement fits. Rev B: STEP files rebuilt for strict CAD programs.",
 }
 
 # shared-module compatibility (round-dial names used by dial_art imports)

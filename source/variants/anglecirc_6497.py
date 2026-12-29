@@ -167,12 +167,12 @@ TITLE        = "ANGLE CIRC / ETA 6497"
 SPEC_FILE    = "anglecirc_6497_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE CIRC", "variant": "ETA 6497", "rev": "Rev A", "date": "2026-12-12",
+    "id": VARIANT_ID, "name": "ANGLE CIRC", "variant": "ETA 6497", "rev": "Rev B", "date": "2026-12-29",
     "status": "Prototype",
     "tagline": "The ANGLE layout in a 40 mm round steel case: crown at 1:30, 12 and seconds on the diagonal. Hand-wound, 9.4 mm.",
     "movement_line": "ETA/Unitas 6497-1 · hand-wound · Lépine · 18,000 vph · about 46 h · small seconds opposite the crown",
     "changes": "ANGLE 40 taken into a 40 mm round steel case, with a cone crown: the movement straight in the case bore on a spacer, a screw-down caseback, "
-               "and a bezel slope from the case edge to the crystal.",
+               "and a bezel slope from the case edge to the crystal. Rev B: STEP files rebuilt for strict CAD programs.",
 }
 
 MOVEMENT_INFO = {

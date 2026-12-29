@@ -10,6 +10,7 @@ Lepine 6497 (crown at 12, seconds at 6).
 """
 import math, os
 import cadquery as cq
+from step_fix import clean_ring, solid_outline, tidy
 from shapely.geometry import Polygon, Point
 from params import *
 
@@ -409,7 +410,9 @@ def wire_lugs():
 
 
 def make_case():
-    body = undercut_body(MID_TOP_Z) if UNDERCUT else spline_solid(cushion_poly(), CASE_BOT_Z, MID_TOP_Z)
+    round_case = abs(CUSHION_N - 2.0) < 1e-9 and not UNDERCUT and SCALLOP_R == 0     # n = 2: a true circle
+    body = (undercut_body(MID_TOP_Z) if UNDERCUT else cyl(CUSHION_A, CASE_BOT_Z, MID_TOP_Z) if round_case else
+            spline_solid(cushion_poly(), CASE_BOT_Z, MID_TOP_Z))
     to_edge = BEZEL_STYLE == "slope" and _g.get("BEZEL_TO_EDGE")
     if not to_edge:
         body = try_fillet(body, lambda o: o.faces(">Z").edges(), (TOP_EDGE_R, 0.8, 0.6))
@@ -426,10 +429,12 @@ def make_case():
     if to_edge:
         # the slope starts at the case edge itself: one surface from the side up to the crystal lip,
         # the side-to-slope edge rounded so the side flows straight into the slope
-        w0 = outline_wire(cushion_poly(), MID_TOP_Z)
         rl = CRYSTAL_BORE_D / 2 + _g.get("BEZEL_LIP", 0.8)
-        w1 = circle_wire(rl, BEZEL_TOP_Z)
-        bezel = cq.Workplane("XY").newObject([cq.Solid.makeLoft([w0, w1], True)])
+        if round_case:
+            slope = cq.Solid.makeCone(CUSHION_A, rl, BEZEL_TOP_Z - MID_TOP_Z, cq.Vector(0, 0, MID_TOP_Z), cq.Vector(0, 0, 1))
+        else:
+            slope = cq.Solid.makeLoft([outline_wire(cushion_poly(), MID_TOP_Z), circle_wire(rl, BEZEL_TOP_Z)], True)
+        bezel = cq.Workplane("XY").newObject([slope])
         bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (BEZEL_EDGE_R, 0.25, 0.15))
         case = body.union(bezel).clean()
 
@@ -838,6 +843,25 @@ def ronda_outline(part):
     return unary_union([Point(0, 0).buffer(rs, 512)] + caps).convex_hull
 
 
+def ronda_bore(part, d, z0, z1):
+    """The outline above, d larger all round, drawn with true arcs and lines."""
+    rs, (rc, half) = RONDA_R_SIDE, RONDA_CAP[part]
+    corner = math.atan2(math.sqrt(rc ** 2 - RONDA_CORNER_X ** 2), RONDA_CORNER_X)
+    th = corner - math.acos(rs / rc)                          # direction of the flank's normal
+    P = lambda r, a: (r * math.cos(a), r * math.sin(a))
+    R, C, H = rs + d, rc + d, half + d
+    t = P(R, th)                                              # side arc runs onto the flank
+    a1 = th + math.acos(R / C)
+    k = P(C, a1)                                              # flank meets the cap arc
+    a2 = math.asin(H / C)
+    f = P(C, a2)                                              # cap arc meets the flat
+    m = P(C, (a1 + a2) / 2)
+    w = (cq.Workplane("XY").workplane(offset=z0).moveTo(t[0], -t[1]).threePointArc((R, 0), t).lineTo(*k).threePointArc(m, f)
+         .lineTo(-f[0], f[1]).threePointArc((-m[0], m[1]), (-k[0], k[1])).lineTo(-t[0], t[1]).threePointArc((-R, 0), (-t[0], -t[1]))
+         .lineTo(-k[0], -k[1]).threePointArc((-m[0], -m[1]), (-f[0], -f[1])).lineTo(f[0], -f[1]).threePointArc((m[0], -m[1]), (k[0], -k[1])).close())
+    return w.extrude(z1 - z0)
+
+
 def outline_solid(poly, z0, z1):
     return shapely_extrude(poly, z0, z1 - z0)
 
@@ -853,8 +877,8 @@ def make_shaped_ring():
     if _g.get("MOV_OUTLINE") == "ronda":
         # the dial-side plate (flange) is the larger outline: it sits in a pocket at the top of the ring,
         # on a ledge at -MOV_REST; the movement drops into the ring from the dial side
-        ring = ring.cut(outline_solid(ronda_outline("flange").buffer(c / 2, 64), -MOV_REST - 0.001, 0.5))
-        ring = ring.cut(outline_solid(ronda_outline("body").buffer(c / 2, 64), RING_BOT_Z - 0.5, -MOV_REST + 0.001))
+        ring = ring.cut(ronda_bore("flange", c / 2, -MOV_REST, 0.5))
+        ring = ring.cut(ronda_bore("body", c / 2, RING_BOT_Z - 0.5, 0.5))
     else:
         ring = ring.cut(shaped(MOV_FIT_D + c, MOV_FLAT + c, -MOV_REST - 0.001, 0.5))
         ring = ring.cut(shaped(MOV_D + c, MOV_FLAT + c, RING_BOT_Z - 0.5, -MOV_REST))
@@ -924,11 +948,11 @@ def shapely_extrude(geom, z, h):
     polys = [geom] if geom.geom_type == "Polygon" else [p for p in geom.geoms if p.geom_type == "Polygon"]
     solids = []
     for p in polys:
-        p = p.simplify(0.005)
+        p = solid_outline(p, 1e-5).simplify(0.005)
         if p.area < 1e-4:
             continue
-        outer = cq.Wire.makePolygon([cq.Vector(x, y, z) for x, y in list(p.exterior.coords)[:-1]], close=True)
-        inners = [cq.Wire.makePolygon([cq.Vector(x, y, z) for x, y in list(i.coords)[:-1]], close=True) for i in p.interiors]
+        outer = cq.Wire.makePolygon([cq.Vector(x, y, z) for x, y in clean_ring(list(p.exterior.coords)[:-1])], close=True)
+        inners = [cq.Wire.makePolygon([cq.Vector(x, y, z) for x, y in clean_ring(list(i.coords)[:-1])], close=True) for i in p.interiors]
         solids.append(cq.Solid.extrudeLinear(cq.Face.makeFromWires(outer, inners), cq.Vector(0, 0, h)))
     return cq.Workplane("XY").newObject([cq.Compound.makeCompound(solids)])
 
@@ -995,9 +1019,9 @@ def make_hands():
         if name == "seconds" and not SECONDS:
             continue
         outline = cushion_art.hand_outline(name)
-        plate = cq.Workplane("XY").polyline(outline).close().extrude(HAND_T)
+        plate = cq.Workplane("XY").polyline(clean_ring(outline)).close().extrude(HAND_T)
         if h > 0:
-            boss_s = cyl(boss / 2, HAND_T, HAND_T + h)
+            boss_s = cyl(boss / 2 - _g.get("HAND_HUB_INSET", 0.0), HAND_T, HAND_T + h)
         else:
             boss_s = cyl(boss / 2, h, 0)
         hand = plate.union(boss_s).cut(cyl(hole / 2, -2, 3))
@@ -1023,7 +1047,7 @@ def make_alt_hands():
             boss = hole + 0.9
         else:
             g, _ = cushion_art.hand_geom_leaf(name, *_g["ALT_LEAF_W"])
-        plate = cq.Workplane("XY").polyline(list(g.simplify(0.003).exterior.coords)[:-1]).close().extrude(HAND_T)
+        plate = cq.Workplane("XY").polyline(clean_ring(list(g.simplify(0.003).exterior.coords)[:-1])).close().extrude(HAND_T)
         hand = plate.union(cyl(boss / 2, HAND_T, HAND_T + _g.get("HAND_HUB_H", 0.10))).cut(cyl(hole / 2, -2, 3))
         out[f"hand_{name}_alt"] = drot(hand.rotate((0, 0, 0), (0, 0, 1), HAND_POSE[name]).translate((0, 0, z)))
     return out
@@ -1036,7 +1060,7 @@ def export(obj, name, stl=True):
 
 
 def all_parts():
-    case = make_case(); cb = make_caseback(); ring = make_casing_ring(); clamps = make_clamps()
+    case = tidy(make_case()); cb = tidy(make_caseback()); ring = make_casing_ring(); clamps = make_clamps()
     gasket = make_gasket(); crystal = make_crystal(); cgasket = make_crystal_gasket(); crown = make_crown()
     dome = make_crystal_dome()
     mov, posts = make_movement(); dial = make_dial(); art = make_dial_print(); hands = make_hands()

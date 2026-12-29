@@ -210,7 +210,7 @@ TITLE        = "ARC 38 MONO / MIYOTA 9039"
 SPEC_FILE    = "arc38mono_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ARC 38 MONO", "variant": "Miyota 9039", "rev": "Rev B", "date": "2026-12-22",
+    "id": VARIANT_ID, "name": "ARC 38 MONO", "variant": "Miyota 9039", "rev": "Rev C", "date": "2026-12-29",
     "status": "Concept",
     "variant_label": "One fan (MONO)",
     "parent": "arc38-9039",
@@ -218,7 +218,7 @@ META = {
     "tagline": "Retrograde hours and minutes on one fan, with long coaxial hands, seconds on a disc. A module on the Miyota 9039.",
     "movement_line": "Miyota 9039 + retrograde hour and minute module · automatic, hand-windable · 28,800 vph · about 42 h",
     "changes": "New design, the single-fan sibling of ARC 38 in the same case: both hands share one pivot near 6 "
-               "o'clock and sweep one 90-degree fan, with long coaxial hands and wire return springs.",
+               "o'clock and sweep one 90-degree fan, with long coaxial hands and wire return springs. Rev C: STEP files rebuilt for strict CAD programs.",
 }
 
 

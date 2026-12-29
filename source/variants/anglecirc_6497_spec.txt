@@ -1,5 +1,5 @@
 ANGLE CIRC / ETA 6497 — DESIGN SPEC AND BUILD PLAN
-Rev A · 2026-12-12 · Prototype
+Rev B · 2026-12-29 · Prototype
 
 ANGLE CIRC: the ANGLE 40 layout in a 40 mm round steel case, around the same ETA/Unitas 6497-1.
 "ANGLE" on the dial is a placeholder wordmark; no historical maker's name or marks are used.

@@ -361,7 +361,7 @@ def build_entry(name):
                 z.write(p, os.path.join(vid, "out", os.path.relpath(p, out)))
         z.write(os.path.join(dst, "spec.txt"), os.path.join(vid, "spec.txt"))
         for fn in ("params.py", "build.py", "drawings.py", "dial_art.py", "hand_art.py", "glb_export.py", "make_all.sh",
-                   "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py",
+                   "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py", "step_fix.py",
                    "build_cushion.py", "drawings_cushion.py", "drawings_order.py", "cushion_art.py", "retro.py"):
             z.write(os.path.join(ROOT, fn), os.path.join(vid, "src", fn))
         z.write(os.path.join(ROOT, "variants", f"{name}.py"), os.path.join(vid, "src", "variants", f"{name}.py"))
