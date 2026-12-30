@@ -1,9 +1,9 @@
-ANGLE VINTAGE 40 / SEAGULL ST3600 — DESIGN SPEC AND BUILD PLAN
-Rev A · 2026-12-30 · Exploration
+ANGLE VINTAGE / SEAGULL ST3600 — DESIGN SPEC AND BUILD PLAN
+Rev B · 2026-12-30 · Exploration
 
 The ANGLE layout in 1920s dress: a 40 mm cushion with the crown in the corner and the 12 beside it, wire lugs,
-the cone crown of ANGLE 36 v2, a high domed acrylic, dauphine hands and a two-part snap case. This is the larger
-version, around the Seagull ST3600. "ANGLE" on the dial is a placeholder wordmark; no historical maker's name or marks are used.
+the cone crown of ANGLE 36 v2, a high domed acrylic, dauphine hands and a two-part snap case, around the
+Seagull ST3600. "ANGLE" on the dial is a placeholder wordmark; no historical maker's name or marks are used.
 
 
 1. THE IDEA
@@ -17,8 +17,8 @@ seconds sit opposite the stem, so crown, 12 and seconds share one diagonal and t
 2. TWO-PART SNAP CASE
 
   Part 1                 case, bezel and lugs in one piece
-  Part 2                 the back, a lid whose edge is the chamfer round the bottom of the case
-  Joint                  Z -4.80, just below the start of the chamfer, so it reads as a fine line underneath
+  Part 2                 the back, a shallow cup whose outside is the lower part of the chamfer
+  Joint                  Z -3.95, 0.35 below the start of the chamfer, so it reads as a fine line underneath
   Snap                   a 0.59 lip on the back enters a Ø38.0 bore, outside the movement. Three spring fingers are cut in it, at 105, 225
                          and 345 degrees. Each has a short ridge near its free end that springs in 0.05 and
                          clicks into a groove in the bore
@@ -38,12 +38,16 @@ seconds sit opposite the stem, so crown, 12 and seconds share one diagonal and t
   Lugs                   fixed wire lugs, Ø2.0, a flat bent loop tilted down; 20 mm between the arms. The bars do not come
                          out: use an open-ended or pass-through strap
   Thickness              9.85 mm at the top of the dome; 8.00 to the bezel top
-  Walls                  1.65 beside the movement at the flats, 1.0 beside the lip. Thin but normal for steel; too thin to thread
+  Side                   the upright band is 3.4 high (5.0 in Rev A). The slope above starts at Z -0.20, just over the crown tube,
+                         and rises 2.25; the chamfer below pulls in 1.87 over the lowest 2.0. The watch is no thinner: it only looks it
+  Walls                  at the flats: 1.65 beside the movement, 1.0 beside the lip, 0.5 at the thinnest, in the back beside the
+                         movement's lower edge. Normal for steel; print that part in a tough resin and handle it gently
   Bezel                  one polished slope from the case edge, then a fine round step round the crystal
   Crystal                domed acrylic, snap-in: buy Ø34.1 for the Ø34.00 bore. 2.8 high from its ledge. The minute hand
                          clears it by 0.51
   Crown                  the part from ANGLE 36 v2, Ø5.4 x 2.4: a fluted cone, a 1.25 fluted rim and a flat top, on a
-                         Ø2.5 tube, 0.15 off the corner so its neck is hidden
+                         Ø2.5 tube, 0.15 off the corner so its neck is hidden. The tube must not stand proud of the
+                         Ø38.0 bore, or the back will not go on
 
 
 4. MOVEMENT: SEAGULL ST3600

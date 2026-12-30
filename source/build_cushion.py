@@ -700,7 +700,10 @@ def make_caseback_plug():
         keep = spline_solid(cushion_poly().buffer(-undercut_offset(zl), 128), zl - 0.01, PLUG_SPLIT_Z + 0.1)
         band = cq.Workplane("XY").box(80, 80, land + 0.01).translate((0, 0, zl + land / 2 + 0.005))
         flange = flange.cut(band.cut(keep))
-    cb = flange.union(cyl(PLUG_IN_R + 0.01, PLUG_SPLIT_Z - 0.01, CB_IN_Z))
+    if PLUG_SPLIT_Z > CB_IN_Z + 1e-6:       # the joint is above the floor: the back is a shallow cup, hollow down to the floor
+        cb = flange.cut(cyl(PLUG_IN_R, CB_IN_Z, PLUG_SPLIT_Z + 1))
+    else:
+        cb = flange.union(cyl(PLUG_IN_R + 0.01, PLUG_SPLIT_Z - 0.01, CB_IN_Z))
     r_out = LIP_BORE_D / 2 - 0.03
     cb = cb.union(cyl(r_out, PLUG_SPLIT_Z - 0.01, RING_BOT_Z).cut(cyl(PLUG_IN_R, PLUG_SPLIT_Z - 1, RING_BOT_Z + 1)))
     zg, w = oring_groove_z(), _g.get("ORING_W", ORING_CS + 0.08)
@@ -716,7 +719,7 @@ def make_caseback_plug():
             cb = cb.cut(sector(tip, tip + sl, PLUG_IN_R - 0.3, rm + 0.3, f_["floor"], RING_BOT_Z + 0.3))
             cb = cb.cut(sector(root, tip + sl, PLUG_IN_R - 0.3, rm + 0.3, RING_BOT_Z - f_["drop"], RING_BOT_Z + 0.3))
         cb = cb.union(snap_ridges())
-        zc = STEM_Z - TUBE_BORE_D / 2 - 0.10                # gap in the lip where the stem and tube pass
+        zc = STEM_Z - SNAP.get("stem_drop", TUBE_BORE_D / 2 + 0.10)                # gap in the lip where the stem and tube pass
         cb = cb.cut(cq.Workplane("XY").box(4.0, SNAP["stem_w"], 3.0).translate((LIP_BORE_D / 2, 0, zc + 1.5)).rotate((0, 0, 0), (0, 0, 1), CROWN_ANG))
         a, r, d, h = SNAP["pin"]          # blind hole for the key, so the lid only goes on one way
         cb = cb.cut(cyl(d / 2 + 0.05, PLUG_SPLIT_Z - h - 0.10, PLUG_SPLIT_Z + 0.1, r * math.cos(math.radians(a)), r * math.sin(math.radians(a))))

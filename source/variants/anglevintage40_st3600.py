@@ -1,4 +1,4 @@
-"""ANGLE VINTAGE 40 — ANGLE VINTAGE around a Seagull ST3600 (a hand-wound copy of the Unitas 6497).
+"""ANGLE VINTAGE — the 1920s-style ANGLE around a Seagull ST3600 (a hand-wound copy of the Unitas 6497).
 
 At 36.6 mm the movement sets the size: it sits straight in the case bore, as in ANGLE CIRC, and the case is 40 mm. The
 small seconds are opposite the stem, so crown, 12 and seconds share one diagonal and the seconds land at 6.
@@ -65,9 +65,9 @@ BEZEL_TO_EDGE = True
 BEZEL_STEP   = dict(w=0.55, h=0.35)       # a fine round step carries the crystal, above the slope
 BEZEL_LIP    = 0.85
 BEZEL_EDGE_R = 0.20
-BEZEL_EDGE_BLEND = (1.10, 0.9, 0.7, 0.5)  # soft, pillow-like edge between side and slope
+BEZEL_EDGE_BLEND = (0.50, 0.40, 0.30)     # R0.5 where the side meets the slope and the chamfer, as on ANGLE 36 v2
 BEZEL_TOP_Z  = CRYSTAL_Z + CRYSTAL_DOME["E"] + 0.05     # 2.30
-MID_TOP_Z    = 0.45
+MID_TOP_Z    = -0.20   # the slope starts low on the side, just above the crown tube, so the upright side is a slim band
 BEZEL_INSET, BEZEL_R = 0.0, CRYSTAL_BORE_D / 2 + 0.55
 TOP_EDGE_R   = 0.80
 CB_EDGE_R    = 0.40
@@ -83,21 +83,21 @@ LIP_BORE_D   = 38.00   # wider bore behind it for the back's lip
 
 # ---------------- Two-part snap case ----------------
 CB_STYLE     = "plug"
-UNDERCUT, UNDERCUT_H, UNDERCUT_SHAPE = 1.60, 1.05, "chamfer"
-PLUG_SPLIT_Z = CB_IN_Z                      # joint between the two parts
+UNDERCUT, UNDERCUT_H, UNDERCUT_SHAPE = 1.87, 2.00, "chamfer"   # starts at Z -3.60; leaves 0.5 of wall at the movement's back edge
+PLUG_SPLIT_Z = -3.95                      # joint, up in the chamfer: the back is a shallow cup round the movement
 PLUG_EDGE_LAND = 0.25
 PLUG_IN_R    = 18.38                      # lip 0.59 thick, 0.08 clear of the movement
-RING_BOT_Z   = -3.15                      # lip top
+RING_BOT_Z   = -2.30                      # lip top
 ORING_CS, ORING_GROOVE_D = 0.40, 0.32
 ORING_W, ORING_ON_FLANGE = 0.45, True
 # Three spring fingers cut in the lip, each with a short ridge at its free end that clicks into a groove in the bore.
 # grip = how far each ridge has to spring in (radius). A finger is a small cantilever along the lip:
 # strain = 1.5 * grip * lip thickness / length^2 = 0.12 % at 6.0 to the ridge, so 316L stays springy (about 250 MPa).
-SNAP = dict(z=-3.52, h=0.34, grip=0.05, groove=0.12, angs=(105.0, 225.0, 345.0), span=11.0,
-            finger=dict(L=6.0, slot=0.35, slit=0.40, floor=-4.25, drop=0.08),
+SNAP = dict(z=-2.67, h=0.34, grip=0.05, groove=0.12, angs=(105.0, 225.0, 345.0), span=11.0,
+            finger=dict(L=6.0, slot=0.35, slit=0.40, floor=-3.40, drop=0.08),
             pin=(225.0, 20.30, 0.80, 0.35),        # key: angle, radius, diameter, height
-            stem_w=2.70,                                   # gap in the lip for the winding stem and crown tube
-            knife=(180.0, 5.0, 0.35, 0.60))        # opening notch: angle, width, height, depth
+            stem_w=2.70, stem_drop=0.80,                   # gap in the lip for the winding stem
+            knife=(180.0, 5.0, 0.35, 0.45))        # opening notch: angle, width, height, depth
 SCREW_ANGS   = ()
 SCREW_R      = 0.0
 CB_INSET     = 0.90
@@ -183,15 +183,15 @@ def cushion_r(theta_deg, a=CUSHION_A, n=CUSHION_N):
 
 
 VARIANT_ID   = "anglevintage40-st3600"
-TITLE        = "ANGLE VINTAGE 40 / SEAGULL ST3600"
+TITLE        = "ANGLE VINTAGE / SEAGULL ST3600"
 SPEC_FILE    = "anglevintage40_st3600_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE VINTAGE 40", "variant": "Seagull ST3600", "rev": "Rev A", "date": "2026-12-30",
-    "status": "Exploration", "variant_label": "40 mm · Seagull ST3600", "parent": "anglevintage-p320",
-    "tagline": "The larger ANGLE VINTAGE: a 40 mm cushion around the Seagull ST3600, with crown, 12 and small seconds on one diagonal.",
+    "id": VARIANT_ID, "name": "ANGLE VINTAGE", "variant": "Seagull ST3600", "rev": "Rev B", "date": "2026-12-30",
+    "status": "Exploration",
+    "tagline": "A 40 mm driver's cushion with wire lugs, dauphine hands and a two-part snap case, around the hand-wound Seagull ST3600.",
     "movement_line": "Seagull ST3600 · hand-wound · 21,600 vph · 40 h or more · small seconds at 6, opposite the crown",
-    "changes": "ANGLE VINTAGE taken up to 40 mm for the Seagull ST3600. Same two-part snap case, dauphine hands and cone crown.",
+    "changes": "ANGLE VINTAGE taken up to 40 mm for the Seagull ST3600. Same two-part snap case, dauphine hands and cone crown. Rev B: a longer slope above and a deeper chamfer below, so the upright side is a third slimmer.",
 }
 MOVEMENT_INFO = {
     "name": "Seagull ST3600",

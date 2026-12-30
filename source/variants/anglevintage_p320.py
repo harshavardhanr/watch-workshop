@@ -180,12 +180,12 @@ def cushion_r(theta_deg, a=CUSHION_A, n=CUSHION_N):
 
 
 VARIANT_ID   = "anglevintage-p320"
-TITLE        = "ANGLE VINTAGE / PESEUX 320"
+TITLE        = "ANGLE VINTAGE 34 / PESEUX 320"
 SPEC_FILE    = "anglevintage_p320_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ANGLE VINTAGE", "variant": "Peseux 320", "rev": "Rev B", "date": "2026-12-30",
-    "status": "Exploration", "variant_label": "34 mm · Peseux 320",
+    "id": VARIANT_ID, "name": "ANGLE VINTAGE 34", "hidden": True, "variant": "Peseux 320", "rev": "Rev B", "date": "2026-12-30",
+    "status": "Exploration",
     "tagline": "A 34 mm driver's cushion with wire lugs, dauphine hands and a two-part snap case, around a vintage hand-wound Peseux.",
     "movement_line": "Peseux 320 · hand-wound · 18,000 vph · about 47 h · small seconds at 3 on the turned dial",
     "changes": "First exploration: the ANGLE layout in 1920s dress. The case, bezel and lugs are one part and the back snaps on. Rev B: dauphine hands, the cone crown from ANGLE 36 v2 and a sunken seconds dial.",
