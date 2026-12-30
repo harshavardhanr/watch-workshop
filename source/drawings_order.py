@@ -80,6 +80,7 @@ a.text(25 * u, 25 * u, "A", color=RED, weight="bold", fontsize=8, ha="center", v
 dim(a, (-18, 0), (18, 0), -23.0, "36.00")
 dim(a, (-11.4, L2L / 2), (-11.4, -L2L / 2), -9.2, f"{L2L:.2f}", axis="v")
 dim(a, (-LUG_W / 2, L2L / 2), (LUG_W / 2, L2L / 2), 0.8, f"{LUG_W:.2f}")
+if B.LUG_SOFT and B.LUG_SOFT.get("R_in"): leader(a, (-LUG_W / 2 + 0.25, -18.0), (-3.9, -20.6), f"R{B.LUG_SOFT['R_in']:.2f} inner corner,\n4 places", ha="center")
 if B.LUG_SOFT: leader(a, (12.1, -17.1), (18.7, -20.4), f"R{B.LUG_SOFT['R']:.2f} case side\nto lug, 4 places")
 head(ax, 148, 278, "BACK (caseback side)", "2.5:1")
 a = view(fig, 143, 148, 125, 124, 0, 0, S)

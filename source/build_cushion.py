@@ -41,6 +41,12 @@ PLUG_SPLIT_Z = _g.get("PLUG_SPLIT_Z", -4.40)       # CB_STYLE "plug": case botto
 PLUG_IN_R = _g.get("PLUG_IN_R", 13.60)             # inner radius of the caseback's collar (clear of the rotor)
 RING_BOT_Z = _g.get("RING_BOT_Z", CB_IN_Z)         # bottom of the casing ring (it sits on the collar for "plug")
 ORING_CS, ORING_GROOVE_D = _g.get("ORING_CS", 0.50), _g.get("ORING_GROOVE_D", 0.40)
+SEC_ANG = _g.get("SEC_ANG", -90.0)                 # small seconds in the dial frame: -90 = at 6, 0 = at 3
+SUB_SINK = _g.get("SUB_SINK", 0.0)                 # small-seconds dial sunk this far into the dial...
+SUB_SINK_R = _g.get("SUB_R_V", 2.95) + 0.14        # ...inside this radius
+LIP_BORE_D = _g.get("LIP_BORE_D", BORE_D)           # bore the caseback lip enters: wider than BORE_D when the movement sits straight in the case
+SNAP = _g.get("SNAP")                              # two-part snap case: ridges on the caseback lip, groove in the bore, no screws
+MOV_FLANGE = _g.get("MOV_FLANGE")                  # rim on the movement's dial side: it rests on a ledge in the ring
 DIAL_SEAT_Z = _g.get("DIAL_SEAT_Z", 0.0)           # dial seat on the ring (raised over a dial-side module)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", VARIANT_ID)
@@ -265,9 +271,27 @@ def soft_lug(sign_y, sign_x):
     m2, e2 = on2(da / 2), on2(da)
     yt = BAR_Y + r + 1
     plan = (cq.Workplane("XY").workplane(offset=-7).moveTo(xi, yt).lineTo(xo, yt).lineTo(xo, yc)
-            .threePointArc(mid, (q.x, q.y)).threePointArc(m2, e2)
-            .lineTo(xi, cushion_y(xi) - 2.2).close().extrude(10))
+            .threePointArc(mid, (q.x, q.y)).threePointArc(m2, e2))
     x1 = max(q.x, m2[0], e2[0]) + 0.3
+    Ri = H.get("R_in", 0.0)
+    if Ri:            # a smaller arc in the strap-side corner, between the lug's inner face and the band
+        ring = LinearRing(cushion_poly().buffer(-H.get("sink_in", 0.0008), 128).exterior.coords)
+        lo, hi = 10.0, 40.0
+        for _ in range(60):
+            yi = (lo + hi) / 2
+            if ring.distance(Point(xi - Ri, yi)) < Ri: lo = yi
+            else: hi = yi
+        qi = ring.interpolate(ring.project(Point(xi - Ri, yi)))
+        ai = math.atan2(qi.y - yi, qi.x - (xi - Ri))
+        vx, vy, sx, sy = math.cos(ai), math.sin(ai), math.sin(ai), -math.cos(ai)      # outward from the arc; along it, away from the lug
+        ri, di = 0.9, math.radians(100)
+        oni = lambda e: (qi.x + vx * ri * (1 - math.cos(e)) + sx * ri * math.sin(e), qi.y + vy * ri * (1 - math.cos(e)) + sy * ri * math.sin(e))
+        mi, ei = oni(di / 2), oni(di)
+        midi = (xi - Ri + Ri * math.cos(ai / 2), yi + Ri * math.sin(ai / 2))
+        plan = plan.lineTo(xi, cushion_y(xi) - 2.2).lineTo(*ei).threePointArc(mi, (qi.x, qi.y)).threePointArc(midi, (xi, yi)).close().extrude(10)
+        x0i = min(qi.x, mi[0], ei[0]) - 0.2
+    else:
+        plan = plan.lineTo(xi, cushion_y(xi) - 2.2).close().extrude(10)
 
     def tangent(y0, z0, up):          # the straight line from (y0, z0) onto the round tip
         du, dz = BAR_Y - y0, BAR_Z - z0
@@ -276,9 +300,13 @@ def soft_lug(sign_y, sign_x):
         L = math.sqrt(dd * dd - r * r)
         return t_, (y0 + L * math.cos(t_), z0 + L * math.sin(t_))
     wires, k = [], H.get("stations", 15)
-    for i in range(k):
-        x = (xi - 0.25) + (x1 - xi + 0.25) * i / (k - 1)
-        w = min(1.0, max(0.0, (x - xo) / (q.x - xo))); w = w * w * (3 - 2 * w)      # 0 across the lug, 1 where the corner meets the band
+    xs = [(xi - 0.25) + (x1 - xi + 0.25) * i / (k - 1) for i in range(k)]
+    if Ri:
+        xs = [x0i + (xi - x0i) * i / 7 for i in range(7)] + [xi + (x1 - xi) * i / (k - 1) for i in range(k)]
+    for x in xs:
+        w = min(1.0, max(0.0, (x - xo) / (q.x - xo)))
+        # on the strap side w stays 0: the lug's flat top runs straight into the corner
+        w = w * w * (3 - 2 * w)      # 0 across the lug, 1 where the corner meets the band
         yb = cushion_y(x)
         yt0 = y_ref + (yb - y_ref) * w
         zt = zt0 + (H["top_z"] - zt0) * w
@@ -360,6 +388,20 @@ def wire_loops():
     bar and back. No corners anywhere."""
     r, rc = WIRE_D / 2, WIRE_RC
     out = None
+    if _g.get("WIRE_FLAT"):
+        # a flat bent loop (straight arms, round bends, straight bar) tilted down from the case: true cylinders and tori
+        dy, dz = WIRE_BAR_Y - WIRE_ROOT_Y, WIRE_BAR_Z - WIRE_ROOT_Z
+        L, tilt, X = math.hypot(dy, dz), math.degrees(math.atan2(dz, dy)), WIRE_X
+        V = cq.Vector
+        path = cq.Wire.assembleEdges([
+            cq.Edge.makeLine(V(-X, 0, 0), V(-X, L - rc, 0)),
+            cq.Edge.makeThreePointArc(V(-X, L - rc, 0), V(-X + rc * (1 - math.sqrt(0.5)), L - rc * (1 - math.sqrt(0.5)), 0), V(-X + rc, L, 0)),
+            cq.Edge.makeLine(V(-X + rc, L, 0), V(X - rc, L, 0)),
+            cq.Edge.makeThreePointArc(V(X - rc, L, 0), V(X - rc * (1 - math.sqrt(0.5)), L - rc * (1 - math.sqrt(0.5)), 0), V(X, L - rc, 0)),
+            cq.Edge.makeLine(V(X, L - rc, 0), V(X, 0, 0))])
+        loop = cq.Workplane("XY").newObject([cq.Solid.sweep(cq.Wire.makeCircle(r, V(-X, 0, 0), V(0, 1, 0)), [], path, makeSolid=True, isFrenet=False, transitionMode="round")])
+        loop = loop.rotate((0, 0, 0), (1, 0, 0), tilt).translate((0, WIRE_ROOT_Y, WIRE_ROOT_Z))
+        return loop.union(loop.rotate((0, 0, 0), (0, 0, 1), 180))
     for sy in (1, -1):
         y0, z0, yb, zb, X = WIRE_ROOT_Y, WIRE_ROOT_Z, WIRE_BAR_Y, WIRE_BAR_Z, WIRE_X
         ya = yb - rc                       # where each arm reaches bar height and starts its bend
@@ -430,13 +472,19 @@ def make_case():
         # the slope starts at the case edge itself: one surface from the side up to the crystal lip,
         # the side-to-slope edge rounded so the side flows straight into the slope
         rl = CRYSTAL_BORE_D / 2 + _g.get("BEZEL_LIP", 0.8)
+        st_ = _g.get("BEZEL_STEP")          # fine round step carrying the crystal: the slope stops st_["h"] below the bezel top
+        z_sl = BEZEL_TOP_Z - (st_["h"] if st_ else 0.0)
         if round_case:
-            slope = cq.Solid.makeCone(CUSHION_A, rl, BEZEL_TOP_Z - MID_TOP_Z, cq.Vector(0, 0, MID_TOP_Z), cq.Vector(0, 0, 1))
+            slope = cq.Solid.makeCone(CUSHION_A, rl, z_sl - MID_TOP_Z, cq.Vector(0, 0, MID_TOP_Z), cq.Vector(0, 0, 1))
         else:
-            slope = cq.Solid.makeLoft([outline_wire(cushion_poly(), MID_TOP_Z), circle_wire(rl, BEZEL_TOP_Z)], True)
+            slope = cq.Solid.makeLoft([outline_wire(cushion_poly(), MID_TOP_Z), circle_wire(rl, z_sl)], True)
         bezel = cq.Workplane("XY").newObject([slope])
-        bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (BEZEL_EDGE_R, 0.25, 0.15))
+        if not st_:
+            bezel = try_fillet(bezel, lambda o: o.faces(">Z").edges(), (BEZEL_EDGE_R, 0.25, 0.15))
         case = body.union(bezel).clean()
+        if st_:
+            step = cyl(CRYSTAL_BORE_D / 2 + st_["w"], z_sl - 0.3, BEZEL_TOP_Z)
+            case = case.union(try_fillet(step, lambda o: o.faces(">Z").edges(), (0.20, 0.15, 0.10)))
 
         def seam(o):
             keep = [e for e in o.edges().vals() if e.geomType() != "LINE" and abs(e.Center().z - MID_TOP_Z) < 0.05 and e.Length() > 15]
@@ -488,6 +536,8 @@ def make_case():
         # the dial sits in a pocket above it
         case = case.cut(cyl(BORE_D / 2, CASE_BOT_Z - 1, 0.0))
         case = case.cut(cyl(DIAL_POCKET_D / 2, -0.01, SHOULDER_Z))
+        if LIP_BORE_D > BORE_D:
+            case = case.cut(cyl(LIP_BORE_D / 2, CASE_BOT_Z - 1, RING_BOT_Z + 0.05))
     else:
         case = case.cut(cyl(BORE_D / 2, CASE_BOT_Z - 1, SHOULDER_Z))
     if CB_STYLE == "thread":
@@ -500,6 +550,12 @@ def make_case():
             case = case.cut(cyl(SCREW_TAP_D / 2, CASE_BOT_Z, CASE_BOT_Z + EAR_POCKET + SCREW_TAP_DEPTH, x, y))
     elif CB_STYLE == "plug":       # the caseback's flange takes the bottom of the curve: remove it from the case
         case = case.cut(plug_flange_zone())
+        if SNAP:
+            case = case.cut(snap_ring_solid(LIP_BORE_D / 2 - 0.3, LIP_BORE_D / 2 + SNAP["groove"], SNAP["h"] + 0.10, 0.0))
+            a, r, d, h = SNAP["pin"]
+            x, y = r * math.cos(math.radians(a)), r * math.sin(math.radians(a))
+            pin = cyl(d / 2, PLUG_SPLIT_Z - h, PLUG_SPLIT_Z + 0.2, x, y)
+            case = case.union(try_fillet(pin, lambda o: o.faces("<Z").edges(), (0.12, 0.08)))
     else:
         case = case.cut(spline_solid(caseback_poly(extra=0.05), CASE_BOT_Z - 0.5, SEAT_Z))
 
@@ -596,6 +652,35 @@ def plug_flange_zone():
     return undercut_body(CB_BOT_Z + UNDERCUT_H + 0.5).intersect(cq.Workplane("XY").box(80, 80, 20).translate((0, 0, PLUG_SPLIT_Z - 10)))
 
 
+def snap_ring_solid(r0, r1, h, dz=0.0):
+    """Ring from r0 out to r1 with a 45-degree-flanked crest at the snap height, h tall at r_bore."""
+    z, rb = SNAP["z"] + dz, LIP_BORE_D / 2
+    e = min(r1 - rb, h / 2 - 0.03) if r1 > rb else 0.0
+    pts = [(r0, z - h / 2), (rb, z - h / 2), (r1, z - h / 2 + (r1 - rb) * 1.0), (r1, z + h / 2 - (r1 - rb) * 1.0), (rb, z + h / 2), (r0, z + h / 2)]
+    return cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0, 0), (0, 1, 0))
+
+
+def sector(a0, a1, r0, r1, z0, z1):
+    """Part of a ring between two angles (degrees)."""
+    R, am = r1 * 1.6, math.radians((a0 + a1) / 2)
+    w = [(0, 0)] + [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in (a0, (a0 + a1) / 2, a1)]
+    return cyl(r1, z0, z1).cut(cyl(r0, z0 - 1, z1 + 1)).intersect(cq.Workplane("XY").workplane(offset=z0).polyline(w).close().extrude(z1 - z0))
+
+
+def snap_ridges():
+    """Three short ridges on the lip. Between them the lip can spring inwards as the back goes on."""
+    r0, r1 = LIP_BORE_D / 2 - 0.25, LIP_BORE_D / 2 + SNAP["grip"]
+    ring = snap_ring_solid(r0, r1, SNAP["h"])
+    out = None
+    for a in SNAP["angs"]:
+        t = math.radians(SNAP["span"] / 2); R = 30.0
+        wedge = (cq.Workplane("XY").workplane(offset=SNAP["z"] - 1).polyline([(0, 0), (R * math.cos(t), -R * math.sin(t)), (R * math.cos(t), R * math.sin(t))])
+                 .close().extrude(2).rotate((0, 0, 0), (0, 0, 1), a))
+        part = ring.intersect(wedge)
+        out = part if out is None else out.union(part)
+    return out
+
+
 def oring_groove_z():
     """Height of the O-ring. ORING_ON_FLANGE puts the groove right on the flange, so all the collar left over is the lip."""
     if _g.get("ORING_ON_FLANGE"):
@@ -616,10 +701,28 @@ def make_caseback_plug():
         band = cq.Workplane("XY").box(80, 80, land + 0.01).translate((0, 0, zl + land / 2 + 0.005))
         flange = flange.cut(band.cut(keep))
     cb = flange.union(cyl(PLUG_IN_R + 0.01, PLUG_SPLIT_Z - 0.01, CB_IN_Z))
-    r_out = BORE_D / 2 - 0.03
+    r_out = LIP_BORE_D / 2 - 0.03
     cb = cb.union(cyl(r_out, PLUG_SPLIT_Z - 0.01, RING_BOT_Z).cut(cyl(PLUG_IN_R, PLUG_SPLIT_Z - 1, RING_BOT_Z + 1)))
     zg, w = oring_groove_z(), _g.get("ORING_W", ORING_CS + 0.08)
     cb = cb.cut(cyl(r_out + 0.1, zg - w / 2, zg + w / 2).cut(cyl(r_out - ORING_GROOVE_D, zg - 1, zg + 1)))
+    if SNAP:
+        f_ = SNAP["finger"]                # free each ridge on a spring finger: a slot underneath and a slit at its end
+        rm = LIP_BORE_D / 2
+        for ang in SNAP["angs"]:
+            tip = ang + SNAP["span"] / 2 + 1.5
+            root = ang - math.degrees(f_["L"] / rm)
+            sl = math.degrees(f_["slit"] / rm)
+            cb = cb.cut(sector(root, tip + sl, PLUG_IN_R - 0.3, rm + 0.3, f_["floor"], f_["floor"] + f_["slot"]))
+            cb = cb.cut(sector(tip, tip + sl, PLUG_IN_R - 0.3, rm + 0.3, f_["floor"], RING_BOT_Z + 0.3))
+            cb = cb.cut(sector(root, tip + sl, PLUG_IN_R - 0.3, rm + 0.3, RING_BOT_Z - f_["drop"], RING_BOT_Z + 0.3))
+        cb = cb.union(snap_ridges())
+        zc = STEM_Z - TUBE_BORE_D / 2 - 0.10                # gap in the lip where the stem and tube pass
+        cb = cb.cut(cq.Workplane("XY").box(4.0, SNAP["stem_w"], 3.0).translate((LIP_BORE_D / 2, 0, zc + 1.5)).rotate((0, 0, 0), (0, 0, 1), CROWN_ANG))
+        a, r, d, h = SNAP["pin"]          # blind hole for the key, so the lid only goes on one way
+        cb = cb.cut(cyl(d / 2 + 0.05, PLUG_SPLIT_Z - h - 0.10, PLUG_SPLIT_Z + 0.1, r * math.cos(math.radians(a)), r * math.sin(math.radians(a))))
+        a, w_, h_, dp = SNAP["knife"]     # opening notch at the joint
+        re_ = cushion_r(a) - undercut_offset(PLUG_SPLIT_Z)
+        cb = cb.cut(cq.Workplane("XY").box(2 * dp, w_, 2 * h_).edges("|Z").fillet(0.4).translate((re_, 0, PLUG_SPLIT_Z)).rotate((0, 0, 0), (0, 0, 1), a))
     for x, y in screw_pts():
         cb = cb.cut(cyl(SCREW_CLR_D / 2, CB_BOT_Z - 0.1, PLUG_SPLIT_Z + 0.1, x, y))
         cb = cb.cut(cyl(SCREW_HEAD_D / 2, CB_BOT_Z - 0.1, CB_BOT_Z + SCREW_CB_DEPTH, x, y))
@@ -648,7 +751,7 @@ def make_caseback():
 
 def make_gasket():
     if CB_STYLE == "plug":       # O-ring in the collar groove, sealing against the bore
-        zg, r_out = oring_groove_z(), BORE_D / 2 - 0.01
+        zg, r_out = oring_groove_z(), LIP_BORE_D / 2 - 0.01
         return cyl(r_out, zg - ORING_CS / 2, zg + ORING_CS / 2).cut(cyl(r_out - ORING_CS, zg - 1, zg + 1))
     if CB_STYLE == "ears":       # flat ring gasket between the plate and the case bottom
         return cyl(CUSHION_A - 0.4, CASE_BOT_Z - GASKET_T, CASE_BOT_Z).cut(cyl(BORE_D / 2 + 0.05, CASE_BOT_Z - 1, CASE_BOT_Z + 1))
@@ -715,6 +818,8 @@ def make_crown():
     if _g.get("CROWN_STYLE") == "cone":
         c = cone_crown(r0, r1)
         return finish_crown(c, r0)
+    if _g.get("CROWN_STYLE") == "onion":
+        return finish_crown(onion_crown(r0, r1), r0)
     d_in = _g.get("CROWN_D_IN")      # set: conical crown, Ø d_in at the case side widening to CROWN_D at the end
     if d_in:
         cone = cq.Solid.makeCone(d_in / 2, CROWN_D / 2, CROWN_T, cq.Vector(r0, 0, STEM_Z), cq.Vector(1, 0, 0))
@@ -765,6 +870,30 @@ def cone_crown(r0, r1):
     return c
 
 
+def onion_crown(r0, r1):
+    """Onion crown: a ribbed bulb on a short collar, tapering to a small smooth button. Arcs and straight lines only."""
+    R, L, lc, rb = CROWN_D / 2, r1 - r0, 0.30, 1.0
+    q, th = 1.12, math.radians(48)                     # bulb arc radius; where the arc runs onto the taper
+    yc, xm = R - q, lc + q
+    at = lambda rad, a: (xm + rad * math.sin(a), yc + rad * math.cos(a))      # a = angle past the widest point
+    xe, ye = at(q, th)
+    xt = xe + (ye - rb) / math.tan(th)                 # taper ends at the button
+    V = lambda x, y: (r0 + x, STEM_Z + y)
+    c = (cq.Workplane("XZ").moveTo(*V(0, 0)).lineTo(*V(0, yc)).lineTo(*V(lc, yc)).threePointArc(V(*at(q, -math.radians(20))), V(xe, ye))
+         .lineTo(*V(xt, rb)).lineTo(*V(L - 0.12, rb)).lineTo(*V(L, rb - 0.12)).lineTo(*V(L, 0)).close()
+         .revolve(360, (r0 - 1, STEM_Z), (r1 + 1, STEM_Z)))
+    n, rf = CROWN_FLUTES, CROWN_FLUTE_D / 2
+    off = q + 0.10
+    P = lambda a: cq.Vector(r0 + at(off, a)[0], 0, STEM_Z + at(off, a)[1])
+    a0 = -math.radians(62)
+    p1, d1 = P(th), cq.Vector(math.cos(th), 0, -math.sin(th))
+    path = cq.Wire.assembleEdges([cq.Edge.makeThreePointArc(P(a0), P((a0 + th) / 2), p1), cq.Edge.makeLine(p1, p1 + d1 * (1.15 * (ye - rb) / math.sin(th)))])
+    g = cq.Workplane("XY").newObject([cq.Solid.sweep(cq.Wire.makeCircle(rf, P(a0), path.tangentAt(0)), [], path, makeSolid=True, isFrenet=False)])
+    for i in range(n):
+        c = c.cut(g.rotate((r0, 0, STEM_Z), (r1, 0, STEM_Z), 360.0 * i / n))
+    return c
+
+
 def finish_crown(c, r0):
     nd = _g.get("CROWN_NECK_D")
     if nd:      # slim visible neck spanning the gap, running on into the tube bore
@@ -790,8 +919,9 @@ def drot(obj):
     return mrot(obj.rotate((0, 0, 0), (0, 0, 1), DIAL_ROT))
 
 
-_a = math.radians(DIAL_ROT)
-SEC_MOV = (SEC_OFF * math.sin(_a), -SEC_OFF * math.cos(_a))   # seconds pivot in the movement frame
+SEC_DIAL = (round(SEC_OFF * math.cos(math.radians(SEC_ANG)), 9), round(SEC_OFF * math.sin(math.radians(SEC_ANG)), 9))
+_a = math.radians(DIAL_ROT + SEC_ANG)
+SEC_MOV = (SEC_OFF * math.cos(_a), SEC_OFF * math.sin(_a))   # seconds pivot in the movement frame
 
 
 def make_casing_ring():
@@ -809,6 +939,10 @@ def make_casing_ring():
     else:
         prof = [(RING_ID / 2, DIAL_SEAT_Z), (RING_DIAL_R, DIAL_SEAT_Z), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z),
                 (RING_OD / 2, CB_IN_Z), (RING_STEP_R, CB_IN_Z), (RING_STEP_R, CLAMP_LEDGE_Z), (RING_ID / 2, CLAMP_LEDGE_Z)]
+    if MOV_FLANGE:       # the movement drops in from the dial side: its rim rests on a ledge, clamps hold it from behind
+        rf, zf = MOV_FLANGE["D"] / 2 + 0.03, -MOV_FLANGE["H"]
+        prof = [(rf, DIAL_SEAT_Z), (RING_DIAL_R, DIAL_SEAT_Z), (RING_DIAL_R, SHOULDER_Z), (RING_OD / 2, SHOULDER_Z), (RING_OD / 2, RING_BOT_Z),
+                (RING_STEP_R, RING_BOT_Z), (RING_STEP_R, -MOV_H), (RING_ID / 2, -MOV_H), (RING_ID / 2, zf), (rf, zf)]
     ring = cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0))
     # stem slot (movement frame +X)
     _sl = RING_OD / 2 - RING_ID / 2 + 1.0          # stem slot through the whole wall, whatever the ring's width
@@ -915,6 +1049,8 @@ def make_movement():
         m = shaped(MOV_FIT_D, MOV_FLAT, -MOV_REST, 0.0).union(shaped(MOV_D, MOV_FLAT, -MOV_H, -MOV_REST))
     else:
         m = cyl(MOV_D / 2, -MOV_H, 0.0)
+        if MOV_FLANGE:
+            m = m.union(cyl(MOV_FLANGE["D"] / 2, -MOV_FLANGE["H"], 0.0))
     posts = cyl(HAND_HOLE_H / 2 - 0.01, 0, HOUR_Z + HAND_T + 0.08)
     if not SECONDS:      # two hands: the cannon pinion is the top post
         posts = posts.union(cyl(HAND_HOLE_M / 2 - 0.01, 0, POST_TOP_Z))
@@ -937,7 +1073,9 @@ def make_dial():
     d = cyl(DIAL_D / 2, 0, DIAL_T)
     d = d.cut(cyl(DIAL_HOLE_D / 2, -0.5, 1))
     if SEC_OFF > 0:
-        d = d.cut(cyl(SEC_HOLE_D / 2, -0.5, 1, 0, -SEC_OFF))
+        d = d.cut(cyl(SEC_HOLE_D / 2, -0.5, 1, *SEC_DIAL))
+        if SUB_SINK:      # sunken seconds: the hand runs below the hour hand
+            d = d.cut(cyl(SUB_SINK_R, DIAL_T - SUB_SINK, DIAL_T + 1, *SEC_DIAL))
     d = drot(d)
     for (fx, fy) in DIAL_FEET:     # feet are placed in the movement frame
         d = d.union(mrot(cyl(_g.get("DIAL_FOOT_D", 0.7) / 2, -_g.get("DIAL_FOOT_L", 1.6), 0.01, fx, fy)))
@@ -961,7 +1099,15 @@ def make_dial_print():
     import cushion_art
     g = cushion_art.geometry()
     z2 = DIAL_T + (0.031 if g.get("overlay") else 0.001)       # overlay: secondary ink printed on top of the primary
-    return drot(shapely_extrude(g["primary"], DIAL_T, 0.03)), drot(shapely_extrude(g["secondary"], z2, 0.025))
+    prim = g["primary"]
+    if SUB_SINK:
+        well = Point(*SEC_DIAL).buffer(SUB_SINK_R, 128)
+        low = shapely_extrude(prim.intersection(well), DIAL_T - SUB_SINK, 0.03)
+        up = shapely_extrude(prim.difference(well), DIAL_T, 0.03)
+        ink = cq.Workplane("XY").newObject([cq.Compound.makeCompound(low.solids().vals() + up.solids().vals())])
+    else:
+        ink = shapely_extrude(prim, DIAL_T, 0.03)
+    return drot(ink), drot(shapely_extrude(g["secondary"], z2, 0.025))
 
 
 def make_dial_handpaint():
@@ -979,7 +1125,12 @@ def make_dial_handpaint():
     deep = unary_union([prim, sec]).buffer(widen, join_style=2, mitre_limit=2.0).difference(shallow)
     face = Point(0, 0).buffer(DIAL_D / 2 - 0.05, 256)
     deep, shallow = deep.intersection(face), shallow.intersection(face)
-    d = make_dial().cut(drot(shapely_extrude(deep, DIAL_T - depth, depth + 0.2)))
+    if SUB_SINK:
+        well = Point(*SEC_DIAL).buffer(SUB_SINK_R, 128)
+        d = make_dial().cut(drot(shapely_extrude(deep.difference(well.buffer(0.05)), DIAL_T - depth, depth + 0.2)))
+        d = d.cut(drot(shapely_extrude(deep.intersection(well.buffer(-0.02)), DIAL_T - SUB_SINK - depth, depth + 0.05)))
+    else:
+        d = make_dial().cut(drot(shapely_extrude(deep, DIAL_T - depth, depth + 0.2)))
     if not shallow.is_empty:
         # cut a touch wider than the fill so it overlaps the deeper groove (no slivers left between them)
         d = d.cut(drot(shapely_extrude(shallow.buffer(0.015), DIAL_T - round(depth / 2, 2), depth + 0.2)))
@@ -1014,12 +1165,21 @@ def make_hands():
     for name, z, hole, boss, h, centre in (
         ("hour", HOUR_Z, HAND_HOLE_H, 1.90, _g.get("HAND_HUB_H", 0.10), (0, 0)),
         ("minute", MIN_Z, HAND_HOLE_M, 1.40, _g.get("HAND_HUB_H", 0.10), (0, 0)),
-        ("seconds", SEC_Z, HAND_HOLE_S, 0.50, -0.18 if SEC_OFF > 0 else -_g.get("SEC_PIPE_H", 0.18), (0, -SEC_OFF)),
+        ("seconds", SEC_Z, HAND_HOLE_S, 0.50, -0.18 if SEC_OFF > 0 else -_g.get("SEC_PIPE_H", 0.18), SEC_DIAL),
     ):
         if name == "seconds" and not SECONDS:
             continue
         outline = cushion_art.hand_outline(name)
         plate = cq.Workplane("XY").polyline(clean_ring(outline)).close().extrude(HAND_T)
+        if _g.get("HAND_STYLE") == "dauphine" and name != "seconds":
+            # two flat facets falling from a ridge along the hand to a thin edge at its widest point; no raised hub
+            w_, e_ = max(p[0] for p in outline), _g.get("DAUPHINE_EDGE_T", 0.05)
+            X = 2 * w_; zX = HAND_T - (HAND_T - e_) * X / w_
+            roof = (cq.Workplane("XZ").workplane(offset=-40).polyline([(-X, zX), (0, HAND_T), (X, zX), (X, -1), (-X, -1)]).close().extrude(80))
+            plate = plate.intersect(roof)
+            hand = plate.cut(cyl(hole / 2, -2, 3)).rotate((0, 0, 0), (0, 0, 1), HAND_POSE[name]).translate((centre[0], centre[1], z))
+            out[name] = drot(hand)
+            continue
         if h > 0:
             boss_s = cyl(boss / 2 - _g.get("HAND_HUB_INSET", 0.0), HAND_T, HAND_T + h)
         else:

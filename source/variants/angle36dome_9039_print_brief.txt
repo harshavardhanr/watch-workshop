@@ -1,8 +1,9 @@
 ANGLE 36 v2 / MIYOTA 9039 - RESIN PRINT BRIEF
-Rev F, 2026-12-29. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
+Rev G, 2026-12-30. Units: millimetres. All parts are in assembly position; re-orient in the slicer.
 Changed since Rev E of 2026-12-28:
   - STEP files of the case and caseback rebuilt: in Rev E the upright side of the case was missing when opened
-    in some CAD programs. Use only Rev F STEP files.
+    in some CAD programs. Use only Rev G STEP files.
+  - Case: a small R0.8 curve in the inner, strap-side corner of each lug (new in Rev G).
   - Case: each lug's root is up to 0.5 slimmer, so it joins the upright band alone. Nothing else moved.
 The Rev E caseback, ring, crown, clamps and dials fit this case. Printed Rev E parts are still good: the STL
 files did not have the fault.
