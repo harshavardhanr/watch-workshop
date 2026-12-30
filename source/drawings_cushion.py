@@ -17,6 +17,7 @@ HAS_CLAMPS = bool(CLAMP_ANGS)
 THREAD = B.CB_STYLE == "thread"
 EARS = B.CB_STYLE == "ears"
 PLUG = B.CB_STYLE == "plug"
+SNAP = B.SNAP
 SPACER = B.HOLDING == "spacer"
 SECS = B.SECONDS
 RETRO = B._g.get("DISPLAY") == "retro"
@@ -99,7 +100,7 @@ if WIRE:
     note(a, (WIRE_X, WIRE_BAR_Y), (WIRE_X + 7, WIRE_BAR_Y + 3), f"fixed wire lugs Ø{WIRE_D:.1f},\nbars at ±{WIRE_BAR_Y:.2f}")
 else:
     note(a, (LUG_W / 2 + LUG_T, BAR_Y), (LUG_W / 2 + LUG_T + 6, BAR_Y + 2.5), f"bars ±{BAR_Y:.2f}\nØ{BAR_HOLE_D:.2f} drilled")
-a.text(-CUSHION_A - 3.5, L2L / 2 + 3.5, (("movement turned 45°: crown, 12 and small seconds on one diagonal" if SEC_OFF > 0 else "movement turned 45°: crown and 12 on one diagonal, central seconds" if SECS else "movement turned 45°: crown and 12 on one diagonal, two hands") if MOV_ROT
+a.text(-CUSHION_A - 3.5, L2L / 2 + 3.5, (("movement turned 45°: 12 beside the crown, small seconds at 3" if SEC_OFF > 0 and B.SEC_ANG == 0 else "movement turned 45°: crown, 12 and small seconds on one diagonal" if SEC_OFF > 0 else "movement turned 45°: crown and 12 on one diagonal, central seconds" if SECS else "movement turned 45°: crown and 12 on one diagonal, two hands") if MOV_ROT
                                          else ("12 at the top, crown at 3: one fan for hours and minutes, hands pivoted near 6, seconds at the centre"
                                                if B.HOUR_RETRO.get("coax") else "12 at the top, crown at 3: hour fan above centre, minute fan below, seconds at the centre") if RETRO
                                          else "12 at the top, crown at 3, small seconds at 6"), fontsize=6)
@@ -116,7 +117,7 @@ dim(a, (-L2L / 2, CB_BOT_Z), (-L2L / 2, TOP), -2.5, f"{THICK:.2f}", axis="v")
 dim(a, (L2L / 2, BAR_Z), (L2L / 2, CB_BOT_Z), 2.5, f"{BAR_Z-CB_BOT_Z:.2f}", axis="v", fs=5.8)
 if WIRE:
     note(a, (BAR_Y, BAR_Z), (BAR_Y - 6, CB_BOT_Z - 2.5), f"fixed bar Ø{WIRE_D:.1f} at Z {f(BAR_Z)}: strap gap {WIRE_BAR_Y-WIRE_D/2-CUSHION_A:.2f}\n(pass-through or sewn strap; no spring bars)")
-    note(a, (19.6, MID_TOP_Z + 0.6), (6, TOP + 2.2), f"stepped cushion bezel: {BEZEL_INSET:.1f} in, R{BEZEL_EDGE_R:.1f} top edge")
+    note(a, (19.6, MID_TOP_Z + 0.6), (6, TOP + 2.2), f"stepped cushion bezel: {BEZEL_INSET:.1f} in, R{BEZEL_EDGE_R:.1f} top edge" if CUSH_BEZEL else "one polished slope from the case edge,\nthen a fine round step round the crystal")
 else:
     _ry = B._g.get("LUG_ROOT_Y", 14.0)
     note(a, (BAR_Y, BAR_Z), (BAR_Y - 2.0, CB_BOT_Z - 2.6), f"tip R{LUG_TIP_R:.2f} concentric with the bar hole:\n{LUG_TIP_R-BAR_HOLE_D/2:.2f} steel all round")
@@ -154,13 +155,20 @@ elif THREAD:
          f"{B._g.get('CB_NOTCHES', 6)} spanner notches; flange Ø{2*CUSHION_A:.1f} on a flat gasket")
     note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5), f"no caseback screws: the case wall is only\n{CUSHION_A-BORE_D/2:.2f} at the movement, {CUSHION_A-B.thread_radii()[1]:.2f} at the thread")
 elif PLUG:
-    _m = min(_foot.exterior.distance(_P(x, y)) - SCREW_HEAD_D / 2 for x, y in B.screw_pts())
-    note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (CUSHION_A + 1.5, CUSHION_A + 3.5),
+    if SNAP:
+        note(a, (-13.9 * math.cos(math.radians(105)), 13.9 * math.sin(math.radians(105))), (CUSHION_A + 1.5, CUSHION_A + 3.5),
+             f"snap back, no screws: 3 spring fingers on the lip\nat {', '.join(f'{x:.0f}°' for x in SNAP['angs'])}, each springs in {SNAP['grip']:.2f}")
+        note(a, (CUSHION_A - 0.4, 0), (CUSHION_A + 3.0, -3.5), f"opening notch {SNAP['knife'][1]:.0f} × {SNAP['knife'][2]:.2f}\nfor a case knife")
+        _pa, _pr = math.radians(SNAP["pin"][0]), SNAP["pin"][1]
+        circ(a, SNAP["pin"][2] / 2, lw=0.3, ls=(0, (2, 1.5)), cx=-_pr * math.cos(_pa), cy=_pr * math.sin(_pa))
+        note(a, (-_pr * math.cos(_pa), _pr * math.sin(_pa)), (CUSHION_A + 1.5, -CUSHION_A - 1.5), f"Ø{SNAP['pin'][2]:.2f} key pin (inside):\nthe back fits one way only")
+    _m = 0 if SNAP else min(_foot.exterior.distance(_P(x, y)) - SCREW_HEAD_D / 2 for x, y in B.screw_pts())
+    if not SNAP: note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (CUSHION_A + 1.5, CUSHION_A + 3.5),
          f"{len(SCREW_ANGS)} × {_MS} at R{SCREW_R:.2f} through the flange into the case corners\n"
          f"heads ≥{_m:.2f} inside the flange edge, tap to bore {SCREW_R-SCREW_TAP_D/2-BORE_D/2:.2f}")
     note(a, (-12.6, -9.5), (6, -CUSHION_A - 6.5),
-         f"plug-in caseback: its flange is the bottom of the {'chamfered' if B.UNDERCUT_SHAPE == 'chamfer' else 'curved'}\nunderside (side pulled in {B.UNDERCUT:.1f} over the lowest {B.UNDERCUT_H:.2f});\n"
-         f"collar into the Ø{BORE_D:.2f} bore with a {B.ORING_CS:.1f} O-ring")
+         f"{'snap-on' if SNAP else 'plug-in'} caseback: its flange is the bottom of the {'chamfered' if B.UNDERCUT_SHAPE == 'chamfer' else 'curved'}\nunderside (side pulled in {B.UNDERCUT:.1f} over the lowest {B.UNDERCUT_H:.2f});\n"
+         f"collar into the Ø{B.LIP_BORE_D:.2f} bore with a {B.ORING_CS:.1f} O-ring")
 else:
     _m = min(B.caseback_poly().exterior.distance(_P(x, y)) - SCREW_HEAD_D / 2 for x, y in B.screw_pts())
     note(a, (-B.screw_pts()[0][0], B.screw_pts()[0][1]), (CUSHION_A + 1.5, CUSHION_A + 3.5),
@@ -219,12 +227,13 @@ levels = [*([(CRYSTAL_Z + CRYSTAL_T, "dome top (acrylic)"), (B.BEZEL_TOP_Z, "bez
              (CASE_BOT_Z, "case bottom (gasket)"), (CB_BOT_Z, "caseback bottom")] if THREAD else
             [(CB_IN_Z, "caseback floor = spacer bottom"), (CASE_BOT_Z, "case bottom (gasket)"),
              (CB_BOT_Z, "caseback bottom")] if EARS else
-            [(B.RING_BOT_Z, "collar top = ring bottom"), (CB_IN_Z, "caseback floor (rotor gap)"),
+            [(B.RING_BOT_Z, "collar top = ring bottom"), (CB_IN_Z, "caseback floor (rotor gap)" if "ROTOR_GAP" in B._g else "caseback floor"),
              (B.PLUG_SPLIT_Z, "case bottom = flange top"), (CB_BOT_Z, "caseback bottom")] if PLUG else
             [(SEAT_Z, "recess floor (gasket)"), (CB_IN_Z, "caseback inner = ring bottom"), (CB_BOT_Z, "caseback / case bottom")])]
 ax.text(298, 272, "\n".join(["STACK-UP (Z, mm)", ""] + [f"{t:<28}{f(z):>7}" for z, t in levels] +
                             ["", f"{'Total thickness':<28}{THICK:>7.2f}", "",
                              (f"Dome clears the seconds-hand tip by {B.dome_underside_z(B.SEC_LEN)-SEC_Z-HAND_T:.2f}." if DOME and SECS and not SEC_OFF > 0 else
+                             f"Dome clears the minute-hand tip by {B.dome_underside_z(MIN_LEN)-MIN_Z-HAND_T:.2f}." if DOME and SEC_OFF > 0 else
                              f"Crystal clears the posts by {CRYSTAL_Z-POST_TOP_Z:.2f}." if (SEC_OFF > 0 or not SECS) else f"Crystal clears the seconds hand by {CRYSTAL_Z-SEC_Z-HAND_T:.2f}."),
                              f"A {(-MOV_H)-CB_IN_Z:.2f} spacer presses the movement up." if SPACER else
                              f"Caseback clears the movement back by {(-MOV_H)-CB_IN_Z:.2f}." if not HAS_CLAMPS else
@@ -253,7 +262,7 @@ if SPACER:
              f"thread M{B.THREAD_D:.1f} × {B._g.get('THREAD_PITCH', 0.5):.1f}, {B.THREAD_TOP_Z-CASE_BOT_Z:.2f} long\nwall {CUSHION_A-B.thread_radii()[1]:.2f}; collar {B.thread_radii()[2]-BORE_D/2:.2f} at the root")
     else:
         note(a, (CUSHION_A - 0.8, CASE_BOT_Z - GASKET_T / 2), (CUSHION_A + 0.3, B.CB_BOT_Z + 0.2 if False else CASE_BOT_Z + 1.2),
-             f"caseback plate on a flat gasket ring;\ncentring boss Ø{BORE_D-0.06:.2f}; screws in the lugs")
+             f"snap back: lip {B.LIP_BORE_D/2-0.03-B.PLUG_IN_R:.2f} thick in a Ø{B.LIP_BORE_D:.2f} bore,\nwall outside it {CUSHION_A-B.LIP_BORE_D/2:.2f}; opening notch shown" if SNAP else f"caseback plate on a flat gasket ring;\ncentring boss Ø{BORE_D-0.06:.2f}; screws in the lugs")
     note(a, (CUSHION_A, -1.5), (CUSHION_A + 0.3, -0.6), f"wall {CUSHION_A-BORE_D/2:.2f} at the movement")
     label(ax, 20, 280, "EDGE DETAIL — half section, 13:1 (holding and caseback)")
     a = view(fig, 215, 175, 185, 100, 0, 0, 2.1)
@@ -309,7 +318,8 @@ ax.text(20, 165, "\n".join([
     *([f"  Caseback thread      M{B.THREAD_D:.1f} × {B._g.get('THREAD_PITCH', 0.5):.1f}, modelled, 0.04 clearance per side, {B.THREAD_TOP_Z-CASE_BOT_Z:.2f} long; flat gasket {GASKET_T:.2f}"] if THREAD else
       [f"  Caseback screws      {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {B._g.get('SCREW_TAP_DEPTH', 1.3):.1f} deep, 4 places in the lug roots",
        f"  Ear pockets          {B.EAR_POCKET:.2f} deep in the lug undersides, outline +0.05; flat gasket {GASKET_T:.2f}"] if EARS else
-      [f"  Caseback collar      Ø{BORE_D-0.06:.2f} -0.02 in the Ø{BORE_D:.2f} bore; O-ring {B.ORING_CS:.2f} section, groove {B.ORING_GROOVE_D:.2f} deep",
+      [f"  Caseback collar      Ø{B.LIP_BORE_D-0.06:.2f} -0.02 in the Ø{B.LIP_BORE_D:.2f} bore; O-ring {B.ORING_CS:.2f} section, groove {B.ORING_GROOVE_D:.2f} deep",
+       f"  Snap                 ridges {SNAP['grip']:.2f} (radius) over the Ø{B.LIP_BORE_D:.2f} bore, groove {SNAP['groove']:.2f} deep at Z {f(SNAP['z'])}; leave 0.02 on and hand-fit" if SNAP else
        f"  Screw holes          {_MS} × 0.25, tap drill Ø{SCREW_TAP_D:.2f}, {B._g.get('SCREW_TAP_DEPTH', 1.0):.2f} deep from Z {f(B.PLUG_SPLIT_Z)}, {len(SCREW_ANGS) - len(DEEP_X)} places" + "".join(f"; {v:.2f} at the crown corner" for v in DEEP_X.values()),
        (f"  Underside            straight chamfer {B.UNDERCUT:.2f} in over the lowest {B.UNDERCUT_H:.2f}, sharp edges broken 0.05; flange and case cut as one" if B.UNDERCUT_SHAPE == "chamfer" else f"  Underside            side curves in {B.UNDERCUT:.2f} over the lowest {B.UNDERCUT_H:.2f} (quarter ellipse), flange and case cut as one")] if PLUG else
       [f"  Caseback recess      outline +0.05, floor Z {f(SEAT_Z)} ±0.01",
@@ -331,7 +341,7 @@ ax.text(225, 165, "\n".join([
     f"VERIFY ON A REAL {MOVEMENT} / {MOVEMENT.split()[0].split('/')[0].upper()} DATA SHEET BEFORE CUTTING METAL",
     f"  [ ] Mounting diameter {MOV_D:.2f}" + (" (sources also quote 23.7)" if abs(MOV_D - 23.3) < 0.5 else ""),
     f"  [ ] Stem axis {abs(STEM_Z):.2f} below the dial-side plate face",
-    (f"  [ ] Small seconds {SEC_OFF:.2f} from centre" + (" (opposite the crown)" if B.DIAL_ROT else " (below centre)")
+    (f"  [ ] Small seconds {SEC_OFF:.2f} from centre" + (" (at 3 on the dial)" if B.SEC_ANG == 0 else " (opposite the crown)" if B.DIAL_ROT else " (below centre)")
      if SEC_OFF > 0 else "  [ ] Clamp positions and rim-step height (rotor must clear)"),
     f"  [ ] Hand holes {HAND_HOLE_H:.2f} / {HAND_HOLE_M:.2f} / {HAND_HOLE_S:.2f} and seat heights",
     "  [ ] Casing-clamp screw positions and thread",

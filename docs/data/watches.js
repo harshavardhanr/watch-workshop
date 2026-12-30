@@ -5,6 +5,1029 @@ window.WORKSHOP = {
  },
  "watches": [
   {
+   "id": "anglevintage-p320",
+   "name": "ANGLE VINTAGE",
+   "variant": "Peseux 320",
+   "rev": "Rev B",
+   "date": "2026-12-30",
+   "status": "Exploration",
+   "variant_label": "34 mm · Peseux 320",
+   "tagline": "A 34 mm driver's cushion with wire lugs, dauphine hands and a two-part snap case, around a vintage hand-wound Peseux.",
+   "movement_line": "Peseux 320 · hand-wound · 18,000 vph · about 47 h · small seconds at 3 on the turned dial",
+   "changes": "First exploration: the ANGLE layout in 1920s dress. The case, bezel and lugs are one part and the back snaps on. Rev B: dauphine hands, the cone crown from ANGLE 36 v2 and a sunken seconds dial.",
+   "base": "watches/anglevintage-p320/",
+   "thumb": "watches/anglevintage-p320/thumb.png",
+   "model_js": "watches/anglevintage-p320/model.js",
+   "view_scale": 1.0,
+   "finishes": [
+    {
+     "name": "Silver dial",
+     "visible": {}
+    },
+    {
+     "name": "Gold",
+     "colors": {
+      "case": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "caseback": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "crown": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "dial": [
+       0.87,
+       0.84,
+       0.76
+      ],
+      "hand_hour": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "hand_minute": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "hand_seconds": [
+       0.95,
+       0.68,
+       0.34
+      ]
+     },
+     "visible": {}
+    },
+    {
+     "name": "Black dial",
+     "colors": {
+      "case": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "caseback": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "crown": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "dial": [
+       0.01,
+       0.01,
+       0.012
+      ],
+      "dial_print_primary": [
+       0.7,
+       0.55,
+       0.29
+      ],
+      "hand_hour": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "hand_minute": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "hand_seconds": [
+       0.7,
+       0.55,
+       0.29
+      ]
+     },
+     "visible": {}
+    }
+   ],
+   "finish_label": "Look",
+   "seconds": {
+    "pivot": [
+     4.5962,
+     4.5962
+    ],
+    "bps": 5
+   },
+   "hand_pose": {
+    "hour": 52.0,
+    "minute": 302.0,
+    "seconds": 220.0
+   },
+   "retro": null,
+   "movement": {
+    "name": "Peseux 320",
+    "maker": "Fabrique d'Ébauches de Peseux · Switzerland",
+    "story": [
+     "The movement maker in Peseux, near Neuchâtel, was registered in 1923 and joined the Ébauches SA group in the early 1930s, while carrying on under its own name. The 320 arrived around 1950 and was used by many smaller brands.",
+     "It is a flat hand-wound calibre with the small seconds driven straight from the train. It is the same width as the later ETA/Peseux 7001 and 0.6 mm thicker, so a different casing ring would let this case take the newer movement.",
+     "Its seconds sit at 90 degrees to the stem. With the crown in the corner and the 12 beside it, they land at 3."
+    ],
+    "facts": [
+     [
+      "Introduced",
+      "About 1950"
+     ],
+     [
+      "Type",
+      "Hand-wound, small seconds"
+     ],
+     [
+      "Size",
+      "10½ lignes · Ø23.3 mm case fitting"
+     ],
+     [
+      "Height",
+      "3.10 mm"
+     ],
+     [
+      "Beat",
+      "18,000 vph (2.5 Hz)"
+     ],
+     [
+      "Power reserve",
+      "About 47 h"
+     ],
+     [
+      "Jewels",
+      "17 (most)"
+     ],
+     [
+      "Shock protection",
+      "Incabloc on some, none on others"
+     ]
+    ],
+    "used_by": "Many mid-century dress watches, often under the retailer's own name.",
+    "sources": [
+     [
+      "Ranfft DB: Peseux 320",
+      "https://ranfft.org/caliber/8869-Peseux-320"
+     ],
+     [
+      "Caliber Corner: Peseux 320",
+      "https://calibercorner.com/peseux-caliber-320/"
+     ],
+     [
+      "17jewels.info: Peseux 320",
+      "https://17jewels.info/movements/p/peseux/peseux-320/"
+     ]
+    ]
+   },
+   "figures": [
+    [
+     "Cushion",
+     "34",
+     "mm"
+    ],
+    [
+     "Thickness",
+     "8.3",
+     "mm"
+    ],
+    [
+     "Lug to lug",
+     "40.8",
+     "mm"
+    ],
+    [
+     "Strap",
+     "18",
+     "mm"
+    ]
+   ],
+   "thickness": 8.35,
+   "tables": {
+    "Case": [
+     [
+      "Cushion",
+      "34.0 mm across the flats, 37.5 across the corners"
+     ],
+     [
+      "Bezel",
+      "Sloped, one polished band from the case edge to a fine round step at the crystal"
+     ],
+     [
+      "Lug to lug",
+      "40.8 mm"
+     ],
+     [
+      "Lugs",
+      "Fixed wire lugs Ø1.8 mm, 18 mm between the arms, fixed bar"
+     ],
+     [
+      "Total thickness",
+      "8.35 mm at the top of the dome; case 6.70 mm to the bezel"
+     ],
+     [
+      "Crystal",
+      "Domed acrylic Ø28.5, snap-in, no gasket; 2.6 mm high from its ledge"
+     ],
+     [
+      "Case construction",
+      "Two parts, no screws: case, bezel and lugs in one; the back snaps on with three spring fingers, a 0.4 mm O-ring and a key pin"
+     ],
+     [
+      "Crown",
+      "Ø5.4 × 2.4 mm cone crown: a deep fluted cone from the neck to a short fluted rim, push-pull at the top-right corner (45°)"
+     ]
+    ],
+    "Movement interface": [
+     [
+      "Movement",
+      "Peseux 320"
+     ],
+     [
+      "Rotation in the case",
+      "45°"
+     ],
+     [
+      "Movement Ø",
+      "23.30 mm"
+     ],
+     [
+      "Movement height",
+      "3.10 mm"
+     ],
+     [
+      "Hand posts",
+      "1.55 mm above dial face"
+     ],
+     [
+      "Stem axis",
+      "1.50 mm below dial face (verify)"
+     ],
+     [
+      "Small seconds",
+      "6.50 mm from centre (verify)"
+     ],
+     [
+      "Casing ring",
+      "Ø23.36 / Ø28.30 mm, with 2 clamps"
+     ],
+     [
+      "Dial",
+      "Ø27.4 × 0.65 mm, centred by the ring; dial feet to be added"
+     ],
+     [
+      "Hand holes H / M / S",
+      "1.30 / 0.80 / 0.21 mm"
+     ]
+    ],
+    "Stack-up (Z from dial-side face)": [
+     [
+      "Dome top (acrylic)",
+      "+4.00"
+     ],
+     [
+      "Bezel top",
+      "+2.35"
+     ],
+     [
+      "Cushion top",
+      "+0.45"
+     ],
+     [
+      "Crystal ledge (acrylic seat)",
+      "+1.40"
+     ],
+     [
+      "Hand posts top",
+      "+1.55"
+     ],
+     [
+      "Case shoulder",
+      "+0.75"
+     ],
+     [
+      "Dial face",
+      "+0.65"
+     ],
+     [
+      "Stem axis",
+      "−1.50"
+     ],
+     [
+      "Movement back",
+      "−3.10"
+     ],
+     [
+      "Caseback collar top (ring bottom)",
+      "−1.95"
+     ],
+     [
+      "Caseback inner face",
+      "−3.60"
+     ],
+     [
+      "Case bottom (flange top)",
+      "−3.60"
+     ],
+     [
+      "Caseback bottom",
+      "−4.35"
+     ]
+    ]
+   },
+   "compare": {
+    "Movement": "Peseux 320",
+    "Date": "None",
+    "Case size": "34.0 mm cushion",
+    "Thickness": "8.3 mm",
+    "Lug to lug": "40.8 mm",
+    "Lug width": "18 mm",
+    "Crystal": "Ø28.5 mm domed acrylic",
+    "Crown": "5.4 mm",
+    "Hand holes": "1.30 / 0.80 / 0.21",
+    "Revision": "Rev B · 2026-12-30"
+   },
+   "sheets": [
+    {
+     "src": "watches/anglevintage-p320/sheet-1.png",
+     "title": "Case — general arrangement"
+    },
+    {
+     "src": "watches/anglevintage-p320/sheet-2.png",
+     "title": "Sections & stack-up"
+    },
+    {
+     "src": "watches/anglevintage-p320/sheet-3.png",
+     "title": "Casing ring, clamps, fits & checks"
+    }
+   ],
+   "dials": [
+    {
+     "name": "White enamel",
+     "src": "watches/anglevintage-p320/art/dial_white_enamel.svg"
+    },
+    {
+     "name": "Silver",
+     "src": "watches/anglevintage-p320/art/dial_silver.svg"
+    },
+    {
+     "name": "Black",
+     "src": "watches/anglevintage-p320/art/dial_black.svg"
+    }
+   ],
+   "hands": "watches/anglevintage-p320/art/hands_profiles_1to1.svg",
+   "spec": "ANGLE VINTAGE / PESEUX 320 — DESIGN SPEC AND BUILD PLAN\nRev B · 2026-12-30 · Exploration\n\nThe ANGLE layout in 1920s dress: a 34 mm cushion with the crown in the corner and the 12 beside it, wire lugs,\nthe cone crown of ANGLE 36 v2, a high domed acrylic, dauphine hands and a two-part snap case. It is built around a vintage\nPeseux 320. \"ANGLE\" on the dial is a placeholder wordmark; no historical maker's name or marks are used.\n\n\n1. THE IDEA\n\nDriver's cushion watches of the 1910s and 1920s turned the dial so it could be read with the hands on the wheel.\nANGLE already does that. This version asks what it looks like with the parts of the period instead of modern\nones. The movement decides the layout: its small seconds sit at 90 degrees to the stem, so with the 12 beside\nthe crown they land at 3 and take that numeral's place.\n\n\n2. TWO-PART SNAP CASE\n\n  Part 1                 case, bezel and lugs in one piece\n  Part 2                 the back, a lid whose edge is the chamfer round the bottom of the case\n  Joint                  Z -3.60, 1.0 into the chamfer, so it reads as a fine line underneath\n  Snap                   a 0.62 lip on the back enters the Ø28.4 bore. Three spring fingers are cut in it, at 105, 225\n                         and 345 degrees. Each has a short ridge near its free end that springs in 0.05 and\n                         clicks into a groove in the bore\n  Why fingers            a plain ridge on a lip this short is too stiff in steel: it would bend for good rather than\n                         spring. A finger with 6.0 to the ridge bends by about 0.13 % strain, roughly 250 MPa in 316L.\n                         That is an estimate by hand, not a test. Use half-hard bar, not annealed, and leave 0.02 on each\n                         ridge to fit by hand. A case maker may prefer their own snap; the joint leaves room for it\n  Key                    a Ø0.8 pin in the case and a blind hole in the back, so the corners always line up\n  Opening                a 5 x 0.35 notch at the joint, on the left edge of the case, for a case knife\n  Seal                   0.4 O-ring at the foot of the lip. Dust and splashes only; no water resistance claimed\n\n\n3. CASE\n\n  Cushion                34.0 mm across the flats, 37.5 across the corners\n  Lug to lug             40.8 mm\n  Lugs                   fixed wire lugs, Ø1.8, a flat bent loop tilted down 20 degrees; 18 mm between the arms.\n                         The bars do not come out: use an open-ended or pass-through strap\n  Thickness              8.35 mm at the top of the dome; 6.70 to the bezel top\n  Bezel                  one polished slope from the case edge, then a fine round step round the crystal\n  Crystal                domed acrylic, snap-in: buy Ø28.5 for the Ø28.40 bore. 2.6 high from its ledge. The minute hand\n                         clears it by 0.44\n  Crown                  the part from ANGLE 36 v2, Ø5.4 x 2.4: a fluted cone, a 1.25 fluted rim and a flat top, on a\n                         Ø2.5 tube, 0.15 off the corner so its neck is hidden\n\n\n4. MOVEMENT: PESEUX 320\n\n  From Ranfft            Ø23.70 overall, Ø23.30 case fitting, 3.10 high, stem height 1.50, mounting height 1.00,\n                         hands 1.30 / 0.80 / 0.21\n  Beat / reserve         18,000 vph, about 47 h (Caliber Corner)\n  Not published          centre to small seconds (6.50 used), hand-post heights, dial feet, casing-screw positions.\n                         No factory drawing was found. MEASURE THESE ON YOUR OWN MOVEMENT FIRST\n  Holding                the movement drops into the casing ring from the dial side and its rim rests on a ledge;\n                         two casing clamps hold it from behind. The ring bears on the case shoulder and the back's\n                         lip sits under it\n  ETA/Peseux 7001        the same case-fitting width and 0.6 thinner. It would need its own ring, stem height and dial\n\n\n5. DIAL AND HANDS\n\n  Dial Ø27.4 x 0.65 for a custom print. Railway minute track with small dots outside the hours. Slim Art Nouveau\n  numerals in Federo (SIL Open Font License), a revival of Feder Grotesk of 1909. Small seconds in its own railway ring,\n  on a dial sunk 0.25 into the main one so its hand passes 0.13 under the hour hand; 0.40 is left beneath.\n  Colourways: silver, white enamel, black with cream print.\n  Hands: dauphine, with a ridge down the centre and two flat facets. Hour 7.6 from the centre, 2.15 wide, 1.95 tail; minute\n  11.7, 1.50 wide, 2.05 tail. Plain needle small seconds. Black on the silver dial, gold on the gold watch, steel on the\n  black dial. To buy: dauphine pair, holes 1.30 / 0.80, near 7.6 / 11.7 long; small seconds, hole 0.21. The seat heights are\n  estimates, and stock hands may be a little thicker than the 0.20 modelled.\n  dial_handpaint.stl has the print sunk 0.10 into the face for painting by hand.\n\n\n6. BUILD PLAN\n\n  1. Pick your best Peseux 320, have it running and serviced, and measure the list on drawing sheet 3.\n  2. Put the measurements into the model and rebuild.\n  3. Print the case, back, ring and crown in resin. Check the movement, hands and stem. The snap will feel weak in resin:\n     it only proves the fit, not the click.\n  4. Cut the back and a plain test ring with the same bore in steel, and tune the snap on that before the case.\n",
+   "downloads": [
+    {
+     "group": "Drawings & spec",
+     "items": [
+      {
+       "href": "watches/anglevintage-p320/drawings.pdf",
+       "label": "Drawing set, 3 × A3 (PDF)",
+       "size": "114 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/spec.txt",
+       "label": "Design spec & build plan (TXT)",
+       "size": "5 KB"
+      }
+     ]
+    },
+    {
+     "group": "For 3D printing (STL)",
+     "items": [
+      {
+       "href": "watches/anglevintage-p320/cad/case.stl",
+       "label": "case.stl",
+       "size": "5.7 MB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/caseback.stl",
+       "label": "caseback.stl",
+       "size": "408 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/casing_ring.stl",
+       "label": "casing_ring.stl",
+       "size": "160 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/clamps.stl",
+       "label": "clamps.stl",
+       "size": "129 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/crown.stl",
+       "label": "crown.stl",
+       "size": "826 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/dial.stl",
+       "label": "dial.stl — plain dial, for printed artwork",
+       "size": "127 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/dial_handpaint.stl",
+       "label": "dial_handpaint.stl — dial with the artwork sunk in, to hand paint",
+       "size": "586 KB"
+      }
+     ]
+    },
+    {
+     "group": "For CNC & CAD (STEP)",
+     "items": [
+      {
+       "href": "watches/anglevintage-p320/cad/case.step",
+       "label": "case.step",
+       "size": "2.3 MB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/caseback.step",
+       "label": "caseback.step",
+       "size": "1.0 MB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/casing_ring.step",
+       "label": "casing_ring.step",
+       "size": "52 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/clamps.step",
+       "label": "clamps.step",
+       "size": "122 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/crown.step",
+       "label": "crown.step",
+       "size": "1.1 MB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/dial.step",
+       "label": "dial.step",
+       "size": "21 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/caseback_gasket.step",
+       "label": "caseback_gasket.step",
+       "size": "11 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/cad/assembly_ANGLEVINTAGE.step",
+       "label": "assembly_ANGLEVINTAGE.step",
+       "size": "14.8 MB"
+      },
+      {
+       "href": "watches/anglevintage-p320/model.glb",
+       "label": "assembly preview (GLB)",
+       "size": "4.3 MB"
+      }
+     ]
+    },
+    {
+     "group": "Dial & hands artwork",
+     "items": [
+      {
+       "href": "watches/anglevintage-p320/art/dial_print_layer1_primary_1to1.svg",
+       "label": "dial_print_layer1_primary_1to1.svg",
+       "size": "178 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/art/dial_print_layer2_secondary_1to1.svg",
+       "label": "dial_print_layer2_secondary_1to1.svg",
+       "size": "24 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/art/hands_profiles_1to1.svg",
+       "label": "hands_profiles_1to1.svg",
+       "size": "6 KB"
+      },
+      {
+       "href": "watches/anglevintage-p320/art/hands_profiles.dxf",
+       "label": "hands_profiles.dxf",
+       "size": "29 KB"
+      }
+     ]
+    },
+    {
+     "group": "Everything",
+     "items": [
+      {
+       "href": "watches/anglevintage-p320/anglevintage-p320_package.zip",
+       "label": "Complete package incl. source (ZIP)",
+       "size": "11.0 MB"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anglevintage40-st3600",
+   "name": "ANGLE VINTAGE 40",
+   "variant": "Seagull ST3600",
+   "rev": "Rev A",
+   "date": "2026-12-30",
+   "status": "Exploration",
+   "variant_label": "40 mm · Seagull ST3600",
+   "parent": "anglevintage-p320",
+   "tagline": "The larger ANGLE VINTAGE: a 40 mm cushion around the Seagull ST3600, with crown, 12 and small seconds on one diagonal.",
+   "movement_line": "Seagull ST3600 · hand-wound · 21,600 vph · 40 h or more · small seconds at 6, opposite the crown",
+   "changes": "ANGLE VINTAGE taken up to 40 mm for the Seagull ST3600. Same two-part snap case, dauphine hands and cone crown.",
+   "base": "watches/anglevintage40-st3600/",
+   "thumb": "watches/anglevintage40-st3600/thumb.png",
+   "model_js": "watches/anglevintage40-st3600/model.js",
+   "view_scale": 1.073,
+   "finishes": [
+    {
+     "name": "Silver dial",
+     "visible": {}
+    },
+    {
+     "name": "Gold",
+     "colors": {
+      "case": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "caseback": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "crown": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "dial": [
+       0.87,
+       0.84,
+       0.76
+      ],
+      "hand_hour": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "hand_minute": [
+       0.95,
+       0.68,
+       0.34
+      ],
+      "hand_seconds": [
+       0.95,
+       0.68,
+       0.34
+      ]
+     },
+     "visible": {}
+    },
+    {
+     "name": "Black dial",
+     "colors": {
+      "case": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "caseback": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "crown": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "dial": [
+       0.01,
+       0.01,
+       0.012
+      ],
+      "dial_print_primary": [
+       0.7,
+       0.55,
+       0.29
+      ],
+      "hand_hour": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "hand_minute": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "hand_seconds": [
+       0.7,
+       0.55,
+       0.29
+      ]
+     },
+     "visible": {}
+    }
+   ],
+   "finish_label": "Look",
+   "seconds": {
+    "pivot": [
+     -7.7782,
+     7.7782
+    ],
+    "bps": 6
+   },
+   "hand_pose": {
+    "hour": 52.0,
+    "minute": 302.0,
+    "seconds": 220.0
+   },
+   "retro": null,
+   "movement": {
+    "name": "Seagull ST3600",
+    "maker": "Tianjin Seagull · China",
+    "story": [
+     "The ST3600 is Seagull's version of the Unitas 6497, a large hand-wound movement first made for pocket watches. It has the same size and layout, with Seagull's own bridges, and runs a little faster than the first 6497.",
+     "It is cheap, new and easy to replace, and many people learn watchmaking on one. That makes it a sensible movement for a first metal case.",
+     "Its small seconds sit opposite the stem. Turned 45 degrees, the crown, the 12 and the seconds fall on one diagonal, as on ANGLE 40 and ANGLE CIRC. The sister calibre ST3620 puts them at 90 degrees instead, which on this dial would be at 3."
+    ],
+    "facts": [
+     [
+      "Type",
+      "Hand-wound, small seconds"
+     ],
+     [
+      "Size",
+      "16½ lignes · Ø36.6 mm"
+     ],
+     [
+      "Height",
+      "4.50 mm"
+     ],
+     [
+      "Beat",
+      "21,600 vph (3 Hz)"
+     ],
+     [
+      "Power reserve",
+      "Sellers quote 40 to 56 h"
+     ],
+     [
+      "Jewels",
+      "17"
+     ],
+     [
+      "Hacking",
+      "No"
+     ]
+    ],
+    "used_by": "Many pilot-style and home-built watches.",
+    "sources": [
+     [
+      "Ranfft DB: Sea-Gull ST-3600",
+      "https://ranfft.org/caliber/13667-ST-3600"
+     ],
+     [
+      "Rotate: Seagull ST3600",
+      "https://rotatewatches.com/products/st3600-6497-1-style-movement"
+     ]
+    ]
+   },
+   "figures": [
+    [
+     "Cushion",
+     "40",
+     "mm"
+    ],
+    [
+     "Thickness",
+     "9.8",
+     "mm"
+    ],
+    [
+     "Lug to lug",
+     "47.2",
+     "mm"
+    ],
+    [
+     "Strap",
+     "20",
+     "mm"
+    ]
+   ],
+   "thickness": 9.85,
+   "tables": {
+    "Case": [
+     [
+      "Cushion",
+      "40.0 mm across the flats, 44.2 across the corners"
+     ],
+     [
+      "Bezel",
+      "Sloped, one polished band from the case edge to a fine round step at the crystal"
+     ],
+     [
+      "Lug to lug",
+      "47.2 mm"
+     ],
+     [
+      "Lugs",
+      "Fixed wire lugs Ø2.0 mm, 20 mm between the arms, fixed bar"
+     ],
+     [
+      "Total thickness",
+      "9.85 mm at the top of the dome; case 8.00 mm to the bezel"
+     ],
+     [
+      "Crystal",
+      "Domed acrylic Ø34.1, snap-in, no gasket; 2.8 mm high from its ledge"
+     ],
+     [
+      "Case construction",
+      "Two parts, no screws: case, bezel and lugs in one; the back snaps on with three spring fingers, a 0.4 mm O-ring and a key pin"
+     ],
+     [
+      "Crown",
+      "Ø5.4 × 2.4 mm cone crown: a deep fluted cone from the neck to a short fluted rim, push-pull at the top-right corner (45°)"
+     ]
+    ],
+    "Movement interface": [
+     [
+      "Movement",
+      "Seagull ST3600"
+     ],
+     [
+      "Rotation in the case",
+      "45°"
+     ],
+     [
+      "Movement Ø",
+      "36.60 mm"
+     ],
+     [
+      "Movement height",
+      "4.50 mm"
+     ],
+     [
+      "Hand posts",
+      "1.54 mm above dial face"
+     ],
+     [
+      "Stem axis",
+      "1.85 mm below dial face (verify)"
+     ],
+     [
+      "Small seconds",
+      "11.00 mm from centre (verify)"
+     ],
+     [
+      "Holding",
+      "Movement straight in the Ø36.70 case bore, rim on a step; 0.30 mm spacer behind, no clamps"
+     ],
+     [
+      "Dial",
+      "Ø35.0 × 0.65 mm, in a pocket above the movement; dial feet to be added"
+     ],
+     [
+      "Hand holes H / M / S",
+      "2.00 / 1.15 / 0.27 mm"
+     ]
+    ],
+    "Stack-up (Z from dial-side face)": [
+     [
+      "Dome top (acrylic)",
+      "+4.25"
+     ],
+     [
+      "Bezel top",
+      "+2.40"
+     ],
+     [
+      "Cushion top",
+      "+0.45"
+     ],
+     [
+      "Crystal ledge (acrylic seat)",
+      "+1.45"
+     ],
+     [
+      "Hand posts top",
+      "+1.54"
+     ],
+     [
+      "Case shoulder",
+      "+0.75"
+     ],
+     [
+      "Dial face",
+      "+0.65"
+     ],
+     [
+      "Stem axis",
+      "−1.85"
+     ],
+     [
+      "Movement back",
+      "−4.50"
+     ],
+     [
+      "Caseback collar top (ring bottom)",
+      "−3.15"
+     ],
+     [
+      "Caseback inner face",
+      "−4.80"
+     ],
+     [
+      "Case bottom (flange top)",
+      "−4.80"
+     ],
+     [
+      "Caseback bottom",
+      "−5.60"
+     ]
+    ]
+   },
+   "compare": {
+    "Movement": "Seagull ST3600",
+    "Date": "None",
+    "Case size": "40.0 mm cushion",
+    "Thickness": "9.8 mm",
+    "Lug to lug": "47.2 mm",
+    "Lug width": "20 mm",
+    "Crystal": "Ø34.1 mm domed acrylic",
+    "Crown": "5.4 mm",
+    "Hand holes": "2.00 / 1.15 / 0.27",
+    "Revision": "Rev A · 2026-12-30"
+   },
+   "sheets": [
+    {
+     "src": "watches/anglevintage40-st3600/sheet-1.png",
+     "title": "Case — general arrangement"
+    },
+    {
+     "src": "watches/anglevintage40-st3600/sheet-2.png",
+     "title": "Sections & stack-up"
+    },
+    {
+     "src": "watches/anglevintage40-st3600/sheet-3.png",
+     "title": "Casing ring, fits & checks"
+    }
+   ],
+   "dials": [
+    {
+     "name": "White enamel",
+     "src": "watches/anglevintage40-st3600/art/dial_white_enamel.svg"
+    },
+    {
+     "name": "Silver",
+     "src": "watches/anglevintage40-st3600/art/dial_silver.svg"
+    },
+    {
+     "name": "Black",
+     "src": "watches/anglevintage40-st3600/art/dial_black.svg"
+    }
+   ],
+   "hands": "watches/anglevintage40-st3600/art/hands_profiles_1to1.svg",
+   "spec": "ANGLE VINTAGE 40 / SEAGULL ST3600 — DESIGN SPEC AND BUILD PLAN\nRev A · 2026-12-30 · Exploration\n\nThe ANGLE layout in 1920s dress: a 40 mm cushion with the crown in the corner and the 12 beside it, wire lugs,\nthe cone crown of ANGLE 36 v2, a high domed acrylic, dauphine hands and a two-part snap case. This is the larger\nversion, around the Seagull ST3600. \"ANGLE\" on the dial is a placeholder wordmark; no historical maker's name or marks are used.\n\n\n1. THE IDEA\n\nDriver's cushion watches of the 1910s and 1920s turned the dial so it could be read with the hands on the wheel.\nANGLE already does that. This version asks what it looks like with the parts of the period instead of modern\nones. The movement decides the layout: its small\nseconds sit opposite the stem, so crown, 12 and seconds share one diagonal and the seconds take the place of the 6.\n\n\n2. TWO-PART SNAP CASE\n\n  Part 1                 case, bezel and lugs in one piece\n  Part 2                 the back, a lid whose edge is the chamfer round the bottom of the case\n  Joint                  Z -4.80, just below the start of the chamfer, so it reads as a fine line underneath\n  Snap                   a 0.59 lip on the back enters a Ø38.0 bore, outside the movement. Three spring fingers are cut in it, at 105, 225\n                         and 345 degrees. Each has a short ridge near its free end that springs in 0.05 and\n                         clicks into a groove in the bore\n  Why fingers            a plain ridge on a lip this short is too stiff in steel: it would bend for good rather than\n                         spring. A finger with 6.0 to the ridge bends by about 0.12 % strain, roughly 240 MPa in 316L.\n                         That is an estimate by hand, not a test. Use half-hard bar, not annealed, and leave 0.02 on each\n                         ridge to fit by hand. A case maker may prefer their own snap; the joint leaves room for it\n  Key                    a Ø0.8 pin in the case and a blind hole in the back, so the corners always line up\n  Opening                a 5 x 0.35 notch at the joint, on the left edge of the case, for a case knife\n  Seal                   0.4 O-ring at the foot of the lip. Dust and splashes only; no water resistance claimed\n\n\n3. CASE\n\n  Cushion                40.0 mm across the flats, 44.2 across the corners\n  Lug to lug             47.2 mm\n  Lugs                   fixed wire lugs, Ø2.0, a flat bent loop tilted down; 20 mm between the arms. The bars do not come\n                         out: use an open-ended or pass-through strap\n  Thickness              9.85 mm at the top of the dome; 8.00 to the bezel top\n  Walls                  1.65 beside the movement at the flats, 1.0 beside the lip. Thin but normal for steel; too thin to thread\n  Bezel                  one polished slope from the case edge, then a fine round step round the crystal\n  Crystal                domed acrylic, snap-in: buy Ø34.1 for the Ø34.00 bore. 2.8 high from its ledge. The minute hand\n                         clears it by 0.51\n  Crown                  the part from ANGLE 36 v2, Ø5.4 x 2.4: a fluted cone, a 1.25 fluted rim and a flat top, on a\n                         Ø2.5 tube, 0.15 off the corner so its neck is hidden\n\n\n4. MOVEMENT: SEAGULL ST3600\n\n  Published              Ø36.60, 4.50 high, 21,600 vph, 17 jewels; a copy of the Unitas 6497 with Seagull's own bridges\n  Estimates              stem axis 1.85, centre to small seconds 11.00, hand-post heights, dial feet. The hand sizes are the\n                         6497's (2.00 / 1.15 / 0.27). MEASURE THESE ON THE MOVEMENT FIRST\n  Holding                straight in the Ø36.7 case bore; the dial-side rim bears on a step in the case and a 0.30 spacer on\n                         the snap back presses it from behind. No clamps\n  ST3620                 the same size with the small seconds at 90 degrees to the stem: at 3 on this dial. It needs only a\n                         different dial and seconds hand\n\n\n5. DIAL AND HANDS\n\n  Dial Ø35.0 x 0.65 for a custom print. Railway minute track with small dots outside the hours. Slim Art Nouveau\n  numerals in Federo (SIL Open Font License), a revival of Feder Grotesk of 1909. Small seconds in its own railway ring,\n  on a dial sunk 0.25 into the main one so its hand passes 0.13 under the hour hand; 0.40 is left beneath.\n  Colourways: silver, white enamel, black with cream print.\n  Hands: dauphine, with a ridge down the centre and two flat facets. Hour 9.4 from the centre, 3.0 wide, 2.7 tail; minute\n  14.1, 2.0 wide, 2.75 tail. Plain needle small seconds. Black on the silver dial, gold on the gold watch, steel on the\n  black dial. To buy: dauphine pair, holes 2.00 / 1.15, near 9.4 / 14.1 long; small seconds, hole 0.27. The seat heights are\n  estimates, and stock hands may be a little thicker than the 0.20 modelled.\n  dial_handpaint.stl has the print sunk 0.10 into the face for painting by hand.\n\n\n6. BUILD PLAN\n\n  1. Buy an ST3600 and measure the list on drawing sheet 3.\n  2. Put the measurements into the model and rebuild.\n  3. Print the case, back, spacer and crown in resin. Check the movement, hands and stem. The snap will feel weak in resin:\n     it only proves the fit, not the click.\n  4. Cut the back and a plain test ring with the same bore in steel, and tune the snap on that before the case.\n",
+   "downloads": [
+    {
+     "group": "Drawings & spec",
+     "items": [
+      {
+       "href": "watches/anglevintage40-st3600/drawings.pdf",
+       "label": "Drawing set, 3 × A3 (PDF)",
+       "size": "117 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/spec.txt",
+       "label": "Design spec & build plan (TXT)",
+       "size": "5 KB"
+      }
+     ]
+    },
+    {
+     "group": "For 3D printing (STL)",
+     "items": [
+      {
+       "href": "watches/anglevintage40-st3600/cad/case.stl",
+       "label": "case.stl",
+       "size": "5.8 MB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/caseback.stl",
+       "label": "caseback.stl",
+       "size": "399 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/casing_ring.stl",
+       "label": "casing_ring.stl",
+       "size": "63 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/crown.stl",
+       "label": "crown.stl",
+       "size": "826 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/dial.stl",
+       "label": "dial.stl — plain dial, for printed artwork",
+       "size": "127 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/dial_handpaint.stl",
+       "label": "dial_handpaint.stl — dial with the artwork sunk in, to hand paint",
+       "size": "604 KB"
+      }
+     ]
+    },
+    {
+     "group": "For CNC & CAD (STEP)",
+     "items": [
+      {
+       "href": "watches/anglevintage40-st3600/cad/case.step",
+       "label": "case.step",
+       "size": "1.9 MB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/caseback.step",
+       "label": "caseback.step",
+       "size": "1.0 MB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/casing_ring.step",
+       "label": "casing_ring.step",
+       "size": "11 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/crown.step",
+       "label": "crown.step",
+       "size": "1.1 MB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/dial.step",
+       "label": "dial.step",
+       "size": "21 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/caseback_gasket.step",
+       "label": "caseback_gasket.step",
+       "size": "11 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/cad/assembly_ANGLEVINTAGE40.step",
+       "label": "assembly_ANGLEVINTAGE40.step",
+       "size": "14.6 MB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/model.glb",
+       "label": "assembly preview (GLB)",
+       "size": "4.5 MB"
+      }
+     ]
+    },
+    {
+     "group": "Dial & hands artwork",
+     "items": [
+      {
+       "href": "watches/anglevintage40-st3600/art/dial_print_layer1_primary_1to1.svg",
+       "label": "dial_print_layer1_primary_1to1.svg",
+       "size": "182 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/art/dial_print_layer2_secondary_1to1.svg",
+       "label": "dial_print_layer2_secondary_1to1.svg",
+       "size": "24 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/art/hands_profiles_1to1.svg",
+       "label": "hands_profiles_1to1.svg",
+       "size": "6 KB"
+      },
+      {
+       "href": "watches/anglevintage40-st3600/art/hands_profiles.dxf",
+       "label": "hands_profiles.dxf",
+       "size": "29 KB"
+      }
+     ]
+    },
+    {
+     "group": "Everything",
+     "items": [
+      {
+       "href": "watches/anglevintage40-st3600/anglevintage40-st3600_package.zip",
+       "label": "Complete package incl. source (ZIP)",
+       "size": "10.9 MB"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "angle36-9039",
    "name": "ANGLE 36 v1",
    "hidden": true,

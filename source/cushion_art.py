@@ -14,12 +14,15 @@ from dial_art import text_poly, geom_d
 
 F_NUM = FontProperties(fname="/usr/share/fonts/truetype/google-fonts/ofl/cardo/Cardo-Regular.ttf")
 F_SMALL = FontProperties(fname="/usr/share/fonts/truetype/google-fonts/ofl/firasans/FiraSans-Medium.ttf")
+F_VINT = FontProperties(fname=os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Federo-Regular.ttf"))
 F_BOLD = FontProperties(fname=os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Bitter-ExtraBold-850.ttf"))
 _g = globals()
 DIAL_STYLE = _g.get("DIAL_STYLE", "classic")
 HAND_STYLE = _g.get("HAND_STYLE", "leaf")
 WORDMARK = _g.get("WORDMARK", "CUSHION")
 LEGEND = _g.get("LEGEND", "HAND WOUND")
+_sa = math.radians(_g.get("SEC_ANG", -90.0))
+SEC_XY = (round(_g.get("SEC_OFF", 0) * math.cos(_sa), 9), round(_g.get("SEC_OFF", 0) * math.sin(_sa), 9))   # small-seconds centre on the dial
 SMALL_SEC = _g.get("SEC_OFF", 0) > 0          # False: central seconds, no sub-dial
 HANDS = ("hour", "minute", "seconds") if _g.get("SECONDS", True) else ("hour", "minute")
 if DIAL_STYLE == "retro":
@@ -50,6 +53,8 @@ def geometry():
         return geometry_1919()
     if DIAL_STYLE == "retro":
         return geometry_retro()
+    if DIAL_STYLE == "vintage":
+        return geometry_vintage()
     prim, sec = [], []
     # railway track
     prim += [ring(R_TRACK_OUT, 0.07), ring(R_TRACK_IN, 0.07)]
@@ -141,6 +146,42 @@ def geometry_1919():
     return {"primary": unary_union(prim).intersection(vis), "secondary": unary_union(sec).intersection(vis), "overlay": True}
 
 
+def geometry_vintage():
+    """1920s dial: slim Art Nouveau numerals (Federo, after Feder Grotesk of 1909), a railway minute track with small
+    dots outside the hours, a fine inner ring, and a railway-ringed small seconds that takes the place of its numeral."""
+    prim, sec = [], []
+    k = OPEN_D / 26.60                                 # drawn for the 34 mm watch
+    R_OUT, R_IN = OPEN_D / 2 - 0.62, OPEN_D / 2 - 1.22
+    prim += [ring(R_OUT, 0.07), ring(R_IN, 0.07)]
+    for m in range(60):
+        ang = 90 - 6 * m
+        prim.append(seg(polar(R_IN, ang), polar(R_OUT, ang), 0.20 if m % 5 == 0 else 0.065))
+        if m % 5 == 0:
+            prim.append(Point(*polar(OPEN_D / 2 - 0.32, ang)).buffer(0.12, 24))
+    cx, cy = SEC_XY
+    h_sec = round((90 - _g.get("SEC_ANG", -90.0)) / 30) % 12 or 12
+    for h in range(1, 13):
+        if h == h_sec:
+            continue
+        x, y = polar(_g.get("R_NUM_V", 9.95), 90 - 30 * h)
+        prim.append(affinity.translate(affinity.scale(text_poly(str(h), _g.get("NUM_SIZE_V", 2.75), F_VINT), 1.0, 1.0, origin=(0, 0)), x, y))
+    rs = _g.get("SUB_R_V", 2.95)
+    c = Point(cx, cy)
+    for r, w in ((rs, 0.07), (rs - 0.42, 0.05)):
+        prim.append(c.buffer(r + w / 2, 128).difference(c.buffer(r - w / 2, 128)))
+    for s_ in range(60):
+        ang = 90 - 6 * s_
+        prim.append(seg(polar(rs - 0.42, ang, cx, cy), polar(rs, ang, cx, cy), 0.13 if s_ % 5 == 0 else 0.045))
+    for s_ in (15, 30, 45, 60):
+        x, y = polar(rs - _g.get("SUB_NUM_IN", 0.98), 90 - 6 * s_, cx, cy)
+        prim.append(affinity.translate(text_poly(str(s_), _g.get("SUB_NUM_V", 0.72), F_VINT), x, y))
+    if WORDMARK:
+        prim.append(affinity.translate(text_poly(WORDMARK, 0.95 * k, F_VINT, spacing=0.32 * k), 0, 5.35 * k))
+        prim.append(affinity.translate(text_poly(LEGEND, 0.40 * k, F_VINT, spacing=0.17 * k), 0, 4.35 * k))
+    vis = Point(0, 0).buffer(DIAL_D / 2, 256)
+    return {"primary": unary_union(prim).intersection(vis), "secondary": Point(0, 0).buffer(0.001)}
+
+
 def geometry_retro():
     """ARC dial: hours on a 120-degree fan above centre (12 to 12), minutes on one below (0 to 60), both
     flying back at the right-hand end; a seconds track round the central aperture; wordmark and legend at
@@ -199,7 +240,7 @@ def dial_base():
         import retro as R
         return Point(0, 0).buffer(DIAL_D / 2, 256).difference(R.dial_cutouts())
     base = Point(0, 0).buffer(DIAL_D / 2, 256).difference(Point(0, 0).buffer(DIAL_HOLE_D / 2, 48))
-    return base.difference(Point(0, -SEC_OFF).buffer(SEC_HOLE_D / 2, 32)) if SMALL_SEC else base
+    return base.difference(Point(*SEC_XY).buffer(SEC_HOLE_D / 2, 32)) if SMALL_SEC else base
 
 
 # ------------------------------------------------------------------ hands: feuille (leaf) hands
@@ -227,6 +268,10 @@ def hand_geom(name):
         return t.hand_poly(), t.hand_hole
     if HAND_STYLE == "heart":
         return hand_geom_1919(name)
+    if HAND_STYLE == "cathedral":
+        return hand_geom_cathedral(name)
+    if HAND_STYLE == "dauphine":
+        return hand_geom_dauphine(name)
     if name == "seconds":
         L, T = SEC_LEN, SEC_TAIL
         g = unary_union([Polygon([(0.065, -T), (0.065, 0), (0.03, L), (-0.03, L), (-0.065, 0), (-0.065, -T)]),
@@ -264,6 +309,51 @@ def hand_geom_1919(name):
     return g, HAND_HOLE_M
 
 
+def hand_geom_dauphine(name):
+    """Dauphine hand: a long pointed kite, widest at the centre hole, with a short pointed tail. The centre ridge is
+    made in build_cushion.make_hands."""
+    if name == "seconds":
+        return hand_geom_cathedral(name)
+    L, w, tail, hole = {"hour": (HOUR_LEN, *_g.get("DAUPHINE_HOUR", (2.15, 1.95)), HAND_HOLE_H),
+                        "minute": (MIN_LEN, *_g.get("DAUPHINE_MIN", (1.50, 2.05)), HAND_HOLE_M)}[name]
+    e = 0.035                                          # the points are blunted to 0.07, not knife-sharp
+    return Polygon([(w / 2, 0), (e, L), (-e, L), (-w / 2, 0), (-e, -tail), (e, -tail)]), hole
+
+
+def _cathedral_parts(name):
+    """(outline, luminous panes) of a cathedral hand: a slim neck, an arched window and a fine point."""
+    if name == "hour":
+        L, y0, w, neck, hub = HOUR_LEN, 2.55, 1.95, 0.42, 1.10
+    else:
+        L, y0, w, neck, hub = MIN_LEN, 5.10, 1.15, 0.34, 0.85
+    tip = 1.75 if name == "hour" else 2.35
+    yb = L - tip                                       # shoulder where the window ends
+    k = 0.62
+    body = Polygon([(neck / 2, y0 - 0.35), (w / 2 * k, y0 + 0.25)] +
+                   [(w / 2 * (k + (1 - k) * math.sin(math.pi / 2 * t / 12)), y0 + 0.25 + (yb - 0.55 - y0 - 0.25) * t / 12) for t in range(1, 13)] +
+                   [(w / 2 * math.cos(math.pi / 2 * t / 10) ** 0.9 * 1.0 + 0.11 * (1 - math.cos(math.pi / 2 * t / 10)), yb - 0.55 + 0.85 * math.sin(math.pi / 2 * t / 10)) for t in range(1, 11)] +
+                   [(0.035, L), (-0.035, L)] +
+                   [(-(w / 2 * math.cos(math.pi / 2 * t / 10) ** 0.9 + 0.11 * (1 - math.cos(math.pi / 2 * t / 10))), yb - 0.55 + 0.85 * math.sin(math.pi / 2 * t / 10)) for t in range(10, 0, -1)] +
+                   [(-w / 2 * (k + (1 - k) * math.sin(math.pi / 2 * t / 12)), y0 + 0.25 + (yb - 0.55 - y0 - 0.25) * t / 12) for t in range(12, 0, -1)] +
+                   [(-w / 2 * k, y0 + 0.25), (-neck / 2, y0 - 0.35)]).buffer(0)
+    window = body.buffer(-0.17, join_style=1).intersection(Point(0, 0).buffer(yb + 0.12, 128))
+    bars = [seg((-2, y), (2, y), 0.14) for y in ((y0 + (yb - y0) * 0.50,) if name == "hour" else (y0 + (yb - y0) * 0.36, y0 + (yb - y0) * 0.70))]
+    if name == "hour":
+        bars.append(seg((0, y0 + (yb - y0) * 0.50), (0, L), 0.14))
+    panes = window.difference(unary_union(bars)).buffer(-0.02).buffer(0.02)
+    out = unary_union([Point(0, 0).buffer(hub, 96), Polygon([(neck / 2 + 0.05, 0), (neck / 2, y0), (-neck / 2, y0), (-neck / 2 - 0.05, 0)]), body])
+    return out, panes
+
+
+def hand_geom_cathedral(name):
+    if name == "seconds":
+        L, T = SEC_LEN, SEC_TAIL
+        g = unary_union([Polygon([(0.075, -T), (0.075, 0), (0.04, L), (-0.04, L), (-0.075, 0), (-0.075, -T)]),
+                         Point(0, 0).buffer(0.32, 48), Point(0, -T).buffer(0.17, 32)])
+        return g, HAND_HOLE_S
+    return _cathedral_parts(name)[0], HAND_HOLE_H if name == "hour" else HAND_HOLE_M
+
+
 def hand_geom_leaf(name, w_hour, w_min):
     """CUSHION 35's leaf (feuille) hands drawn at this watch's hand lengths, for an alternate finish."""
     if name == "hour":
@@ -284,6 +374,8 @@ def hand_geom_baton(name, w):
 
 def hand_fill(name):
     """Gold 'lume' fill inside the dark hand outline (1919 style only)."""
+    if HAND_STYLE == "cathedral" and name != "seconds":
+        return unary_union([p for p in getattr(_cathedral_parts(name)[1], "geoms", [_cathedral_parts(name)[1]]) if p.area > 0.03])
     if HAND_STYLE != "heart" or name == "seconds":
         return None
     g, _ = hand_geom_1919(name)

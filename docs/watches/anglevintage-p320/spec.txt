@@ -1,0 +1,80 @@
+ANGLE VINTAGE / PESEUX 320 — DESIGN SPEC AND BUILD PLAN
+Rev B · 2026-12-30 · Exploration
+
+The ANGLE layout in 1920s dress: a 34 mm cushion with the crown in the corner and the 12 beside it, wire lugs,
+the cone crown of ANGLE 36 v2, a high domed acrylic, dauphine hands and a two-part snap case. It is built around a vintage
+Peseux 320. "ANGLE" on the dial is a placeholder wordmark; no historical maker's name or marks are used.
+
+
+1. THE IDEA
+
+Driver's cushion watches of the 1910s and 1920s turned the dial so it could be read with the hands on the wheel.
+ANGLE already does that. This version asks what it looks like with the parts of the period instead of modern
+ones. The movement decides the layout: its small seconds sit at 90 degrees to the stem, so with the 12 beside
+the crown they land at 3 and take that numeral's place.
+
+
+2. TWO-PART SNAP CASE
+
+  Part 1                 case, bezel and lugs in one piece
+  Part 2                 the back, a lid whose edge is the chamfer round the bottom of the case
+  Joint                  Z -3.60, 1.0 into the chamfer, so it reads as a fine line underneath
+  Snap                   a 0.62 lip on the back enters the Ø28.4 bore. Three spring fingers are cut in it, at 105, 225
+                         and 345 degrees. Each has a short ridge near its free end that springs in 0.05 and
+                         clicks into a groove in the bore
+  Why fingers            a plain ridge on a lip this short is too stiff in steel: it would bend for good rather than
+                         spring. A finger with 6.0 to the ridge bends by about 0.13 % strain, roughly 250 MPa in 316L.
+                         That is an estimate by hand, not a test. Use half-hard bar, not annealed, and leave 0.02 on each
+                         ridge to fit by hand. A case maker may prefer their own snap; the joint leaves room for it
+  Key                    a Ø0.8 pin in the case and a blind hole in the back, so the corners always line up
+  Opening                a 5 x 0.35 notch at the joint, on the left edge of the case, for a case knife
+  Seal                   0.4 O-ring at the foot of the lip. Dust and splashes only; no water resistance claimed
+
+
+3. CASE
+
+  Cushion                34.0 mm across the flats, 37.5 across the corners
+  Lug to lug             40.8 mm
+  Lugs                   fixed wire lugs, Ø1.8, a flat bent loop tilted down 20 degrees; 18 mm between the arms.
+                         The bars do not come out: use an open-ended or pass-through strap
+  Thickness              8.35 mm at the top of the dome; 6.70 to the bezel top
+  Bezel                  one polished slope from the case edge, then a fine round step round the crystal
+  Crystal                domed acrylic, snap-in: buy Ø28.5 for the Ø28.40 bore. 2.6 high from its ledge. The minute hand
+                         clears it by 0.44
+  Crown                  the part from ANGLE 36 v2, Ø5.4 x 2.4: a fluted cone, a 1.25 fluted rim and a flat top, on a
+                         Ø2.5 tube, 0.15 off the corner so its neck is hidden
+
+
+4. MOVEMENT: PESEUX 320
+
+  From Ranfft            Ø23.70 overall, Ø23.30 case fitting, 3.10 high, stem height 1.50, mounting height 1.00,
+                         hands 1.30 / 0.80 / 0.21
+  Beat / reserve         18,000 vph, about 47 h (Caliber Corner)
+  Not published          centre to small seconds (6.50 used), hand-post heights, dial feet, casing-screw positions.
+                         No factory drawing was found. MEASURE THESE ON YOUR OWN MOVEMENT FIRST
+  Holding                the movement drops into the casing ring from the dial side and its rim rests on a ledge;
+                         two casing clamps hold it from behind. The ring bears on the case shoulder and the back's
+                         lip sits under it
+  ETA/Peseux 7001        the same case-fitting width and 0.6 thinner. It would need its own ring, stem height and dial
+
+
+5. DIAL AND HANDS
+
+  Dial Ø27.4 x 0.65 for a custom print. Railway minute track with small dots outside the hours. Slim Art Nouveau
+  numerals in Federo (SIL Open Font License), a revival of Feder Grotesk of 1909. Small seconds in its own railway ring,
+  on a dial sunk 0.25 into the main one so its hand passes 0.13 under the hour hand; 0.40 is left beneath.
+  Colourways: silver, white enamel, black with cream print.
+  Hands: dauphine, with a ridge down the centre and two flat facets. Hour 7.6 from the centre, 2.15 wide, 1.95 tail; minute
+  11.7, 1.50 wide, 2.05 tail. Plain needle small seconds. Black on the silver dial, gold on the gold watch, steel on the
+  black dial. To buy: dauphine pair, holes 1.30 / 0.80, near 7.6 / 11.7 long; small seconds, hole 0.21. The seat heights are
+  estimates, and stock hands may be a little thicker than the 0.20 modelled.
+  dial_handpaint.stl has the print sunk 0.10 into the face for painting by hand.
+
+
+6. BUILD PLAN
+
+  1. Pick your best Peseux 320, have it running and serviced, and measure the list on drawing sheet 3.
+  2. Put the measurements into the model and rebuild.
+  3. Print the case, back, ring and crown in resin. Check the movement, hands and stem. The snap will feel weak in resin:
+     it only proves the fit, not the click.
+  4. Cut the back and a plain test ring with the same bore in steel, and tune the snap on that before the case.

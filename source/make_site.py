@@ -112,7 +112,7 @@ def info(V):
         tables = {
             "Case": [(["Diameter", f"{2*V.CUSHION_A:.1f} mm round"] if rnd else
                       ["Cushion", f"{2*V.CUSHION_A:.1f} mm across the flats, {corner:.1f} across the corners"]),
-                     (["Bezel", "Sloped, one polished band from the case edge to a round lip at the crystal"]
+                     (["Bezel", "Sloped, one polished band from the case edge" + (" to a fine round step at the crystal" if getattr(V, "BEZEL_STEP", None) else " to a round lip at the crystal")]
                       if getattr(V, "BEZEL_STYLE", "round") == "slope" else
                       ["Bezel", f"Stepped cushion bezel, {V.BEZEL_INSET:.1f} mm in, polished"]
                       if getattr(V, "BEZEL_STYLE", "round") == "cushion" else
@@ -129,11 +129,13 @@ def info(V):
                       if getattr(V, "CB_STYLE", "screws") == "thread" else
                       ["Caseback", "Round plate on a flat gasket, with four ears under the lug roots: 4 × M1.0 screws into the lugs"]
                       if getattr(V, "CB_STYLE", "screws") == "ears" else
+                      ["Case construction", f"Two parts, no screws: case, bezel and lugs in one; the back snaps on with three spring fingers, a {V.ORING_CS:.1f} mm O-ring and a key pin"]
+                      if getattr(V, "SNAP", None) else
                       ["Caseback", f"Plugs into the bore with a {V.ORING_CS:.1f} mm O-ring; its flange forms the bottom of the {'chamfered' if getattr(V, 'UNDERCUT_SHAPE', '') == 'chamfer' else 'curved'} underside ({V.UNDERCUT:.1f} mm in over the lowest {V.UNDERCUT_H:.2f} mm); {len(V.SCREW_ANGS)} × {'M1.0' if V.SCREW_TAP_D < 0.85 else 'M1.2'} screws in the corners"]
                       if getattr(V, "CB_STYLE", "screws") == "plug" else
                       ["Caseback", f"Flush cushion plate, {len(V.SCREW_ANGS)} × {'M1.0' if V.SCREW_TAP_D < 0.85 else 'M1.2'} screws in the corners, flat gasket"
                       + (", notched round the crown scallop" if V.SCALLOP_R > 0 else "")]),
-                     ["Crown", f"Ø{V.CROWN_D:.1f} × {V.CROWN_T:.1f} mm " + ("cone crown: a deep fluted cone from the neck to a short fluted rim, " if getattr(V, "CROWN_STYLE", "") == "cone" else ("slightly conical, Ø" + f"{V.CROWN_D_IN:.1f} to Ø{V.CROWN_D:.1f}, on a slim neck, ") if getattr(V, "CROWN_D_IN", None) else "coin-edge on a slim neck, " if getattr(V, "CROWN_NECK_D", None) else "fluted, ") + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
+                     ["Crown", f"Ø{V.CROWN_D:.1f} × {V.CROWN_T:.1f} mm " + ("ribbed onion crown on a slim neck, " if getattr(V, "CROWN_STYLE", "") == "onion" else "cone crown: a deep fluted cone from the neck to a short fluted rim, " if getattr(V, "CROWN_STYLE", "") == "cone" else ("slightly conical, Ø" + f"{V.CROWN_D_IN:.1f} to Ø{V.CROWN_D:.1f}, on a slim neck, ") if getattr(V, "CROWN_D_IN", None) else "coin-edge on a slim neck, " if getattr(V, "CROWN_NECK_D", None) else "fluted, ") + (f"in a corner scallop at {abs(V.CROWN_ANG):.0f}°" if V.SCALLOP_R > 0
                                                                    else "push-pull at 3" if abs(V.CROWN_ANG) < 1
                                                                    else f"push-pull at the top-right corner ({abs(V.CROWN_ANG):.0f}°)")]],
             "Movement interface": [["Movement", V.MOVEMENT]] + ([["Rotation in the case", f"{abs(V.MOV_ROT):.0f}°"]] if V.MOV_ROT else []) + [
@@ -362,7 +364,8 @@ def build_entry(name):
         z.write(os.path.join(dst, "spec.txt"), os.path.join(vid, "spec.txt"))
         for fn in ("params.py", "build.py", "drawings.py", "dial_art.py", "hand_art.py", "glb_export.py", "make_all.sh",
                    "build_rect.py", "drawings_rect.py", "rect_art.py", "drawlib.py", "step_fix.py",
-                   "build_cushion.py", "drawings_cushion.py", "drawings_order.py", "cushion_art.py", "retro.py"):
+                   "build_cushion.py", "drawings_cushion.py", "drawings_order.py", "cushion_art.py", "retro.py",
+                   "fonts/Federo-Regular.ttf", "fonts/Federo-LICENSE.txt"):
             z.write(os.path.join(ROOT, fn), os.path.join(vid, "src", fn))
         z.write(os.path.join(ROOT, "variants", f"{name}.py"), os.path.join(vid, "src", "variants", f"{name}.py"))
 
@@ -375,7 +378,8 @@ def build_entry(name):
             return None
         off = float(getattr(V, "SEC_OFF", 0.0) or 0.0)
         a = math.radians(float(getattr(V, "DIAL_ROT", 0.0)) + float(getattr(V, "MOV_ROT", 0.0)))
-        x, y = off * math.sin(a), -off * math.cos(a)          # (0, -SEC_OFF) turned by the dial and movement
+        a += math.radians(float(getattr(V, "SEC_ANG", -90.0)))
+        x, y = off * math.cos(a), off * math.sin(a)           # the small-seconds centre, turned by the dial and movement
         return {"pivot": [round(x, 4), round(-y, 4)], "bps": int(m.group(1).replace(",", "")) // 3600}
 
     def hand_pose(V):
