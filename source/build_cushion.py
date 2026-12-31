@@ -219,6 +219,42 @@ def fine_fillet(obj, edges, r):
     raise ValueError("fillet failed")
 
 
+def fading_fillet(obj, edges, radii, r0, xi, tag=None):
+    """Round the lug's edges, but let the rounding fade to r0 along the small strap-side curve (x < xi), so that curve
+    runs into the band as a clean corner instead of rolling away from it."""
+    from OCP.BRepFilletAPI import BRepFilletAPI_MakeFillet
+    from OCP.ChFi3d import ChFi3d_FilletShape
+    lo = lambda e: min(e.startPoint().x, e.endPoint().x)
+    hi = lambda e: max(e.startPoint().x, e.endPoint().x)
+    lug = [e for e in edges if hi(e) > xi + 0.05 or lo(e) > xi - 0.05]
+    arc = lambda e: abs(hi(e) - xi) < 0.02 and lo(e) < xi - 0.05
+    for r in radii:
+        for t3 in (1e-6, 3e-6):
+            mk = BRepFilletAPI_MakeFillet(obj.val().wrapped, ChFi3d_FilletShape.ChFi3d_Rational)
+            mk.SetParams(1e-2, 1e-4, 1e-6, t3, 1e-6, 1e-3)
+            for e in lug:
+                mk.Add(r, e.wrapped)
+            for c in range(1, mk.NbContours() + 1):
+                ed = [cq.Edge(mk.Edge(c, k)) for k in range(1, mk.NbEdges(c) + 1)]
+                for k, e in enumerate(ed):
+                    if hi(e) < xi - 0.05:
+                        mk.SetRadius(r0, c, k + 1)                     # the part that ends inside the case
+                    elif arc(e):
+                        from_lug = k > 0 and hi(ed[k - 1]) > xi - 0.02 and not arc(ed[k - 1])
+                        mk.SetRadius(*((r, r0) if from_lug else (r0, r)), c, k + 1)
+            try:
+                mk.Build()
+                if mk.IsDone():
+                    sh = cq.Shape.cast(mk.Shape())
+                    if sh.isValid() and len(sh.Solids()) == 1:
+                        if tag:
+                            FILLET_USED[tag] = r
+                        return obj.newObject([sh.Solids()[0]])
+            except Exception:
+                pass
+    raise ValueError("fading fillet failed")
+
+
 def try_fillet(obj, sel, radii, tag=None):
     for r in radii:
         try:
@@ -284,7 +320,7 @@ def soft_lug(sign_y, sign_x):
         qi = ring.interpolate(ring.project(Point(xi - Ri, yi)))
         ai = math.atan2(qi.y - yi, qi.x - (xi - Ri))
         vx, vy, sx, sy = math.cos(ai), math.sin(ai), math.sin(ai), -math.cos(ai)      # outward from the arc; along it, away from the lug
-        ri, di = 0.9, math.radians(100)
+        ri, di = H.get("r_tail", 0.9), math.radians(100)
         oni = lambda e: (qi.x + vx * ri * (1 - math.cos(e)) + sx * ri * math.sin(e), qi.y + vy * ri * (1 - math.cos(e)) + sy * ri * math.sin(e))
         mi, ei = oni(di / 2), oni(di)
         midi = (xi - Ri + Ri * math.cos(ai / 2), yi + Ri * math.sin(ai / 2))
@@ -310,10 +346,15 @@ def soft_lug(sign_y, sign_x):
         yb = cushion_y(x)
         yt0 = y_ref + (yb - y_ref) * w
         zt = zt0 + (H["top_z"] - zt0) * w
-        tu, pu = tangent(yt0, zt, True); tl, pl = tangent(yb, H["bot_z"], False)
+        tu, pu = tangent(yt0, zt, True)
+        zr = H["bot_z"]              # underside at the band: lower on the strap side, so the small curve runs down to the band's lower edge
+        if Ri and "in_z" in H:
+            u = min(1.0, max(0.0, (x1 - x) / (x1 - xi)))      # eased back to the plain height across the lug
+            zr += (H["in_z"] - zr) * u * u * (3 - 2 * u)
+        tl, pl = tangent(yb, zr, False)
         bt, bb_ = max(0.9, yt0 - yb + 0.9), 0.6
         V = lambda y_, z_: cq.Vector(x, y_, z_)
-        a_, b_ = V(yt0 - bt, zt - bt * math.tan(tu)), V(yb - bb_, H["bot_z"] - bb_ * math.tan(tl))
+        a_, b_ = V(yt0 - bt, zt - bt * math.tan(tu)), V(yb - bb_, zr - bb_ * math.tan(tl))
         ta = (math.atan2(pu[1] - BAR_Z, pu[0] - BAR_Y) + math.atan2(pl[1] - BAR_Z, pl[0] - BAR_Y)) / 2
         PU, PL = V(*pu), V(*pl)
         wires.append(cq.Wire.assembleEdges([cq.Edge.makeLine(b_, PL), cq.Edge.makeThreePointArc(PL, V(BAR_Y + r * math.cos(ta), BAR_Z + r * math.sin(ta)), PU),
@@ -329,7 +370,10 @@ def soft_lug(sign_y, sign_x):
             if c.y < cushion_y(min(abs(c.x), CUSHION_A - 0.01)) - 0.45: continue
             keep.append(e)
         return o.newObject(keep)
-    l = try_fillet(l, rim, (LUG_EDGE_R, 0.40, 0.35, 0.30, 0.25), tag="lug_soft")
+    if Ri and "in_z" in H:
+        l = fading_fillet(l, rim(l).vals(), (LUG_EDGE_R, 0.40, 0.35, 0.30), H.get("fade", 0.05), xi, tag="lug_soft")
+    else:
+        l = try_fillet(l, rim, (LUG_EDGE_R, 0.40, 0.35, 0.30, 0.25), tag="lug_soft")
     if sign_x < 0: l = l.mirror("YZ")
     if sign_y < 0: l = l.mirror("XZ")
     return l
