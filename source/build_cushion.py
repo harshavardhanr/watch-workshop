@@ -1306,7 +1306,7 @@ if _g.get("DISPLAY") == "retro":
     EXTRA_MATS = dict(module_plate=((0.78, 0.66, 0.40, 1), 1.0, 0.55))
     for _n in ("hour", "minute"):
         EXTRA_MATS.update({f"{_n}_snail": ((0.80, 0.81, 0.83, 1), 1.0, 0.15), f"{_n}_lever": _STEEL, f"{_n}_lever_screw": _BLUE,
-                           f"{_n}_spring": _BLUE, f"{_n}_arbor": _STEEL, f"{_n}_cock": ((0.80, 0.80, 0.78, 1), 1.0, 0.35)})
+                           f"{_n}_spring": _BLUE, f"{_n}_hairspring": _BLUE, f"{_n}_arbor": _STEEL, f"{_n}_cock": ((0.80, 0.80, 0.78, 1), 1.0, 0.35)})
         if (MIN_RETRO if _n == "minute" else HOUR_RETRO).get("spring_kind") == "wire":
             EXTRA_MATS[f"{_n}_spring_block"] = ((0.80, 0.80, 0.78, 1), 1.0, 0.35)
         _t = _R.HOUR if _n == "hour" else _R.MIN

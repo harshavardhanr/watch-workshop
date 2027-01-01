@@ -377,6 +377,8 @@ if RETRO:
         a.plot([p[0] for p in path], [p[1] for p in path], color="#c33", lw=0.6)
         draw_geom(a, t.pinion_poly(), lw=0.5, color=col)
         draw_geom(a, t.spring_poly(0), lw=0.5, color="#1c2e6e")
+        hp_ = t.hs_path(0)
+        a.plot([p[0] for p in hp_], [p[1] for p in hp_], color="#7a3fa0", lw=0.35)
         if t.is_wire():
             wp = t.wire_path(1)
             a.plot([p[0] for p in wp], [p[1] for p in wp], color="#1c2e6e", lw=0.3, ls=(0, (3, 2)))
@@ -437,6 +439,9 @@ if RETRO:
             "                    bridge Ø%.2f round the hour pipe" % H_.cock_jewel_od()] if H_.coax else
            ["  jewels            ruby Ø%.2f, 2 per arbor (plate, cock)" % M_.jewel_od]) if M_.jewels else []),
         ("  return spring     music wire Ø%.2f in a block" % M_.wire_d) if M_.is_wire() else "  return spring     blued spring-steel blade",
+        "  take-up spring    hairspring strip %.2f × %.2f, %.0f turns," % (R.HS_T, R.HS_H, M_.hs_turns),
+        "                    %.0f long, outer r %.2f, wound %.0f° (purple)" % (M_.hs_length(), R.HS_R, R.HS_PRE),
+        "  hands             aluminium, %.2f thick" % R.HAND_T,
         "  bridge            brass, rhodium, on a pillar" if H_.coax else "  cock              brass, rhodium, on a pillar",
         "  shoulder screw    for the lever",
         "  seconds disc      on the 9039 seconds arbor",
@@ -447,7 +452,14 @@ if RETRO:
         "  seconds disc %.2f  dial %.2f  hands %.2f" % (R.SEC_Z, R.DIAL_Z, H_.hand_z) + (" / %.2f" % M_.hand_z if H_.coax else ""),
         "",
         "PROVE FIRST: print the module at 5:1 and turn the",
-        "pipes by hand. Teeth drawn as trapezoids; cut real ones.",
+        "pipes by hand.",
+        "",
+        "TEETH  cycloidal, module %.2f, BS 978 style: epicycloid" % R.GEAR_MODULE,
+        "  flanks on the levers; pinion leaves %.2f m wide, round" % R.LEAF_K,
+        "  tops and bases (no inside corner under R0.03).",
+        "  Silver steel, hardened and tempered, not brass. Play",
+        "  about 3° at the hand, held to one side by the",
+        "  take-up springs.",
     ]), fontsize=6.2, va="top", family="DejaVu Sans Mono")
     pdf.savefig(fig); plt.close(fig)
 pdf.close()

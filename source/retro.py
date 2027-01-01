@@ -12,7 +12,8 @@ Each retrograde train is the same mechanism (class Retro):
   a pin; its toothed sector turns a pinion on the hand's own arbor through the sweep. At the end of the
   period the pin drops off the snail's step and a blade spring on the lever's tail flies lever and hand
   back. The snail is generated from the motion it must produce (the pin's path, unwound by the snail's own
-  clockwise turn), so each hand moves evenly.
+  clockwise turn), so each hand moves evenly. Watch teeth need a little play, so a light spiral spring on each
+  hand's arbor (a cut-down hairspring) keeps the teeth pressed the same way and the hand steady.
 
 Stacking (bottom up): plate · hour snail · hour lever · minute snail · minute lever · cocks · seconds disc
 · dial. Each lever lives in its own plane just above its snail; only its pin reaches down to the snail.
@@ -30,34 +31,98 @@ _g = globals()
 POSE = _g.get("RETRO_POSE", (10, 10, 30))            # h, m, s shown in the model
 
 
+HS_T, HS_H = _g.get("HS_T", 0.02), _g.get("HS_H", 0.10)   # take-up spring strip: thickness, height
+HS_R, HS_PRE = 1.05, _g.get("HS_PRE", 90.0)               # outer coil radius; degrees it is wound at the hand's start
+HS_E, HS_SLOT = 200000.0, 0.16                            # N/mm2 (hairspring alloy); slot width in the pillar
+
+
 def rot2(v, deg):
     a = math.radians(deg)
     c, s = math.cos(a), math.sin(a)
     return np.array([c * v[0] - s * v[1], s * v[0] + c * v[1]])
 
 
-def gear_poly(r_pitch, n_teeth, module=None, hole=0.0, c=(0.0, 0.0), phase=0.0):
-    """Simple trapezoid-tooth gear outline (display and fit checks; real teeth to the cutter maker's profile)."""
-    module = module or GEAR_MODULE
-    ra, rf = r_pitch + module, r_pitch - 1.25 * module
+# -- gear teeth: watch teeth in the style of BS 978 part 2. Lever sectors: epicycloidal flanks above the pitch circle,
+#    radial below it. Pinions: radial leaves with round tops, LEAF_K modules wide at the pitch circle.
+LEAF_K = _g.get("LEAF_K", 1.25)
+ROOT_GAP, ROOT_R = 0.015, 0.03                   # running clearance at the pinion's roots; smallest inside radius there
+END_CUT = 0.34                                   # a part wheel ends this many pitches beyond its last tooth's middle
+
+
+def addendum_factor(n_wheel, n_pinion):
+    """Theoretical cycloidal addendum of the wheel, in modules."""
+    r = n_wheel / n_pinion
+    k, th = 1 + 2 * r, 1.0
+    for _ in range(200):
+        b = math.atan2(math.sin(th), k - math.cos(th))
+        th = math.pi / n_pinion + 2 * r * b
+    return n_pinion / 4 * (1 - k + math.sqrt(1 + k * k - 2 * k * math.cos(th)))
+
+
+def wheel_teeth(r, n, n_pinion, i0=0, i1=None):
+    """Teeth i0..i1 of an n-tooth wheel of pitch radius r, centred on the origin, tooth 0 on +X. A part wheel (i1 given)
+    ends in the gap beyond its last teeth, so every tooth is whole."""
+    m = 2 * r / n
+    rg, ra = n_pinion * m / 4, r + 0.95 * addendum_factor(n, n_pinion) * m
+    rf, h = r - math.pi / 2 * m, math.pi / 4 * m / r
+    fl, t = [(rf, h)], 0.0
+    while True:                                   # epicycloid flank from the pitch circle out
+        x = (r + rg) * math.cos(t) - rg * math.cos((r + rg) / rg * t)
+        y = (r + rg) * math.sin(t) - rg * math.sin((r + rg) / rg * t)
+        rr, an = math.hypot(x, y), math.atan2(y, x)
+        if rr >= ra or h - an <= 0:
+            break
+        if t == 0.0 or rr - fl[-1][0] > 0.012:
+            fl.append((rr, h - an))
+        t += 0.002
+    fl.append((ra, max(0.0, h - an)))
+    full = i1 is None
     pts = []
-    for i in range(n_teeth):
-        a0 = 2 * math.pi * i / n_teeth + math.radians(phase)
-        da = 2 * math.pi / n_teeth
-        for f_, r in ((0.00, rf), (0.18, rf), (0.32, ra), (0.68, ra), (0.82, rf)):
-            a = a0 + f_ * da
-            pts.append((c[0] + r * math.cos(a), c[1] + r * math.sin(a)))
-    g = Polygon(pts)
-    if hole:
-        g = g.difference(Point(*c).buffer(hole / 2, 48))
-    return g
+    if not full:
+        pts += [(0.0, 0.0), (rf * math.cos(2 * math.pi * (i0 - END_CUT) / n), rf * math.sin(2 * math.pi * (i0 - END_CUT) / n))]
+    for i in range(i0, n if full else i1 + 1):
+        a0 = 2 * math.pi * i / n
+        pts += [(q * math.cos(a0 - a), q * math.sin(a0 - a)) for q, a in fl] + [(q * math.cos(a0 + a), q * math.sin(a0 + a)) for q, a in fl[::-1]]
+    if not full:
+        pts.append((rf * math.cos(2 * math.pi * (i1 + END_CUT) / n), rf * math.sin(2 * math.pi * (i1 + END_CUT) / n)))
+    return Polygon(pts).buffer(0)
 
 
-def ext(geom, z0, h):
+def pinion_leaves(r, n, n_wheel, bore):
+    """Pinion with radial leaves and round tops, leaf 0 on +X."""
+    m = 2 * r / n
+    rf = r - (0.95 * addendum_factor(n_wheel, n) + 0.4) * m
+    h = LEAF_K * m / 2 / r                         # half leaf angle at the pitch circle
+    xc, rc = r * math.cos(h), r * math.sin(h)
+    top = [(xc + rc * math.cos(t), rc * math.sin(t)) for t in np.linspace(-math.pi / 2, math.pi / 2, 13)]
+    leaf = Polygon([(0.0, 0.0)] + top)
+    g = unary_union([Point(0, 0).buffer(rf, 32)] + [affinity.rotate(leaf, 360.0 * i / n, origin=(0, 0)) for i in range(n)])
+    # Round, thickened roots: fill the gaps between the leaves up to ROOT_GAP from the space the wheel's teeth sweep,
+    # the hand resting against either side of its play, then round that hollow to what a cutter can leave.
+    cd, rw = r + r * n_wheel / n, r * n_wheel / n
+    step, phi = 360.0 / n, math.degrees((math.pi / 2 - LEAF_K) * m / 2 / r)
+    wheel = affinity.rotate(wheel_teeth(rw, n_wheel, n, -3, 3), 180.0, origin=(0, 0)).difference(Point(0, 0).buffer(rw - 1.4 * m, 128))
+    sweep = []
+    for a in np.linspace(-2.5 * step, 2.5 * step, 121):        # wheel rolls round the pinion; a leaf gap meets a wheel tooth
+        w = affinity.translate(affinity.rotate(wheel, -a * n / n_wheel, origin=(0, 0)), cd, 0)
+        sweep += [affinity.rotate(w, -a + e, origin=(0, 0)) for e in (-phi, 0.0, phi)]
+    sweep = unary_union(sweep).buffer(ROOT_GAP, 8)
+    near = Point(0, 0).buffer(1.4 * r, 64).intersection(Polygon([(0, 0)] + [(2 * r * math.cos(math.radians(q)), 2 * r * math.sin(math.radians(q)))
+                                                                           for q in np.linspace(-step, step, 9)]))
+    hollow = near.intersection(sweep).buffer(ROOT_R, 16).buffer(-ROOT_R, 16)        # smooth inside corners of the hollow
+    hollow = affinity.rotate(unary_union([hollow, affinity.scale(hollow, 1, -1, origin=(0, 0))]), step / 2, origin=(0, 0))
+    allh = unary_union([affinity.rotate(hollow, step * i, origin=(0, 0)) for i in range(n)])
+    fill = Point(0, 0).buffer(r, 64).difference(allh)
+    g = unary_union([g, fill]).buffer(0)
+    g = g.buffer(ROOT_R, 16).buffer(-ROOT_R, 16)               # every inside corner at least ROOT_R
+    return g.difference(Point(0, 0).buffer(bore / 2, 32))
+
+
+def ext(geom, z0, h, tol=0.002):
     polys = [geom] if geom.geom_type == "Polygon" else [p for p in geom.geoms if p.geom_type == "Polygon"]
     solids = []
     for p in polys:
-        p = solid_outline(p).simplify(0.002)
+        p = solid_outline(p).simplify(tol)
         if p.area < 1e-4:
             continue
         outer = cq.Wire.makePolygon([cq.Vector(x, y, z0) for x, y in clean_ring(list(p.exterior.coords)[:-1])], close=True)
@@ -140,24 +205,78 @@ class Retro:
         a_m = self.a_m()
         SECTOR_R, SECTOR_TEETH_FULL = self.sector_r, self.sector_teeth_full
         b0, b1 = sorted((a_m, a_m - self.ldir * self.swing))    # contact runs round the sector against the lever's turn
-        a0, a1 = b0 - 5.0, b1 + 5.0
+        pitch = 360.0 / SECTOR_TEETH_FULL                       # one whole tooth to spare beyond the travel at each end
+        n_up = math.ceil(self.swing / pitch - 1e-6) + 1
+        i0, i1 = (-n_up, 1) if self.ldir > 0 else (-1, n_up)
+        a0, a1 = a_m + (i0 - END_CUT) * pitch, a_m + (i1 + END_CUT) * pitch
         tail = LineString([tuple(P), tuple(self.tail_tip(0))]).buffer(LEVER_ARM_W / 2, cap_style=1)
         web = Polygon([tuple(P)] + [tuple(P + (SECTOR_R - 0.55) * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]))
                                     for a in np.linspace(a0, a1, 24)])
-        pitch = 360.0 / SECTOR_TEETH_FULL
-        teeth = gear_poly(SECTOR_R, SECTOR_TEETH_FULL, c=tuple(P), phase=(a_m - 0.5 * pitch) % pitch)   # a tooth on the line of centres
-        band = Polygon([tuple(P)] + [tuple(P + (SECTOR_R + 0.3) * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]))
-                                     for a in np.linspace(a0, a1, 48)])
-        sector = teeth.intersection(band).difference(Point(*P).buffer(SECTOR_R - 0.55, 128))
+        teeth = wheel_teeth(SECTOR_R, SECTOR_TEETH_FULL, self.pinion_teeth, i0, i1)                     # tooth 0 on the line of centres
+        teeth = affinity.translate(affinity.rotate(teeth, a_m, origin=(0, 0)), *P)
+        sector = teeth.difference(Point(*P).buffer(SECTOR_R - 0.55, 128))
+        sector = sector.buffer(ROOT_R, 16).buffer(-ROOT_R, 16)         # rounded tooth roots
         g = unary_union([hub, arm, tipc, tail, web, sector]).difference(Point(*P).buffer(LEVER_HOLE_D / 2, 48))
         lw = Polygon([tuple(P + r * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]))
                       for r, a in ((1.1, a0 + 4), (SECTOR_R - 0.95, a0 + 4), (SECTOR_R - 0.95, a1 - 4), (1.1, a1 - 4))])
         return g.difference(lw)
 
-    def pinion_poly(self):
-        ph = (self.a_m() + 180.0) % (360.0 / self.pinion_teeth)      # a gap faces the lever on the line of centres
-        bore = self.pipe_od if self.coax == "pipe" else self.arbor_d
-        return gear_poly(self.pinion_r, self.pinion_teeth, c=tuple(self.M), hole=bore, phase=ph)
+    def pinion_poly(self, inset=0.0):
+        ph = self.a_m() + 180.0 + 180.0 / self.pinion_teeth          # a gap faces the lever on the line of centres
+        bore = (self.pipe_od if self.coax == "pipe" else self.arbor_d) - inset
+        g = pinion_leaves(self.pinion_r, self.pinion_teeth, self.sector_teeth_full, bore)
+        return affinity.translate(affinity.rotate(g, ph, origin=(0, 0)), *self.M)
+
+    # -- take-up spring: a flat spiral (a cut-down hairspring) on a collet on the hand's arbor, its outer end held in a slot
+    #    in the cock pillar. It always turns the hand back towards its start, so the gear play stays on one side.
+    def has_hairspring(self):
+        return hasattr(self, "hs_z")
+
+    def hs_collet_r(self):
+        return (self.pipe_od if self.coax == "pipe" else self.arbor_d) / 2 + 0.13
+
+    def hs_tail(self):
+        """(end of the spiral, pillar centre): the outer coil leaves on a tangent that runs to the pillar's centre."""
+        F = np.array(self.hs_pillar, dtype=float)
+        d = F - self.M
+        D, sg = np.linalg.norm(d), -math.copysign(1.0, self.sweep)
+        a = math.degrees(math.atan2(d[1], d[0])) - sg * math.degrees(math.acos(HS_R / D))
+        return a, F, sg
+
+    def hs_path(self, u):
+        """Centre line at time u: an even spiral from the collet to HS_R, then the straight tail into the pillar."""
+        a1, F, sg = self.hs_tail()
+        r0 = self.hs_collet_r() + HS_T / 2 - 0.004
+        turn = 360.0 * self.hs_turns + abs(self.sweep) * u       # winds tighter as the hand advances
+        k = np.linspace(0, 1, int(turn / 7.5) + 1)
+        pts = [tuple(self.M + (r0 + (HS_R - r0) * q) * np.array([math.cos(math.radians(a1 - sg * turn * (1 - q))),
+                                                                 math.sin(math.radians(a1 - sg * turn * (1 - q)))])) for q in k]
+        e = np.array(pts[-1])
+        g = (F - e) / np.linalg.norm(F - e)
+        return pts + [tuple(F - g * (0.70 - 0.25))]              # 0.25 into the pillar
+
+    def hs_length(self):
+        r0 = self.hs_collet_r()
+        return 2 * math.pi * self.hs_turns * (r0 + HS_R) / 2
+
+    def hs_torque(self, u):
+        """gf.mm at the hand, trying to turn it back to its start."""
+        kk = HS_E * HS_H * HS_T ** 3 / 12 / self.hs_length()     # N.mm per radian
+        return kk * math.radians(HS_PRE + abs(self.sweep) * u) * 101.97
+
+    def hairspring(self, u):
+        x, y = self.M
+        strip = LineString(self.hs_path(u)).buffer(HS_T / 2, cap_style=2, join_style=1, resolution=2)
+        rb = self.hs_collet_r() - 0.13
+        col = cylz(self.hs_collet_r(), self.hs_z - 0.01, self.hs_z + HS_H + 0.01, x, y).cut(cylz(rb, -1, 3, x, y))
+        return ext(strip, self.hs_z, HS_H, tol=0.0004).union(col)
+
+    def hs_slot(self):
+        """Saw slot in the pillar, open at the bottom so the cock drops over the spring's tail."""
+        p = np.array(self.hs_path(0)[-2:])
+        g = (p[1] - p[0]) / np.linalg.norm(p[1] - p[0])
+        a, b = p[1] - 0.6 * g, p[1] + 0.04 * g
+        return ext(LineString([tuple(a), tuple(b)]).buffer(HS_SLOT / 2, cap_style=2), MOD_PLATE_T - 0.01, self.hs_z + HS_H + 0.05 - MOD_PLATE_T)
 
     # -- wire return spring: a straight wire clamped in a block, pressing on a pin standing up from the lever's
     #    tail, in its own layer just above the lever. Long free length, so the force barely changes over the sweep.
@@ -243,7 +362,7 @@ class Retro:
         return zrot(ext(self.snail_poly(), self.snail_z, self.snail_t), -360.0 * u)
 
     def lever(self, u):
-        L = ext(self.lever_poly(), self.lever_z, self.lever_t)
+        L = ext(self.lever_poly(), self.lever_z, self.lever_t, tol=0.0006)
         tx, ty = self.tip(0)
         if self.lever_z > self.snail_z:                       # lever above its snail: pin reaches down
             pin = cylz(self.tip_r, self.snail_z + 0.02, self.lever_z + 0.01, tx, ty)
@@ -276,11 +395,11 @@ class Retro:
         hz = self.hand_z
         pz = MOD_PLATE_T - self.jewel_h                                # plate jewel seat
         if self.jewels and self.coax is None:
-            arb = cylz(self.pivot_d / 2, pz + 0.02, MOD_PLATE_T + 0.01, x, y).union(           # lower pivot in the plate jewel
+            arb = cylz(self.pivot_d / 2, pz + 0.02, MOD_PLATE_T + 0.03, x, y).union(           # lower pivot in the plate jewel
                 cylz(self.arbor_d / 2, MOD_PLATE_T + 0.02, COCK_Z - 0.02, x, y)).union(        # body, 0.02 end shake each end
                 cylz(self.neck_d / 2, COCK_Z - 0.03, hz + HAND_T + 0.06, x, y))                 # neck through the cock jewel; hand seat
         elif self.jewels and self.coax == "arbor":
-            arb = cylz(self.pivot_d / 2, pz + 0.02, MOD_PLATE_T + 0.01, x, y).union(
+            arb = cylz(self.pivot_d / 2, pz + 0.02, MOD_PLATE_T + 0.03, x, y).union(
                 cylz(self.arbor_d / 2, MOD_PLATE_T + 0.02, self.arbor_step_z, x, y)).union(
                 cylz(self.arbor_top_d / 2, self.arbor_step_z - 0.01, hz - 0.02, x, y)).union(
                 cylz(self.hand_hole / 2 - 0.005, hz - 0.03, hz + HAND_T + 0.06, x, y))
@@ -293,7 +412,7 @@ class Retro:
         else:
             arb = cylz(self.arbor_d / 2, MOD_PLATE_T - 0.30, hz - 0.02, x, y).union(
                 cylz(self.hand_hole / 2 - 0.005, hz - 0.03, hz + HAND_T + 0.06, x, y))      # hand seat
-        pin = ext(self.pinion_poly(), self.lever_z, self.lever_t)
+        pin = ext(self.pinion_poly(0.06), self.lever_z, self.lever_t, tol=0.0006)
         return zrot(arb.union(pin), self.hand_angle(u) - self.hand_angle(0), (x, y))
 
     def cock_jewel_od(self):
@@ -330,6 +449,9 @@ class Retro:
         x0, y0 = self.cock_foot
         c = ext(self.cock_poly(), COCK_Z, COCK_T)
         pillar = cylz(0.70, MOD_PLATE_T, COCK_Z + 0.01, x0, y0).cut(cylz(0.30, -1, 3, x0, y0))
+        for t in TRAINS:                                       # the take-up springs' outer ends are held in this pillar
+            if t.has_hairspring() and np.allclose(t.hs_pillar, self.cock_foot):
+                pillar = pillar.cut(t.hs_slot())
         screw = cylz(0.29, MOD_PLATE_T - 0.40, COCK_Z + COCK_T, x0, y0)
         head = cylz(0.60, COCK_Z + COCK_T, COCK_Z + COCK_T + 0.14, x0, y0)
         return c.union(pillar).union(head).union(screw)
@@ -412,6 +534,8 @@ def module_parts(h=None, m=None, s=None):
         n = t.name
         out.update({f"{n}_snail": t.snail(u), f"{n}_lever": t.lever(u), f"{n}_lever_screw": t.lever_screw(),
                     f"{n}_spring": t.spring(u), f"{n}_arbor": t.arbor(u)})
+        if t.has_hairspring():
+            out[f"{n}_hairspring"] = t.hairspring(u)
         if t.cock_foot is not None:
             out[f"{n}_cock"] = t.cock()
         if t.is_wire():

@@ -1,6 +1,6 @@
 ARC 38 MONO / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
 (a variant of ARC 38)
-Rev C · 2026-12-29 · Concept
+Rev E · 2027-01-01 · Concept
 
 The single-fan sibling of ARC 38, in the same case. Both hands share one pivot 10 mm below centre, near
 6 o'clock, and sweep one 90-degree fan across the upper half of the dial: minutes on the outer track,
@@ -63,21 +63,39 @@ RETROGRADE MODULE (drawing sheet 4)
                pressing a Ø0.30 pin on the lever's tail, in its own layer just above the lever. Force about
                1.7 gf at the start and 3.0 gf at the end (0.5 to 0.9 gf·mm at the hand), against 0.95 GPa
                peak stress. Tune by bending the wire.
-  Heights      plate 0–0.50 · hour snail 0.52 · minute lever 0.72 · minute snail and minute wire 0.92 ·
+  Gear teeth   cycloidal watch teeth, module 0.10, in the style of BS 978 part 2: epicycloid flanks on the lever
+               sectors, and pinion leaves 1.25 modules wide with round tops. Each sector has one whole tooth to
+               spare beyond the travel at both ends. Play at the hand is about 3.1° (minute) and 2.6° (hour).
+  Strength     pinion leaves thicken to a rounded base (no inside corner under R0.03), as sharp ones would crack.
+               Make pinions and levers from silver steel, hardened and tempered (not brass). Calculated worst
+               load is the knock at the end of a fly-back: 0.52 N, about 410 MPa in the leaf, about a third of what
+               would bend it. Never push the hands with a finger; set them by the crown.
+  Take-up      a light flat spiral on a collet on each hand's arbor, like a watch hairspring (strip 0.02 × 0.10,
+  springs      4 turns to r 1.05, about 18–20 mm long), with its outer end in a 0.16 saw slot in the bridge pillar.
+               Wound 90° at the start, it always turns the hand back towards its start, so the teeth stay
+               pressed the same way and the play never shows. Calculated torque at the hand 0.11–0.12 gf·mm
+               at the start and 0.22–0.24 at the end.
+               The slot opens downwards, so the bridge drops over the spring's end; hold it with a dab of
+               shellac. Make them by cutting down a small ladies'-watch hairspring.
+  Hands        aluminium, 0.20 thick, not brass: the hour hand is long, and in brass it would outweigh its spring
+               when the watch is upright. In aluminium the springs start at 2.7 times the hour hand's imbalance
+               and nearly 5 times the minute hand's.
+  Heights      plate 0–0.50 · hour snail 0.52 · minute take-up spring 0.56 · minute lever 0.72 ·
+               minute snail and minute wire 0.92 · hour take-up spring 1.01 ·
                hour lever 1.16 · hour wire 1.36 · bridge 1.44 · seconds disc 1.62 · dial 1.85–2.20 ·
                hour hand 2.35 · minute hand 2.65.
   The dial is raised 1.85 to clear the module; the casing ring carries it there and locates the plate.
 
 CHECKS (on the model)
   No parts clash in ten poses across the hour and the day, including just before and after both
-  fly-backs. A layer-by-layer plan check over 625 combinations of hour and minute finds the tightest
-  running clearances at 0.13 mm (the bridge pillar to the minute lever) and 0.20 mm (the hour lever's
-  pin past the minute snail). Gear teeth touch where
-  they mesh, and each wire touches its tail pin, as they should. The rotor keeps its 0.40 gap.
+  fly-backs. A layer-by-layer plan check over 625 combinations of hour and minute finds at least
+  0.20 mm beside every moving part (outside the meshing gears) and 0.04 mm between layers. Both
+  gear pairs were run through their whole travel at 61 positions: the teeth never overlap, and the play stays constant to 0.05°. Each wire
+  touches its tail pin, as it should. The rotor keeps its 0.40 gap.
 
 WHAT IS NOT PROVEN YET
-  Gear teeth are drawn as simple trapezoids for fit and display; real cycloidal profiles come from the
-  wheel cutter. The snails add drag to the 9039's motion works; the wire springs make that easy to tune.
+  The take-up springs are calculated, not tested: their strength, and how each settles after a fly-back,
+  need the prototype. The snails add drag to the 9039's motion works; the wire springs make that easy to tune.
   The hour pipe running on the minute arbor adds a little friction between the two hands, as on any
   watch. Long hands are more sensitive to shocks: both carry counterweights, but the fly-back stops and
   the grip of the snails on the 9039's pipes need a prototype. Set the time forwards only.
@@ -85,6 +103,7 @@ WHAT IS NOT PROVEN YET
 BUILD PLAN
   1. Print the module at 5:1 (plate, snails, levers, arbor and pipe, wires in their blocks) on a dummy
      motion work (two pipes geared 12:1) and turn it by hand: check both sweeps, the drops and the springs.
+     The take-up springs are too thin to print: at 5:1, coil them from 0.1 mm spring-steel strip.
   2. Adjust the snails and springs, then have the snails, levers, arbor, pipe and pinions made at full
      size by a micro-machinist or wheel cutter; fit on a real 9039 with a watchmaker.
   3. Print the case, ring, dial and hands; then CNC the case in steel.

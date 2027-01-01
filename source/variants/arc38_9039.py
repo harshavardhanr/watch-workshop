@@ -144,16 +144,18 @@ MIN_RETRO = dict(       # minutes: fan below centre, 0 at the left, flies back o
     tail_l=1.60, tail_ang=249.0, spring_kind="wire", wire_anchor=(-4.75, -10.22), wire_d=0.12, wire_pre=1.30, tail_pin_r=0.15,
     snail_z=MIN_Z, snail_t=0.20, snail_hub_r=0.90, pipe_d=HAND_HOLE_M,      # snail on the cannon pinion
     lever_z=MIN_Z + 0.24, lever_t=0.20, screw_head=1.40,
-    sweep_start=-150.0, sweep=120.0, cock_foot=(-2.0, -4.6),
-    hand_hole=0.30, hand_l=9.00, hand_tail=1.30, hand_w=0.55, hand_tip_k=0.30, hand_tip_l=0.90, hand_cw_r=0.50)
+    sweep_start=-150.0, sweep=120.0, cock_foot=(-2.05, -4.65),
+    hand_hole=0.30, hand_l=9.00, hand_tail=1.30, hand_w=0.55, hand_tip_k=0.30, hand_tip_l=0.90, hand_cw_r=0.50,
+    hs_z=0.75, hs_turns=4.0, hs_pillar=(-2.05, -4.65))
 HOUR_RETRO = dict(      # hours: fan above centre, 12 at the left, flies back at 12 o'clock
     arbor_c=(0.0, 4.60), lever_pivot=(1.362, 8.148), feeler_l=7.40, feeler_ang=270.0, tip_r=0.20,
     sector_r=3.20, sector_teeth_full=64,
     tail_l=1.60, tail_ang=120.0, spring_kind="wire", wire_anchor=(-6.09, 9.62), wire_d=0.12, wire_pre=1.30, tail_pin_r=0.15,
     snail_z=0.52, snail_t=0.16, snail_hub_r=1.05, pipe_d=HAND_HOLE_H,       # snail on the hour pipe
     lever_z=0.72, lever_t=0.16, screw_head=1.20,
-    sweep_start=150.0, sweep=-120.0, cock_foot=(-1.81, 5.45),
-    hand_hole=0.30, hand_l=9.00, hand_tail=1.30, hand_w=0.85, hand_tip_k=0.42, hand_tip_l=1.40, hand_cw_r=0.55)
+    sweep_start=150.0, sweep=-120.0, cock_foot=(-1.91, 5.35),
+    hand_hole=0.30, hand_l=9.00, hand_tail=1.30, hand_w=0.85, hand_tip_k=0.42, hand_tip_l=1.40, hand_cw_r=0.55,
+    hs_z=1.22, hs_turns=4.0, hs_pillar=(-1.91, 5.35))
 JEWELS, JEWEL_OD, JEWEL_H, PIVOT_D, NECK_D = True, 1.00, 0.30, 0.25, 0.30   # ruby jewels: plate under each arbor, cock round its neck
 SEC_DISC_R, SEC_DISC_T = 3.00, 0.10
 RETRO_POSE   = (10, 10, 30)
@@ -199,14 +201,14 @@ TITLE        = "ARC 38 / MIYOTA 9039"
 SPEC_FILE    = "arc38_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ARC 38", "variant": "Miyota 9039", "rev": "Rev C", "date": "2026-12-29",
+    "id": VARIANT_ID, "name": "ARC 38", "variant": "Miyota 9039", "rev": "Rev E", "date": "2027-01-01",
     "status": "Concept",
     "variant_label": "Two fans",
     "inspiration": {"text": "ARC was inspired by the Ōtsuka Lōtec No. 6, made in Tokyo by Jiro Katayama: a retrograde hour-and-minute module on a Miyota 9015. ARC is its own design, with its own module on the 9039 and two fans instead of one. It borrows the long wire return springs seen in the No. 6's movement.", "link": ["Ōtsuka Lōtec No. 6", "https://otsuka-lotec.com/models/277/"]},
     "tagline": "Retrograde hours and minutes on two fans, seconds on a disc. A module on the Miyota 9039.",
     "movement_line": "Miyota 9039 + retrograde hour and minute module · automatic, hand-windable · 28,800 vph · about 42 h",
     "changes": "New design: a 38 mm round-edged cushion with a raised round bezel, crown at 3, and a retrograde "
-               "module on the 9039's dial side: two snail-and-lever trains, for the hours and the minutes. Rev C: STEP files rebuilt for strict CAD programs.",
+               "module on the 9039's dial side: two snail-and-lever trains, for the hours and the minutes. Rev E: pinion teeth have a thicker, rounded base so they do not crack. Rev D: the gears have proper watch teeth (the old ones would have jammed), and a small take-up spring on each hand stops it wobbling.",
 }
 
 
