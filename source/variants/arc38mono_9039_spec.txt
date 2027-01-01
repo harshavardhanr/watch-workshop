@@ -1,6 +1,15 @@
-ARC 38 MONO / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
+ARC 38 MONO / MIYOTA 9039 — DESIGN SPEC AND LOADS (calculated)
+  Movement     the module asks for about 1 gf·mm at the minute pipe. An automatic like this is likely to have
+               around 100 there (my estimate, not a Miyota figure), so the drag is about 1%.
+  Drop         at 3000 g, roughly a 1 m fall on to wood, the hour hand's teeth carry about 155 gf
+               against the 200 that would bend one, and the minute hand's about 120. That is why MONO's hands
+               are 0.15 aluminium: at 0.20 the hour teeth would have been at their limit.
+  Set back     past 0 the pin sees 7 gf at most, against 70 gf in the drop case.
+  Fly-back     see Strength above.
+
+BUILD PLAN
 (a variant of ARC 38)
-Rev E · 2027-01-01 · Concept
+Rev F · 2027-01-01 · Concept
 
 The single-fan sibling of ARC 38, in the same case. Both hands share one pivot 10 mm below centre, near
 6 o'clock, and sweep one 90-degree fan across the upper half of the dial: minutes on the outer track,
@@ -45,7 +54,7 @@ RETROGRADE MODULE (drawing sheet 4)
                jewel (Ø1.00) pressed into the plate. The hour pipe (Ø0.79) runs on it, starts above the
                minute pinion and carries a 14-tooth pinion and the hour hand. One bridge on a pillar, 2 mm
                from the pivot, holds the pipe in a ruby jewel (Ø1.29, hole Ø0.80).
-  Snails       the minute snail is pressed on the cannon pinion (one turn an hour) and the hour snail on the
+  Snails       the minute snail turns with the cannon pinion (one turn an hour) and the hour snail with the
                hour pipe (one turn in 12 h). The hour snail is the larger one (pin radius 4.10 to 7.28,
                against 1.45 to 3.98), so the hour lever's pin can reach down past the minute snail's edge
                with 0.20 mm to spare. Each snail is generated from the motion its hand must make, so the
@@ -57,6 +66,14 @@ RETROGRADE MODULE (drawing sheet 4)
                about half what shorter levers would give. Over its period the minute lever turns 16.6° and
                the hour lever 18.8°, both anticlockwise; their sectors (r 3.25 and 3.35, module 0.10) turn
                the pinions 90°. The pins meet the snails within 11° of square.
+  Snail drive  each snail rides loose on a small steel collar, and only the collar is pressed on the movement's
+               pipe. A springy finger cut into the snail drops into the collar's single notch. Going forwards its
+               square face locks. Turned back past 0, the snail's step meets the lever's pin, the finger's sloped
+               face slips out (about 9 gf·mm for the minutes, 19 for the hours, so at most 7 gf on the
+               pin) and the movement turns on alone. The hands wait at 0. Going forwards again each collar
+               catches its snail as it passes 12, the only place it can, and the hand is right again.
+               Collars: light press, 0.003 interference, with a trace of low-strength retaining compound.
+               Each snail has windows that balance it, so a knock is less likely to slip it.
   Fly-back     at the end of the period the pin drops off the step and the return spring flies lever and
                hand back. Each snail's rising start is the stop.
   Springs      each a straight music wire Ø0.12, 5.5–5.75 mm free, clamped in a small screwed block and
@@ -77,7 +94,7 @@ RETROGRADE MODULE (drawing sheet 4)
                at the start and 0.22–0.24 at the end.
                The slot opens downwards, so the bridge drops over the spring's end; hold it with a dab of
                shellac. Make them by cutting down a small ladies'-watch hairspring.
-  Hands        aluminium, 0.20 thick, not brass: the hour hand is long, and in brass it would outweigh its spring
+  Hands        aluminium, 0.15 thick, not brass: the hour hand is long, and in brass it would outweigh its spring
                when the watch is upright. In aluminium the springs start at 2.7 times the hour hand's imbalance
                and nearly 5 times the minute hand's.
   Heights      plate 0–0.50 · hour snail 0.52 · minute take-up spring 0.56 · minute lever 0.72 ·
@@ -89,16 +106,17 @@ RETROGRADE MODULE (drawing sheet 4)
 CHECKS (on the model)
   No parts clash in ten poses across the hour and the day, including just before and after both
   fly-backs. A layer-by-layer plan check over 625 combinations of hour and minute finds at least
-  0.20 mm beside every moving part (outside the meshing gears) and 0.04 mm between layers. Both
-  gear pairs were run through their whole travel at 61 positions: the teeth never overlap, and the play stays constant to 0.05°. Each wire
-  touches its tail pin, as it should. The rotor keeps its 0.40 gap.
+  0.20 mm beside every moving part (outside the meshing gears) and 0.04 mm between layers (0.02 at the collars and lever screws). Both
+  gear pairs were run through their whole travel at 61 positions: the teeth never overlap, and the play
+  stays constant to 0.05°. Each collar was turned back a full turn against its snail: the finger slips
+  freely and can seat in one place only. Each wire touches its tail pin, as it should. The rotor keeps its 0.40 gap.
 
 WHAT IS NOT PROVEN YET
   The take-up springs are calculated, not tested: their strength, and how each settles after a fly-back,
   need the prototype. The snails add drag to the 9039's motion works; the wire springs make that easy to tune.
   The hour pipe running on the minute arbor adds a little friction between the two hands, as on any
-  watch. Long hands are more sensitive to shocks: both carry counterweights, but the fly-back stops and
-  the grip of the snails on the 9039's pipes need a prototype. Set the time forwards only.
+  watch. Long hands are more sensitive to shocks: both carry counterweights, but the fly-back stops,
+  the one-way fingers and the press of the collars on the 9039's pipes need a prototype.
 
 BUILD PLAN
   1. Print the module at 5:1 (plate, snails, levers, arbor and pipe, wires in their blocks) on a dummy

@@ -291,7 +291,7 @@ function detail(w){
   <div class="wrap"><a class="back" href="#">← All designs</a>
   <header class="ahead">${kick(w)}<h1>${esc(fam.name)}</h1>${sibs.length>1?`<nav class="vtabs" aria-label="${esc(fam.name)} variants">${sibs.map(x=>`<a href="#${esc(x.id)}" ${x.id===w.id?'aria-current="page"':''}>${esc(x.variant_label||x.name)}</a>`).join('')}</nav>`:''}<p class="dek">${esc(w.tagline)}</p>${byline(w)}</header>
   <div class="view" id="view"><div class="vmsg" id="vmsg">Loading 3D model…</div>${w.finishes?`<div class="ftabs" role="tablist" aria-label="${esc(w.finish_label||'Finish')}">${w.finishes.map((f,i)=>`<button role="tab" aria-selected="${i===0}" data-f="${i}">${esc(f.name)}</button>`).join('')}</div>`:''}${w.retro?`<div class="rpanel" id="rpanel" hidden><div class="rtime" id="rtime">10:10:30</div>
-      <div class="rbtns"><button id="rplay" aria-pressed="false">Pause</button><span class="rbtns" role="group" aria-label="Speed" style="margin:0"><button data-sp="60" aria-pressed="false">1 min / s</button><button data-sp="600" aria-pressed="true">10 min / s</button><button data-sp="3600">1 h / s</button></span><button id="r12">Watch 12 o'clock</button><button id="rdial" aria-pressed="false">Show dial</button></div></div>
+      <div class="rbtns"><button id="rplay" aria-pressed="false">Pause</button><span class="rbtns" role="group" aria-label="Speed" style="margin:0"><button data-sp="60" aria-pressed="false">1 min / s</button><button data-sp="600" aria-pressed="true">10 min / s</button><button data-sp="3600">1 h / s</button></span><button id="r12">Watch 12 o'clock</button><button id="rback">Turn back</button><button id="rdial" aria-pressed="false">Show dial</button></div></div>
       <p class="rnote" id="rnote" hidden>The hour snail is brass and the minute snail steel, and the bridges are see-through so you can see the gears. Each snail turns with the movement. Its lever's pin rides the spiral, and the toothed sector turns the hand's pinion. At the step the pin drops, and the spring flies the lever and hand back: the minutes every hour, the hours at 12. The small spiral on each hand keeps the gear teeth pressed one way, so the hand doesn\'t wobble.</p>`:''}<div class="hint">Drag to orbit · scroll or pinch to zoom</div></div>
   <div class="bar">
     <label for="ex">Explode <input id="ex" type="range" min="0" max="1" step="0.01" value="0"></label>
@@ -420,7 +420,7 @@ function WWStudio(THREE,renderer,scene,k){
     ruby:['#bd1341',0.24,0.17],satin:['#d8d9d7',0.8,0.34,grain],mirror:['#e4e7ed',1,0.1],blued:['#1d3a5f',0.7,0.25],gun:['#50545a',0.9,0.3],gilt:['#e2bc7e',0.8,0.32,grain]};
   const CLS=[[/_jewel$/,'ruby'],[/gasket|oring/,'rubber'],[/^cabochon$/,'gem'],[/^(case|caseback|crown|clamps|casing_ring|posts_stem|movement_ring)$/,'steel'],[/^movement$/,'movt'],
     [/^dial$/,'dial'],[/^dial_print/,'print'],[/^(dial_spacer|.*_spring_block)$/,'gun'],[/^lume_|_fill$/,'lume'],[/^hand_/,'hand'],[/^module_plate$/,'plate'],
-    [/^hour_snail$/,'brass'],[/^minute_snail$/,'polish'],[/_lever$/,'satin'],[/_arbor$/,'mirror'],[/_(lever_screw|spring|hairspring)$/,'blued'],[/_cock$/,'gilt']];
+    [/^hour_snail$/,'brass'],[/^minute_snail$/,'polish'],[/_lever$/,'satin'],[/_arbor$/,'mirror'],[/_(lever_screw|spring|hairspring)$/,'blued'],[/_(cock|collar)$/,'gilt']];
   const look=o=>{const n=o.name;
     if(/^crystal(_dome)?$/.test(n)){const m=new THREE.MeshPhysicalMaterial({color:0xcfe0f2,transparent:true,opacity:0.07,depthWrite:false,roughness:0.06,metalness:0.2,clearcoat:1,side:THREE.DoubleSide});
       o.material.dispose();o.material=m;o.castShadow=o.receiveShadow=false;return}
@@ -514,7 +514,7 @@ async function startViewer(w){
       if(w.retro){RM.t=t;trainPose(1)}
       turnHands(t);place()};
     // ---- Show retrograde: the module on its own, running on a sped-up clock
-    const R=w.retro,RM={on:false,play:!still.matches,speed:600,t:0,sec:0,last:0,prev:{},fly:{}};
+    const R=w.retro,RM={on:false,play:!still.matches,speed:600,t:0,sec:0,last:0,prev:{},fly:{},park:{},demo:null};
     const DEG=Math.PI/180,V3=q=>[q[0],-q[1]],TAU=2*Math.PI;
     const KEEP=/^(module_plate|hour_|minute_|hand_hour$|hand_minute$|movement$)/,DIALP=/^(dial$|dial_print_|hand_seconds)/,GHOST=/_cock$/;let rdial=false;
     const rot2=(q,a)=>[q[0]*Math.cos(a)-q[1]*Math.sin(a),q[0]*Math.sin(a)+q[1]*Math.cos(a)];
@@ -522,13 +522,14 @@ async function startViewer(w){
     const trainPose=speed=>{      // turns every retrograde part to RM.t; speed sets how long a fly-back takes on screen
       const now=performance.now()/1000;
       for(const tr of R.trains){
-        const u=((RM.t/tr.period)%1+1)%1,p=RM.prev[tr.name];
-        if(p!==undefined&&(RM.on?RM.play:!still.matches)&&u<p-0.5)RM.fly[tr.name]={t0:now,from:p,dur:Math.min(0.3,0.2*tr.period/speed)};   // the pin dropped off the step
-        RM.prev[tr.name]=u;
+        let u=((RM.t/tr.period)%1+1)%1;const p=RM.prev[tr.name],u1=u;let wake=false;
+        if(tr.click&&p!==undefined&&Math.abs(u-p)>0.5){if(u>p)RM.park[tr.name]=true;else if(RM.park[tr.name]){RM.park[tr.name]=false;wake=true}}   // set back past 0 the snail waits; it is caught again going forwards
+        if(p!==undefined&&(RM.on?RM.play:!still.matches)&&u<p-0.5&&!wake)RM.fly[tr.name]={t0:now,from:p,dur:Math.min(0.3,0.2*tr.period/speed)};   // the pin dropped off the step
+        RM.prev[tr.name]=u1;if(RM.park[tr.name])u=0;
         let ul=u;const f=RM.fly[tr.name];
         if(f){const k=(now-f.t0)/f.dur;if(k>=1)delete RM.fly[tr.name];else{const e=1-Math.pow(1-k,3);ul=f.from+(u-f.from)*e}}
         const n=tr.name,du=ul-tr.u0,lever=tr.lever_deg*du*DEG,hand=tr.hand_deg*du*DEG;
-        rot[n+'_snail']={p:[0,0],a:-TAU*(u-tr.u0)};
+        rot[n+'_snail']={p:[0,0],a:-TAU*(u-tr.u0)};rot[n+'_collar']={p:[0,0],a:-TAU*(u1-tr.u0)};
         rot[n+'_lever']={p:V3(tr.lever_pivot),a:lever};
         rot[n+'_arbor']=rot['hand_'+n]={p:V3(tr.arbor),a:hand};
         if(tr.hs)rot[n+'_hairspring']={p:V3(tr.arbor),a:hand,tw:tr.hs};
@@ -540,8 +541,17 @@ async function startViewer(w){
       $('#rtime').textContent=`${h}:${pad(Math.floor(tt/60)%60)}:${pad(tt%60)}`;
       place()};
     const retroTick=()=>{if(!RM.on)return;const now=performance.now()/1000,dt=Math.min(0.1,now-RM.last);RM.last=now;
-      if(RM.play){RM.t=(RM.t+dt*RM.speed)%43200;RM.sec+=dt*Math.min(RM.speed,60)}retroPose()};
-    const setTime=(t)=>{RM.t=t;RM.sec=t%60;RM.prev={};RM.fly={};retroPose()};
+      if(RM.demo){const D=RM.demo,v=dt*240;D.k+=dt;
+        if(D.s===0){RM.t-=v;RM.sec-=dt*60;if(D.k>5){D.s=1;D.k=0;say(1)}}
+        else if(D.s===1){if(D.k>2){D.s=2;D.k=0;say(2)}}
+        else{RM.t+=v;RM.sec+=dt*60;if(D.k>5){RM.demo=null;say(-1)}}
+        RM.t=(RM.t+43200)%43200}
+      else if(RM.play){RM.t=(RM.t+dt*RM.speed)%43200;RM.sec+=dt*Math.min(RM.speed,60)}retroPose()};
+    const SAY=["Setting the time back. At 12 both hands reach 0, and the steps meet the levers' pins. Each snail's finger slips out of its collar, so nothing is forced.",
+      'The hands wait at 0 while the movement behind them is at ten to twelve.',
+      'Going forwards again, each collar catches its snail as it passes 12, in the only place it can, and both hands are right again.'];
+    const note0=$('#rnote').innerHTML,say=i=>{if(i<0)$('#rnote').innerHTML=note0;else $('#rnote').textContent=SAY[i]};
+    const setTime=(t)=>{if(RM.demo){RM.demo=null;say(-1)}RM.t=t;RM.sec=t%60;RM.prev={};RM.fly={};RM.park={};retroPose()};
     const retroView=()=>{const c=R.center||[0,0];cam.position.set(c[0],50,25-c[1]);ctl.target.set(c[0],0.5,0.5-c[1]);ctl.update()};
     const setRetro=on=>{
       RM.on=on;view.classList.toggle('retro',on);$('#rpanel').hidden=!on;$('#rnote').hidden=!on;
@@ -550,13 +560,15 @@ async function startViewer(w){
         if(on){o.visible=KEEP.test(n)||(rdial&&DIALP.test(n));if(n==='dial'||GHOST.test(n)){o.material.transparent=true;o.material.opacity=n==='dial'?0.14:0.42;o.material.depthWrite=false;o.castShadow=false}}
         else{o.visible=o.userData.v0;if(n==='dial'||GHOST.test(n)){o.material.transparent=false;o.material.opacity=1;o.material.depthWrite=true;o.castShadow=true}}}
       if(on){RM.last=performance.now()/1000;setTime(nowT());retroView()}      // starts from the time now
-      else{RM.prev={};RM.fly={};clockStep=-1;setFinish(finish);tick();home()}};
+      else{if(RM.demo){RM.demo=null;say(-1)}RM.prev={};RM.fly={};RM.park={};clockStep=-1;setFinish(finish);tick();home()}};
     if(R){
       tog('retroBtn',setRetro);
       $('#rplay').onclick=()=>{RM.play=!RM.play;$('#rplay').textContent=RM.play?'Pause':'Play';$('#rplay').setAttribute('aria-pressed',!RM.play)};
       if(!RM.play){$('#rplay').textContent='Play';$('#rplay').setAttribute('aria-pressed','true')}
       view.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{RM.speed=+b.dataset.sp;view.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
       $('#rdial').onclick=()=>{rdial=!rdial;$('#rdial').setAttribute('aria-pressed',rdial);for(const n in parts)if(DIALP.test(n))parts[n].visible=rdial};
+      if(!R.trains[0].click)$('#rback').hidden=true;
+      $('#rback').onclick=()=>{setTime(10*60);RM.demo={s:0,k:0};say(0)};
       $('#r12').onclick=()=>{RM.speed=60;view.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sp==='60'));
         if(!RM.play)$('#rplay').click();setTime(11*3600+58*60+30)};
     }

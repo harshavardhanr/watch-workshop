@@ -38,7 +38,7 @@ RETRO_FILES = {"dial": "dial with the seconds aperture and the two arbor holes",
 for _n in ("hour", "minute"):
     RETRO_FILES.update({f"{_n}_snail": f"{_n} snail", f"{_n}_lever": f"{_n} lever with its feeler pin",
                         f"{_n}_arbor": f"{_n}-hand arbor and pinion", f"{_n}_cock": f"{_n} cock",
-                        f"{_n}_spring": f"{_n} return spring", f"{_n}_hairspring": f"{_n}-hand take-up spring and collet", f"{_n}_lever_screw": f"{_n} lever shoulder screw",
+                        f"{_n}_spring": f"{_n} return spring", f"{_n}_hairspring": f"{_n}-hand take-up spring and collet", f"{_n}_collar": f"{_n} snail drive collar", f"{_n}_lever_screw": f"{_n} lever shoulder screw",
                         f"{_n}_spring_block": f"{_n} spring block (clamps the wire)",
                         f"{_n}_plate_jewel": f"{_n}-arbor jewel in the plate", f"{_n}_cock_jewel": f"{_n} jewel in the cock"})
 
@@ -87,6 +87,7 @@ def retro_table(V):
                 ["Hands", f"{H['hand_l']:.1f} mm each, on arbors {abs(H['arbor_c'][1]):.1f} mm above and below centre"]]
     rows += [["Gearing", f"Module {V.GEAR_MODULE:.2f}, cycloidal watch teeth (BS 978 style); hand turns {abs(M['sweep']) / msw:.1f}× the lever"],
              ["Return springs", spring],
+             ["Turning back", "Each snail rides on a collar with a one-way finger: if the hands reach 0 while being set backwards they wait there, and pick up again in the right place going forwards"],
              ["Take-up springs", "A light flat spiral on each hand's arbor, cut down from a hairspring, keeps the gear teeth pressed one way so the hands do not wobble"],
              ["Status", "Concept: prove the mechanism on a 5:1 print before making parts"]]
     return rows
@@ -415,7 +416,7 @@ def build_entry(name):
                 stud = c["spring_stud"]
             trains.append({"name": name, "period": period, "u0": round(u0, 6),
                            "lever_pivot": r(c["lever_pivot"]), "arbor": r(c["arbor_c"]), "stud": r(stud), "spring_arm": r(arm),
-                           "hs": [round((c["pipe_od"] if c.get("coax") == "pipe" else c.get("arbor_d", V.ARBOR_D)) / 2 + 0.13, 3), 1.05],
+                           "click": "click_r" in c, "hs": [round((c["pipe_od"] if c.get("coax") == "pipe" else c.get("arbor_d", V.ARBOR_D)) / 2 + 0.13, 3), 1.05],
                            "lever_deg": round(ldir * swing, 4), "hand_deg": round(float(c["sweep"]), 4)})
         # explode: each module part rises with its own height, so the layers separate in their real order
         ex = {"module_plate": [0, -4.4]}
@@ -424,7 +425,7 @@ def build_entry(name):
             lz = c["lever_z"]; wz = lz + c["lever_t"] + 0.04
             for part, z in (("snail", c["snail_z"]), ("lever", lz), ("lever_screw", lz), ("arbor", lz),
                             ("spring", wz if c.get("spring_kind") == "wire" else lz), ("spring_block", wz), ("cock", cock_z),
-                            ("hairspring", c["hs_z"]), ("plate_jewel", 0.2), ("cock_jewel", cock_z)):
+                            ("hairspring", c["hs_z"]), ("collar", c["snail_z"] + 0.1), ("plate_jewel", 0.2), ("cock_jewel", cock_z)):
                 ex[f"{name}_{part}"] = [0, round(-4.4 + 3.2 * z, 2)]
         cy = 0.35 * (V.HOUR_RETRO["arbor_c"][1] + V.MIN_RETRO["arbor_c"][1]) / 2     # frame the module, not the dial centre
         return {"pose": [h, m, sec], "trains": trains, "explode": ex, "center": [0.0, round(cy, 2)]}

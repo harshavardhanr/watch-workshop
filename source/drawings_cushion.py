@@ -1,4 +1,5 @@
 """Dimensioned A3 drawing set for STYLE == "cushion" variants (CUSHION 35 / ETA 7001, ANGLE 40 / ETA 6497)."""
+from shapely.geometry import Point
 import os, math
 import cadquery as cq
 import matplotlib.pyplot as plt
@@ -216,7 +217,7 @@ DOME = B._g.get("CRYSTAL_STYLE") == "dome"
 levels = [*([(CRYSTAL_Z + CRYSTAL_T, "dome top (acrylic)"), (B.BEZEL_TOP_Z, "bezel top")] if DOME else
             [(TOP, "bezel top"), (CRYSTAL_Z + CRYSTAL_T, "crystal top")]), (MID_TOP_Z, "cushion top"),
           (CRYSTAL_Z, "crystal ledge (acrylic seat)" if DOME else "crystal underside"), (POST_TOP_Z, "hand posts top"), (SHOULDER_Z, "case shoulder"),
-          *([(B.HAND_Z + HAND_T, "hands top"), (B.DIAL_Z + DIAL_T, "dial face"), (B.DIAL_Z, "dial underside"),
+          *([(B.HAND_Z + getattr(B, "RETRO_HAND_T", HAND_T), "hands top"), (B.DIAL_Z + DIAL_T, "dial face"), (B.DIAL_Z, "dial underside"),
              (B.SEC_Z + B.SEC_DISC_T, "seconds disc top"), (B.COCK_Z, "hand-pipe bridge" if B.HOUR_RETRO.get("coax") else "hand-arbor cocks"),
              (B.MIN_RETRO["lever_z"], "minute lever plane"), (B.MIN_RETRO["snail_z"], "minute snail plane"),
              (B.HOUR_RETRO["lever_z"], "hour lever plane"), (B.HOUR_RETRO["snail_z"], "hour snail plane"),
@@ -370,6 +371,8 @@ if RETRO:
     circ(a, R.SEC_DISC_R, lw=0.3, ls=(0, (1, 1.5)), color="#555")
     for t, col in ((R.HOUR, "#1c5f8a"), (R.MIN, INK)):
         draw_geom(a, t.snail_poly(), lw=0.6, color=col)
+        if t.has_click():
+            draw_geom(a, Point(0, 0).buffer(t.click_r, 96).difference(t.beak(0.005)), lw=0.4, color="#9a6a10")
         lev = t.lever_poly()
         draw_geom(a, lev, lw=0.6, color=col)
         draw_geom(a, _aff2.rotate(lev, t.lever_rot(1), origin=tuple(t.P)), lw=0.3, color="#888", ls=(0, (3, 2)))
@@ -427,7 +430,10 @@ if RETRO:
     ax.text(290, 170, "\n".join([
         "PARTS (module), per train x 2",
         "  module plate      brass, Ø%.2f × %.2f, 2 feet" % (R.MOD_PLATE_D, R.MOD_PLATE_T),
-        "  snail             hardened steel, polished",
+        "  snail             spring steel, hardened, tempered, polished",
+        "  snail collar      steel, pressed on the movement's pipe; one",
+        "                    notch for the snail's finger. Slips only when",
+        "                    set back past 0 (%.0f min / %.0f h gf.mm)" % (M_.click_torque()[1], H_.click_torque()[1]),
         ("  lever             steel, sector r %.2f / %.2f, pin Ø%.2f" % (M_.sector_r, H_.sector_r, 2 * M_.tip_r)) if H_.coax else
         ("  lever             steel, sector r %.2f / %.2f, pin Ø%.2f" % (M_.sector_r, H_.sector_r, 2 * M_.tip_r)),
         "  lever length      %.1f minute / %.1f hour (pivot to pin)" % (M_.feeler_l, H_.feeler_l),

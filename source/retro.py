@@ -28,9 +28,11 @@ from shapely import affinity
 from params import *
 
 _g = globals()
+HAND_T = _g.get("RETRO_HAND_T", HAND_T)               # thickness of the retrograde hands
 POSE = _g.get("RETRO_POSE", (10, 10, 30))            # h, m, s shown in the model
 
 
+CLICK_D, CLICK_PRE = 0.10, 0.03                            # one-way drive: notch depth; how far the finger is pre-bent
 HS_T, HS_H = _g.get("HS_T", 0.02), _g.get("HS_H", 0.10)   # take-up spring strip: thickness, height
 HS_R, HS_PRE = 1.05, _g.get("HS_PRE", 90.0)               # outer coil radius; degrees it is wound at the hand's start
 HS_E, HS_SLOT = 200000.0, 0.16                            # N/mm2 (hairspring alloy); slot width in the pillar
@@ -185,7 +187,7 @@ class Retro:
         return self.P + rot2(arm, self.lever_rot(u))
 
     # -- 2D profiles at u = 0
-    def snail_poly(self):
+    def snail_poly(self, blank=False):
         pitch = [tuple(rot2(self.tip(i / 360.0), float(i))) for i in range(361)]   # undo the snail's clockwise turn
         arc = [tuple(self.tip(1 - k / 20.0)) for k in range(1, 20)]                # step: back along the pin's own arc
         ring_ = Polygon(pitch + arc)
@@ -195,7 +197,96 @@ class Retro:
         relief = LineString([tuple(self.tip(0)), tuple(self.tip(1))]).buffer(self.tip_r + 0.06, cap_style=1)
         body = body.difference(relief.difference(Point(0, 0).buffer(np.linalg.norm(self.tip(0)) - self.tip_r, 128)))
         hub = Point(0, 0).buffer(self.snail_hub_r, 96)
-        return unary_union([body, hub]).difference(Point(0, 0).buffer(self.pipe_d / 2, 48))
+        full = unary_union([body, hub])
+        if not self.has_click():
+            return full.difference(Point(0, 0).buffer(self.pipe_d / 2, 48))
+        return full if blank else self._clutch_cut(full)
+
+    # -- one-way drive: the snail rides loose on a collar fixed to the movement's pipe. A springy finger cut into the snail
+    #    drops into the collar's single notch. Forwards its square face locks; backwards, if the step meets the pin, the
+    #    sloped face lifts out and the collar turns on alone. One notch: it can only catch again in the right place.
+    def has_click(self):
+        return hasattr(self, "click_r")
+
+    def click_ang(self):
+        """(beak, root) angles of the finger in the snail's own frame: on its high side, away from the step."""
+        a0 = math.degrees(math.atan2(self.tip(0)[1], self.tip(0)[0]))
+        return a0 - 180.0, a0 - 30.0
+
+    def _sector(self, r0, r1, a0, a1):
+        q = [(r1 * math.cos(math.radians(a)), r1 * math.sin(math.radians(a))) for a in np.linspace(a0, a1, int(abs(a1 - a0) / 2.5) + 2)]
+        return Polygon(q + [(r0 * math.cos(math.radians(a)), r0 * math.sin(math.radians(a))) for a in np.linspace(a1, a0, int(abs(a1 - a0) / 2.5) + 2)])
+
+    def beak(self, grow=0.0):
+        """Square face on the anticlockwise side (the collar drives it clockwise), 45 degree slope on the other."""
+        a = math.radians(self.click_ang()[0])
+        e, t = np.array([math.cos(a), math.sin(a)]), np.array([math.sin(a), -math.cos(a)])      # outward, clockwise
+        r, d = self.click_r, CLICK_D
+        pts = [(r + 0.06, 0.0), (r - d, 0.0), (r - d, 0.05), (r + 0.02, 0.07 + d), (r + 0.06, 0.07 + d)]
+        g = Polygon([tuple(e * x + t * y) for x, y in pts])
+        return g.buffer(grow, join_style=2) if grow else g
+
+    def _clutch_cut(self, full):
+        r, w = self.click_r, self.click_w
+        ab, ar = self.click_ang()
+        g = full.difference(Point(0, 0).buffer(r + 0.01, 96))
+        out_, tip = r + 0.02 + w + CLICK_D + 0.06, 0.07 + CLICK_D                                           # room to lift; finger's end past the beak
+        free = ab - math.degrees((tip + 0.12) / r)                                                          # clear gap beyond the finger's end
+        slot = self._sector(r + 0.02 + w, out_, free, ar)
+        end = self._sector(r - 0.05, out_, free, ab + 2.0)
+        under = self._sector(r - 0.05, r + 0.02, ab - 2.0, ar - 6.0)
+        rc = r + 0.02 + w + (CLICK_D + 0.06) / 2
+        rootpt = Point(rc * math.cos(math.radians(ar)), rc * math.sin(math.radians(ar))).buffer((CLICK_D + 0.06) / 2, 16)
+        g = g.difference(unary_union([slot, end, under, rootpt]))
+        finger = self._sector(r + 0.02, r + 0.02 + w, ab - math.degrees(tip / r), ab + 8.0)
+        g = unary_union([g, self.beak().difference(Point(0, 0).buffer(r - CLICK_D + 0.004, 96)), finger]).buffer(0)
+        return g.difference(self._poise(g, full))
+
+    def _poise(self, g, full):
+        """Two windows on the heavy side, sized so the snail's centre of gravity sits on its axis."""
+        if not hasattr(self, "_win"):
+            inner = self.click_r + 0.02 + self.click_w + CLICK_D + 0.05 + 0.35
+            zone = full.buffer(-0.45, 32).difference(Point(0, 0).buffer(inner, 96))
+
+            def win(c, h):
+                h = min(max(h, 5.0), 165.0)
+                z = zone.intersection(self._sector(0.0, 12.0, c - h, c + h))
+                spoke = LineString([(0, 0), (12 * math.cos(math.radians(c)), 12 * math.sin(math.radians(c)))]).buffer(0.25)
+                return z.difference(spoke).buffer(-0.12, 16).buffer(0.12, 16)
+
+            def mom(x):
+                q = g.difference(win(*x))
+                return np.array([q.centroid.x, q.centroid.y]) * q.area
+            m0 = np.array([g.centroid.x, g.centroid.y]) * g.area
+            x = np.array([math.degrees(math.atan2(m0[1], m0[0])), 40.0])
+            best = (np.linalg.norm(mom(x)), x)
+            for h in np.arange(20.0, 125.0, 5.0):
+                for c in np.arange(-60.0, 61.0, 6.0):
+                    y = np.array([x[0] + c, h]); v = np.linalg.norm(mom(y))
+                    if v < best[0]:
+                        best = (v, y)
+            st = 2.0
+            while st > 0.05:
+                moved = False
+                for d in ((st, 0), (-st, 0), (0, st), (0, -st)):
+                    y = best[1] + np.array(d); v = np.linalg.norm(mom(y))
+                    if v < best[0]:
+                        best, moved = (v, y), True
+                if not moved:
+                    st /= 2
+            self._win, self._win_left = win(*best[1]), best[0] / max(np.linalg.norm(m0), 1e-9)
+        return self._win
+
+    def click_torque(self, mu=0.15):
+        """(N at the beak, gf.mm to slip, MPa in the finger) at full lift."""
+        L = (self.click_r + 0.02 + self.click_w / 2) * math.radians(self.click_ang()[1] - self.click_ang()[0])
+        k, d = 200000 * self.snail_t * self.click_w ** 3 / 4 / L ** 3, CLICK_D + CLICK_PRE
+        return k * d, k * d * (1 + mu) / (1 - mu) * self.click_r * 101.97, 1.5 * 200000 * self.click_w * d / L ** 2
+
+    def collar(self, u):
+        z0, z1, z2, rl = self.collar_z
+        c = cylz(self.click_r, z0, z1).union(cylz(rl, z1, z2)).cut(cylz(self.pipe_d / 2, -1, 3))
+        return zrot(c.cut(ext(self.beak(0.005), z0 - 0.01, z1 - z0 + 0.01, tol=0.0004)), -360.0 * u)
 
     def lever_poly(self):
         P, tip = self.P, self.tip(0)
@@ -359,7 +450,7 @@ class Retro:
 
     # -- solids
     def snail(self, u):
-        return zrot(ext(self.snail_poly(), self.snail_z, self.snail_t), -360.0 * u)
+        return zrot(ext(self.snail_poly(), self.snail_z, self.snail_t, tol=0.001 if self.has_click() else 0.002), -360.0 * u)
 
     def lever(self, u):
         L = ext(self.lever_poly(), self.lever_z, self.lever_t, tol=0.0006)
@@ -515,7 +606,10 @@ def seconds_disc_print(s):
 
 def dial_cutouts():
     """Openings in the dial: seconds aperture and the two hand-arbor holes."""
-    return unary_union([Point(0, 0).buffer(SEC_APERTURE_D / 2, 96)] + [Point(*t.M).buffer(t.dial_hole / 2, 32) for t in TRAINS])
+    g = unary_union([Point(0, 0).buffer(SEC_APERTURE_D / 2, 96)] + [Point(*t.M).buffer(t.dial_hole / 2, 32) for t in TRAINS])
+    if "OPEN_PIVOT_R" in globals():            # optional round window on the gears and springs at a shared hand pivot
+        g = unary_union([g, Point(*MIN.M).buffer(OPEN_PIVOT_R, 128)])
+    return g
 
 
 def dial_solid():
@@ -534,6 +628,8 @@ def module_parts(h=None, m=None, s=None):
         n = t.name
         out.update({f"{n}_snail": t.snail(u), f"{n}_lever": t.lever(u), f"{n}_lever_screw": t.lever_screw(),
                     f"{n}_spring": t.spring(u), f"{n}_arbor": t.arbor(u)})
+        if t.has_click():
+            out[f"{n}_collar"] = t.collar(u)
         if t.has_hairspring():
             out[f"{n}_hairspring"] = t.hairspring(u)
         if t.cock_foot is not None:

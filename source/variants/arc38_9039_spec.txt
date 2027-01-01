@@ -1,5 +1,13 @@
-ARC 38 / MIYOTA 9039 — DESIGN SPEC AND BUILD PLAN
-Rev E · 2027-01-01 · Concept
+ARC 38 / MIYOTA 9039 — DESIGN SPEC AND LOADS (calculated)
+  Movement     the module asks for about 1 gf·mm at the minute pipe. An automatic like this is likely to have
+               around 100 there (my estimate, not a Miyota figure), so the drag is about 1%.
+  Drop         at 3000 g, roughly a 1 m fall on to wood, the hour hand's teeth carry about 90 gf
+               against the 200 that would bend one, and the minute hand's about 70.
+  Set back     past 0 the pin sees 12 gf at most, against 40 gf in the drop case.
+  Fly-back     see Strength above.
+
+BUILD PLAN
+Rev F · 2027-01-01 · Concept
 
 A retrograde hour-and-minute cushion. Hours sweep a 120-degree fan above centre, from 12 to 12, and
 the hand flies back at 12 o'clock; minutes sweep a 120-degree fan below centre, from 0 to 60, and the hand
@@ -40,7 +48,7 @@ DISPLAY
 RETROGRADE MODULE (drawing sheet 4)
   Plate        brass Ø25.8 × 0.50 on the 9039 dial side, two feet into the 9039 dial-foot holes.
   Two trains, the same mechanism and gearing:
-  Snails       the hour snail is pressed on the hour pipe (one turn in 12 h), the minute snail on the
+  Snails       the hour snail turns with the hour pipe (one turn in 12 h), the minute snail with the
                cannon pinion (one turn an hour), one above the other at the centre. Each is generated from
                the motion its hand must make, so the hands advance evenly; each ends in a step.
   Levers       each on a shoulder screw, in its own plane just above its snail, with a pin that reaches
@@ -52,6 +60,14 @@ RETROGRADE MODULE (drawing sheet 4)
                period the hour lever turns 22.5° anticlockwise and the minute lever 21.8° clockwise; their
                toothed sectors (r 3.20 and 3.30, module 0.10) turn the 12-tooth pinions on the hand
                arbors 120°.
+  Snail drive  each snail rides loose on a small steel collar, and only the collar is pressed on the movement's
+               pipe. A springy finger cut into the snail drops into the collar's single notch. Going forwards its
+               square face locks. Turned back past 0, the snail's step meets the lever's pin, the finger's sloped
+               face slips out (about 9 gf·mm for the minutes, 19 for the hours, so at most 12 gf on the
+               pin) and the movement turns on alone. The hands wait at 0. Going forwards again each collar
+               catches its snail as it passes 12, the only place it can, and the hand is right again.
+               Collars: light press, 0.003 interference, with a trace of low-strength retaining compound.
+               Each snail has windows that balance it, so a knock is less likely to slip it.
   Fly-back     at the end of the period the pin drops off the step and the return spring flies lever and
                hand back. Each snail's rising start is the stop.
   Springs      each a straight music wire Ø0.12, 6.25–6.5 mm free, clamped in a small screwed block and pressing
@@ -89,7 +105,7 @@ CHECKS (on the model)
   No parts clash in ten poses across the hour and the day, including just before and after both
   fly-backs (on the hour, and at 12 o'clock). A layer-by-layer plan check over 625 combinations of hour
   and minute finds at least 0.18 mm beside every moving part (outside the meshing gears) and 0.04 mm
-  between layers. Both gear pairs were run through their whole travel at 61 positions: the teeth never
+  between layers (0.02 at the collars and lever screws). Both gear pairs were run through their whole travel at 61 positions: the teeth never
   overlap, and the play stays constant to 0.03°. Each wire touches its tail pin, as it should. The rotor keeps its 0.40 gap.
 
 WHAT IS NOT PROVEN YET
@@ -98,8 +114,7 @@ WHAT IS NOT PROVEN YET
   its hand back but light enough that the movement keeps good amplitude. The wire springs make that
   easy to tune, and they keep the load nearly even across the hour. The hour train adds its load
   to the hour wheel, which normally carries only a hand. Banking pins or small dampers for the
-  fly-backs, and the grip of the snails on the 9039's pipes, need a prototype. Setting the time backwards
-  would drive the levers the wrong way: set it forwards only (Ōtsuka Lōtec give the same advice).
+  fly-backs, the one-way fingers, and the press of the collars on the 9039's pipes, need a prototype.
 
 BUILD PLAN
   1. Print the module at 5:1 (plate, snails, levers, pinions, springs as wires in their blocks) on a dummy motion

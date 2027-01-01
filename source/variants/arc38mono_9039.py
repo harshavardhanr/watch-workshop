@@ -136,6 +136,7 @@ SEC_APERTURE_D = 4.60
 # Two trains on one pivot 10 below centre. Minute arbor (pinion low) inside the hour pipe (pinion higher).
 # Stack: plate · hour snail 0.52 · minute lever 0.72 · minute snail 0.92 · hour lever 1.16 · wires · bridge 1.44.
 MOD_PLATE_D, MOD_PLATE_T, MOD_HOLE_D = 25.80, 0.50, 3.00
+RETRO_HAND_T = 0.15                        # thin, so a drop loads the gear teeth less
 GEAR_MODULE  = 0.10
 PINION_R, PINION_TEETH = 0.60, 12          # defaults; each train sets its own below
 SECTOR_R, SECTOR_TEETH_FULL = 3.60, 72
@@ -154,7 +155,8 @@ MIN_RETRO = dict(       # minutes: outer track, 0 at the left, flies back on the
     lever_z=0.72, lever_t=0.16, screw_head=1.20,                          # lever below its snail: pin reaches up
     sweep_start=135.0, sweep=-90.0, cock_foot=None,
     hand_l=18.80, hand_tail=2.30, hand_w=0.42, hand_tip_k=0.28, hand_tip_l=1.20, hand_cw_r=0.60,
-    hs_z=0.56, hs_turns=4.0, hs_pillar=(-0.42, -8.01))
+    hs_z=0.56, hs_turns=4.0, hs_pillar=(-0.42, -8.01),
+    click_r=0.72, click_w=0.085, collar_z=(0.92, 1.14, 1.22, 0.86))
 HOUR_RETRO = dict(      # hours: inner track, 12 at the left, flies back at 12 o'clock
     arbor_c=PIVOT_C, lever_pivot=(-3.961, -10.842), feeler_l=9.80, feeler_ang=90.0, tip_r=0.20,
     pinion_r=0.70, pinion_teeth=14, sector_r=3.35, sector_teeth_full=67,
@@ -165,7 +167,8 @@ HOUR_RETRO = dict(      # hours: inner track, 12 at the left, flies back at 12 o
     lever_z=1.16, lever_t=0.16, screw_head=1.20,                          # lever above the minute snail: pin reaches down
     sweep_start=135.0, sweep=-90.0, cock_foot=(-0.42, -8.01),
     hand_l=15.80, hand_tail=2.00, hand_w=0.80, hand_tip_k=0.40, hand_tip_l=1.60, hand_cw_r=0.72,
-    hs_z=1.01, hs_turns=4.0, hs_pillar=(-0.42, -8.01))
+    hs_z=1.01, hs_turns=4.0, hs_pillar=(-0.42, -8.01),
+    click_r=0.95, click_w=0.14, collar_z=(0.52, 0.70, 0.90, 1.04))
 JEWELS, JEWEL_OD, JEWEL_H, PIVOT_D, NECK_D = True, 1.00, 0.30, 0.25, 0.30   # ruby jewels: plate under the minute arbor, cock round the hour pipe
 SEC_DISC_R, SEC_DISC_T = 3.00, 0.10
 RETRO_POSE   = (10, 10, 30)
@@ -212,7 +215,7 @@ TITLE        = "ARC 38 MONO / MIYOTA 9039"
 SPEC_FILE    = "arc38mono_9039_spec.txt"
 HAS_DATE     = False
 META = {
-    "id": VARIANT_ID, "name": "ARC 38 MONO", "variant": "Miyota 9039", "rev": "Rev E", "date": "2027-01-01",
+    "id": VARIANT_ID, "name": "ARC 38 MONO", "variant": "Miyota 9039", "rev": "Rev F", "date": "2027-01-01",
     "status": "Concept",
     "variant_label": "One fan (MONO)",
     "parent": "arc38-9039",
@@ -220,7 +223,7 @@ META = {
     "tagline": "Retrograde hours and minutes on one fan, with long coaxial hands, seconds on a disc. A module on the Miyota 9039.",
     "movement_line": "Miyota 9039 + retrograde hour and minute module · automatic, hand-windable · 28,800 vph · about 42 h",
     "changes": "New design, the single-fan sibling of ARC 38 in the same case: both hands share one pivot near 6 "
-               "o'clock and sweep one 90-degree fan, with long coaxial hands and wire return springs. Rev E: pinion teeth have a thicker, rounded base so they do not crack. Rev D: the gears have proper watch teeth (the old ones would have jammed), and a small take-up spring on each hand stops it wobbling.",
+               "o'clock and sweep one 90-degree fan, with long coaxial hands and wire return springs. Rev F: the time can now be set backwards safely, the snails are balanced, and the hands are thinner so a drop loads the gears less. Rev E: pinion teeth have a thicker, rounded base so they do not crack. Rev D: the gears have proper watch teeth (the old ones would have jammed), and a small take-up spring on each hand stops it wobbling.",
 }
 
 
